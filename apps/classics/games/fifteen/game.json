@@ -1,0 +1,27 @@
+{
+  "id": "fifteen",
+  "title": "Fifteen",
+  "about": "One gap, and every tile out of place. Slide them back in order.",
+  "kind": "puzzle",
+  "tags": ["logic", "solo", "daily"],
+  "skins": ["walnut", "enamel", "jade"],
+  "how": [
+    { "title": "Goal", "text": "Put the tiles in order. The small plan by the tray shows how it must look in the end." },
+    { "title": "Slide", "text": "Tap a tile next to the gap, or push it with a finger, and it slides into the gap." },
+    { "title": "A whole line", "text": "Tap a tile further off in the same row or column, and all the tiles between it and the gap slide with it." },
+    { "title": "Moves", "text": "Each tile that slides one place counts as one move. Nothing is taken back: sliding back counts too. After very many moves, 2000 on the 4 × 4 tray, the game ends unsolved." },
+    { "title": "A way to do it", "text": "Finish the top row, then the left column, and so on. The last two tiles of a row go in together. On the 4 × 4 tray, for 3 and 4: bring 3 to the corner, 4 right below it and the gap to the left of 3. Then slide 3 left and 4 up." },
+    { "title": "Pictures", "text": "Instead of numbers the tiles can carry a picture. Press Show numbers if you get lost in it." },
+    { "title": "With others", "text": "Race from the same start, each on your own tray. The first home wins. If the fewest moves win, you are out once you have made as many as the best tray that is home, and equal trays share the win. Together, you all slide on one tray." },
+    { "title": "Keys", "text": "The arrows slide a tile into the gap. With Shift, the whole line. Every start can be solved." }
+  ],
+  "presets": [
+    { "id": "fifteen", "name": "Fifteen", "about": "4 × 4. Fifteen tiles in rows, the gap in the last corner." },
+    { "id": "eight", "name": "Eight", "about": "3 × 3. Small and quick, and never more than 31 moves from home.", "options": { "size": "3x3" } },
+    { "id": "twenty-four", "name": "Twenty-Four", "about": "5 × 5. The big tray, for a quiet evening.", "options": { "size": "5x5" } },
+    { "id": "picture", "name": "Picture", "about": "4 × 4. No numbers: a picture cut in pieces.", "options": { "faces": "picture" } },
+    { "id": "spiral", "name": "Spiral", "about": "4 × 4. Round and round to the middle, and the gap inside.", "options": { "goal": "spiral" } },
+    { "id": "gap-first", "name": "Gap First", "about": "4 × 4. In rows, but the gap comes home to the first corner.", "options": { "goal": "first" } },
+    { "id": "few", "name": "Few Moves", "about": "4 × 4, only a little mixed. In a race, the fewest moves win.", "options": { "mix": "short", "win": "fewest" } }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "presets": {
+    "english": {"options":{"board":"english","finish":"any","hole":"usual","pegs":0,"way":"race"},"seed":2034,"seats":2,"moves":"ab0c7cd0a1c55c06b8d8778a360edb9c58a1ab4cb9fe4ed5d86815a91403d5ab43f18c5b24892f160211bff2680fe75e8377de6a","end":{"winners":[1],"reason":"6 pegs left, and there first","scores":[6,6]}},
+    "middle": {"options":{"board":"english","finish":"middle","hole":"usual","pegs":0,"way":"race"},"seed":2034,"seats":2,"moves":"122f59249861d3480bd1f69ff53aa7a641347e92e56580f942239f286b9dba51d202ede57868dd5fa64ee64f62543c95d7ede921","end":{"winners":[1],"reason":"6 pegs left, and there first","scores":[6,6]}},
+    "set": {"options":{"board":"english","finish":"middle","hole":"usual","pegs":10,"way":"race"},"seed":2026,"seats":2,"moves":"ebee7a78c56282e9f8fd8140a3","end":{"winners":[1],"reason":"2 pegs left","scores":[5,2]}},
+    "triangle": {"options":{"board":"triangle","finish":"any","hole":"usual","pegs":0,"way":"race"},"seed":2034,"seats":2,"moves":"2640a3708f76fc3106c94caa9c63c9cda9985a2f47c6","end":{"winners":[1],"reason":"2 pegs left","scores":[4,2]}},
+    "star": {"options":{"board":"star","finish":"any","hole":"usual","pegs":0,"way":"race"},"seed":2026,"seats":2,"moves":"9baeb12bcd02ccba36ca42a2a22578570b363cbc","end":{"winners":[0],"reason":"Down to one peg","scores":[1,3]}},
+    "french": {"options":{"board":"french","finish":"any","hole":"usual","pegs":0,"way":"race"},"seed":2028,"seats":2,"moves":"276a86322846af0a4ab8123a14d52c259f1d4e282f256ab6c16561c5b9c95c86db92bd6e6e3633c58561afdb8cc02c8c58f1730523a0a7","end":{"winners":[0],"reason":"5 pegs left","scores":[5,12]}},
+    "plus": {"options":{"board":"plus","finish":"any","hole":"usual","pegs":0,"way":"race"},"seed":2032,"seats":2,"moves":"cb8dd49a7418f8dd1925ffee76a87d82a7d67044457fe5e513c2e14866ab258e72ab220379c08750d15e8fbad4167ae69c4ac6193c1f0a934ba07154320f59df26c71d922fa0","end":{"winners":[1],"reason":"8 pegs left","scores":[10,8]}},
+    "diamond": {"options":{"board":"diamond","finish":"any","hole":"usual","pegs":0,"way":"race"},"seed":2028,"seats":2,"moves":"8b35ed90f8e05316d8d756862258dba5f669589756d85b60a8e8fe691ce3372fa22b482cd33c422eb817e8007a8d264dca37b4235546bb1b758676da59","end":{"winners":[1],"reason":"9 pegs left","scores":[10,9]}},
+    "round": {"options":{"board":"english","finish":"start","hole":"choose","pegs":0,"way":"race"},"seed":2029,"seats":2,"moves":"9dc33cd8cb86a4331d9c47656ce5fbf8e7f172e19d2b05b03355da3a13cb182929e6e2004a11486eb8e3a793822d2f53545c1b9ff7c5","end":{"winners":[0],"reason":"6 pegs left, and there first","scores":[6,6]}}
+  },
+  "day": {"edition":1,"puzzle":"b69656c6966ab021"}
+}

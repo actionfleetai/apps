@@ -1,0 +1,30 @@
+{
+  "id": "calcudoku",
+  "title": "Calcudoku",
+  "about": "Each digit once in every row and column, and every cage makes its result.",
+  "kind": "puzzle",
+  "engine": "grids",
+  "tags": ["logic", "numbers", "solo", "daily"],
+  "skins": ["marquetry", "patchwork"],
+  "how": [
+    { "title": "Goal", "text": "Fill the square so that every row and every column holds each digit once, from 1 to the width of the board." },
+    { "title": "Cages", "text": "The digits of a cage make the number in its corner with the sign beside it. 6+ in two cells is 1 and 5, or 2 and 4. A cage of one cell is simply that digit." },
+    { "title": "Minus and divide", "text": "These have two cells, in either order: take the smaller from the larger, or divide the larger by it. On a 6 × 6, 2÷ is 1 and 2, 2 and 4, or 3 and 6." },
+    { "title": "Twice in a cage", "text": "A cage that turns a corner may hold a digit twice, but never in the same row or column." },
+    { "title": "Mystery signs", "text": "Here only the results are given. Two cells may have any of the four signs; three or more have plus or times." },
+    { "title": "Write", "text": "Tap an empty cell, then a digit. Above the board you see the sets of digits that its cage can hold. Or tap a digit first, then every cell where it goes." },
+    { "title": "Notes", "text": "With Notes on, digits go in small: write down what a cell could still be. All notes writes them for you. Arrows move, N turns notes on, Backspace clears and Z takes back." },
+    { "title": "Mistakes", "text": "A wrong digit is struck through, and a right one stays. You can also choose to be told only when you tap Check, or to be out at the third mistake, as in the puzzle of the day." },
+    { "title": "With others", "text": "Race on the same puzzle, each on your own board: first to finish wins. Or fill one board together." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "5 × 5, all four signs, medium." },
+    { "id": "three", "name": "Three", "about": "3 × 3, plus and minus. A minute, and the place to start.", "options": { "size": 3, "signs": "minus", "level": "easy" } },
+    { "id": "four", "name": "Four", "about": "4 × 4, all four signs, easy.", "options": { "size": 4, "level": "easy" } },
+    { "id": "six", "name": "Six", "about": "6 × 6, all four signs, medium.", "options": { "size": 6 } },
+    { "id": "plus", "name": "Plus Only", "about": "5 × 5 with nothing but sums.", "options": { "signs": "plus" } },
+    { "id": "mystery", "name": "Mystery Signs", "about": "5 × 5. You see the results, and find the signs.", "options": { "signs": "hidden" } },
+    { "id": "seven", "name": "Seven", "about": "7 × 7, hard. Larger cages, few of them easy.", "options": { "size": 7, "level": "hard" } },
+    { "id": "eight", "name": "Eight", "about": "8 × 8, medium. A long quiet evening.", "options": { "size": 8 } }
+  ]
+}

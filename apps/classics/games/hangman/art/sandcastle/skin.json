@@ -1,0 +1,37 @@
+{
+  "name": "Sandcastle",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["stage-0", "stage-6"],
+  "parts": {
+    "stage-0": {"file": "stage-0.webp", "about": "A sandcastle on a small beach, whole. All stages lie on each other to the point", "size": [460, 460]},
+    "stage-1": {"file": "stage-1.webp", "about": "A sandcastle on a small beach, step 1 of 10 to its end. All stages lie on each other to the point", "size": [460, 460]},
+    "stage-2": {"file": "stage-2.webp", "about": "A sandcastle on a small beach, step 2 of 10 to its end. All stages lie on each other to the point", "size": [460, 460]},
+    "stage-3": {"file": "stage-3.webp", "about": "A sandcastle on a small beach, step 3 of 10 to its end. All stages lie on each other to the point", "size": [460, 460]},
+    "stage-4": {"file": "stage-4.webp", "about": "A sandcastle on a small beach, step 4 of 10 to its end. All stages lie on each other to the point", "size": [460, 460]},
+    "stage-5": {"file": "stage-5.webp", "about": "A sandcastle on a small beach, step 5 of 10 to its end. All stages lie on each other to the point", "size": [460, 460]},
+    "stage-6": {"file": "stage-6.webp", "about": "A sandcastle on a small beach, step 6 of 10 to its end. All stages lie on each other to the point", "size": [460, 460]},
+    "stage-7": {"file": "stage-7.webp", "about": "A sandcastle on a small beach, step 7 of 10 to its end. All stages lie on each other to the point", "size": [460, 460]},
+    "stage-8": {"file": "stage-8.webp", "about": "A sandcastle on a small beach, step 8 of 10 to its end. All stages lie on each other to the point", "size": [460, 460]},
+    "stage-9": {"file": "stage-9.webp", "about": "A sandcastle on a small beach, step 9 of 10 to its end. All stages lie on each other to the point", "size": [460, 460]},
+    "stage-10": {"file": "stage-10.webp", "about": "A sandcastle on a small beach, at its end. All stages lie on each other to the point", "size": [460, 460]},
+    "tile": {"file": "tile.webp", "about": "What a letter lies on: the page writes it. Long words make it narrower, so keep the middle plain", "size": [120, 144]},
+    "blank": {"file": "blank.webp", "about": "The place of a letter that is not found", "size": [120, 144]},
+    "table": {"file": "table.webp", "about": "What lies behind everything, from above. It is cut to the shape of the screen, so keep it even", "size": [800, 800]}
+  },
+  "colors": {
+    "table": "#a9d2d8",
+    "ink": "#173c48",
+    "mark": "#b8402c",
+    "mark-ink": "#fff8ec",
+    "last": "#7fb6bf",
+    "good": "#1c6249",
+    "bad": "#98301f",
+    "tile-ink": "#4a2c12",
+    "key": "#f2fafa",
+    "key-ink": "#173c48",
+    "right": "#1f6f86",
+    "right-ink": "#ffffff",
+    "pip": "#1f6f86"
+  }
+}

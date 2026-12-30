@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 336">
+<defs>
+<path id="spade" d="M0 -500C100 -250 355 -100 355 185A150 150 0 0 1 55 185A10 10 0 0 0 35 185C35 385 85 400 130 500L-130 500C-85 400 -35 385 -35 185A10 10 0 0 0 -55 185A150 150 0 0 1 -355 185C-355 -100 -100 -250 0 -500Z"/>
+<path id="petal" d="M0 -34C-34 -66 -30 -104 0 -140C30 -104 34 -66 0 -34z"/>
+<g id="petals"><use href="#petal"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(270)"/></g>
+<!-- One side: a vine that ends in a curl in the lobe, clear of the stem. -->
+<g id="side">
+<path fill="none" stroke-width="20" stroke-linecap="round" d="M26 -372C120 -205 296 -70 296 178A92 92 0 0 1 112 178A66 66 0 0 1 244 178"/>
+<circle cx="222" cy="182" r="26" stroke="none"/>
+<path stroke="none" d="M0 -168C30 -176 76 -196 78 -240C52 -240 28 -226 18 -204C20 -246 16 -282 0 -318z"/>
+</g>
+</defs>
+<g transform="translate(120 167) scale(.16)">
+<use href="#spade" fill="var(--black)" stroke="var(--black)" stroke-width="66" stroke-linejoin="round"/>
+<use href="#spade" fill="none" stroke="var(--paper)" stroke-width="38" stroke-linejoin="round"/>
+<use href="#spade" fill="var(--black)"/>
+<g fill="var(--paper)" stroke="var(--paper)">
+<use href="#side"/><use href="#side" transform="scale(-1 1)"/>
+<g stroke="none" transform="translate(0 -8)"><use href="#petals"/><use href="#petals" transform="rotate(45) scale(.8)"/><circle r="26"/></g>
+<path stroke="none" d="M0 250C12 330 28 385 52 440C20 452 -20 452 -52 440C-28 385 -12 330 0 250z"/>
+</g></g>
+</svg>

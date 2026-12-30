@@ -1,0 +1,36 @@
+{
+  "name": "Sweets",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["peg-heart", "peg-triangle"],
+  "parts": {
+    "peg-circle": {"file": "peg-circle.webp", "about": "A peg, seen from above: the circle. Its outline tells it from the others", "size": [160, 160]},
+    "peg-square": {"file": "peg-square.webp", "about": "A peg, seen from above: the square. Its outline tells it from the others", "size": [160, 160]},
+    "peg-triangle": {"file": "peg-triangle.webp", "about": "A peg, seen from above: the triangle. Its outline tells it from the others", "size": [160, 160]},
+    "peg-star": {"file": "peg-star.webp", "about": "A peg, seen from above: the star. Its outline tells it from the others", "size": [160, 160]},
+    "peg-cross": {"file": "peg-cross.webp", "about": "A peg, seen from above: the cross. Its outline tells it from the others", "size": [160, 160]},
+    "peg-diamond": {"file": "peg-diamond.webp", "about": "A peg, seen from above: the diamond. Its outline tells it from the others", "size": [160, 160]},
+    "peg-moon": {"file": "peg-moon.webp", "about": "A peg, seen from above: the moon. Its outline tells it from the others", "size": [160, 160]},
+    "peg-heart": {"file": "peg-heart.webp", "about": "A peg, seen from above: the heart. Its outline tells it from the others", "size": [160, 160]},
+    "number": {"file": "number.webp", "about": "A blank peg. The page writes a digit on it", "size": [160, 160]},
+    "lid": {"file": "lid.webp", "about": "What lies over a hole while its peg is hidden", "size": [160, 160]},
+    "empty": {"file": "empty.webp", "about": "A hole left empty on purpose, in games with empty holes", "size": [160, 160]},
+    "mark-right": {"file": "mark-right.webp", "about": "A mark: a right peg in the right hole. Full, and told by that", "size": [96, 96]},
+    "mark-near": {"file": "mark-near.webp", "about": "A mark: a right peg in the wrong hole. A ring, and told by that", "size": [96, 96]},
+    "hole": {"file": "hole.webp", "about": "A hole in the board, with nothing round it", "size": [160, 160]},
+    "board": {"file": "board.webp", "about": "The board with its rim, 0.5 of 9 cells wide. It is pulled apart at its middle: keep that even", "size": [720, 720]},
+    "table": {"file": "table.webp", "about": "What lies behind everything, from above. It is cut to the shape of the screen, so keep it even", "size": [900, 900]}
+  },
+  "colors": {
+    "table": "#e8c3b2",
+    "ink": "#3c2320",
+    "mark": "#a02a58",
+    "mark-ink": "#fff8f2",
+    "last": "#c98a6e",
+    "good": "#1f6b46",
+    "bad": "#a02a2a",
+    "board-ink": "#4c3a3a",
+    "number-ink": "#43241a",
+    "tray": "#f7e3d8"
+  }
+}

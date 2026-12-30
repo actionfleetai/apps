@@ -1,0 +1,24 @@
+{
+  "id": "sixteen-soldiers",
+  "title": "Sixteen Soldiers",
+  "about": "The bead game drawn on courtyard floors across South Asia: jump, and jump again.",
+  "kind": "board",
+  "tags": ["strategy", "two players", "traditional"],
+  "skins": ["courtyard", "glass"],
+  "how": [
+    { "title": "Goal", "text": "Take every soldier of the other side, or leave them without a move." },
+    { "title": "Moving", "text": "Light goes first. Tap a soldier, then a free point beside it on a line. You may go any way: forwards, back, sideways or on a slant, wherever a line is drawn." },
+    { "title": "Taking", "text": "Jump over an enemy beside you to the free point right behind it on the same straight line. The enemy leaves the board." },
+    { "title": "Chains", "text": "If the soldier that jumped can jump again, it may go on in the same turn, and change direction. To stop there, tap the soldier." },
+    { "title": "Must you take?", "text": "Usually not. With forced taking you must jump when you can, and go on as long as you can." },
+    { "title": "Standstill", "text": "After 40 moves with nothing taken, counting both sides, or when the same position comes a third time, the side that took more wins. If both took the same, it is a draw." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Sixteen Soldiers", "about": "Sixteen each, on the square with two triangles. Take if you like." },
+    { "id": "alquerque", "name": "Alquerque", "about": "Twelve each on the square alone, as played in medieval Spain. You must take.", "options": { "board": "alquerque", "capture": "forced" } },
+    { "id": "quick", "name": "Quick", "about": "Nine each on two triangles that meet in the middle. Over in minutes.", "options": { "board": "hourglass" } },
+    { "id": "forced", "name": "Forced Captures", "about": "If you can jump, you must. Set traps.", "options": { "capture": "forced" } },
+    { "id": "single", "name": "One Jump", "about": "No chains: one soldier taken in a turn at most.", "options": { "chain": false } },
+    { "id": "blitz", "name": "Blitz 3+2", "about": "Three minutes each, and two seconds more for every move.", "clock": { "base": 180000, "plus": 2000 } }
+  ]
+}

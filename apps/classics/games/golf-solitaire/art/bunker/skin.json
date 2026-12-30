@@ -1,0 +1,25 @@
+{
+  "name": "Bunker",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["pin-now", "spades-ace", "back"],
+  "from": ["cards/four-colour"],
+  "parts": {
+    "pin-now": {"file": "pin-now.webp", "about": "The hole being played: a flag with a notch, at the top of its pin, 1 × 1. Its foot is at the lower edge. It is seen at 24 to 34 px", "size": [112, 112]},
+    "pin-under": {"file": "pin-under.webp", "about": "A hole in less than par: a pennant at the top of its pin, 1 × 1", "size": [112, 112]},
+    "pin-par": {"file": "pin-par.webp", "about": "A hole in par: a pennant half way up its pin, 1 × 1", "size": [112, 112]},
+    "pin-over": {"file": "pin-over.webp", "about": "A hole in more than par: a pennant at the foot of its pin, 1 × 1", "size": [112, 112]},
+    "cup": {"file": "cup.webp", "about": "A hole still to come: a cup in the ground, 1 × 1", "size": [112, 112]},
+    "table": {"file": "table.webp", "about": "The ground under everything, from above. A tall screen shows its middle, a wide one all but its upper and lower edge", "size": [900, 900]}
+  },
+  "colors": {
+    "table": "#e8d8b0",
+    "ink": "#33271a",
+    "sign": "#3b3b3a",
+    "on-sign": "#fbf3e2",
+    "mark": "#b3341f",
+    "last": "#c2702a",
+    "good": "#2d6638",
+    "bad": "#a32a1c"
+  }
+}

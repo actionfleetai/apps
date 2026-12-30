@@ -1,0 +1,28 @@
+{
+  "id": "sliding-blocks",
+  "title": "Sliding Blocks",
+  "about": "One piece has to get out, and everything else is in its way.",
+  "kind": "puzzle",
+  "tags": ["logic", "solo", "daily"],
+  "skins": ["harbour", "blocks"],
+  "how": [
+    { "title": "Goal", "text": "Bring the piece with the star out through the gap. Slide the others out of its way." },
+    { "title": "Slide", "text": "Drag a piece as far as it goes. Or tap it: it slides if there is only one place to go, and if there are more, tap the one you want." },
+    { "title": "Harbour", "text": "Long pieces keep to their own line: those that stand slide up and down, those that lie slide left and right. The gap is at the top." },
+    { "title": "Big block", "text": "Every piece slides any way there is room, round a corner too. Nothing turns and nothing is lifted. The big one goes out at the bottom." },
+    { "title": "Moves", "text": "Sliding one piece is one move, however far it goes. Slide the same piece on and it is still that move. Put it back and it does not count." },
+    { "title": "Fewest", "text": "Above the yard is the fewest moves it can be done in. Every level can be done, from wherever you have got to. Start again puts everything back. After 2000 slides, moves or not, the yard closes." },
+    { "title": "With others", "text": "Race on the same level, each in your own yard: the first one out wins. Or move the pieces of one yard together." },
+    { "title": "Keys", "text": "Tab goes from piece to piece, and the arrows slide the one you are on." }
+  ],
+  "presets": [
+    { "id": "harbour-easy", "name": "Harbour Easy", "about": "Up to ten moves. The place to start, at any age." },
+    { "id": "harbour-medium", "name": "Harbour Medium", "about": "From 12 moves to 18. What is in the way has something in its way, too.", "options": { "level": "medium" } },
+    { "id": "harbour-hard", "name": "Harbour Hard", "about": "Over 20 moves, and the piece with the star may have to go back first.", "options": { "level": "hard" } },
+    { "id": "great", "name": "The Great Klotski", "about": "The old one, and the hardest to put down: 81 moves for the big block.", "options": { "kind": "block", "level": "great" } },
+    { "id": "block-easy", "name": "Big Block Easy", "about": "Six to 17 moves for the big block, often with a little more room.", "options": { "kind": "block" } },
+    { "id": "block-medium", "name": "Big Block Medium", "about": "Two free cells and 20 to 38 moves.", "options": { "kind": "block", "level": "medium" } },
+    { "id": "block-hard", "name": "Big Block Hard", "about": "From 45 moves to 97. Keep a cup of tea by you.", "options": { "kind": "block", "level": "hard" } },
+    { "id": "daily", "name": "Daily", "about": "Today’s harbour, the same for everyone: easy on Monday, hard on Sunday.", "options": { "level": "day" } }
+  ]
+}

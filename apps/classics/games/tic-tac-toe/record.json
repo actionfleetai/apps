@@ -1,0 +1,10 @@
+{
+  "presets": {
+    "classic": {"options":{"size":3,"line":3,"marks":"own","lose":false,"fade":false,"nested":false},"seed":2027,"seats":2,"moves":"57947a362ed8f60240","end":{"winners":[0],"reason":"Three in a row"}},
+    "nine": {"options":{"size":3,"line":3,"marks":"own","lose":false,"fade":false,"nested":true},"seed":2028,"seats":2,"moves":"3f7a0499028f418e0b271c011fa7912618ccfb3f279d600ed021279fc163cb1645e5bf58c97e11e02ef11d255c3e7378e535361e22ee783239294b5746c28c1d42d97a7332","end":{"winners":[],"reason":"No line"}},
+    "fading": {"options":{"size":3,"line":3,"marks":"own","lose":false,"fade":true,"nested":false},"seed":2027,"seats":2,"moves":"92784b5c4a34afe795051d6d20f06d00e037e6c2b227845c55f9b02c72bdf666f6f00fdd8c","end":{"winners":[0],"reason":"Three in a row"}},
+    "four": {"options":{"size":4,"line":4,"marks":"own","lose":false,"fade":false,"nested":false},"seed":2026,"seats":2,"moves":"2bdc8bda9fe42393fe4ddefe1c8750ba","end":{"winners":[],"reason":"No line"}},
+    "avoid": {"options":{"size":3,"line":3,"marks":"own","lose":true,"fade":false,"nested":false},"seed":2027,"seats":2,"moves":"bc83e25dcdd116fdf8","end":{"winners":[1],"reason":"The other side made a line"}},
+    "either": {"options":{"size":3,"line":3,"marks":"any","lose":false,"fade":false,"nested":false},"seed":2026,"seats":2,"moves":"a9d4c974188671476a","end":{"winners":[],"reason":"No line"}}
+  }
+}

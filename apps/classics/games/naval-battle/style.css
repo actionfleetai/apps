@@ -1,0 +1,96 @@
+/* Theirs large, yours small: below it on a phone, beside it where there is width. */
+.naval-battle-play { --side: 4px; }
+.battle, .placing { --gap: 10px; --big: min(100cqw, 100cqh - max(92px, 23cqh) - var(--gap)); width: 100%; height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--gap); justify-items: center; align-content: center; }
+.large { width: var(--big); height: var(--big); display: grid; }
+.near { width: 100%; height: min(100%, 210px); display: flex; justify-content: center; gap: 14px; padding: 0 6px; }
+.near h3 { flex: none; font-size: 13px; line-height: 18px; font-weight: 600; }
+.yours { flex: none; width: min(calc(min(100cqh - var(--big) - var(--gap), 210px) - 20px), 46cqw); display: flex; flex-direction: column; gap: 2px; }
+.report { flex: 1 1 0; max-width: 230px; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.placing { --big: min(100cqw, 100cqh - 102px - var(--gap)); }
+.berth { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 10px; padding: 0 8px; text-align: center; font-size: 14px; }
+.berth p { min-height: 2.9em; display: grid; place-content: center; }
+.berth-do { display: flex; justify-content: center; gap: 8px; }
+.berth-do .btn { flex: 1; padding: 0 8px; }
+@container (min-aspect-ratio: 1 / 1) {
+  .battle, .placing { --gap: 18px; --wing: clamp(150px, 27cqw, 300px); --big: min(100cqh, 100cqw - var(--wing) - var(--gap)); grid-template: minmax(0, 1fr) / auto var(--wing); align-items: center; justify-content: center; }
+  .near { height: auto; max-height: 100%; flex-direction: column; gap: 14px; padding: 0; }
+  .yours { width: min(100%, 100cqh - 150px); }
+  .yours .board-fit { flex: none; aspect-ratio: 1; height: auto; }
+  .report { flex: none; max-width: none; }
+  .berth-do { flex-direction: column; }
+  .berth-do .btn { flex: none; }
+}
+/* A short phone: every point goes to the seas. */
+@container (max-height: 460px) and (max-aspect-ratio: 1 / 1) {
+  .near h3 { line-height: 16px; }
+  .report { gap: 3px; }
+  /* Its name stands beside the small sea, which has the height for itself. */
+  .yours { width: auto; height: calc(100cqh - var(--big) - var(--gap)); flex-direction: row; }
+  .yours h3 { writing-mode: vertical-rl; rotate: 180deg; text-align: center; white-space: nowrap; }
+  .yours .board-fit { flex: none; width: auto; height: 100%; aspect-ratio: 1; }
+  .report .fire { min-height: 40px; }
+  .report:has(.fire) h3 { display: none; }
+}
+
+/* The game's own buttons lie on the table, so they are in the skin's colours. */
+.berth .btn, .report .btn { background: color-mix(in srgb, var(--c-ink) 14%, var(--c-table)); color: var(--c-ink); }
+.berth .btn.main, .report .btn.main { background: var(--c-ink); color: var(--c-table); }
+:is(.berth, .report) .btn:hover:not(:disabled) { background: color-mix(in srgb, var(--c-ink) 22%, var(--c-table)); }
+:is(.berth, .report) .btn.main:hover:not(:disabled) { background: color-mix(in srgb, var(--c-ink) 88%, var(--c-table)); }
+.report .fire { margin-top: auto; width: 100%; padding: 0 8px; }
+.report .fire:disabled { opacity: 0.62; }
+
+/* ---------- the water ---------- */
+.sea .board { border-radius: calc(100cqmin * 0.02); box-shadow: 0 0 0 3px var(--c-rim), 0 6px 18px rgb(0 0 0 / 0.32); }
+.sea .board-art { border-radius: inherit; }
+.grid path { stroke: var(--c-line); stroke-width: 0.022; opacity: 0.55; }
+.grid text { stroke: none; fill: var(--c-shot); font-size: var(--name); font-weight: 600; text-anchor: middle; }
+.yours .grid path { stroke-width: 0.045; }
+.calm { stroke: none; fill: var(--c-line); opacity: 0.85; }
+.battle .spot[data-state='to']::after, .placing .spot::after { display: none; }
+.placing .spot[data-over]::after { display: block; content: ''; width: 34%; aspect-ratio: 1; border-radius: 50%; background: var(--c-mark); opacity: 1; z-index: 700; }
+.placing .spot[data-state='picked']::before { content: none; }
+.chosen { stroke: var(--c-mark); stroke-width: 0.07; }
+.placing .piece[data-held] > .part { scale: 1.04; }
+.aim { stroke: var(--c-mark); stroke-width: 0.075; }
+
+/* ---------- ships and shots ---------- */
+.piece .turned { animation: none; }
+.piece.sunk > .part { filter: saturate(0.6) brightness(0.8); }
+/* Burnt low, so that the ship that went down shows. */
+.piece.spent > .part { width: 66%; height: 66%; }
+.piece.miss > .part { width: 92%; height: 92%; opacity: 0.86; }
+/* The small sea is small: what fell there is drawn past its square. */
+.yours .piece:is(.miss, .hit) > .part { width: 125%; height: 125%; margin: -12.5%; }
+/* But not over a ship that went down: its dark hull must show here too. */
+.yours .piece.spent > .part { width: 80%; height: 80%; margin: 0; }
+.piece.fresh > .part { opacity: 1; }
+.mark.shot { border: calc(var(--u) * 0.06) solid var(--c-last); }
+.yours .mark.shot { border-width: calc(var(--u) * 0.11); }
+/* A ring runs out over the water from where a shot fell. */
+.piece.fresh::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: calc(var(--u) * 0.09) solid var(--c-shot); opacity: 0; animation: ring 0.75s cubic-bezier(0.1, 0.6, 0.4, 1) var(--wait, 0s); }
+.piece.fresh.hit::after { border-color: var(--c-mark); }
+.piece.hit.fresh > .part { animation: flare 0.5s var(--wait, 0s) backwards; }
+@keyframes ring { from { opacity: 1; scale: 0.2; } to { opacity: 0; scale: 2.3; } }
+@keyframes flare { from { scale: 0.2; } 55% { scale: 1.5; } }
+.wait-1 { --wait: 0.11s; }
+.wait-2 { --wait: 0.22s; }
+.wait-3 { --wait: 0.33s; }
+.wait-4 { --wait: 0.44s; }
+.wait-5 { --wait: 0.55s; }
+.wait-6 { --wait: 0.66s; }
+.wait-7 { --wait: 0.77s; }
+
+/* ---------- what is left of a fleet ---------- */
+/* As large as the room allows: in lines of about 7 squares, or of 10 where it is low. `--room` is the height for them all: at the side of a wide sea there is enough. */
+.battle { --room: 100cqh; }
+.roll { flex: 1 1 0; min-height: 0; container-type: size; }
+.roll ul { --s: min(26px, max(min(100cqw / 7.7, var(--room) / var(--tall) / 1.3), min(100cqw / 10.7, var(--room) / var(--flat) / 1.3))); display: flex; flex-wrap: wrap; align-content: start; gap: calc(var(--s) * 0.3); }
+.roll li { position: relative; width: calc(var(--n) * var(--s)); height: var(--s); }
+.roll .part { width: 100%; height: 100%; }
+.roll .gone .part { opacity: 0.35; filter: grayscale(1); }
+.roll .gone::after { content: ''; position: absolute; left: -2px; right: -2px; top: calc(50% - 1px); height: 2px; border-radius: 1px; background: var(--c-bad); }
+@container (min-aspect-ratio: 1 / 1) {
+  .roll { flex: none; container-type: inline-size; }
+  .battle { --room: 100cqw; }
+}

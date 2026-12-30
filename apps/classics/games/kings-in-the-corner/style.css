@@ -1,0 +1,48 @@
+/* --card is a card in the hand; in the cross it is one on the table. */
+.kings { width: 100%; height: 100%; display: flex; flex-direction: column; gap: 4px; --card: min(21cqw, 14.5cqh, 116px); }
+.kings button { user-select: none; -webkit-user-select: none; }
+
+/* The cross with its corners: as large as the room over the hand. A place is a card high, and a little wider for the fan. */
+.cross { flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; }
+.places { --card: min((100cqw - 20px) / 4.38, (100cqh - 12px - 2 * var(--gap, 11px)) / 4.2, 136px); display: grid; grid-template-columns: repeat(3, auto); gap: var(--gap, 11px) 10px; }
+.place, .middle { position: relative; display: grid; place-items: center; width: calc(var(--card) * 1.46); height: calc(var(--card) * 1.4); }
+/* The number on the stock lies over the pile below it. */
+.middle { z-index: 1; }
+.place { cursor: default; }
+.place[data-can] { cursor: pointer; }
+.bed { position: absolute; left: calc(var(--card) * 0.23); width: var(--card); height: 100%; }
+/* What lies there keeps to the middle. The ring goes round all of it. */
+.fanned { position: relative; width: calc(var(--card) * (1 + var(--fan))); height: 100%; border-radius: calc(var(--card) * 0.075); }
+.fanned > span { position: absolute; top: 0; }
+.changed > .fanned { box-shadow: 0 0 0 2.5px var(--c-last); }
+.target > .fanned { box-shadow: 0 0 0 3px var(--c-mark), 0 0 14px 3px color-mix(in srgb, var(--c-mark) 60%, transparent); }
+.hinted > .fanned { animation: glow 0.9s infinite alternate; }
+.picked > .fanned { translate: 0 -7%; box-shadow: 0 0 0 3px var(--c-mark); transition: translate 0.12s; }
+.moves-on { --sign: min(26px, var(--card) * 0.46); position: absolute; z-index: 1; left: calc(50% + var(--card) * (1 + var(--fan)) / 2 - var(--sign) * 0.65); bottom: calc(var(--sign) * -0.27); width: var(--sign); height: var(--sign); display: grid; place-items: center; border-radius: 50%; background: var(--c-mark); color: var(--c-on-mark); box-shadow: 0 1px 4px rgb(0 0 0 / 0.4); }
+.moves-on svg { width: 62%; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+.kings .does { width: 100%; max-width: 640px; align-self: center; }
+.news { flex: none; height: 22px; line-height: 22px; font-size: 14.5px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; animation: fade 0.25s; }
+.kings .btn.main { background: var(--c-mark); color: var(--c-on-mark); }
+.kings .badge { white-space: nowrap; }
+.badge.over { color: var(--c-bad); }
+/* The ring of a card just drawn stays under the card beside it. */
+.kings .rack > span { isolation: isolate; }
+.kings .card.dim > .part { filter: brightness(0.76) drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.35)); }
+
+/* Little height, on a small phone: the news goes between the buttons, to leave more for the cards. */
+@container (max-height: 400px) and (max-aspect-ratio: 5 / 4) {
+  .kings { --gap: 6px; --card: min(19cqw, 17cqh); }
+  .places .count { min-width: 19px; height: 19px; padding: 0 4px; font-size: 11.5px; }
+  .kings .sorts { width: 44px; overflow: hidden; justify-content: flex-start; padding: 0 12px; font-size: 0; }
+  .kings .news { height: 46px; margin: 0 100px -50px 46px; line-height: 46px; font-size: 13.5px; pointer-events: none; }
+}
+/* A phone on its side: the hand stands beside the cross. */
+@container (max-height: 430px) and (min-aspect-ratio: 5 / 4) {
+  .kings { display: grid; grid: 'cross news' auto 'cross does' auto 'cross rack' minmax(0, 1fr) / minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 14px; --card: min(11cqw, 24cqh); }
+  .cross { grid-area: cross; }
+  .kings > .rack { align-self: center; }
+  .kings .does { gap: 4px; }
+  .kings .does .btn { font-size: 14px; padding: 0 10px; }
+  .kings .sorts .icon { display: none; }
+}

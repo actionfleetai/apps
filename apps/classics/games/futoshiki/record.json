@@ -1,0 +1,11 @@
+{
+  "presets": {
+    "five": {"options":{"size":5,"kind":"signs","level":"medium","mistakes":"show","way":"race"},"seed":2031,"seats":2,"moves":"b63ecaac4424ec9978fbc5cf3a345e486ff47f0710e5ea72787eb07d0d84c48364112a7be1739668668b9db128fe321b7043c9b8bb6b5ca47b94f4b9d6e6ac838cc7a3c45f4bde1a","end":{"winners":[0],"reason":"Solved"}},
+    "four": {"options":{"size":4,"kind":"signs","level":"easy","mistakes":"show","way":"race"},"seed":2030,"seats":2,"moves":"dc17d8e88b0fe4169477eecd9a32eee70345c6e6e4f5fae3da175d3d05a84cc30536c969b30620e0","end":{"winners":[1],"reason":"Solved"}},
+    "six": {"options":{"size":6,"kind":"signs","level":"medium","mistakes":"show","way":"race"},"seed":2031,"seats":2,"moves":"ad9ec5a78a1397968f4c3da81e5752a514701458efb6b3dd43fdf74f77fb3c7c85e351ccc8da139d02d78da56162f63da6f976ba06fd515a61fdb828f5e8e4a59a30bbb5059980255240fbbf4206ba6492b95643eb6e836636c8a8bcfba545939521473e","end":{"winners":[0],"reason":"Solved"}},
+    "seven": {"options":{"size":7,"kind":"signs","level":"hard","mistakes":"show","way":"race"},"seed":2031,"seats":2,"moves":"607e877b0a7c129cee01c9c77b7d414350524cf20856f1a9ae20fdb80a9ffc5e494512627f7c9ca874371f3750f75f4f1f44d6701209ed5def1338f08d03996936b19820999037ccd4e11c17316ee385d84ed44c74a982d78b82aa938986ffeeda7b1800b7ee272b2871bf8e61c7826afacd186bac36870c9ec239f961589400fd2a97f582","end":{"winners":[0],"reason":"Solved"}},
+    "skyscrapers": {"options":{"size":5,"kind":"towers","level":"medium","mistakes":"show","way":"race"},"seed":2031,"seats":2,"moves":"1dbeac186425e2af444dce5aab46a15f154e53970d24ceb1b93d930272cab820a08c1d7b2b45dd24395b243ff0b17ea18fc437c206ff5cfbb3092ffa2594d84568fa8e7bcdf5","end":{"winners":[0],"reason":"Solved"}},
+    "skyline": {"options":{"size":6,"kind":"towers","level":"hard","mistakes":"show","way":"race"},"seed":2031,"seats":2,"moves":"226907350354bf74c7982fcdb7aa0e4d8a5708d502138f4b8624f214fd0913c28cd5e7776175468876036c477fa5f338678f84a3225ffba5089e3e50bc2f52a2ce80ee3a3afde594d3fdb19fb2aba245860dca11e100f6c52375042030f927a9","end":{"winners":[0],"reason":"Solved"}}
+  },
+  "day": {"edition":1,"puzzle":"15af831752d1ac46"}
+}

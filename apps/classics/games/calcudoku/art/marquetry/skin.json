@@ -1,0 +1,43 @@
+{
+  "name": "Marquetry",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["own-4", "own-7"],
+  "parts": {
+    "table": {"file": "table.webp", "about": "What lies behind everything, from above. It is cut to the shape of the screen, so keep it even", "size": [1000, 1000]},
+    "board": {"file": "board.webp", "about": "What the cages lie on: it is seen between them and round them. The cells begin 3 in a hundred of its width from its edge", "size": [800, 800]},
+    "cage-1": {"file": "cage-1.webp", "about": "A sheet as large as the cells of the whole board. A quarter of the cages are cut from it; dark type has to be read on it", "size": [800, 800]},
+    "cage-2": {"file": "cage-2.webp", "about": "A sheet as large as the cells of the whole board. A quarter of the cages are cut from it; dark type has to be read on it", "size": [800, 800]},
+    "cage-3": {"file": "cage-3.webp", "about": "A sheet as large as the cells of the whole board. A quarter of the cages are cut from it; dark type has to be read on it", "size": [800, 800]},
+    "cage-4": {"file": "cage-4.webp", "about": "A sheet as large as the cells of the whole board. A quarter of the cages are cut from it; dark type has to be read on it", "size": [800, 800]},
+    "own-1": {"file": "own-1.webp", "about": "The digit 1, as the player lays it down. It is on the key of the pad too", "size": [160, 160]},
+    "own-2": {"file": "own-2.webp", "about": "The digit 2, as the player lays it down. It is on the key of the pad too", "size": [160, 160]},
+    "own-3": {"file": "own-3.webp", "about": "The digit 3, as the player lays it down. It is on the key of the pad too", "size": [160, 160]},
+    "own-4": {"file": "own-4.webp", "about": "The digit 4, as the player lays it down. It is on the key of the pad too", "size": [160, 160]},
+    "own-5": {"file": "own-5.webp", "about": "The digit 5, as the player lays it down. It is on the key of the pad too", "size": [160, 160]},
+    "own-6": {"file": "own-6.webp", "about": "The digit 6, as the player lays it down. It is on the key of the pad too", "size": [160, 160]},
+    "own-7": {"file": "own-7.webp", "about": "The digit 7, as the player lays it down. It is on the key of the pad too", "size": [160, 160]},
+    "own-8": {"file": "own-8.webp", "about": "The digit 8, as the player lays it down. It is on the key of the pad too", "size": [160, 160]}
+  },
+  "colors": {
+    "table": "#33443f",
+    "ink": "#f6efe0",
+    "mark": "#f2c25c",
+    "last": "#d9a94f",
+    "good": "#7fc08c",
+    "bad": "#c8291a",
+    "board": "#fff6e4",
+    "line": "#3b261a55",
+    "digit": "#24170f",
+    "own": "#1b1411",
+    "note": "#3d281b",
+    "chosen": "#0d6f79",
+    "near": "#fffbee3d",
+    "same": "#0d6f791f",
+    "key": "#e2bd86",
+    "key-ink": "#2a1a10",
+    "rim": "#fff3d64d",
+    "thread": "#0000",
+    "shade": "#0008"
+  }
+}

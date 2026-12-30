@@ -1,0 +1,8 @@
+.chalk line { stroke: var(--c-line); stroke-width: 0.06; }
+.chalk .small line { stroke-width: 0.04; opacity: 0.45; }
+.chalk .small.open line { opacity: 1; stroke: var(--c-mark); }
+.piece.fades { opacity: 0.4; }
+.piece.spent { opacity: 0.25; }
+.piece.big { opacity: 0.95; }
+.strike { stroke: var(--c-good); stroke-width: 0.12; }
+.spot[data-state='to']::after { display: none; }

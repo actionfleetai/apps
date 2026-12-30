@@ -1,0 +1,22 @@
+{
+  "name": "Parlor",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["spades-queen", "diamonds-jack"],
+  "from": ["cards/classic"],
+  "parts": {
+    "table": {"file": "table.webp", "about": "The table under everything. A phone shows its middle from top to bottom, a wide screen from side to side", "size": [1000, 1000]},
+    "dealer": {"file": "dealer.webp", "about": "The dealer’s button, round. It lies before whoever deals while the others bid", "size": [128, 128]}
+  },
+  "colors": {
+    "table": "#4f1f2a",
+    "ink": "#fbeee0",
+    "mark": "#ffd27a",
+    "on-mark": "#2b1408",
+    "last": "#e0a04a",
+    "good": "#b9e0a0",
+    "bad": "#ffb09a",
+    "clubs": "#23262e",
+    "diamonds": "#c8322b"
+  }
+}

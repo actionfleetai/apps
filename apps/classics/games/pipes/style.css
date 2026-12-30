@@ -1,0 +1,58 @@
+.pipes-play { --side: 6px; }
+.pipes { width: 100%; height: 100%; display: flex; }
+
+/* ---------- the board ---------- */
+/* The frame is one picture: its corners keep their shape and its sides are stretched. */
+.pipes:not(.round) .board::before { content: ''; position: absolute; inset: 0; border: calc(var(--edge) * 100cqw / var(--across)) solid transparent; border-image: var(--frame) 8.333% stretch; filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.45)); }
+/* No edge, no frame: what comes back on the other side fades away round the board. */
+.pipes.round .lines.under { overflow: hidden; opacity: 0.5; --fade: calc(var(--edge) * var(--u)); mask: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent) intersect, linear-gradient(transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); }
+.pipes .seam { stroke: var(--c-ink); stroke-width: 0.055; stroke-dasharray: 0.16 0.12; opacity: 0.9; }
+
+/* ---------- a piece ---------- */
+.pipe, .pipe .turns, .pipe .part { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Above every tile, so that a piece can turn over the ones beside it. */
+.pipe .turns { z-index: 1; }
+/* A little over its edge: between cells of a broken width the frame would shine through as a line. */
+.pipe .ground { inset: -0.5px; width: calc(100% + 1px); height: calc(100% + 1px); }
+.pipe .full { opacity: 0; transition: opacity 0.12s; }
+.pipe .wet .full { opacity: 1; transition: opacity 0.2s calc(var(--late) * 1ms + 90ms); }
+/* The empty one goes once the water hides it: two shadows would be darker than one. */
+.pipe .wet .empty { opacity: 0; transition: opacity 0s calc(var(--late) * 1ms + 290ms); }
+.pipe .source { z-index: 3; }
+.pipe .lock { inset: 1% 1% auto auto; width: 34%; height: 34%; z-index: 3; animation: click 0.18s; }
+@keyframes click { from { scale: 1.6; opacity: 0; } }
+.spot.sure .ground { filter: brightness(0.72); }
+.spot.sure .turns { filter: brightness(0.92); }
+
+.pipes .spot[data-can]:hover::before { display: none; }
+@media (hover: hover) { .spot[data-can]:hover .pipe > :is(.ground, .turns) { filter: brightness(1.16); } }
+.pipes .spot::after { content: none; position: absolute; inset: 4%; z-index: 4; border-radius: 12%; border: max(2.5px, calc(var(--u) * 0.05)) solid var(--c-mark); }
+/* The kit's own ring lies under the tiles. */
+.pipes .spot:focus-visible::after { content: ''; border-color: var(--c-ink); }
+.pipes .spot.theirs::after { content: ''; border-color: var(--c-last); border-style: dashed; }
+.pipes .spot.pointed::after { content: ''; animation: glow 0.45s infinite alternate; }
+
+/* Solved: a glint runs along with the water, from the source to every end. */
+.solved .pipe { animation: glint 0.6s calc(var(--late) * 1ms + var(--far) * 45ms + 250ms) ease-in-out; }
+@keyframes glint { 45% { filter: brightness(1.28); } }
+
+/* ---------- beside a name ---------- */
+.extra.solo { flex-wrap: wrap; gap: 4px clamp(10px, 4%, 20px); white-space: nowrap; }
+.reach { display: inline-flex; align-items: center; gap: 7px; }
+.along { width: 54px; height: 7px; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, currentColor 24%, transparent); }
+.along i { display: block; height: 100%; border-radius: 4px; background: var(--c-water); transition: width 0.4s; }
+.least { opacity: 0.75; }
+.extra:not(.solo) { flex-wrap: wrap; gap: 3px 10px; }
+.pipes-play .extra > span { white-space: nowrap; }
+/* Three others side by side on a phone: the bar lies along the foot of each, so that all of them fit. */
+@media (max-width: 559px) {
+  .others[data-count='3'] .seat { padding-bottom: 9px; }
+  .others[data-count='3'] .along { position: absolute; inset: auto 12px 4px; width: auto; height: 4px; }
+}
+/* On its side, each of them in one line, or the first would be off the top. */
+@media (max-height: 520px) and (min-width: 560px) {
+  .others[data-count='3'] .seat { min-height: 34px; padding-block: 2px; }
+  .others[data-count='3'] .seat-name { display: flex; }
+  .mine .seat { padding-bottom: 11px; }
+  .mine .seat .along { position: absolute; inset: auto 12px 5px; width: auto; height: 4px; }
+}

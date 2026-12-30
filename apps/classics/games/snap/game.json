@@ -1,0 +1,27 @@
+{
+  "id": "snap",
+  "title": "Snap",
+  "about": "Cards fall one by one. When two match, be the first to snap, and the whole pile is yours.",
+  "kind": "cards",
+  "tags": ["quick", "family", "2 to 6 players"],
+  "skins": ["fireside", "playroom", "moonlight"],
+  "how": [
+    { "title": "Goal", "text": "Win the pile, again and again, until you hold all the cards. Some variants stop sooner, and then the most cards win." },
+    { "title": "The cards fall", "text": "All the cards are dealt out, face down. One by one, round the table, each player's top card is turned onto the pile in the middle. The clock does it for you." },
+    { "title": "Snap", "text": "When the last two cards match, press Snap, or the space bar. The first to snap takes the whole pile. Most often they must be two of a kind: two sevens, two queens. Some variants match the suit, or either." },
+    { "title": "Too soon", "text": "Snap when nothing matches, and your top card goes to the bottom of the pile. You cannot snap again until the next card falls." },
+    { "title": "No cards left", "text": "You can still snap, and come back. But a wrong snap then puts you out until the pile has been taken. When you play for all the cards there is less mercy: you are out for good, and also if someone else takes the pile first." },
+    { "title": "By hand", "text": "In By Hand you tap your own cards when it is your turn, or press Enter. After nine seconds the clock does it for you." },
+    { "title": "Jokers", "text": "In a variant with jokers, a joker just turned up may always be snapped, whatever lies under it. The card that falls on a joker does not match it." },
+    { "title": "How it ends", "text": "When one player has won all the cards, or when the pack has been through as often as the variant says. Playing for all the cards also stops after 300 cards. Then the most cards win, and between equals whoever took a pile last. If nobody has a card left to turn, the pile is shuffled and dealt out again." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Two of a kind, one pack, and play until someone has it all." },
+    { "id": "quick", "name": "Quick", "about": "Ace to six at a fast pace, twice through. Over in a minute.", "options": { "turning": "fast", "cards": "small", "target": "twice" } },
+    { "id": "suit", "name": "By Suit", "about": "Two hearts, two spades: snap on the suit. It happens often.", "options": { "match": "suit", "target": "twice" } },
+    { "id": "little", "name": "Little Ones", "about": "Slow cards from ace to six, and jokers that anyone may snap.", "options": { "turning": "slow", "cards": "small", "jokers": true, "target": "twice" } },
+    { "id": "six", "name": "Six Players", "about": "Two packs and a crowd. Most cards after once through.", "seats": 6, "options": { "cards": "two", "target": "once" } },
+    { "id": "hand", "name": "By Hand", "about": "Everyone turns their own cards, as at the kitchen table.", "options": { "turning": "hand" } },
+    { "id": "wild", "name": "Wild", "about": "Same kind, same suit or a joker, and fast. Hardly time to breathe.", "seats": 3, "options": { "match": "either", "turning": "fast", "jokers": true, "target": "twice" } }
+  ]
+}

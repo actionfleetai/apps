@@ -1,0 +1,28 @@
+{
+  "id": "backgammon",
+  "title": "Backgammon",
+  "about": "Race your checkers home, block the way, and hit whatever stands alone.",
+  "kind": "board",
+  "tags": ["dice", "two players", "race"],
+  "skins": ["club", "felt"],
+  "engine": "race",
+  "how": [
+    { "title": "Goal", "text": "Bring all your checkers round to your home board, beside your tray, and take them off. Whoever has taken off all of theirs first wins." },
+    { "title": "Your turn", "text": "Each side rolls one die, and the higher starts with both. After that roll two, then play each die: tap a checker with a ring, then the place that lights up. One checker may play both dice. A double is played four times." },
+    { "title": "Points", "text": "Two or more of your checkers hold a point: the other side cannot land there. One alone can be hit: a red ring shows where." },
+    { "title": "The bar", "text": "A checker that is hit goes to the bar, in the middle. It must come in again at the far corner before anything else moves." },
+    { "title": "Both dice", "text": "Play both dice if you can. If only one can be played, it must be the larger." },
+    { "title": "Bearing off", "text": "Once all your checkers are home, take them off by the number of their point. A larger number takes one from your last point." },
+    { "title": "What a win counts", "text": "One point. Two, a gammon, if the other side has taken none off. Three, a backgammon, if besides that it still has a checker on the bar or in your home board." },
+    { "title": "The cube", "text": "Before you roll, tap the cube to play for twice the points. The other side takes it, and alone may double next, or gives up the game." }
+  ],
+  "presets": [
+    { "id": "single", "name": "Single Game", "about": "One game of the classic, without the cube." },
+    { "id": "match-3", "name": "Match to 3", "about": "First to 3 points, with the doubling cube.", "options": { "points": 3, "cube": true } },
+    { "id": "match-5", "name": "Match to 5", "about": "First to 5 points, with the doubling cube.", "options": { "points": 5, "cube": true } },
+    { "id": "nackgammon", "name": "Nackgammon", "about": "Two more checkers start at the back, for a longer fight.", "options": { "start": "nack" } },
+    { "id": "hypergammon", "name": "Hypergammon", "about": "Three checkers each. Quick, wild and full of hits.", "options": { "start": "hyper" } },
+    { "id": "blitz", "name": "Blitz", "about": "Two minutes each, and two seconds more for every turn.", "clock": { "base": 120000, "plus": 2000 }, "options": { "roll": true } },
+    { "id": "jacoby", "name": "Cube Game", "about": "One game for points. Gammons count once the cube has been turned.", "options": { "cube": true, "jacoby": true } }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Lacquer",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["point", "hearts-queen"],
+  "from": ["cards/night"],
+  "parts": {
+    "point": {"file": "point.webp", "about": "A counter for one point: a fish, 1.56 × 0.8. A side has as many as it has points", "size": [156, 84]},
+    "table": {"file": "table.webp", "about": "The table from above, behind everything. A phone shows its middle from top to bottom, a wide screen from side to side: keep the middle plain", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#1c1619",
+    "ink": "#f6ead4",
+    "mark": "#f0c66b",
+    "on-mark": "#2b1c0c",
+    "last": "#d9a64a",
+    "good": "#a9dfb5",
+    "bad": "#f5938a"
+  }
+}

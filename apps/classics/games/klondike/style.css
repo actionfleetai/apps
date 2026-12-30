@@ -1,0 +1,4 @@
+/* Seven columns need the whole width of a phone. */
+.klondike-play { --side: 4px; }
+/* The suits of the foundations are things that lie on the table, not signs printed on it. */
+.klondike-play .slot-mark { width: 74%; opacity: 0.85; }

@@ -1,0 +1,27 @@
+{
+  "id": "pipes",
+  "title": "Pipes",
+  "about": "Turn the pieces until the water runs through every pipe.",
+  "kind": "puzzle",
+  "tags": ["logic", "solo", "daily", "relaxing"],
+  "skins": ["copper", "garden"],
+  "how": [
+    { "title": "Goal", "text": "Turn the pieces until all of them are joined to the source in the middle. Then the water runs everywhere, and no end is left open." },
+    { "title": "Turn", "text": "Tap a piece to turn it a quarter to the right. Water runs at once through every piece that is joined to the source. Bolted pieces are right as they are and do not turn." },
+    { "title": "Lock", "text": "Press and hold a piece you are sure of, or right-click it. A padlock shows, and it stays as it is until you do the same again. With a keyboard, arrows move, Enter turns and L locks." },
+    { "title": "Think", "text": "There is one answer, and you never need to guess. Begin at the edge, where no pipe can lead off the board. Pipes never run in a ring." },
+    { "title": "Wrap Round", "text": "Here a pipe that leaves on one side comes back on the other. The faint pieces round the board show what lies there." },
+    { "title": "Turns", "text": "Every quarter turn counts. Some variants give you only so many: when they are used up, the game is lost." },
+    { "title": "Hint", "text": "A hint turns one piece the right way and locks it. The turns it takes count as yours." },
+    { "title": "With others", "text": "Race on the same puzzle, each on your own board: first to finish wins, or whoever needs the fewest turns. Or turn one board together." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "7 × 7, and as many turns as you like." },
+    { "id": "small", "name": "Small", "about": "5 × 5, to learn it or for a short break.", "options": { "size": "5x5" } },
+    { "id": "tall", "name": "Tall", "about": "7 × 10, with a few pieces bolted down to start from.", "options": { "size": "7x10", "fixed": "few" } },
+    { "id": "wrap", "name": "Wrap Round", "about": "7 × 7 without an edge: pipes that leave come back on the other side.", "options": { "wrap": true } },
+    { "id": "large", "name": "Large", "about": "9 × 12. A long, calm one.", "options": { "size": "9x12" } },
+    { "id": "careful", "name": "Careful", "about": "7 × 7 with only a few turns to spare. Look before you turn.", "options": { "spare": "some" } },
+    { "id": "fewest", "name": "Fewest Turns", "about": "For a race: whoever needs the fewest turns wins, not the fastest.", "options": { "goal": "turns" } }
+  ]
+}

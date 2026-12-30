@@ -1,0 +1,27 @@
+{
+  "id": "hearts",
+  "title": "Hearts",
+  "about": "Take tricks without hearts, and keep away from the queen of spades. The fewest points win.",
+  "kind": "cards",
+  "tags": ["tricks", "3 to 6 players"],
+  "engine": "tricks",
+  "skins": ["evening", "garden", "night"],
+  "how": [
+    { "title": "Goal", "text": "Have the fewest points. Every heart you take is one point, and the queen of spades is thirteen." },
+    { "title": "Pass three cards", "text": "Before play everyone picks three cards for another player: first to the left, next hand to the right, then across, and in the fourth hand nobody passes. With three or five players nobody sits across, so that turn is left out." },
+    { "title": "Tricks", "text": "The two of clubs leads. Everyone plays one card of the suit that was led, if they have one. The highest card of that suit takes the trick, and leads the next. Aces are high." },
+    { "title": "Nothing to follow with", "text": "Then throw any card: a heart, or the queen of spades. Only on the first trick no points may fall, unless points are all you have." },
+    { "title": "Hearts are broken", "text": "Nobody may lead a heart until one has been thrown, unless hearts are all they have." },
+    { "title": "Shooting the moon", "text": "Take every heart and the queen of spades, and everyone else gets all the points instead of you. One variant takes them off your own points." },
+    { "title": "The end", "text": "Hands go on until someone has 100 points. Then the fewest points win; if two have as few, one more hand is played. The fortieth hand is the last in any case, and a tie is shared then, as it is in a game of one hand." },
+    { "title": "Three, five or six players", "text": "A few low diamonds and spades stay out of the pack, so that everyone has as many cards." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Pass three cards, and play to 100 points.", "seats": 4 },
+    { "id": "one-hand", "name": "One Hand", "about": "One deal, and the fewest points win.", "seats": 4, "options": { "target": 0 } },
+    { "id": "jack", "name": "Jack of Diamonds", "about": "The jack of diamonds takes ten points off.", "seats": 4, "options": { "jack": true } },
+    { "id": "no-passing", "name": "No Passing", "about": "Play what you are dealt, to 50 points.", "seats": 4, "options": { "pass": "none", "target": 50 } },
+    { "id": "three", "name": "Three Players", "about": "Seventeen cards each, without the two of diamonds.", "seats": 3, "options": { "target": 50 } },
+    { "id": "thorns", "name": "Thorns", "about": "The queen counts 5. Take every point and they come off yours. One round.", "seats": 4, "options": { "queen": 5, "pass": "none", "moon": "you", "target": 0 } }
+  ]
+}

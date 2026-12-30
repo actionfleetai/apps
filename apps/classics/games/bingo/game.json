@@ -1,0 +1,32 @@
+{
+  "id": "bingo",
+  "title": "Bingo",
+  "about": "Numbers are called, you mark your card. The first to finish the pattern wins.",
+  "kind": "cards",
+  "tags": ["luck", "family", "party", "quick"],
+  "engine": "dice",
+  "skins": ["parlour", "seaside"],
+  "how": [
+    { "title": "Goal", "text": "Be the first to mark the pattern on one of your cards: a line, four corners or the full card. The picture beside the call shows which." },
+    { "title": "Mark", "text": "Each call is a number or a picture. If you have it, tap it to put ink on it. If you missed one, you can still mark it later." },
+    { "title": "Call bingo", "text": "When your pattern is full, press Bingo. Anyone who has it on the same call has three seconds to say so, and you share the win. When someone else calls it and you do not have it, press Not me." },
+    { "title": "The clock", "text": "The next call comes by itself. Press Next when you are ready: it comes at once when everyone is. With other people, the pause button makes the calls wait for you." },
+    { "title": "5 × 5 cards", "text": "B has 1 to 15, I has 16 to 30, N has 31 to 45, G has 46 to 60 and O has 61 to 75. The middle is free. A line goes across, down or corner to corner." },
+    { "title": "3 × 9 cards", "text": "Each row has five numbers, and only a row is a line. A line wins first, then two lines, then the full card, for 1, 2 and 4 points: whoever has the full card wins. Four corners are the first and last numbers of the top and bottom rows." },
+    { "title": "3 × 3 cards", "text": "The first column has 1 to 10, the second 11 to 20 and the third 21 to 30. A line goes across, down or corner to corner." },
+    { "title": "Picture cards", "text": "Every card has 16 of the 36 pictures, four by four, with the name of each below it. A line goes across, down or corner to corner." },
+    { "title": "Your own rules", "text": "Choose what wins, how many cards you play, how fast the calls come, and whether cards mark themselves." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic 75", "about": "A 5 × 5 card with a free middle. The first line wins.", "seats": 4 },
+    { "id": "pictures", "name": "Pictures", "about": "Teapots, whales and kites in place of numbers. A line wins.", "options": { "kind": 36 }, "seats": 4 },
+    { "id": "ninety", "name": "Ninety", "about": "3 × 9 cards. A line, two lines, then the full card.", "options": { "kind": 90, "win": "all" }, "seats": 4 },
+    { "id": "speed", "name": "Speed 30", "about": "Nine numbers, quick calls. Fill the card.", "options": { "kind": 30, "win": "full", "speed": 3500 }, "seats": 4 },
+    { "id": "full", "name": "Full House", "about": "Two 5 × 5 cards. Fill one of them to win.", "options": { "win": "full", "cards": 2, "speed": 3500 }, "seats": 4 },
+    { "id": "corners", "name": "Four Corners", "about": "Two cards, and only the corners count.", "options": { "win": "corners", "cards": 2 }, "seats": 4 },
+    { "id": "little", "name": "Little Ones", "about": "Slow calls, small cards that mark themselves. Just call bingo.", "options": { "kind": 30, "speed": 9000, "mark": true }, "seats": 3 },
+    { "id": "cross", "name": "Big X", "about": "Both long lines, corner to corner.", "options": { "win": "cross", "cards": 2, "speed": 3500 }, "seats": 4 },
+    { "id": "four", "name": "Four at Once", "about": "Four cards each and quick calls. Keep up.", "options": { "cards": 4, "win": "two", "speed": 3500 }, "seats": 4 },
+    { "id": "gallery", "name": "Picture Gallery", "about": "Two picture cards. A line first, then a full card.", "options": { "kind": 36, "win": "line-full", "cards": 2 }, "seats": 4 }
+  ]
+}

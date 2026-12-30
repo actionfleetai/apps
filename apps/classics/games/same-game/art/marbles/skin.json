@@ -1,0 +1,29 @@
+{
+  "name": "Marbles",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["colour-1", "colour-2", "colour-3", "colour-4"],
+  "parts": {
+    "colour-1": {"file": "colour-1.webp", "about": "Red, one flash", "size": [144, 144]},
+    "colour-2": {"file": "colour-2.webp", "about": "Blue, two waves", "size": [144, 144]},
+    "colour-3": {"file": "colour-3.webp", "about": "Green, a star", "size": [144, 144]},
+    "colour-4": {"file": "colour-4.webp", "about": "Amber, a ring", "size": [144, 144]},
+    "colour-5": {"file": "colour-5.webp", "about": "White, dots", "size": [144, 144]},
+    "board-10x10": {"file": "board-10x10.webp", "about": "The tray for 10 across and 10 down, with a rim 0.3 of a cell wide", "size": [960, 960]},
+    "board-8x12": {"file": "board-8x12.webp", "about": "The tray for 8 across and 12 down, with a rim 0.3 of a cell wide", "size": [655, 960]},
+    "board-15x10": {"file": "board-15x10.webp", "about": "The tray for 15 across and 10 down, with a rim 0.3 of a cell wide", "size": [960, 652]}
+  },
+  "colors": {
+    "table": "#1f2b2a",
+    "ink": "#f3ead9",
+    "mark": "#f0c968",
+    "plate": "#f0c968",
+    "tag": "#ffe3a0",
+    "tag-ink": "#2a1c0c",
+    "gain": "#ffe9b8",
+    "halo": "#14201f",
+    "last": "#e9b44c",
+    "good": "#8fd18a",
+    "bad": "#ef8a7a"
+  }
+}

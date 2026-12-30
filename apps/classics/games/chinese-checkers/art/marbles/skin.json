@@ -1,0 +1,33 @@
+{
+  "name": "Marbles",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["marble-1", "marble-2", "marble-4"],
+  "parts": {
+    "marble-1": {"file": "marble-1.webp", "about": "What seat 1 plays with, seen from above: blue with three white arms", "size": [192, 192]},
+    "marble-2": {"file": "marble-2.webp", "about": "What seat 2 plays with, seen from above: amber with one dark leaf", "size": [192, 192]},
+    "marble-3": {"file": "marble-3.webp", "about": "What seat 3 plays with, seen from above: white with fine blue lines", "size": [192, 192]},
+    "marble-4": {"file": "marble-4.webp", "about": "What seat 4 plays with, seen from above: red with two broad yellow arms", "size": [192, 192]},
+    "marble-5": {"file": "marble-5.webp", "about": "What seat 5 plays with, seen from above: green with a pale drop in the middle", "size": [192, 192]},
+    "marble-6": {"file": "marble-6.webp", "about": "What seat 6 plays with, seen from above: black with four thin white arms", "size": [192, 192]},
+    "star": {"file": "star.webp", "about": "The star with 121 hollows, from above. The outer hollows are 0.72 from the edge; the space between two is 1", "size": [1046, 1190]},
+    "star-small": {"file": "star-small.webp", "about": "The star with 73 hollows, from above. The outer hollows are 0.72 from the edge; the space between two is 1", "size": [795, 900]},
+    "square": {"file": "square.webp", "about": "The square board of 10 × 10 hollows, from above, 0.72 from the outer ones to its edge", "size": [900, 900]}
+  },
+  "colors": {
+    "table": "#21403c",
+    "ink": "#f5efe0",
+    "mark": "#ffd76a",
+    "spot": "#0f7d78",
+    "last": "#c2451b",
+    "good": "#8fd18a",
+    "bad": "#ef8a7a",
+    "lit": "#fffaf0",
+    "seat-1": "#2f6fd0",
+    "seat-2": "#e8921a",
+    "seat-3": "#ffffff",
+    "seat-4": "#c8303a",
+    "seat-5": "#1f9058",
+    "seat-6": "#33313c"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "dots-and-boxes",
+  "title": "Dots and Boxes",
+  "about": "Join the dots, close boxes and own them. The most boxes win.",
+  "kind": "board",
+  "tags": ["strategy", "family", "pencil and paper"],
+  "skins": ["paper", "string"],
+  "how": [
+    { "title": "Goal", "text": "Own more boxes than anyone else when every line is drawn. Players with equally many share the win, or draw if all are equal." },
+    { "title": "Your turn", "text": "Draw one line between two dots that are next to each other, across or down. Tap near where it goes, or pull from one dot to the next." },
+    { "title": "Closing a box", "text": "Draw the fourth side of a box and it is yours, whoever drew the other three. Your colour and your sign go in it. You need not close a box: any line that is free will do." },
+    { "title": "Go again", "text": "When you close a box you draw another line at once, and go on for as long as you close boxes. One line can close two." },
+    { "title": "Careful", "text": "Do not draw the third side of a box if you can help it: the next player closes it." },
+    { "title": "Chains", "text": "Late in the game boxes lie in rows, and whoever opens a row gives it all away. A clever player leaves the last two and draws the line at the far end of them: the other takes those two, and then has to open the next row." },
+    { "title": "Other ways", "text": "Start with two sides or the whole border drawn, take only one turn at a time, or turn it round so that the fewest boxes win." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Five by five on a blank sheet. Close a box and go again." },
+    { "id": "quick", "name": "Quick", "about": "Three by three: nine boxes, two minutes.", "options": { "size": 3 } },
+    { "id": "big", "name": "Big", "about": "Seven by seven, with long rows to win or give away.", "options": { "size": 7 } },
+    { "id": "swedish", "name": "Swedish", "about": "The whole border is drawn already.", "options": { "start": "all" } },
+    { "id": "icelandic", "name": "Icelandic", "about": "The left and lower sides are drawn already.", "options": { "start": "two" } },
+    { "id": "fewest", "name": "Fewest", "about": "Turned round: whoever has the fewest boxes wins.", "options": { "size": 4, "few": true } },
+    { "id": "turns", "name": "Turn by Turn", "about": "A closed box is yours, but the next player goes.", "options": { "size": 4, "again": false } },
+    { "id": "four", "name": "Four Players", "about": "Four colours on six by six.", "seats": 4, "options": { "size": 6 } }
+  ]
+}

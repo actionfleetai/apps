@@ -1,0 +1,29 @@
+{
+  "id": "fences",
+  "title": "Fences",
+  "about": "Draw one closed fence, so that each number has that many sides fenced.",
+  "kind": "puzzle",
+  "engine": "grids",
+  "tags": ["logic", "solo", "daily"],
+  "skins": ["garden", "slate"],
+  "how": [
+    { "title": "Goal", "text": "Draw one closed loop along the lines between the posts. It never crosses itself, never splits and has no loose end." },
+    { "title": "Numbers", "text": "A number says how many of its four sides are part of the loop. Where there is no number, any count will do." },
+    { "title": "Draw", "text": "Tap between two posts for a line, tap again for a cross, and once more to clear it. Or draw along the posts with a finger. A cross says that nothing goes there." },
+    { "title": "Crosses", "text": "Choose Cross, or hold a place for a moment, to begin with a cross. Fill in puts a cross wherever plainly nothing can go." },
+    { "title": "Where to begin", "text": "Round a 0 nothing goes. A 3 in a corner has both sides there. Two 3s side by side have a line between them and one beyond each. A line must always go on. You never need to guess, but a hard garden asks you to think a few steps ahead." },
+    { "title": "Mistakes", "text": "A number with enough lines fades. Too many lines, a split or a loop closed too early shows in red. Tap Check to find any other mistake, a wrong cross too. You can also choose to see mistakes at once, or to be out after three." },
+    { "title": "With others", "text": "Race on the same garden, each on your own board: first to close the loop wins. Or draw one fence together." },
+    { "title": "Keys", "text": "Arrows move, Enter draws, X puts a cross, C changes between line and cross, F fills in, Z takes back." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "7 × 7, medium. A number and its corners tell the next line." },
+    { "id": "small", "name": "Small", "about": "5 × 5, easy. The place to start.", "options": { "size": "5x5", "level": "easy" } },
+    { "id": "easy", "name": "Easy", "about": "7 × 7. Count at each number and each post, and the line goes on by itself.", "options": { "level": "easy" } },
+    { "id": "tall", "name": "Tall", "about": "7 × 10, medium. A long garden that fills a phone.", "options": { "size": "7x10" } },
+    { "id": "hard", "name": "Hard", "about": "7 × 7. Numbers far apart work together, and you look a few steps ahead.", "options": { "level": "hard" } },
+    { "id": "large", "name": "Large", "about": "10 × 10, medium. A hundred cells and one long loop.", "options": { "size": "10x10" } },
+    { "id": "maze", "name": "Maze", "about": "10 × 10, hard. For a long evening.", "options": { "size": "10x10", "level": "hard" } },
+    { "id": "three", "name": "Three and Out", "about": "7 × 7, medium. The third mistake ends it. Good for a race.", "options": { "mistakes": "three" } }
+  ]
+}

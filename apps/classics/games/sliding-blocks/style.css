@@ -1,0 +1,30 @@
+.sliding-blocks-play { --side: 4px; }
+.yard { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.level { flex: none; width: min(100%, 520px); display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 4px 0 10px; font-size: 14.5px; white-space: nowrap; }
+.level b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.level .btn { padding: 0 10px; font-size: 14.5px; }
+
+.block { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); touch-action: none; border-radius: calc(var(--u) * 0.12); }
+.block .part { width: 100%; height: 100%; transition: filter 0.12s; }
+.block[data-can] { cursor: grab; }
+.block[data-held] { cursor: grabbing; z-index: 2; }
+/* It is never lifted, so it only catches the light. */
+.block[data-held] .part, .block[data-picked] .part { filter: brightness(1.12); }
+@media (hover: hover) { .block[data-can]:hover .part { filter: brightness(1.08); } }
+.block[data-picked]::after, .block[data-hint]::after { content: ''; position: absolute; inset: 1%; border-radius: inherit; box-shadow: 0 0 0 3px var(--c-mark); }
+.block[data-hint]::after { animation: glow 0.9s infinite alternate; }
+.block:focus-visible { outline: 3px solid var(--c-mark); outline-offset: -2px; }
+.board > .spot[data-state='to'] { z-index: 3; }
+
+/* Where a piece was before someone else moved it. */
+.mark.was { border-radius: calc(var(--u) * 0.14); box-shadow: inset 0 0 0 2px var(--c-last); }
+
+.arrow { stroke: var(--c-mark); stroke-width: 0.13; filter: drop-shadow(0 0 0.04px rgb(0 0 0 / 0.9)) drop-shadow(0 1px 2px rgb(0 0 0 / 0.55)); }
+.arrow path { marker-end: url(#tip); }
+.arrow marker path { fill: var(--c-mark); stroke: none; marker-end: none; }
+
+/* Out at last: over the edge and away. */
+.block.leaves { z-index: 4; animation: sail 1.25s 0.42s cubic-bezier(.45, 0, .7, 1) both; }
+.big .block.leaves { animation-name: slide-out; }
+@keyframes sail { 60% { opacity: 1; } to { transform: translateY(calc(var(--u) * -2.45)); opacity: 0; } }
+@keyframes slide-out { 45% { opacity: 1; } to { transform: translateY(calc(var(--u) * 1.9)); opacity: 0; } }

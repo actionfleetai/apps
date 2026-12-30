@@ -1,0 +1,16 @@
+{
+  "name": "Midnight",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["die-5", "die-2", "cup"],
+  "parts": {
+    "die-1": {"file": "die-1.webp", "about": "The die with 1 on top, on the table. All six are in one pose, so that one can take the place of another", "size": [192, 192]},
+    "die-2": {"file": "die-2.webp", "about": "The die with 2 on top, on the table. All six are in one pose, so that one can take the place of another", "size": [192, 192]},
+    "die-3": {"file": "die-3.webp", "about": "The die with 3 on top, on the table. All six are in one pose, so that one can take the place of another", "size": [192, 192]},
+    "die-4": {"file": "die-4.webp", "about": "The die with 4 on top, on the table. All six are in one pose, so that one can take the place of another", "size": [192, 192]},
+    "die-5": {"file": "die-5.webp", "about": "The die with 5 on top, on the table. All six are in one pose, so that one can take the place of another", "size": [192, 192]},
+    "die-6": {"file": "die-6.webp", "about": "The die with 6 on top, on the table. All six are in one pose, so that one can take the place of another", "size": [192, 192]},
+    "die-blank": {"file": "die-blank.webp", "about": "The die without pips, in the same pose. <Dice> does not use it: a game can, for a die not rolled yet", "size": [192, 192]},
+    "cup": {"file": "cup.webp", "about": "The leather cup the dice are shaken in, standing", "size": [320, 320]}
+  }
+}

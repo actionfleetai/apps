@@ -1,0 +1,27 @@
+{
+  "id": "go-fish",
+  "title": "Go Fish",
+  "about": "Ask the others for the cards you need, or fish them from the pond. The most books win.",
+  "kind": "cards",
+  "tags": ["easy", "family", "memory", "2 to 6 players"],
+  "engine": "shedding",
+  "skins": ["lagoon", "harbour", "night"],
+  "how": [
+    { "title": "Goal", "text": "Everyone is dealt a few cards, seven or five in most games. The rest are the pond. Collect books: all four cards of a rank, such as four sevens. A book is laid down by itself as soon as you have it. When all books are down, whoever has the most wins." },
+    { "title": "Your turn", "text": "Tap a card in your hand, then the player you want to ask. You can only ask for a rank that you hold yourself, so everyone hears what you have." },
+    { "title": "They have some", "text": "They give you every card they have of that rank, for all to see, and you ask again: anyone, for anything you hold." },
+    { "title": "Go fish", "text": "They have none? Then you draw a card from the pond, and it is the next player's turn. If it is just what you asked for, you show it and go again." },
+    { "title": "Listen and remember", "text": "Whoever asks for sevens has a seven. Whoever had none may have fished one since. The players that remember this catch the most." },
+    { "title": "Out of cards", "text": "When your hand is empty you draw a new card, or five in some variants. Once the pond is empty too, you are out, but your books still count." },
+    { "title": "In some variants", "text": "Pairs: a book is two of a kind. Exact card: you ask for one card by name, such as the seven of hearts, and get only that. Turnabout: after a miss it is the turn of whoever you asked. Or the game ends as soon as anyone's hand is empty." },
+    { "title": "The end", "text": "Players with as many books share the win. If the pond is empty and nobody lays down a book for 20 questions each, the game stops and the books are counted." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Four of a kind is a book. Play until all are down.", "seats": 3 },
+    { "id": "pairs", "name": "Pairs", "about": "For small children: two of a kind, ace to ten, with reminders.", "seats": 3, "options": { "set": 2, "ranks": 10, "cards": 5, "recall": true } },
+    { "id": "exact", "name": "Exact Card", "about": "Ask for one card by name, such as the seven of hearts.", "seats": 3, "options": { "ask": "card" } },
+    { "id": "quick", "name": "Quick", "about": "Ace to seven. It ends when someone has no cards left.", "seats": 3, "options": { "ranks": 7, "cards": 5, "end": "first" } },
+    { "id": "six", "name": "Six Players", "about": "Five cards each, and a lot to remember.", "seats": 6, "options": { "cards": 5 } },
+    { "id": "turnabout", "name": "Turnabout", "about": "Miss, and it is the turn of whoever you asked.", "seats": 4, "options": { "next": "asked", "fill": 5 } }
+  ]
+}

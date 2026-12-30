@@ -1,0 +1,40 @@
+/* What each side has won lies in a corner of the cloth: theirs at the top, yours by your hand. */
+.side { --back: min(6cqw, 3.4cqh, 30px); position: absolute; right: 0; top: 42px; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: end; gap: min(5px, 0.7cqh); max-width: 38%; pointer-events: none; }
+.side[data-ours] { inset: auto auto 2px 0; justify-items: start; }
+.side-name { max-width: 100%; font-size: 12px; line-height: 15px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.points { display: flex; flex-wrap: wrap; gap: 2px; width: max-content; }
+/* Never more than five in a row, or they would lie under the trick. */
+.points { --fish: min(5.6cqw, 3.4cqh, 32px); max-width: calc(var(--fish) * 5 + 9px); }
+.side:not([data-ours]) .points { direction: rtl; }
+.points .part { width: var(--fish); height: auto; }
+.points .open { opacity: 0.34; filter: grayscale(1); }
+.points .won { animation: lay 0.4s backwards; }
+@keyframes lay { from { scale: 1.6; opacity: 0; } }
+
+/* Tricks: the six that count nothing in a close row, each one more across it. */
+.taken { display: flex; align-items: center; height: calc(var(--back) * 1.45); }
+.taken b { min-width: 1.1em; margin-right: 5px; font-size: 19px; line-height: 1; font-variant-numeric: tabular-nums; }
+.taken i { width: calc(var(--back) * 0.3); animation: lay 0.3s backwards; }
+.taken i .part { width: var(--back); height: auto; max-width: none; filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.4)); }
+.taken .odd { width: calc(var(--back) * 0.34); }
+.taken .book + .odd { margin-left: calc(var(--back) * 0.95); }
+.taken .odd .part { rotate: 90deg; }
+.taken i:last-child { width: var(--back); }
+
+.turned-up { box-shadow: 0 0 0 2.5px var(--c-mark); }
+.trump-is.none { padding: 0 4px; }
+/* Between only two players the pack would lie under their cards. */
+.round[data-seats='2'] .middle { translate: calc(var(--pile) * 1.25) 0; }
+
+/* On the cloth: the page's own button is dark on a dark table. */
+.score-sheet .btn.main { background: var(--c-mark); color: var(--c-on-mark); }
+@container (max-height: 430px) {
+  /* Six or seven players on a small phone. */
+  .score-sheet:has(tbody tr:nth-child(6)) { gap: 5px; }
+  .score-sheet:has(tbody tr:nth-child(6)) :is(th, td) { padding-block: 2px; }
+  .bid-key.wide { padding-block: 5px 6px; }
+}
+
+.counted { display: inline-flex; align-items: center; gap: 5px; margin-right: 5px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.counted .part { width: auto; height: 15px; }
+.counted .part[data-part='point'] { height: 11px; }

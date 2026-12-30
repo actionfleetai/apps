@@ -1,0 +1,30 @@
+{
+  "id": "president",
+  "title": "President",
+  "about": "Play higher than the last cards, or pass. First out is president, and the last hands over their best cards.",
+  "kind": "cards",
+  "tags": ["climbing", "family", "3 to 7 players"],
+  "engine": "shedding",
+  "skins": ["parlour", "treehouse", "midnight"],
+  "how": [
+    { "title": "Goal", "text": "Get rid of all your cards. The first to do so is president, the next is vice, and so on down to the last." },
+    { "title": "The order", "text": "Three is the lowest card, then four, up to king, ace and two. Suits do not matter, but for one: whoever holds the three of clubs begins each round with it, alone or with other threes." },
+    { "title": "Your turn", "text": "Whoever leads plays one card, or two, three or four of the same rank. The next players must play as many cards of a higher rank, or pass. Whoever passes waits for the next pile. Tap a rank in your hand, choose how many, and play." },
+    { "title": "A new pile", "text": "When everyone else has passed, the pile is cleared, and whoever played last leads anything they like. If that player is out, the next one leads." },
+    { "title": "The next round", "text": "The last gives the president their two best cards, and gets back any two that the president chooses. The second last and the vice do the same with one card. With three players only the president and the last swap, one card each." },
+    { "title": "Points", "text": "The last scores nothing, the one before scores 1, and so on up. After three or five rounds the most points win. If two have as many, the one who got out sooner in the last round wins." },
+    { "title": "Twos that clear", "text": "In some variants a single two goes on anything, jokers too. The pile is cleared, and whoever played the two leads. Such a two is the best card to hand over." },
+    { "title": "Jokers", "text": "Where there are jokers, they are above all other cards but a two that clears." },
+    { "title": "Revolution", "text": "In this variant four of a kind turns the order round: three is high and two is low, but jokers stay on top. The next four turns it back, and so does a new round." },
+    { "title": "Skips", "text": "In this variant you may also play the same rank as the last cards. Then the next player misses a turn." },
+    { "title": "Come back", "text": "In this variant a pass is for one turn only: you may play again on the same pile, if someone has played since." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Three rounds. The last hands their best cards to the president.", "seats": 4 },
+    { "id": "one", "name": "One Round", "about": "First out wins.", "seats": 4, "options": { "rounds": 1 } },
+    { "id": "revolution", "name": "Revolution", "about": "Four of a kind turns the order of the cards round.", "seats": 4, "options": { "turn": true } },
+    { "id": "jokers", "name": "With Jokers", "about": "Two jokers on top, and a two clears the pile.", "seats": 5, "options": { "jokers": true, "two": "clear" } },
+    { "id": "skips", "name": "Skips", "about": "Play the same rank, and the next player misses a turn.", "seats": 4, "options": { "skip": true } },
+    { "id": "comeback", "name": "Come Back", "about": "A pass is for one turn only: you may play again on the same pile.", "seats": 4, "options": { "pass": "stay" } }
+  ]
+}

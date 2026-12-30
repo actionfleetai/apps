@@ -1,0 +1,92 @@
+/* In .field, --card is a card in a battle; in .foot, one of your own. */
+.war { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; gap: min(14px, 1.6cqh); --card: min(26cqw, 15.5cqh, 150px); }
+/* Out here, for the list of moves keeps the same time. */
+.war-play { --pace: 1; }
+.war-play:has(.war[data-fast]) { --pace: 0.55; }
+.field { position: relative; flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; }
+.war[data-lanes='2'] .field { --card: min(34cqw, 20.5cqh, 200px); }
+.war:not([data-lanes='2']) .field { --card: min(26cqw, 16.5cqh, 150px); }
+
+/* The others sit side by side across the table, in the order of their names above. */
+.across { flex: 0 1 auto; width: 100%; display: flex; justify-content: center; gap: 6px; }
+.lane { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.near { flex: none; width: 100%; }
+/* Their names stand above on a phone, and two players need none. Here they are for those who listen. */
+.who { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.chain { width: 100%; min-width: 0; height: calc(var(--card) * 1.4); display: flex; justify-content: center; }
+/* Each card gives way to the next, but for the last. */
+.chain > span { flex: 0 1 calc(var(--card) * var(--step, 1)); min-width: 0; }
+.chain > span:last-child { flex: none; }
+/* With three or four, theirs run towards you: a column is too narrow for a row. */
+.war:not([data-lanes='2']) .across .lane { height: calc(var(--card) * 2.25 + var(--name, 0px)); justify-content: center; }
+.war:not([data-lanes='2']) .across .chain { flex: 0 1 auto; min-height: 0; width: var(--card); height: auto; flex-direction: column; }
+.war:not([data-lanes='2']) .across .chain > span { flex-basis: calc(var(--card) * var(--fall)); min-height: 0; }
+.war:not([data-lanes='2']) .across .chain > span:last-child { flex-basis: auto; }
+.place .part { width: var(--card); aspect-ratio: 5 / 7; opacity: 0.8; }
+
+/* ---------- a card and its two sides ---------- */
+.sides { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.sides .part { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.35)); }
+.sides .face-up { transform: rotateY(180deg); }
+.laid { perspective: calc(var(--card) * 6); }
+.sides.up { transform: rotateY(180deg); animation: turn-up calc(0.42s * var(--pace)) calc((0.26s + 0.11s * var(--after)) * var(--pace)) cubic-bezier(0.3, 0.1, 0.3, 1) backwards; }
+@keyframes turn-up { from { transform: none; } 45% { transform: rotateY(80deg) translateY(-9%) scale(1.09); } to { transform: rotateY(180deg); } }
+.lane[data-out] .laid { filter: brightness(0.7) sepia(0.2); animation: bright calc(0.62s * var(--pace)); }
+@keyframes bright { from, 80% { filter: none; } }
+.laid[data-tied]::after { content: ''; position: absolute; inset: -3px; border-radius: calc(var(--card) * 0.095); box-shadow: 0 0 0 3px var(--c-mark); animation: come 0.25s calc(0.6s * var(--pace)) backwards; }
+.card.laid > .crown { position: absolute; height: auto; left: 50%; top: -11%; width: 58%; translate: -50% 0; rotate: -7deg; animation: land calc(0.36s * var(--pace)) calc(0.62s * var(--pace)) cubic-bezier(0.3, 1.5, 0.6, 1) backwards; }
+@keyframes land { from { scale: 2.1; opacity: 0; translate: -50% -60%; } }
+@keyframes come { from { opacity: 0; } }
+
+/* ---------- between them and you ---------- */
+.middle { width: min(100%, 440px); display: grid; gap: 5px; justify-items: center; }
+.middle p { height: 26px; display: flex; align-items: center; gap: 7px; font-size: 16px; font-weight: 600; white-space: nowrap; }
+.middle p .part { width: 26px; height: 26px; }
+/* The cards tell it first. */
+.middle .late { animation: come 0.2s calc(0.66s * var(--pace)) backwards; }
+.share { width: 86%; height: 7px; display: flex; gap: 2px; border-radius: 4px; overflow: hidden; }
+.share i { flex: 0 1 0; background: color-mix(in srgb, var(--c-ink) 62%, transparent); transition: flex-grow 0.5s; }
+.share i:nth-child(even) { background: color-mix(in srgb, var(--c-ink) 38%, transparent); }
+.share .own { background: var(--c-mark); }
+.flash { position: absolute; inset: 0; z-index: 80; display: grid; place-items: center; pointer-events: none; opacity: 0; animation: strike calc(0.9s * var(--pace)) calc(0.62s * var(--pace)); }
+.flash .part { width: min(46cqw, 40cqh, 300px); }
+@keyframes strike { 0% { opacity: 0; scale: 2.3; rotate: -14deg; } 22% { opacity: 1; scale: 0.94; rotate: 0deg; } 30%, 62% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 0.7; } }
+/* The newest line would give it away before the cards are turned. */
+.war-play .moves li:last-child { animation: come 0.2s calc(0.66s * var(--pace)) backwards; }
+/* It names whoever put the last card down, and that may be the loser. */
+.war-play .moves li > span { display: none; }
+
+/* ---------- your own cards ---------- */
+.foot { flex: none; width: 100%; display: flex; justify-content: center; align-items: end; }
+.foot .pile[data-can]::after { animation: glow 0.9s infinite alternate; }
+.foot .pile { transition: translate 0.1s; }
+.foot .pile[data-can]:active { translate: 0 3%; }
+.holding { --card: min(24.5cqw, 15.5cqh, 150px); gap: calc(var(--card) * 0.14); max-width: 620px; }
+.holding .hand { width: auto; flex: 0 1 calc(var(--card) * 3.1); min-width: 0; min-height: calc(var(--card) * 1.6); }
+.holding .pile { --card: min(15cqw, 11cqh, 108px); }
+.pass { flex: 1; height: calc(var(--card) * 1.6); display: grid; place-content: center; justify-items: center; gap: 8px; }
+.left { display: flex; align-items: center; gap: 5px; font-weight: 600; }
+.left .part { height: 19px; border-radius: 2px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-ink) 55%, transparent); }
+
+/* Wider than high: your own cards at the right of the battle, beside your side of it. */
+@container (min-aspect-ratio: 1) {
+  .war { flex-direction: row; padding-right: 10px; --card: min(20cqw, 24cqh, 190px); }
+  .field { min-width: 0; height: 100%; }
+  .war[data-lanes='2'] .field { --card: min(27cqw, 27cqh); }
+  .war:not([data-lanes='2']) .field { --card: min(17cqw, 22cqh); }
+  /* Room for the name, and for the crown below it. */
+  .across { --name: calc(18px + var(--card) * 0.13); width: min(100%, var(--card) * 6.4); }
+  .across .who { position: static; width: auto; max-width: 100%; flex: none; height: var(--name); clip-path: none; text-overflow: ellipsis; font-size: 14px; font-weight: 600; line-height: 1.2; }
+  .war[data-lanes='2'] .across { --name: 0px; }
+  .war[data-lanes='2'] .across .who { display: none; }
+  .foot { width: auto; height: 100%; padding-bottom: 5cqh; }
+  .holding { --card: min(17cqw, 21cqh); width: calc(var(--card) * 2.35); flex-direction: column; align-items: center; justify-content: end; }
+  .holding .hand { width: 100%; flex: none; }
+  .pass { flex: none; text-align: center; }
+}
+@container (min-aspect-ratio: 1) and (max-height: 400px) {
+  .war { --card: min(17cqw, 34cqh); }
+  .holding { --card: 27cqh; }
+  .war[data-lanes='2'] .field { --card: 24cqh; }
+  .war:not([data-lanes='2']) .field { --card: 19.5cqh; }
+}

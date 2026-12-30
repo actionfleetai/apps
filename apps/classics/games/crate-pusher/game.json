@@ -1,0 +1,27 @@
+{
+  "id": "crate-pusher",
+  "title": "Crate Pusher",
+  "about": "Push every crate onto its mark. You can push, but never pull.",
+  "kind": "puzzle",
+  "tags": ["logic", "solo", "daily"],
+  "skins": ["depot", "garden"],
+  "how": [
+    { "title": "Goal", "text": "Push every crate onto a mark. Any crate fits any mark, and it lights up when it is home." },
+    { "title": "Push", "text": "Drag a crate to where it should go, or tap it and then tap a dot. The worker walks round behind it by himself." },
+    { "title": "Never pull", "text": "He can push one crate at a time. Two in a row are too heavy, and nothing comes back out of a corner." },
+    { "title": "Walk", "text": "Tap a free cell to walk there. Swipe anywhere else on the floor to go one step, and to push what is in the way." },
+    { "title": "Take back", "text": "Undo takes back the last push, as often as you like. Restart sets the level up afresh." },
+    { "title": "Levels", "text": "Each set has sixteen, from short to long. Levels shows them all: play them in any order. A solved one keeps your best count. Fewest is the least pushes it can take." },
+    { "title": "With others", "text": "Race through the same levels, each on your own floor: first to finish wins. Or move one worker together." },
+    { "title": "Keys", "text": "Arrows walk and push, Z takes back, R restarts, Enter goes on to the next level." }
+  ],
+  "presets": [
+    { "id": "first", "name": "First Steps", "about": "Sixteen small rooms, one new idea at a time." },
+    { "id": "easy", "name": "Easy", "about": "Sixteen rooms with two or three crates. Mind the corners.", "options": { "set": "easy" } },
+    { "id": "medium", "name": "Medium", "about": "Sixteen rooms where the order of things matters.", "options": { "set": "medium" } },
+    { "id": "hard", "name": "Hard", "about": "Sixteen tight rooms with four or five crates. Think it through first.", "options": { "set": "hard" } },
+    { "id": "random", "name": "Random", "about": "One new room each time, made on the spot.", "options": { "set": "random", "level": 6, "run": 1 } },
+    { "id": "climb", "name": "The Climb", "about": "Sixteen new rooms, growing harder as you go.", "options": { "set": "random" } },
+    { "id": "careful", "name": "No Way Back", "about": "Three easy rooms without Undo. One wrong push can end it.", "options": { "set": "easy", "run": 3, "undo": false } }
+  ]
+}

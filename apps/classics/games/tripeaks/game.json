@@ -1,0 +1,27 @@
+{
+  "id": "tripeaks",
+  "title": "TriPeaks",
+  "about": "Three peaks of cards to clear, one up or one down. Long streaks score most.",
+  "kind": "solitaire",
+  "engine": "patience",
+  "tags": ["patience", "quick", "one player"],
+  "skins": ["dawn", "midnight"],
+  "how": [
+    { "title": "Goal", "text": "Clear the peaks. Score as much as you can on the way, even when a deal cannot be cleared." },
+    { "title": "One up, one down", "text": "Tap an open card that is one higher or one lower than the card on the waste. Or drag it there. It stays on the waste, and the next card has to fit on it. Suits do not matter. An ace goes with a two, and with a king too unless you turn that off. Where there are jokers, one goes on any card and takes any card." },
+    { "title": "Uncover", "text": "A card is free once nothing lies on it. Then it turns face up." },
+    { "title": "Stock", "text": "When nothing fits, or you would rather wait, tap the stock for a new card. It is gone through only once." },
+    { "title": "Streaks", "text": "The first card after a draw scores 1, the next 2, then 3, and so on. A draw ends the streak." },
+    { "title": "Tops", "text": "The card at the top of a peak brings 15 points more, and the last top 30." },
+    { "title": "The end", "text": "It is over once every peak is cleared. When the stock is empty and nothing fits, tap Finish: your points count all the same. In a race everyone gets the same deal, and the most points win." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Three peaks, 24 more cards, ace and king join." },
+    { "id": "no-wrap", "name": "No Wrap", "about": "A king takes only a queen, and an ace only a two.", "options": { "wrap": false } },
+    { "id": "wild-cards", "name": "Wild Cards", "about": "Two jokers that go on anything and take anything.", "options": { "jokers": 2 } },
+    { "id": "great-peak", "name": "Great Peak", "about": "One big mountain, and always a way to its top.", "options": { "layout": "great", "winnable": true } },
+    { "id": "garden", "name": "Garden", "about": "Seven flowers with every card face up: plan ahead.", "options": { "layout": "garden" } },
+    { "id": "two-towers", "name": "Two Towers", "about": "Two towers on one wall, and 29 more cards to storm them.", "options": { "layout": "towers" } },
+    { "id": "quick", "name": "Quick", "about": "Three low hills, done in a minute.", "options": { "layout": "hills" } }
+  ]
+}

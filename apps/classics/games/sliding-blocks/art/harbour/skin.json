@@ -1,0 +1,31 @@
+{
+  "name": "Harbour",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["out-1x2", "1x2-a", "1x1-b"],
+  "parts": {
+    "1x1-a": {"file": "1x1-a.webp", "about": "A piece of 1 × 1 cells, across and down; -a and -b only look different", "size": [132, 132]},
+    "1x1-b": {"file": "1x1-b.webp", "about": "A piece of 1 × 1 cells, across and down; -a and -b only look different", "size": [132, 132]},
+    "1x2-a": {"file": "1x2-a.webp", "about": "A piece of 1 × 2 cells, across and down; -a and -b only look different", "size": [132, 264]},
+    "1x2-b": {"file": "1x2-b.webp", "about": "A piece of 1 × 2 cells, across and down; -a and -b only look different", "size": [132, 264]},
+    "2x1-a": {"file": "2x1-a.webp", "about": "A piece of 2 × 1 cells, across and down; -a and -b only look different", "size": [264, 132]},
+    "2x1-b": {"file": "2x1-b.webp", "about": "A piece of 2 × 1 cells, across and down; -a and -b only look different", "size": [264, 132]},
+    "1x3-a": {"file": "1x3-a.webp", "about": "A piece of 1 × 3 cells, across and down; -a and -b only look different", "size": [132, 396]},
+    "1x3-b": {"file": "1x3-b.webp", "about": "A piece of 1 × 3 cells, across and down; -a and -b only look different", "size": [132, 396]},
+    "3x1-a": {"file": "3x1-a.webp", "about": "A piece of 3 × 1 cells, across and down; -a and -b only look different", "size": [396, 132]},
+    "3x1-b": {"file": "3x1-b.webp", "about": "A piece of 3 × 1 cells, across and down; -a and -b only look different", "size": [396, 132]},
+    "out-1x2": {"file": "out-1x2.webp", "about": "The piece to bring out, 1 × 2 cells, with a star", "size": [132, 264]},
+    "out-2x2": {"file": "out-2x2.webp", "about": "The piece to bring out, 2 × 2 cells, with a star", "size": [264, 264]},
+    "board-long": {"file": "board-long.webp", "about": "The yard for long pieces: 6 × 7 cells with 0.5 round them, and 1.2 at the top, where it is open above the third column", "size": [885, 1100]},
+    "board-big": {"file": "board-big.webp", "about": "The yard for the big block: 4 × 5 cells with 0.5 round them, and 1.4 at the foot, where it is open under the two middle columns", "size": [797, 1100]},
+    "table": {"file": "table.webp", "about": "Behind everything", "size": [900, 900]}
+  },
+  "colors": {
+    "table": "#14535f",
+    "ink": "#f7f4e8",
+    "mark": "#ffe27a",
+    "last": "#cfeee6",
+    "good": "#a8e6a0",
+    "bad": "#ffb3a0"
+  }
+}

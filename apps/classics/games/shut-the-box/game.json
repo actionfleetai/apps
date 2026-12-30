@@ -1,0 +1,27 @@
+{
+  "id": "shut-the-box",
+  "title": "Shut the Box",
+  "about": "Roll two dice, tip over the numbers that fit, and leave as little as you can.",
+  "kind": "dice",
+  "engine": "dice",
+  "tags": ["dice", "quick", "solo", "family"],
+  "skins": ["walnut", "lido"],
+  "how": [
+    { "title": "Goal", "text": "Shut as many flaps as you can. The points on the flaps you leave open count against you: the fewest win, and equal points share the win." },
+    { "title": "Roll", "text": "Roll both dice. Then tip over open flaps that add up to the roll: for 9 that is the 9, or 4 and 5, or 2, 3 and 4." },
+    { "title": "Go on", "text": "Keep rolling and shutting. A flap that is shut stays shut until your turn is over." },
+    { "title": "One die", "text": "Once 7 and all the flaps above it are shut, you may roll one die instead of two." },
+    { "title": "Stuck", "text": "When no open flaps fit the roll, your turn ends. Add up what is still open: that is your score." },
+    { "title": "Shut the box", "text": "Shut every flap, and you win at once. Playing alone, this is the only way to win." },
+    { "title": "Other ways to play", "text": "In Five Rounds and in the puzzle of the day a shut box counts 0 and the game goes on. In Dice or Sum only the two numbers on the dice fit, or the one flap that is their sum; a double is its number once. In Digits the open flaps are read as one number." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic 9", "about": "Nine flaps and one turn each. The fewest points win." },
+    { "id": "twelve", "name": "Twelve", "about": "Twelve flaps: more ways to fit a roll, and more to shut.", "options": { "flaps": 12 } },
+    { "id": "digits", "name": "Digits", "about": "Open flaps are read as one number: 2, 5 and 9 are 259.", "options": { "score": "digits" } },
+    { "id": "five", "name": "Five Rounds", "about": "The lowest total of five turns wins. A shut box counts 0.", "options": { "rounds": 5, "shut": "zero" } },
+    { "id": "ten", "name": "Best of Ten", "about": "Ten flaps, three rounds. A shut box still wins at once.", "options": { "flaps": 10, "rounds": 3 } },
+    { "id": "exact", "name": "Dice or Sum", "about": "Shut the two numbers on the dice, or the one flap that is their sum.", "options": { "match": "dice" } },
+    { "id": "two", "name": "Two Dice Only", "about": "Always both dice. A lone 1 can never be shut.", "options": { "one": "never" } }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Midnight",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["suit-spades", "hearts-8"],
+  "from": ["cards/night", "tops/felt-wine"],
+  "parts": {
+    "suit-clubs": {"file": "suit-clubs.webp", "about": "The marker for clubs: a round counter with the suit on it. It lies on a wild card, and says which suit to follow", "size": [160, 160]},
+    "suit-diamonds": {"file": "suit-diamonds.webp", "about": "The marker for diamonds: a round counter with the suit on it. It lies on a wild card, and says which suit to follow", "size": [160, 160]},
+    "suit-hearts": {"file": "suit-hearts.webp", "about": "The marker for hearts: a round counter with the suit on it. It lies on a wild card, and says which suit to follow", "size": [160, 160]},
+    "suit-spades": {"file": "suit-spades.webp", "about": "The marker for spades: a round counter with the suit on it. It lies on a wild card, and says which suit to follow", "size": [160, 160]}
+  },
+  "colors": {
+    "table": "#6f2735",
+    "ink": "#f8ecd9",
+    "mark": "#f0c66b",
+    "on-mark": "#2b1c0c",
+    "last": "#d9a64a",
+    "good": "#b9dba2",
+    "bad": "#f5846a",
+    "on-bad": "#2b0f0c"
+  }
+}

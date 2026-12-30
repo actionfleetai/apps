@@ -1,0 +1,13 @@
+{
+  "presets": {
+    "classic": {"options":{"category":"any","clue":true,"misses":8,"length":"any","given":"none","play":"race"},"seed":2035,"seats":2,"moves":"5bb625f46f6285d640b6af108b76be3c4f18ee7ae15dd6","end":{"winners":[],"reason":"Out of misses: the word was campfire","scores":[0,0]}},
+    "animals": {"options":{"category":"animals","clue":true,"misses":8,"length":"any","given":"none","play":"race"},"seed":2031,"seats":2,"moves":"f1042d26a9d726a2b72101523dd3e40d59afb9e946c110","end":{"winners":[],"reason":"Out of misses: the word was chipmunk","scores":[0,0]}},
+    "kitchen": {"options":{"category":"kitchen","clue":true,"misses":8,"length":"any","given":"none","play":"race"},"seed":2034,"seats":2,"moves":"a055a43d4fe592404cf6c056a2a62cb5eab452ae5a43fd05","end":{"winners":[],"reason":"Out of misses: the word was fridge","scores":[0,0]}},
+    "little": {"options":{"category":"any","clue":true,"misses":10,"length":"short","given":"none","play":"race"},"seed":2027,"seats":2,"moves":"f5db0d81b4b4d445c6674efa0faec49d854ebd0f1f5e33016467","end":{"winners":[],"reason":"Out of misses: the word was card","scores":[0,0]}},
+    "long": {"options":{"category":"any","clue":true,"misses":6,"length":"long","given":"none","play":"race"},"seed":2032,"seats":2,"moves":"08b4cb11d70f21a41f2738f88d99df0cf9cf3c","end":{"winners":[],"reason":"Out of misses: the word was tightrope","scores":[0,0]}},
+    "no-clue": {"options":{"category":"any","clue":false,"misses":8,"length":"any","given":"none","play":"race"},"seed":2035,"seats":2,"moves":"6b1e4a9b45c550eb28c1b46bd83bd2b2551eccf4263a51","end":{"winners":[],"reason":"Out of misses: the word was campfire","scores":[0,0]}},
+    "your-words": {"options":{"category":"any","clue":true,"misses":8,"length":"any","given":"none","play":"words"},"seed":2028,"seats":2,"moves":"70a0d04d22b50be1410ae44104ab9959d9c293334755a01cb6722f88","end":{"winners":[],"reason":"Neither word was found","scores":[0,0]}},
+    "together": {"options":{"category":"any","clue":true,"misses":10,"length":"any","given":"none","play":"together"},"seed":2029,"seats":2,"moves":"ac5c88c75265ed7b4f72fcf0fab7f91354","end":{"winners":[],"reason":"Out of misses: the word was celebration","scores":[0,0]}}
+  },
+  "day": {"edition":1,"puzzle":"bd622a302be5a093"}
+}

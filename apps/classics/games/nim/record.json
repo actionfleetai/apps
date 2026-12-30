@@ -1,0 +1,10 @@
+{
+  "presets": {
+    "classic": {"options":{"heaps":"3-4-5","from":"one","most":0,"lose":false},"seed":2029,"seats":2,"moves":"41b762e880d3e5ddd6","end":{"winners":[0],"reason":"Took the last one"}},
+    "marienbad": {"options":{"heaps":"1-3-5-7","from":"one","most":0,"lose":true},"seed":2032,"seats":2,"moves":"ae4d69451171eba2f5a4","end":{"winners":[0],"reason":"The other side had to take the last one"}},
+    "twenty-one": {"options":{"heaps":"21","from":"one","most":3,"lose":false},"seed":2026,"seats":2,"moves":"9f3733d8bcad02641251973ab58d","end":{"winners":[1],"reason":"Took the last one"}},
+    "wythoff": {"options":{"heaps":"5-8","from":"both","most":0,"lose":false},"seed":2028,"seats":2,"moves":"232e6216cae28e26","end":{"winners":[1],"reason":"Took the last one"}},
+    "kayles": {"options":{"heaps":"1-11","from":"row","most":0,"lose":false},"seed":2028,"seats":2,"moves":"f308b246744ee1a65dc446","end":{"winners":[0],"reason":"Took the last one"}},
+    "surprise": {"options":{"heaps":"chance","from":"one","most":0,"lose":false},"seed":2026,"seats":2,"moves":"102b10ccfcf14a3acde20c","end":{"winners":[0],"reason":"Took the last one"}}
+  }
+}

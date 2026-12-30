@@ -1,0 +1,19 @@
+{
+  "name": "Lantern",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["corner", "spades-king"],
+  "from": ["cards/night", "tops/night"],
+  "parts": {
+    "corner": {"file": "corner.webp", "about": "An empty corner, where a king goes: a place as large as a card, with a crown in it", "size": [200, 280]}
+  },
+  "colors": {
+    "table": "#13192c",
+    "ink": "#f8f2e4",
+    "mark": "#ffcf70",
+    "on-mark": "#2a2310",
+    "last": "#e08a4f",
+    "good": "#a6e09a",
+    "bad": "#ffa08f"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "tigers-and-goats",
+  "title": "Tigers and Goats",
+  "about": "The hunt from the hills of Nepal: four tigers leap, twenty goats close in.",
+  "kind": "board",
+  "tags": ["strategy", "two players", "uneven sides"],
+  "skins": ["brass", "clay"],
+  "how": [
+    { "title": "Goal", "text": "One side plays the tigers, the other the goats. The tigers win when they have taken five goats. The goats win when no tiger can move." },
+    { "title": "Goats come first", "text": "The goats start off the board. Each turn, tap a free point to put one down, or drag a goat there. Only when all twenty are on the board may they move." },
+    { "title": "Moving", "text": "Tap a piece, then a point one step away along a line, or drag it there. Goats move just like tigers. Slanting steps need a slanting line." },
+    { "title": "Taking", "text": "A tiger takes a goat by leaping over it to the free point right behind, in a straight line. Pick up the tiger, then tap the goat or the point behind it. One goat each turn, and only if you want to. Tigers may do so from their first turn." },
+    { "title": "For the goats", "text": "A tiger cannot leap over a goat that has the edge or another piece right behind it. A goat on the edge can still be taken from the side, along the edge. A tiger shut in by goats wears a chain until it can move again." },
+    { "title": "No going back", "text": "Once all goats are down, they may not bring back a board they made before. A cross shows a point that is closed for that reason. If the goats have no move at all, the tigers win." },
+    { "title": "Nobody wins", "text": "Once all goats are down, 50 moves by each side without a goat taken make a draw. You may also agree on one." },
+    { "title": "The hill", "text": "On the board from southern India, three tigers wait at the top and fifteen goats come. The rest is the same." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Four tigers, twenty goats. The tigers need five." },
+    { "id": "short", "name": "Short", "about": "Three goats are enough for the tigers.", "options": { "need": 3 } },
+    { "id": "long", "name": "Long", "about": "The tigers must take seven goats.", "options": { "need": 7 } },
+    { "id": "hill", "name": "The Hill", "about": "Three tigers, fifteen goats and a steep hill, as in southern India.", "options": { "board": "hill" } },
+    { "id": "hungry", "name": "Tigers First", "about": "The tigers move before the first goat comes.", "options": { "first": "tigers" } },
+    { "id": "quick", "name": "Ten Minutes", "about": "The classic game with ten minutes each.", "clock": { "base": 600000, "plus": 0 } }
+  ]
+}

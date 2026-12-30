@@ -1,0 +1,33 @@
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  classics:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/classics
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/classics/package-lock.json
+      - run: npm ci
+      - run: npm run types
+      - run: npm run test:finished
+        env:
+          SHARD: ${{ matrix.shard }}/4

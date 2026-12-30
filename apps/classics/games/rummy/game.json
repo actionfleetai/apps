@@ -1,0 +1,29 @@
+{
+  "id": "rummy",
+  "title": "Rummy",
+  "about": "Draw, collect sets and runs, and be the first with no cards left.",
+  "kind": "cards",
+  "engine": "melds",
+  "tags": ["family", "2 to 6 players"],
+  "skins": ["den", "lamplight", "porch"],
+  "how": [
+    { "title": "Goal", "text": "Be the first to have no cards left. You lay them down as sets and runs, and add them to melds on the table." },
+    { "title": "Your turn", "text": "Tap the stock, or the top card of the discard pile, to draw. Lay down what you can. Then discard one card, but not the one you just took from the discard pile." },
+    { "title": "Sets and runs", "text": "A set is three or four cards of one rank: 7♣ 7♥ 7♠. A run is three or more in a row of one suit: 4♥ 5♥ 6♥. Pick the cards, then press Lay down." },
+    { "title": "Add to a meld", "text": "Pick one card, then tap a meld on the table that it fits. It may be anybody's meld." },
+    { "title": "Your hand", "text": "Drag cards into the order you like, or press By meld to sort them another way. You can also drag a card onto a meld or onto the discards." },
+    { "title": "The count", "text": "Whoever goes out scores what the others still hold: 10 for a face card, 1 for an ace, and the rest their number. Go out in a single turn, with nothing laid down before it, and it counts double." },
+    { "title": "The stock runs out", "text": "The discards are shuffled into a new stock, once. When that is gone too, or after 40 turns each, the hand ends. Whoever has the fewest points left scores how much more each of the others has." },
+    { "title": "Rummy 500", "text": "Everyone scores the cards they laid down, less those left in hand: an ace is 15, or 1 before a two. You may take several cards from the discard pile, if you lay down the lowest of them at once. There is only one stock. Once it is gone, play goes on for as long as everyone takes from the discards." },
+    { "title": "Jokers", "text": "In some games two jokers stand for any card. A meld needs two real cards beside them. A joker left in your hand counts 15." },
+    { "title": "More players", "text": "When one pack would leave too few cards to draw, there are two. A set may then have the same card twice." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "One hand. The first to go out wins." },
+    { "id": "hundred", "name": "To 100", "about": "Hand after hand, until someone has 100 points.", "seats": 3, "options": { "to": 100 } },
+    { "id": "five-hundred", "name": "Rummy 500", "about": "Points for melds, and the whole discard pile to choose from.", "seats": 3, "options": { "points": "laid", "pile": "any", "aces": "both", "double": false, "to": 500 } },
+    { "id": "jokers", "name": "With Jokers", "about": "Two jokers stand for any card.", "seats": 3, "options": { "jokers": 2, "to": 100 } },
+    { "id": "quick", "name": "Quick", "about": "Five cards each and one hand.", "options": { "cards": 5 } },
+    { "id": "big", "name": "Big Table", "about": "Six players, seven cards each and two packs.", "seats": 6, "options": { "cards": 7 } }
+  ]
+}

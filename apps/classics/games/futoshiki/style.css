@@ -1,0 +1,24 @@
+.wells { width: 100%; height: 100%; }
+/* The board is a slab of its own on the table. */
+.wells .board-art { filter: drop-shadow(0 4px 7px rgb(0 0 0 / 0.4)); }
+.wells .cell { background: var(--well) center / 100% 100%; box-shadow: none; border-radius: 14%; }
+.wells .lit .same { stroke-width: 0.055; }
+/* Round the well, clear of the notes in it. */
+.wells .lit .by { transform-box: fill-box; transform-origin: center; scale: 1.18; }
+.wells .edge .piece-text { font-size: calc(var(--u) * 0.44); font-weight: 700; color: var(--c-edge); text-shadow: 0 -1px 1px rgb(0 0 0 / 0.55); }
+.wells .edge.told .piece-text { display: grid; place-items: center; width: 1.5em; height: 1.5em; border-radius: 50%; background: var(--c-chosen); color: var(--c-board); text-shadow: none; }
+.wells .told:not(.edge)::before { content: ''; position: absolute; inset: -4%; border-radius: 50%; background: var(--c-board); box-shadow: 0 0 0 2px var(--c-chosen); }
+.wells .told .part { position: relative; }
+.futoshiki-play { --side: 6px; }
+
+/* A key holds its tile and, clear of it, how many are left: beside it on a low key, under it on a high one. */
+.wells .digit { container-type: size; }
+.wells .digit .part { inset: 3px 14px 3px 2px; width: calc(100% - 16px); }
+.wells .digit small { right: 4px; }
+@container (min-height: 54px) {
+  .wells .digit .part { inset: 3px 0 15px; width: 100%; height: calc(100% - 18px); }
+  .wells .digit small { inset: auto 0 4px; text-align: center; }
+}
+@container (min-aspect-ratio: 0.67) and (max-aspect-ratio: 1.1) {
+  .wells .digits { --high: clamp(44px, 10cqh, 64px); }
+}

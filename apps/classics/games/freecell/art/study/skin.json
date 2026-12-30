@@ -1,0 +1,24 @@
+{
+  "name": "Study",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["spades-ace", "hearts-queen", "back"],
+  "from": ["cards/classic"],
+  "parts": {
+    "home-clubs": {"file": "home-clubs.webp", "about": "The mark in the empty foundation of clubs, seen from above", "size": [128, 128]},
+    "home-diamonds": {"file": "home-diamonds.webp", "about": "The mark in the empty foundation of diamonds, seen from above", "size": [128, 128]},
+    "home-hearts": {"file": "home-hearts.webp", "about": "The mark in the empty foundation of hearts, seen from above", "size": [128, 128]},
+    "home-spades": {"file": "home-spades.webp", "about": "The mark in the empty foundation of spades, seen from above", "size": [128, 128]},
+    "cell": {"file": "cell.webp", "about": "The mark in an empty free cell: any card may lie here", "size": [128, 128]},
+    "table": {"file": "table.webp", "about": "The table from above, behind everything. A phone shows its middle from top to bottom, a wide screen from side to side: keep all but the edge plain", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#4c1f1b",
+    "ink": "#f8ecd9",
+    "mark": "#ffd76a",
+    "on-mark": "#2b1c0c",
+    "last": "#e0b050",
+    "good": "#b9dba2",
+    "bad": "#f5a08c"
+  }
+}

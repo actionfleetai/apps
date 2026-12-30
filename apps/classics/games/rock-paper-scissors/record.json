@@ -1,0 +1,10 @@
+{
+  "presets": {
+    "best-of-three": {"options":{"throws":3,"goal":2,"many":"points","shot":0},"seed":2032,"seats":2,"moves":"54bc7aa7cd0a7016d97a8b7883b0b46d70bc6631413358ce60e21cc089","end":{"winners":[1],"reason":"First to 2","scores":[0,2]}},
+    "first-to-five": {"options":{"throws":3,"goal":5,"many":"points","shot":0},"seed":2032,"seats":2,"moves":"c5814d9c966a5c644849e97c01203c705647da83d00b38dd69391ef29884a7dd9d0a77dd519656317e9b04708851b4edde25f16e2d58d033b5c9fbf52d65","end":{"winners":[1],"reason":"First to 5","scores":[3,5]}},
+    "five-throws": {"options":{"throws":5,"goal":3,"many":"points","shot":0},"seed":2035,"seats":2,"moves":"8aa0364bb4fe88aefefbd13d16fa4cf540e3fcf3f544f268eb6bee22b5","end":{"winners":[1],"reason":"First to 3","scores":[0,3]}},
+    "party": {"options":{"throws":3,"goal":10,"many":"points","shot":0},"seed":2037,"seats":6,"moves":"9e65112f0b06e9682946fa2d842d7cf54944ba4c21b0591590cdb5dcf328d032268cf9d08cad0fb6f6cd159bb1f280276e3cf562a42c29","end":{"winners":[1],"reason":"Ahead after a tie at 14","scores":[16,17,11,15,11,16]}},
+    "last-one-standing": {"options":{"throws":3,"goal":1,"many":"stand","shot":0},"seed":2033,"seats":5,"moves":"a4cb13fd2b1c074b90629efb5c5f7373e41ff6104b1a0d7432372a25be36bdf2521e0b53274d776b15b00151feae957d9071e6abe57958ed15760511c659a2550323","end":{"winners":[4],"reason":"Last one standing","scores":[0,0,0,0,1]}},
+    "sudden-death": {"options":{"throws":3,"goal":1,"many":"points","shot":10},"seed":2032,"seats":2,"moves":"858a18bbdf600ffb585d22e4eb681ed534","end":{"winners":[1],"reason":"Scissors cut paper","scores":[0,1]}}
+  }
+}

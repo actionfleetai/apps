@@ -1,0 +1,22 @@
+{
+  "name": "Ivory",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["tile", "back"],
+  "parts": {
+    "tile": {"file": "tile.webp", "about": "A blank tile, upright; the page adds the pips. A margin of 0.15 of a half all round is for its shadow", "size": [208, 368]},
+    "tile-wide": {"file": "tile-wide.webp", "about": "The same tile lying on its side, in the same light. A margin of 0.15 of a half all round is for its shadow", "size": [368, 208]},
+    "back": {"file": "back.webp", "about": "A tile face down. A margin of 0.15 of a half all round is for its shadow", "size": [104, 184]},
+    "pip": {"file": "pip.webp", "about": "One pip, edge to edge. A skin can also have pip-1 to pip-9, for pips of the halves with that number", "size": [64, 64]},
+    "table": {"file": "table.webp", "about": "The table under everything, cut to the shape of the screen", "size": [1100, 1100]}
+  },
+  "colors": {
+    "table": "#24483a",
+    "ink": "#f6efe0",
+    "mark": "#ffd06a",
+    "on-mark": "#33260c",
+    "last": "#f08a4b",
+    "good": "#a5dc9f",
+    "bad": "#f0998a"
+  }
+}

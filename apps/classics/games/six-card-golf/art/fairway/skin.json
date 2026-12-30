@@ -1,0 +1,24 @@
+{
+  "name": "Fairway",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["flag", "hearts-queen", "back"],
+  "from": ["cards/classic"],
+  "parts": {
+    "flag": {"file": "flag.webp", "about": "The flag of the hole, seen from across. It stands between the two piles", "size": [195, 240]},
+    "marker": {"file": "marker.webp", "about": "The marker on cards that cancel each other: they count 0. It is seen as small as 18 points", "size": [112, 112]},
+    "table": {"file": "table.webp", "about": "What the cards lie on: fills the screen behind the game, lit from the top left", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#2a6145",
+    "ink": "#f8f4e6",
+    "mark": "#ffd76a",
+    "on-mark": "#2a2310",
+    "last": "#f0b64c",
+    "good": "#c2efa6",
+    "bad": "#ffb09c",
+    "face": "#fdf8ea",
+    "black": "#1e1d22",
+    "red": "#bd2a2c"
+  }
+}

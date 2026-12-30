@@ -1,0 +1,24 @@
+{
+  "name": "Meadow",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["goose", "fox"],
+  "parts": {
+    "goose": {"file": "goose.webp", "about": "A goose, one of the flock: stands on its point, the middle of its foot 0.33 of a cell above the lower edge", "size": [192, 250]},
+    "fox": {"file": "fox.webp", "about": "The fox: stands on its point, the middle of its foot 0.33 of a cell above the lower edge", "size": [192, 250]},
+    "rebel": {"file": "rebel.webp", "about": "A rebel, in place of a goose where there is a fort: stands on its point, the middle of its foot 0.33 of a cell above the lower edge", "size": [192, 250]},
+    "officer": {"file": "officer.webp", "about": "An officer, in place of the fox where there is a fort: stands on its point, the middle of its foot 0.33 of a cell above the lower edge", "size": [192, 250]},
+    "board": {"file": "board.webp", "about": "The round board, 7.7 cells across: 33 holes a cell apart. The lines are drawn on it by the page, in the colour \"line\"", "size": [1200, 1200]},
+    "table": {"file": "table.webp", "about": "Behind everything", "size": [900, 900]}
+  },
+  "colors": {
+    "table": "#3a2a20",
+    "ink": "#f6ecd9",
+    "line": "#eee3c4",
+    "fort": "#e9c46a",
+    "mark": "#ffd76a",
+    "last": "#f2c14e",
+    "good": "#a9dc8e",
+    "bad": "#ff9b85"
+  }
+}

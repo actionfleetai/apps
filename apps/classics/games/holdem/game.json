@@ -1,0 +1,28 @@
+{
+  "id": "holdem",
+  "title": "Hold’em",
+  "about": "Two cards of your own, five for everyone. Play good hands, bluff with bad ones, win the pot.",
+  "kind": "cards",
+  "tags": ["bluff", "play points only", "2 to 6 players"],
+  "skins": ["walnut", "kitchen", "midnight"],
+  "how": [
+    { "title": "Goal", "text": "Win points from the others. You play for points only: everyone starts with the same, and there is nothing to buy or cash in. Most points at the end win." },
+    { "title": "Your cards", "text": "You get two cards that only you see. Up to five more are laid on the table for everyone. Your hand is the best five of those seven." },
+    { "title": "The blinds", "text": "The round button with a D shows who deals. The two players after it put in a small and a big bet, the blinds, before anyone sees a card. With only two in, the dealer has the small one. The button moves on after each hand, so everyone takes their turn." },
+    { "title": "Betting", "text": "There are four rounds: before the first cards, after three on the table, after the fourth and after the fifth. On your turn you check if there is nothing to pay, call to match the bet, raise it, or fold and lose what you put in." },
+    { "title": "Who wins the pot", "text": "If all others fold, you win and need not show your cards. If two or more are still in after the last round, the hands are opened and the best one wins." },
+    { "title": "How much", "text": "Tap a size, move the slider or type a number, then press the button. A raise adds at least as much as the last one. Pot limit stops at the size of the pot. Fixed bets are one big blind, and two once the fourth card is out, with three raises a round at most, unless only two are in." },
+    { "title": "All in", "text": "You can always stay in with the points you have left. You then play for the part of the pot that you matched, and the others play on for the rest. Once you are out, and only computer players are left, you can have the rest played quickly." },
+    { "title": "Best hands", "text": "From the top: straight flush, four of a kind, full house, flush (five of one suit), straight (five in a row), three of a kind, two pair, pair, high card. The ace is high, or below the two in a straight. Equal hands share the pot." },
+    { "title": "Omaha and short deck", "text": "In Omaha you hold four cards and must use exactly two of them with three from the table. Short deck has no cards below the six: there a flush beats a full house, and ace, six, seven, eight, nine is a straight." }
+  ],
+  "presets": [
+    { "id": "ten", "name": "Ten Hands", "about": "No limit. Most points after ten hands win.", "seats": 4 },
+    { "id": "duel", "name": "Heads-Up", "about": "Two players, rising blinds, until one has it all.", "seats": 2, "options": { "hands": 0, "rise": 4 } },
+    { "id": "last", "name": "Last One Standing", "about": "Six at the table. The blinds rise until one is left.", "seats": 6, "options": { "hands": 0, "rise": 4 } },
+    { "id": "omaha", "name": "Omaha", "about": "Four cards each, use exactly two. Bet up to the pot.", "seats": 4, "options": { "cards": "omaha", "limit": "pot", "stack": 100 } },
+    { "id": "short", "name": "Short Deck", "about": "No twos to fives. Big hands all the time.", "seats": 4, "options": { "cards": "short" } },
+    { "id": "fixed", "name": "Fixed Bets", "about": "Every bet has a set size. Good for learning.", "seats": 4, "options": { "limit": "fixed", "stack": 20 } },
+    { "id": "quick", "name": "Quick Finish", "about": "Few points and fast blinds: brave from the first hand.", "seats": 4, "options": { "hands": 0, "rise": 4, "stack": 20 } }
+  ]
+}

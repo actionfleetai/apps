@@ -1,0 +1,64 @@
+.hex-play { --side: 4px; }
+.room { position: relative; width: 100%; flex: 1 1 0; min-height: 0; display: flex; }
+
+/* The one picture serves both ways up: across and down exchanged, the light still falls from the top left. */
+.hex-play .board-art { filter: drop-shadow(0 0.4cqw 0.7cqw rgb(0 0 0 / 0.38)); }
+[data-tall] .board-art { inset: 0 auto auto 0; width: calc(100cqw * var(--down) / var(--across)); height: 100cqw; max-width: none; transform-origin: 0 0; transform: matrix(0, 1, 1, 0, 0, 0); filter: drop-shadow(0.4cqw 0 0.7cqw rgb(0 0 0 / 0.38)); }
+
+/* Cells have six sides, and so has what can be tapped. */
+.room { --six: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.room { --ring: polygon(evenodd, 50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%, 50% 0, 50% 13%, 11% 31%, 11% 69%, 50% 87%, 89% 69%, 89% 31%, 50% 13%); }
+[data-tall] { --ring: polygon(evenodd, 25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%, 25% 0, 31% 11%, 13% 50%, 31% 89%, 69% 89%, 87% 50%, 69% 11%, 31% 11%); }
+[data-tall] { --six: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+.room .spot { pointer-events: none; }
+.six { position: absolute; inset: 0; clip-path: var(--six); pointer-events: auto; }
+.room .mark { clip-path: var(--six); }
+.room .mark.last { background: var(--c-last); opacity: 0.9; }
+.room .spot:focus-visible { outline: 0; }
+/* The hint is a stone of yours, not only a colour: the last move is lit too. */
+.room .spot[data-hint] .six { background: radial-gradient(circle, var(--mine) 34%, var(--c-mark) 36%); animation: hint 0.7s infinite alternate; }
+@keyframes hint { to { opacity: 0.62; } }
+/* A ring, so that a stone there can still be seen. */
+.room .spot:focus-visible .six::before { content: ''; position: absolute; inset: 0; background: var(--c-mark); clip-path: var(--ring); }
+.room .spot[data-hint]::before { display: none; }
+
+/* Every free cell can be played, so none is marked; under the mouse, and before a second tap on tiny cells, the stone shows. */
+.room .spot::before, .room .spot::after { pointer-events: none; }
+.room .spot:not([data-ghost])::after { display: none; }
+.room .spot[data-ghost] { z-index: 560; }
+[data-plays='dark'] { --mine: var(--c-dark); }
+[data-plays='light'] { --mine: var(--c-light); }
+.room .spot[data-ghost]::after { background: color-mix(in srgb, var(--mine) 80%, transparent); animation-name: hint; }
+@media (hover: hover) {
+  .room .spot[data-can]:hover::before { display: none; }
+  .room .spot[data-state='to']:hover::before { display: block; inset: auto; width: calc(var(--u) * 0.8); height: calc(var(--u) * 0.8); border-radius: 50%; background: color-mix(in srgb, var(--mine) 62%, transparent); }
+}
+
+.room .piece.rest { opacity: 0.5; transition: opacity 0.6s 0.5s; }
+.room .lines .way { stroke: var(--c-good); stroke-width: 0.1; stroke-dasharray: 1; animation: draw 1.1s 0.3s ease-in-out backwards; }
+.room .lines .way.under { stroke: rgb(30 18 8 / 0.75); stroke-width: 0.19; }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+
+/* A corner that the board leaves free: below on the left, or above on the left of a triangle. */
+.room .swap { position: absolute; left: 6px; bottom: 6px; z-index: 600; max-width: 24%; }
+[data-tall] .swap { max-width: 42%; }
+[data-three] .swap { bottom: auto; top: 6px; max-width: 34%; }
+/* It lies on the table, so it has the skin's colours. */
+.room .btn.swap { background: var(--c-ink); color: var(--c-table); }
+.swap[data-hinted] { box-shadow: 0 0 0 4px var(--c-mark); }
+.swap.told { font-weight: 600; font-size: 15px; line-height: 1.25; padding: 8px; pointer-events: none; animation: rise 0.3s; }
+.plays { display: inline-flex; align-items: center; gap: 5px; }
+.hex-play .plays .part { height: 26px; animation: turn-over 0.4s; }
+/* On tiny cells a finger's first tap only shows the stone. Said in the other free corner. */
+.again { display: none; position: absolute; top: 6px; right: 6px; z-index: 600; max-width: 30%; padding: 8px; font-weight: 600; font-size: 15px; line-height: 1.25; text-align: right; pointer-events: none; }
+.room:has([data-ghost]) .again { display: block; animation: rise 0.2s; }
+
+/* The names of rows are for the list of moves, which only a wide screen has. */
+.names { display: none; }
+@media (min-width: 900px) {
+  .room { padding: 26px 0 26px 26px; }
+  .names { display: inline; }
+  /* Beside the board, which is not as high as the page. */
+  .room:not([data-three]) .swap { bottom: max(6px, calc(50% - 13px - (100cqw - 26px) * var(--ratio) / 2)); }
+  .room .names text { fill: var(--c-ink); opacity: 0.72; stroke: none; font: 500 0.3px var(--font-sans); text-anchor: middle; dominant-baseline: central; }
+}

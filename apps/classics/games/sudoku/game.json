@@ -1,0 +1,29 @@
+{
+  "id": "sudoku",
+  "title": "Sudoku",
+  "about": "Every row, column and box holds each digit once. Never a guess.",
+  "kind": "puzzle",
+  "tags": ["logic", "solo", "daily"],
+  "skins": ["paper", "ivory", "slate"],
+  "how": [
+    { "title": "Goal", "text": "Fill the board so that every row, every column and every thick box holds each digit once." },
+    { "title": "Write", "text": "Tap an empty cell, then a digit. Or tap a digit first, then every cell where it goes. Tap the digit again to let go of it." },
+    { "title": "Look", "text": "There is one answer, and you never need to guess. Look for a digit with one place left in a box, a row or a column, or for a cell with one digit left." },
+    { "title": "Notes", "text": "With Notes on, digits go in small: write down what a cell could still be. All notes writes them for you, and each digit you place clears its own." },
+    { "title": "Mistakes", "text": "A wrong digit is struck through. In some variants nothing is said until you tap Check, and in others the third mistake ends the game." },
+    { "title": "Extra areas", "text": "In Diagonals both long diagonals hold each digit once, too. In Windows so do four more boxes. They are shaded." },
+    { "title": "With others", "text": "Race on the same puzzle, each on your own board: the first to finish wins, or the last one who is not out. Or fill one board together." },
+    { "title": "Keys", "text": "Arrows move, digits write, N turns notes on and off, Backspace clears, Z takes back." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "9 × 9, medium. Look along the lines and into the boxes." },
+    { "id": "easy", "name": "Easy", "about": "9 × 9. One look into the right box finds the next digit.", "options": { "level": "easy" } },
+    { "id": "hard", "name": "Hard", "about": "9 × 9. Some digits must be ruled out before the next one shows: notes help.", "options": { "level": "hard" } },
+    { "id": "expert", "name": "Expert", "about": "9 × 9. Chains across the board, and nothing is marked until you ask.", "options": { "level": "expert", "mistakes": "ask" } },
+    { "id": "three", "name": "Three and Out", "about": "9 × 9, medium. The third mistake ends it. Good for a race.", "options": { "mistakes": "three" } },
+    { "id": "diagonals", "name": "Diagonals", "about": "Both long diagonals hold each digit once, too.", "options": { "extra": "diagonals" } },
+    { "id": "windows", "name": "Windows", "about": "Four more boxes inside the board, each with every digit once.", "options": { "extra": "windows" } },
+    { "id": "six", "name": "Six by Six", "about": "Digits 1 to 6 and wide boxes, for a short break.", "options": { "size": 6 } },
+    { "id": "four", "name": "Four by Four", "about": "Digits 1 to 4. The place to start, at any age.", "options": { "size": 4, "level": "easy" } }
+  ]
+}

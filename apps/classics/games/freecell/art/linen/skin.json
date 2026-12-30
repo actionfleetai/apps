@@ -1,0 +1,24 @@
+{
+  "name": "Blue linen",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["spades-ace", "diamonds-9", "clubs-queen"],
+  "from": ["cards/four-colour"],
+  "parts": {
+    "home-clubs": {"file": "home-clubs.webp", "about": "The mark in the empty foundation of clubs, seen from above", "size": [128, 128]},
+    "home-diamonds": {"file": "home-diamonds.webp", "about": "The mark in the empty foundation of diamonds, seen from above", "size": [128, 128]},
+    "home-hearts": {"file": "home-hearts.webp", "about": "The mark in the empty foundation of hearts, seen from above", "size": [128, 128]},
+    "home-spades": {"file": "home-spades.webp", "about": "The mark in the empty foundation of spades, seen from above", "size": [128, 128]},
+    "cell": {"file": "cell.webp", "about": "The mark in an empty free cell: any card may lie here", "size": [128, 128]},
+    "table": {"file": "table.webp", "about": "The table from above, behind everything. A phone shows its middle from top to bottom, a wide screen from side to side: keep all but the edge plain", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#27465f",
+    "ink": "#f3f1ea",
+    "mark": "#ffd76a",
+    "on-mark": "#2a2310",
+    "last": "#e9b44c",
+    "good": "#a5e08c",
+    "bad": "#f39a8b"
+  }
+}

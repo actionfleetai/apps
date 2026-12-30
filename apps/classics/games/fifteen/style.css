@@ -1,0 +1,65 @@
+.fifteen-play { --side: 8px; }
+/* The tray takes the width it can get, and the goal what is left of the height. */
+.fifteen { --between: 14px; --goal: clamp(var(--least), 100cqh - var(--between) - 100cqw / var(--across) * var(--down), 148px); width: 100%; height: 100%; display: flex; flex-direction: column-reverse; align-items: center; justify-content: center; gap: var(--between); --cell: min(100cqw / var(--across), (100cqh - var(--goal) - var(--between)) / var(--down)); }
+
+/* ---------- the tray ---------- */
+.frame { --rim: calc((var(--across) - var(--cols)) / 2 * var(--cell)); position: relative; flex: none; width: calc(var(--across) * var(--cell)); height: calc(var(--down) * var(--cell)); padding: var(--rim); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+/* One picture for every size: its corners stay, its sides are stretched. The slice reaches over the rim, so that a corner's fittings and the shadow inside stay whole. */
+.frame-art { position: absolute; inset: 0; border: 1px solid transparent; border-image-slice: 14% fill; border-image-width: calc(var(--rim) * 1.836); filter: drop-shadow(0 calc(var(--cell) * 0.05) calc(var(--cell) * 0.07) rgb(0 0 0 / 0.42)); }
+.tiles { position: relative; width: 100%; height: 100%; }
+.slider { --time: 0.13s; position: absolute; left: 0; top: 0; width: var(--cell); height: var(--cell); transition: transform var(--time) cubic-bezier(0.3, 0.1, 0.25, 1), translate var(--time) cubic-bezier(0.3, 0.1, 0.25, 1); }
+.slider[data-held] { transition: none; }
+.slider > .part { width: 100%; height: 100%; }
+.slider:focus-visible { outline: 4px solid var(--c-mark); outline-offset: -4px; border-radius: 12%; box-shadow: 0 0 0 2px rgb(0 0 0 / 0.65); z-index: 2; }
+@media (hover: hover) { .slider[data-can]:hover > * { filter: brightness(1.07); } }
+.slider.hinted::after, .slider.aim::after { content: ''; position: absolute; inset: 2%; border-radius: 10%; }
+/* Dark on both sides of the light line, or it is lost on a light tile. */
+.slider.hinted::after { border: calc(var(--cell) * 0.055) solid var(--c-mark); box-shadow: 0 0 0 1.5px rgb(0 0 0 / 0.6), inset 0 0 0 1.5px rgb(0 0 0 / 0.6); }
+.slider.aim::after { border: calc(var(--cell) * 0.05) dashed var(--c-mark); outline: 1.5px solid rgb(0 0 0 / 0.45); background: linear-gradient(rgb(0 0 0 / 0.45) 0 0) border-box; -webkit-mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0); }
+.slider.leans:not([data-held]) { animation: lean 1.3s infinite ease-in-out; }
+@keyframes lean { 0%, 45%, 100% { translate: 0 0; } 70% { translate: calc(var(--dx) * 9%) calc(var(--dy) * 9%); } }
+.slider.hinted { z-index: 1; }
+
+/* ---------- a picture on the tiles ---------- */
+.slice { position: absolute; inset: 0; clip-path: inset(4.5% round 7%); transition: clip-path 0.7s 0.5s; }
+.slider > .slice::after { content: ''; position: absolute; inset: 4.5%; border-radius: 7%; box-shadow: inset 1px 1px 1.5px rgb(255 255 255 / 0.45), inset -1.5px -1.5px 2px rgb(0 0 0 / 0.35); transition: opacity 0.7s 0.5s; }
+.name { position: absolute; left: 8%; top: 8%; min-width: 1.6em; padding: 0.15em 0.3em; border-radius: 0.45em; font: 600 max(11px, calc(var(--cell) * 0.19)) / 1.2 var(--font-sans); font-variant-numeric: tabular-nums; text-align: center; background: var(--c-table); color: var(--c-ink); }
+
+/* ---------- solved ---------- */
+/* On what lies on the tile: the tile's own place is a transform. */
+.solved .slider > .part { animation: ripple 0.5s calc(0.15s + var(--late) * 35ms) ease-in-out; }
+@keyframes ripple { 40% { scale: 1.07; filter: brightness(1.12); } }
+.picture .solved .slider > .part { animation: none; }
+/* A hair over the edge, or the floor shows between the pieces. */
+.picture .solved .slice { clip-path: none; inset: -0.4px; }
+.picture .solved .slice::after { opacity: 0; }
+.last { animation: laid 0.5s 0.15s backwards; }
+@keyframes laid { from { opacity: 0; } }
+
+/* ---------- the goal ---------- */
+.aside { flex: none; height: var(--goal); display: flex; align-items: center; gap: 16px; }
+.goals { flex: none; height: var(--goal); aspect-ratio: var(--cols) / var(--rows); display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 2px; padding: 3px; border-radius: 9px; background: color-mix(in srgb, var(--c-ink) 24%, transparent); }
+.goals i { position: relative; display: grid; place-items: center; min-height: 0; border-radius: 3px; font: 600 max(10px, calc(var(--goal) / var(--rows) * 0.46)) / 1 var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; background: var(--c-table); color: var(--c-ink); transition: background 0.2s, color 0.2s; }
+.goals .gap { background: transparent; }
+.goals .on { background: var(--c-good); color: var(--c-table); }
+.picture .goals { gap: 0; overflow: hidden; }
+.picture .goals i { border-radius: 0; background: none; }
+.goals .slice { clip-path: none; }
+.words { display: grid; gap: 2px; font-size: 14.5px; line-height: 1.3; }
+.words b { font-weight: 600; }
+.names { justify-self: start; min-height: 36px; margin-top: 5px; padding: 0 14px; border-radius: 18px; font-size: 14px; font-weight: 500; white-space: nowrap; background: color-mix(in srgb, var(--c-ink) 15%, transparent); color: inherit; }
+.names:disabled { visibility: hidden; }
+.names[aria-pressed='true'] { background: var(--c-ink); color: var(--c-table); }
+
+/* A wide screen, or a phone on its side: the goal beside the tray. */
+@container (min-aspect-ratio: 1.02) {
+  .fifteen { --goal: clamp(96px, 21cqw, 190px); --between: clamp(12px, 3cqw, 32px); flex-direction: row; --cell: min(100cqh / var(--down), (100cqw - var(--goal) - var(--between)) / var(--across)); }
+  .aside { flex-direction: column; align-items: start; height: auto; width: var(--goal); }
+  .goals { width: var(--goal); height: auto; }
+  .goals i { font-size: max(10px, calc(var(--goal) / var(--cols) * 0.44)); }
+}
+
+/* ---------- beside a name ---------- */
+.extra .tally { display: flex; gap: 18px; }
+.extra .along { width: 54px; height: 6px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, currentColor 24%, transparent); }
+.extra .along i { display: block; height: 100%; border-radius: 3px; background: var(--c-good); transition: width 0.3s; }

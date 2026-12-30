@@ -1,0 +1,23 @@
+{
+  "name": "Paper dawn",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["back", "hearts-queen", "spades-ace"],
+  "from": ["cards/classic"],
+  "parts": {
+    "back": {"file": "back.webp", "about": "The back of every card: three peaks and what a lake shows of them. Fills it to the edge, with the corners of a card", "size": [240, 336]},
+    "table": {"file": "table.webp", "about": "The table: ridges behind one another, calm, as cards lie on it. A phone shows the middle half of its width, a wide screen the middle of its height", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#cf9f7e",
+    "ink": "#2b1710",
+    "mark": "#a8321f",
+    "on-mark": "#fff6ea",
+    "last": "#8a4a2a",
+    "streak": "#97260f",
+    "edge": "#6b3a2030",
+    "good": "#1f6a4a",
+    "on-good": "#fff6ea",
+    "bad": "#a3261c"
+  }
+}

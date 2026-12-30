@@ -1,0 +1,31 @@
+{
+  "name": "Enamel",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["tile-right", "tile-near"],
+  "parts": {
+    "tile-empty": {"file": "tile-empty.webp", "about": "Where a letter will go: a shallow place in the table", "size": [192, 192]},
+    "tile-typed": {"file": "tile-typed.webp", "about": "A letter that is typed and not yet sent", "size": [192, 192]},
+    "tile-right": {"file": "tile-right.webp", "about": "A letter in its place: a square tile", "size": [192, 192]},
+    "tile-near": {"file": "tile-near.webp", "about": "A letter that is elsewhere in the word: a round tile, told by its shape", "size": [192, 192]},
+    "tile-none": {"file": "tile-none.webp", "about": "A letter that is not in the word: flat, plain and easy to look past", "size": [192, 192]},
+    "table": {"file": "table.webp", "about": "What lies behind everything, from above. It is cut to the shape of the screen, so keep it even", "size": [900, 900]}
+  },
+  "colors": {
+    "table": "#e2dac6",
+    "ink": "#22303c",
+    "mark": "#1a4b9c",
+    "mark-ink": "#ffffff",
+    "last": "#c9bfa8",
+    "good": "#17694b",
+    "bad": "#b03a24",
+    "tile-ink": "#1d2b3a",
+    "right": "#1a4b9c",
+    "right-ink": "#fffdf6",
+    "near": "#cc4824",
+    "near-ink": "#fffdf6",
+    "none-ink": "#564d3e",
+    "key": "#fbf8f1",
+    "key-ink": "#22303c"
+  }
+}

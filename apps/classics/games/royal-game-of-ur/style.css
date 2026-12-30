@@ -1,0 +1,31 @@
+.ur-way { fill: var(--c-way); stroke: rgb(0 0 0 / 0.55); stroke-width: 0.02; }
+
+.royal-game-of-ur-play { --side: 6px; }
+.ur-keys { display: contents; }
+.royal-game-of-ur-play .mark.last { background: none; border-radius: 10%; box-shadow: inset 0 0 0 calc(var(--u) * 0.055) var(--c-last); }
+/* Round the piece, not under it. */
+.royal-game-of-ur-play .race .spot[data-state='take']::after { inset: 3%; border-width: calc(var(--u) * 0.09); animation-name: ur-ring; }
+@keyframes ur-ring { from { opacity: 0.65; } }
+.royal-game-of-ur-play .spot[data-hint]::before { inset: -5%; border-radius: 50%; }
+/* The squares are as large as a finger, and nothing may reach over its neighbour. */
+.royal-game-of-ur-play .race .spot[data-can] { width: var(--u); height: var(--u); margin: 0; }
+/* Any piece that waits may be tapped; one ring says so. */
+.royal-game-of-ur-play .spot[data-place='waiting'][data-state='take'] ~ .spot[data-place='waiting'][data-state='take']::after { display: none; }
+
+/* The dice lie two by two, turned as they fell. */
+.ur-throw > * { grid-area: 1 / 1; }
+.ur-throw .race-dice { padding: calc(var(--u) * 0.06); border-radius: calc(var(--u) * 0.3); }
+.ur-throw .dice { --die: calc(var(--u) * 0.84); gap: 0 calc(var(--u) * 0.16); flex-wrap: wrap; width: calc(var(--u) * 1.95); }
+.ur-throw .die:nth-child(1) .part { rotate: -14deg; }
+.ur-throw .die:nth-child(2) .part { rotate: 11deg; }
+.ur-throw .die:nth-child(3) .part { rotate: 17deg; }
+.ur-throw .die:nth-child(4) .part { rotate: -8deg; }
+.ur-throw > b { z-index: 1; pointer-events: none; min-width: calc(var(--u) * 0.46); height: calc(var(--u) * 0.46); padding: 0 calc(var(--u) * 0.12); display: grid; place-items: center; border-radius: calc(var(--u) * 0.23); font-size: calc(var(--u) * 0.32); line-height: 1; background: var(--c-ink); color: var(--c-table); box-shadow: 0 1px 4px rgb(0 0 0 / 0.5); }
+/* What they add up to is there once they lie still. */
+.ur-throw > b:not(.ask) { animation: ur-sum 0.2s 0.62s backwards; }
+@keyframes ur-sum { from { opacity: 0; scale: 0.6; } }
+
+/* Where a piece would land: a dot, or a ring round whoever would be sent back. */
+.royal-game-of-ur-play .spot.aim::before { inset: 35%; width: auto; height: auto; border-radius: 50%; background: var(--c-mark); box-shadow: 0 0 0 calc(var(--u) * 0.035) rgb(0 0 0 / 0.5); }
+.royal-game-of-ur-play .spot.aim.hit { z-index: 40; }
+.royal-game-of-ur-play .spot.aim.hit::before { inset: 4%; background: none; border: calc(var(--u) * 0.075) dashed var(--c-bad); box-shadow: none; }

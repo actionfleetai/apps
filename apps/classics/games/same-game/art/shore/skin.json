@@ -1,0 +1,29 @@
+{
+  "name": "Sea Glass",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["colour-1", "colour-2", "colour-3", "colour-4"],
+  "parts": {
+    "colour-1": {"file": "colour-1.webp", "about": "Blue, round", "size": [144, 144]},
+    "colour-2": {"file": "colour-2.webp", "about": "Amber, three corners", "size": [144, 144]},
+    "colour-3": {"file": "colour-3.webp", "about": "Green, square", "size": [144, 144]},
+    "colour-4": {"file": "colour-4.webp", "about": "Red, long", "size": [144, 144]},
+    "colour-5": {"file": "colour-5.webp", "about": "White, a ring", "size": [144, 144]},
+    "board-10x10": {"file": "board-10x10.webp", "about": "The tray for 10 across and 10 down, with a rim 0.3 of a cell wide", "size": [960, 960]},
+    "board-8x12": {"file": "board-8x12.webp", "about": "The tray for 8 across and 12 down, with a rim 0.3 of a cell wide", "size": [655, 960]},
+    "board-15x10": {"file": "board-15x10.webp", "about": "The tray for 15 across and 10 down, with a rim 0.3 of a cell wide", "size": [960, 652]}
+  },
+  "colors": {
+    "table": "#e3d8c4",
+    "ink": "#33291f",
+    "mark": "#2a6f80",
+    "plate": "#2b4f59",
+    "tag": "#24434d",
+    "tag-ink": "#fff7e2",
+    "gain": "#1d3a44",
+    "halo": "#fff7e2",
+    "last": "#b3702a",
+    "good": "#1f7a54",
+    "bad": "#b23a35"
+  }
+}

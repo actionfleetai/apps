@@ -1,0 +1,30 @@
+{
+  "id": "mancala",
+  "title": "Mancala",
+  "about": "The old sowing games of Africa and Asia: lift a pit of seeds and drop them one by one.",
+  "kind": "board",
+  "tags": ["strategy", "two players", "family", "clock"],
+  "skins": ["carved", "lagoon"],
+  "how": [
+    { "title": "Goal", "text": "Have more seeds in your store than the other player when the game ends. Your store is the long hollow nearest to you, or at the right of a wide board." },
+    { "title": "Sowing", "text": "Tap one of your pits: those you can play have a ring. All its seeds are lifted and dropped one by one into the next pits, round the board against the clock. Your own store gets a seed as you pass it; the other store does not. You can never sow from a store." },
+    { "title": "Go again", "text": "If your last seed falls in your own store, you play again." },
+    { "title": "Taking", "text": "If your last seed falls in an empty pit on your own side, you take that seed and all the seeds in the pit across from it, if there are any." },
+    { "title": "Look ahead", "text": "Press and hold a pit, or point at it with a mouse, to see where its last seed would fall." },
+    { "title": "The end", "text": "The game is over as soon as one side has no seeds in its pits. The seeds left on the other side go to the player on that side. Then the fuller store wins; as many each is a draw." },
+    { "title": "Oware", "text": "No seeds are sown into the stores, and a pit so full that its seeds go all the way round is skipped itself. If your last seed makes two or three in a pit on the other side, you take them, and those in the pits just before it as long as they are twos or threes too. A move that would take every seed of the other side takes none, unless the table says otherwise." },
+    { "title": "The end of oware", "text": "Whoever has more than half the seeds wins at once. If the other side is empty, you must give it seeds; if you cannot, the game is over. It is also over when the same position comes again, or after 100 moves without a capture. Each player then keeps the seeds on their own side." },
+    { "title": "Relay", "text": "As kalah, but if your last seed falls among other seeds, on either side, you lift them all and go on sowing. Your turn ends at an empty pit. In the Relay variant a last seed in your store plays again, but not in the first turn of the game." },
+    { "title": "Swap sides", "text": "In some variants the second player may, instead of their first turn, take over the seeds of the first player: the board is turned round. To do that, tap your own empty store. So start with a move that helps neither side." }
+  ],
+  "presets": [
+    { "id": "kalah", "name": "Kalah", "about": "Six pits, four seeds in each. The game most people know as mancala." },
+    { "id": "six", "name": "Kalah Six", "about": "Six seeds in each pit: longer, and harder to see through.", "options": { "seeds": 6 } },
+    { "id": "oware", "name": "Oware", "about": "The game of West Africa, by the Abapa rules: take twos and threes.", "options": { "game": "oware" } },
+    { "id": "relay", "name": "Relay", "about": "Your last seed lifts the pit it lands in, and on you go.", "options": { "game": "relay", "seeds": 5, "again": "later" } },
+    { "id": "quick", "name": "Quick Four", "about": "Four pits, four seeds, a few minutes. No going again in the very first turn: it keeps things even.", "options": { "pits": 4, "again": "later" } },
+    { "id": "fair", "name": "Fair Start", "about": "Five seeds, and the second player may swap sides after the first turn.", "options": { "seeds": 5, "swap": true } },
+    { "id": "long", "name": "Long Board", "about": "Nine pits a side, three seeds in each.", "options": { "pits": 9, "seeds": 3 } },
+    { "id": "blitz", "name": "Blitz 2+2", "about": "Kalah with two minutes each, and two seconds more for every turn.", "clock": { "base": 120000, "plus": 2000 } }
+  ]
+}

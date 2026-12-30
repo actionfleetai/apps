@@ -1,0 +1,27 @@
+{
+  "id": "pinochle",
+  "title": "Pinochle",
+  "about": "Bid on your melds and your tricks, name the trump, and make good on it. Tens beat kings.",
+  "kind": "cards",
+  "tags": ["tricks", "melds", "bidding", "partners", "2 to 4 players"],
+  "engine": "tricks",
+  "skins": ["parlor", "diner"],
+  "how": [
+    { "title": "Goal", "text": "Score with melds, which are sets of cards you show, and with the aces, tens and kings you take in tricks. The first to 150 wins. Two pairs play, and your partner sits across from you." },
+    { "title": "The cards", "text": "There are two of each card from nine to ace. From high to low: ace, ten, king, queen, jack, nine. Of two that are the same, the first one played wins." },
+    { "title": "Bid", "text": "Say how many points your side will make with melds and tricks together. Bid higher or pass, until one is left. That player names the trump and leads. If everyone else passes, the dealer has to bid." },
+    { "title": "Melds", "text": "The game finds them for you. A run, which is ace, ten, king, queen and jack of trump, is 15. A king and queen of one suit are a marriage, 2; in trump it is royal, 4. The queen of spades with the jack of diamonds is a pinochle, 4. One of each suit: aces 10, kings 8, queens 6, jacks 4. A nine of trump is 1." },
+    { "title": "Tricks", "text": "Follow the suit that was led, and beat the best card if you can. Without that suit you must play a trump, and a higher one than any before it if you can. The game lights up the cards you may play." },
+    { "title": "The score", "text": "Each ace, ten and king you take counts 1, and so does the last trick. The bidder’s side scores all it made if that is as much as the bid. If not, it loses the bid. A side that takes no trick loses its melds." },
+    { "title": "Passing cards", "text": "In some variants the bidder’s partner hands over three or four cards once trump is named. The bidder looks at them and gives as many back." },
+    { "title": "Two and three players", "text": "Three play alone: the bidder takes three more cards and puts three away. Two do not bid. They play any card they like, and whoever takes a trick may lay down one meld: its cards stand higher in the hand, and can still be played. Then both draw, until the stock is gone. The last twelve tricks are played by the rules." }
+  ],
+  "presets": [
+    { "id": "partners", "name": "Partners", "about": "Four players in pairs, one bid, to 150 points.", "seats": 4 },
+    { "id": "passing", "name": "With Passing", "about": "The bidder’s partner hands over four cards, so bids go high.", "seats": 4, "options": { "passing": 4, "least": 25 } },
+    { "id": "two-handed", "name": "Two-Handed", "about": "Draw from a stock and lay down melds one by one, to 1000.", "seats": 2, "options": { "players": 2, "counting": "tens", "target": 100 } },
+    { "id": "three", "name": "Three Players", "about": "Everyone alone. The bidder takes three more cards.", "seats": 3, "options": { "players": 3, "target": 100 } },
+    { "id": "quick", "name": "Quick", "about": "Partners, to 50 points: three or four hands.", "seats": 4, "options": { "target": 50 } },
+    { "id": "tens", "name": "Old Count", "about": "Every card has its old value, ace 11 to jack 2. Partners, to 1500.", "seats": 4, "options": { "counting": "tens" } }
+  ]
+}

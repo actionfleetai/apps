@@ -1,0 +1,24 @@
+{
+  "id": "tafl",
+  "title": "Tafl",
+  "about": "The Viking game: a king and his few men must break out past twice as many attackers.",
+  "kind": "board",
+  "tags": ["strategy", "two players", "clock"],
+  "skins": ["bone", "copper"],
+  "how": [
+    { "title": "Two sides", "text": "The attackers stand along the edges and go first. The king stands on the throne in the middle, with half as many defenders round him." },
+    { "title": "Goal", "text": "The king wins when he gets out: at a corner, or in some games at any edge. The marked squares show where. The attackers win when they take him." },
+    { "title": "Moving", "text": "Every piece goes straight, as far as the way is clear. Tap a piece to see where it may go, then tap a square, or drag it there. Only the king may stop on the throne or a marked corner." },
+    { "title": "Taking", "text": "Close in an enemy from two opposite sides with your move and it is taken. The king helps to take. A marked corner or the empty throne counts as one of the two; to attackers the throne always does. A piece that goes between two enemies itself is safe." },
+    { "title": "Taking the king", "text": "In Brandubh two attackers take him like any other piece, wherever he stands. A corner counts as one of the two, his throne does not. In Tablut and Edge Escape too, but not at home: on his throne it takes four, one on each side, and beside it three, for the throne closes the fourth side. In Hnefatafl he must always be closed in on all four sides, so he cannot be taken on the edge." },
+    { "title": "Rows and rings", "text": "In Hnefatafl a row of two or more on the edge falls together when each has an enemy before it and both ends are closed. A full ring of attackers round the king and all his men wins, in Edge Escape too. In Hnefatafl so does the king on the edge, when he has room to move in a fort that cannot be broken." },
+    { "title": "Other ends", "text": "A side that cannot move loses, and so do the attackers when all are taken. If the same position comes a third time, the defenders lose: it is for them to break out. If nothing is taken in 100 moves, nobody wins." }
+  ],
+  "presets": [
+    { "id": "brandubh", "name": "Brandubh", "about": "The small Irish board, 7 × 7. The king runs for a corner, and two can take him anywhere." },
+    { "id": "tablut", "name": "Tablut", "about": "From Lapland, 9 × 9. Any edge sets the king free, and only the king may cross the throne.", "options": { "board": 9, "escape": "edge", "king": "home", "pass": false } },
+    { "id": "hnefatafl", "name": "Hnefatafl", "about": "The great board, 11 × 11, by the Copenhagen rules. It takes four to catch the king.", "options": { "board": 11, "king": "four", "wall": true, "fort": true, "ring": true } },
+    { "id": "edge", "name": "Edge Escape", "about": "The great board, and any edge will do. Two attackers can take the king.", "options": { "board": 11, "escape": "edge", "king": "home", "ring": true } },
+    { "id": "blitz", "name": "Blitz 3+2", "about": "Brandubh with three minutes each, and two seconds more for every move.", "clock": { "base": 180000, "plus": 2000 } }
+  ]
+}

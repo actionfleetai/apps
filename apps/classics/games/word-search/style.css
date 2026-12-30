@@ -1,0 +1,135 @@
+.word-search-play { --side: 6px; }
+.word-search-play .extra.solo { display: none; }
+
+/* One page with everything on it. Its picture is pulled at its middle, so the rim is the same at any size. */
+.search {
+  --rim: clamp(9px, 2.4cqmin, 20px); --pad: clamp(8px, 2.4cqmin, 20px);
+  position: relative; width: 100%; height: 100%; min-height: 0; display: grid; --badge: 0px; color: var(--c-page-ink);
+  grid: 'head' auto 'letters' minmax(0, 1fr) 'list' auto / minmax(0, 1fr); gap: 4px 0;
+  border: solid transparent; border-width: var(--rim); border-image: var(--page) 48 fill / var(--rim); padding: 2px var(--pad) var(--pad);
+  box-shadow: 0 3px 9px rgb(0 0 0 / 0.36);
+}
+.head { grid-area: head; height: 38px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 4px; }
+.head h2 { font-size: clamp(17px, 4.6cqw, 24px); font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tally { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tally i { font-style: normal; opacity: 0.5; margin: 0 2px; }
+.swept, .tip { margin: 0 auto; }
+output.swept { padding: 3px 12px 3px 15px; border-radius: 9px; font-size: 20px; line-height: 1.3; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; background: var(--c-page-ink); color: var(--c-under); }
+.tip { font-size: 16px; font-weight: 600; }
+output.tip { animation: no 0.32s; }
+.tip b { text-transform: uppercase; letter-spacing: 0.04em; }
+@keyframes no { 25%, 75% { translate: -5px; } 50% { translate: 5px; } }
+
+/* ---------- the grid ---------- */
+.letters { grid-area: letters; height: 100%; cursor: pointer; }
+.letters .spot > .part { width: 100%; height: 100%; transition: opacity 0.4s; }
+.letters .spot.swept > .part { scale: 1.1; }
+.letters .spot:hover::before { display: none; }
+.letters .spot:focus-visible { outline-color: var(--c-mark); }
+.mark.cell { background: center / 100% 100% no-repeat; }
+.mark.cell-1 { background-image: var(--cell-1); }
+.mark.cell-2 { background-image: var(--cell-2); }
+.mark.cell-3 { background-image: var(--cell-3); }
+.mark.cell-4 { background-image: var(--cell-4); }
+.mark.first, .mark.here { scale: 0.92; border-radius: 50%; background: color-mix(in srgb, var(--c-mark) 30%, transparent); box-shadow: 0 0 0 3px var(--c-mark); }
+.mark.here { animation: glow 0.8s infinite alternate; }
+
+.stroke path { stroke: none; }
+.stroke .shade { stroke: var(--c-shade); stroke-width: 0.09; }
+.stroke .loop { stroke: var(--loop); stroke-width: 0.085; }
+/* Where strokes cross the colours mix, and at its rim a stroke is darker, as with a real pen. */
+.stroke .wash { fill: var(--wash); stroke: var(--wash); stroke-width: 0.03; mix-blend-mode: multiply; }
+/* A player's strokes are all of one colour, so a rim tells neighbours apart. */
+.search[data-shared] .wash { stroke: color-mix(in srgb, var(--wash) 60%, black); }
+.stroke.fresh .wash { animation: washed var(--draw) ease-out backwards; transform-origin: -0.4px 0; }
+.stroke.fresh .loop, .stroke.fresh .shade { stroke-dasharray: 1.1; animation: looped var(--draw) ease-out backwards; }
+.stroke.live .wash { opacity: 0.8; }
+.stroke.wrong { animation: fade-out 1.2s forwards; }
+.stroke.missed .wash { opacity: 0; }
+.stroke.missed .loop { stroke: var(--c-page-ink); stroke-width: 0.05; stroke-dasharray: none; opacity: 0.6; }
+@keyframes washed { from { transform: scaleX(0); } }
+@keyframes looped { from { stroke-dashoffset: 1.1; } to { stroke-dashoffset: 0; } }
+@keyframes fade-out { 50% { opacity: 0.9; } to { opacity: 0; } }
+
+/* Once a saying is told, its letters stand out one after another. */
+.search[data-spare] .spot.used > .part { opacity: 0.16; }
+.search[data-spare] .stroke { opacity: 0.3; transition: opacity 0.4s; }
+
+/* ---------- the list ---------- */
+/* Three words side by side at least, in letters as large as the longest word lets them be: each row less is room for the grid. */
+.list {
+  --line: max(1.72em, 4.4cqh); --most: 4.2cqw;
+  --third: calc((100cqw - 2 * var(--rim) - 2 * var(--pad) - 8px) / 3 - 6px);
+  grid-area: list; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(calc(var(--long) * 0.74em + 6px + var(--badge)), var(--third)), 1fr)); gap: 0 6px; padding: 2px 4px 0;
+  font-size: clamp(11.5px, min(var(--most), 2.5cqh, calc((var(--third) - var(--badge)) / var(--long) / 0.73)), 16px);
+}
+.list li { position: relative; display: flex; align-items: center; gap: 5px; min-height: var(--line); line-height: 1.2; }
+.word { position: relative; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; }
+.list li[data-found] .word { color: var(--c-faint); }
+.list li[data-found] .word::after { content: ''; position: absolute; left: -2px; right: -2px; top: 48%; height: 2px; border-radius: 1px; background: var(--c-page-ink); rotate: -1.2deg; transform-origin: 0 50%; animation: struck 0.3s ease-out backwards; }
+.list li[data-missed] .word { text-decoration: underline 1.5px; text-underline-offset: 3px; }
+.list li[data-hint] .word { border-radius: 4px; outline: 2px solid var(--c-page-ink); outline-offset: 3px; }
+@keyframes struck { from { scale: 0 1; } }
+/* A line for each letter, and how many, take more room than the word itself. */
+.list:not([data-list='words']) { --long: calc(var(--longest) + 1.5); }
+.slots { display: inline-flex; gap: 0.18em; }
+.slots i { width: 0.6em; height: 1.25em; border-bottom: 1.5px solid var(--c-page-ink); font-style: normal; text-align: center; }
+.hidden { display: inline-flex; align-items: baseline; gap: 5px; }
+.hidden small { color: var(--c-faint); font-size: 0.8em; font-weight: 500; }
+.whose, .swatch { flex: none; font-style: normal; background: var(--wash); box-shadow: inset 0 0 0 1.5px var(--loop); }
+.whose { min-width: 1.5em; padding: 0 0.25em; border-radius: 0.4em; font-size: max(10px, 0.78em); line-height: 1.45; font-weight: 700; text-align: center; color: var(--c-page-ink); }
+.swatch { width: 18px; height: 12px; border-radius: 3px; }
+.bar-of { width: 54px; height: 6px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, currentColor 22%, transparent); }
+.bar-of i { display: block; height: 100%; border-radius: 3px; background: currentColor; transition: width 0.3s; }
+.others[data-count='3'] :is(.bar-of, .unit) { display: none; }
+
+.saying { grid-area: list; display: grid; gap: 3px; justify-items: center; align-content: center; padding: 6px; text-align: center; animation: rise 0.4s 0.4s backwards; }
+.saying p, .saying footer { font-size: 13.5px; color: var(--c-faint); }
+.saying q { max-width: 34ch; font-size: clamp(16px, 4.4cqw, 21px); font-weight: 600; line-height: 1.3; text-wrap: balance; }
+/* Under the list, when words were missed: in a row of its own, as small print. */
+.list + .saying { grid-area: 4 / 1; display: block; padding: 2px 6px 0; font-size: 12.5px; line-height: 1.3; }
+.list + .saying > * { display: inline; margin-right: 0.3em; font-size: inherit; }
+
+/* Room for who found it. */
+.search[data-shared] { --badge: 20px; }
+
+/* Few words are for the youngest. */
+.search[data-few] .list { grid-template-columns: repeat(3, 1fr); font-size: clamp(15px, min(5cqw, 3.2cqh), 22px); }
+
+/* Many words, and it is the grid that needs the room. */
+.search[data-many] .list { --line: 1.6em; --most: 3.7cqw; }
+
+/* Wide, or a phone on its side: the list beside the grid. */
+@container (min-aspect-ratio: 1 / 1) {
+  .search { width: min(100%, calc(var(--letters) + 300px)); --letters: min(calc((100cqh - 2 * var(--rim) - 2 * var(--pad)) * var(--cols) / var(--rows)), 62cqw); grid: 'letters head' auto 'letters list' minmax(0, 1fr) / auto minmax(0, 1fr); gap: 0 clamp(12px, 3cqw, 30px); padding: var(--pad); }
+  .letters { grid-row: 1 / span 3; width: var(--letters); }
+  .list + .saying { grid-area: 3 / 2; font-size: clamp(12.5px, 2.4cqh, 17px); }
+  .head { height: auto; min-height: 54px; padding: 0; }
+  .head h2 { white-space: normal; line-height: 1.1; }
+  .list, .search[data-many] .list { --line: 1.72em; --third: 100%; align-content: start; padding: 6px 0 0; font-size: clamp(12px, min(2.7cqh, calc((100cqh - 2 * var(--rim) - 2 * var(--pad) - 60px) / var(--many) / 1.75)), 21px); }
+  .search[data-few] .list { grid-template-columns: 1fr; font-size: clamp(17px, min(4.4cqh, calc(270px / var(--long) / 0.74)), 32px); }
+}
+@container (min-aspect-ratio: 1 / 1) and (max-height: 420px) {
+  .head { min-height: 44px; }
+  .head h2 { font-size: 18px; }
+  .search:not([data-few]) .list { grid-template-columns: repeat(auto-fill, minmax(min(calc(var(--long) * 0.7em + var(--badge)), 50% - 4px), 1fr)); font-size: min(13px, calc((122px - var(--badge)) / var(--long) / 0.7)); }
+  .search:not([data-few]) .word { letter-spacing: 0; }
+}
+/* A small phone, with others at the table: all that is not a letter gives way. */
+@container (max-height: 430px) and (max-aspect-ratio: 1 / 1) {
+  .search { --rim: 6px; --pad: 5px; gap: 1px 0; padding-top: 0; }
+  .head { height: 25px; }
+  .head h2, .tally, .tip { font-size: 15px; }
+  output.swept { padding: 1px 10px; font-size: 16px; }
+  .letters .spot > .part { scale: 1.12; }
+  .search:not([data-few]) .list { grid-template-columns: repeat(auto-fill, minmax(calc(var(--long) * 0.68em + 4px + var(--badge)), 1fr)); gap: 0 2px; font-size: 11.5px; }
+  .search:not([data-few]) .word { letter-spacing: 0; }
+  /* A long list runs on as in a text: two rows less of it, and the letters are a fifth larger. */
+  .search[data-many] .list { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 11px; }
+  .search[data-many] .list li { gap: 3px; }
+}
+@media (max-height: 680px) and (max-width: 559px) {
+  .word-search-play .seat { min-height: 38px; padding-block: 2px; }
+  .word-search-play .play { padding-block: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .stroke.wrong { opacity: 0; } }

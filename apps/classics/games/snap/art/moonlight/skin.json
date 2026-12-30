@@ -1,0 +1,23 @@
+{
+  "name": "Moonlight",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["button", "hearts-7"],
+  "from": ["cards/night"],
+  "parts": {
+    "button": {"file": "button.webp", "about": "The button everyone hits, from above, round, 1 × 1. The page writes the word on it, so keep its middle even", "size": [400, 400]},
+    "table": {"file": "table.webp", "about": "The table under everything. A tall screen shows its middle, a wide one all but its upper and lower edge: keep it even and calm", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#5d5884",
+    "ink": "#fff8ea",
+    "mark": "#ffdf8f",
+    "on-mark": "#2a2310",
+    "last": "#d9a64a",
+    "good": "#cdf2b4",
+    "on-good": "#16240e",
+    "bad": "#ffc2b0",
+    "on-bad": "#3a120a",
+    "on-button": "#1b2550"
+  }
+}

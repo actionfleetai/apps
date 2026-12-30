@@ -1,0 +1,133 @@
+/* A phone: grid, clue, keyboard. The grid takes what the rest leaves. */
+.mini-crossword-play { --side: 8px; }
+.crossword { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; --print: Georgia, 'Times New Roman', 'Liberation Serif', serif; }
+.crossword button { touch-action: manipulation; }
+.paper { flex: 1 1 0; min-height: 0; width: 100%; container-type: size; display: grid; place-items: center; }
+
+/* Only where there is room for it. */
+.paper .beside { display: none; width: min(74cqw, 420px); pointer-events: none; filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.38)); }
+
+/* ---------- the grid ---------- */
+.grid { --whole: min(100cqw, 100cqh); --cell: calc(var(--whole) * 0.92 / var(--n)); position: relative; display: grid; grid-template-columns: repeat(var(--n), var(--cell)); grid-auto-rows: var(--cell); padding: calc(var(--whole) * 0.04); background: var(--board) center / 100% 100% no-repeat; filter: drop-shadow(0 3px 5px rgb(0 0 0 / 0.26)); }
+.square, .block { position: relative; display: grid; place-items: center; background: var(--square) center / 100% 100%; user-select: none; -webkit-user-select: none; }
+.block { background-image: var(--block); }
+.square[data-can] { cursor: pointer; }
+.square > * { grid-area: 1 / 1; }
+.square small { position: absolute; z-index: 2; left: 8%; top: 7%; font: 600 max(9.5px, calc(var(--cell) * 0.2)) / 1 var(--font-sans); font-variant-numeric: tabular-nums; color: var(--c-number); --halo: 0 0 1.5px var(--c-square); text-shadow: var(--halo), var(--halo), var(--halo), var(--halo); }
+/* What is chosen is washed over the square, under the letter. */
+.square::before { content: ''; position: absolute; inset: 0; transition: background 0.12s; }
+.square.lit::before { background: var(--c-lit); }
+.square.chosen::before { background: var(--c-chosen); }
+.square.chosen::after { content: ''; position: absolute; z-index: 3; inset: 1px; border: max(2.5px, calc(var(--cell) * 0.055)) var(--c-ring-style, solid) var(--c-ring); border-radius: 9%; }
+.square:focus-visible { outline: 2px solid var(--c-ring); outline-offset: 1px; z-index: 4; }
+@media (hover: hover) { .crossword:not([data-over]) .square:not(.chosen):hover::before { background: var(--c-chosen); } }
+
+/* The smaller the squares, the more room the number needs. */
+.glyph { --less: calc(var(--n) * 2.7%); z-index: 1; width: calc(99% - var(--less)); height: calc(99% - var(--less)); margin: var(--less) 0 0 calc(var(--less) - 10%); background: var(--shape) center / contain no-repeat, var(--hand, var(--c-pencil)); background-blend-mode: multiply; mask: var(--shape) center / contain no-repeat; -webkit-mask: var(--shape) center / contain no-repeat; animation: write 0.16s ease-out; }
+@keyframes write { from { opacity: 0; scale: 1.14; } }
+.sure .glyph { --hand: var(--c-sure); }
+[data-hand='0'] { --hand: var(--c-hand-0); }
+[data-hand='1'] { --hand: var(--c-hand-1); }
+[data-hand='2'] { --hand: var(--c-hand-2); }
+[data-hand='3'] { --hand: var(--c-hand-3); }
+.sure[data-hand] .glyph { --hand: inherit; }
+.glyph.missed { opacity: 0.45; --hand: var(--c-bad); }
+.bad .glyph:not(.missed) { --hand: var(--c-bad); animation: shake 0.32s; }
+@keyframes shake { 20%, 60% { translate: -6% 0; } 40%, 80% { translate: 6% 0; } }
+.bad > small + .glyph:not(.missed), .bad > .glyph:not(.missed) { opacity: 0.72; }
+/* Struck through: not told by the colour alone. */
+.bad:not(:has(.missed))::after { content: ''; position: absolute; z-index: 2; inset: 0; border: 0; background: linear-gradient(to top left, transparent calc(50% - 1.4px), var(--c-bad) calc(50% - 1.2px), var(--c-bad) calc(50% + 1.2px), transparent calc(50% + 1.4px)); }
+.bad.chosen:not(:has(.missed))::after { inset: 1px; border: max(2.5px, calc(var(--cell) * 0.055)) solid var(--c-ring); }
+/* A letter that was shown has its corner folded. */
+.told { position: absolute; right: 3%; bottom: 3%; width: 22%; height: 22%; background: linear-gradient(135deg, transparent 50%, var(--c-ring) 50%); }
+/* Where another hand is now. */
+.theirs { position: absolute; z-index: 2; right: 7%; top: 7%; width: 20%; height: 20%; border-radius: 50%; background: var(--hand); box-shadow: 0 0 0 1.5px var(--c-square); }
+.done { position: absolute; inset: 0; background: var(--c-good); opacity: 0; animation: finish 0.7s calc(var(--late) * 60ms) ease-out; }
+@keyframes finish { 25% { opacity: 0.5; } }
+
+/* ---------- the clue ---------- */
+.now { flex: none; width: min(100%, 520px); display: grid; gap: 6px; }
+.tools { display: flex; align-items: center; gap: 6px; }
+.crossword h3 { font: 700 17px/1.2 var(--print); }
+.tools h3 { flex: 1 0 auto; padding-left: 4px; white-space: nowrap; }
+.tool { display: inline-flex; align-items: center; gap: 5px; height: 36px; padding: 0 11px 0 8px; border-radius: 10px; font-size: 13.5px; font-weight: 600; background: color-mix(in srgb, var(--c-ink) 11%, transparent); color: var(--c-ink); transition: opacity 0.15s; }
+.tool .icon { width: 18px; height: 18px; }
+.tool:disabled { opacity: 0.42; }
+.tool.sure-to { background: var(--c-bad); color: var(--c-slip); }
+.clue { display: flex; height: clamp(52px, 10cqh, 66px); border-radius: 12px; background: var(--c-slip); color: var(--c-slip-ink); box-shadow: 0 1px 3px rgb(0 0 0 / 0.24); }
+.step { flex: 0 0 44px; display: grid; place-items: center; opacity: 0.75; }
+.step.next { rotate: 180deg; }
+.said { flex: 1; min-width: 0; font: 600 18.5px/1.2 var(--print); text-wrap: balance; }
+
+/* ---------- under the thumb: the keys, or every clue ---------- */
+.keys { flex: none; width: 100%; display: grid; justify-items: center; }
+.keys .keyboard > div { gap: 4px; }
+.keys .keyboard { gap: 6px; }
+.keys .key { height: clamp(42px, 8.3cqh, 54px); box-shadow: 0 1px 2px rgb(0 0 0 / 0.28); }
+.lists { display: none; width: min(100%, 560px); min-height: 0; grid-template-columns: 1fr 1fr; gap: 14px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, currentColor 30%, transparent) transparent; }
+.lists section { min-width: 0; }
+.lists h3 { padding: 0 7px 4px; }
+.lists button { width: 100%; min-height: 34px; display: flex; gap: 7px; padding: 5px 7px; border-radius: 8px; text-align: left; font: 400 14.5px/1.3 var(--print); }
+.lists b { flex: none; min-width: 1.1em; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.lists span { min-width: 0; overflow-wrap: break-word; }
+.lists .full { opacity: 0.76; }
+.lists [aria-current='true'] { background: var(--c-slip); color: var(--c-slip-ink); opacity: 1; box-shadow: 0 1px 2px rgb(0 0 0 / 0.2); }
+.lists em { display: block; font: 700 12.5px/1.4 var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; }
+.crossword[data-listing] .lists { display: grid; flex: none; height: var(--lists, clamp(138px, calc(24.9cqh + 12px), 174px)); align-content: start; }
+/* Once it is over, the answers have what the grid cannot use. */
+.crossword[data-over] .lists { --lists: max(138px, calc(100cqh - 100cqw - 50px)); }
+.crossword[data-listing] .lists { padding-bottom: 14px; mask: linear-gradient(#000 calc(100% - 16px), transparent); }
+.crossword[data-listing] .keys { display: none; }
+
+/* A short phone: the tools stand beside the grid, which gets their row. */
+@container (max-aspect-ratio: 1.1) and (max-height: 440px) {
+  .crossword:not([data-over]) .paper { padding-right: 84px; }
+  .crossword:not([data-over]) .tools { position: absolute; top: 0; right: 0; width: 80px; flex-direction: column; }
+  .tools h3 { padding: 0; font-size: 15px; }
+  .tool { width: 100%; justify-content: center; padding: 0 4px; }
+  .keys .key { height: 39px; }
+}
+/* And with four at the table: what is left goes to the grid. */
+@container (max-aspect-ratio: 1.1) and (max-height: 400px) {
+  .crossword { gap: 5px; }
+  .clue { height: 44px; }
+  .said { font-size: 17px; line-height: 1.1; }
+  .keys .keyboard { gap: 4px; }
+  .keys .key { height: 36px; }
+}
+/* Room beside the grid: the clue and the keys go there. */
+@container (min-aspect-ratio: 1.1) {
+  .crossword { display: grid; grid: 'paper now' auto 'paper under' minmax(0, 1fr) / minmax(0, 1fr) minmax(290px, 54cqw); align-content: center; gap: 10px 14px; }
+  .paper { grid-area: paper; height: 100%; }
+  .now { grid-area: now; }
+  .keys, .crossword[data-listing] .lists { grid-area: under; }
+  .crossword[data-listing] .lists { height: auto; align-self: stretch; }
+  .keys { align-self: center; }
+}
+/* The words alone, where there is no room for the signs too. */
+@container (max-width: 700px) and (min-aspect-ratio: 1.1) {
+  .tool { padding: 0 10px; }
+  .tool .icon { display: none; }
+}
+@container (max-aspect-ratio: 0.82) and (min-width: 380px) and (min-height: 560px) {
+  .paper .beside { display: block; }
+}
+/* And room for every clue at once. */
+@container (min-aspect-ratio: 1.1) and (min-width: 760px) and (min-height: 540px) {
+  .crossword { grid: 'paper .' minmax(0, 1fr) 'paper lists' minmax(0, auto) 'paper now' auto 'paper keys' auto 'paper ..' minmax(0, 1fr) / minmax(0, 1fr) clamp(320px, 40cqw, 440px); gap: 18px 26px; align-content: stretch; }
+  .lists, .crossword[data-listing] .lists { grid-area: lists; display: grid; height: auto; align-content: start; }
+  .keys, .crossword[data-listing] .keys { grid-area: keys; display: grid; }
+  .to-list, .crossword[data-over] .now { display: none; }
+  .tools h3 { font-size: 20px; }
+  .said { font-size: 21px; }
+  .keys .key { height: 44px; }
+}
+
+/* ---------- beside a name ---------- */
+.extra .along { width: 54px; height: 6px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, currentColor 24%, transparent); }
+.extra span { white-space: nowrap; }
+@media (max-width: 700px) { .others[data-count='3'] .along { display: none; } }
+@media (max-width: 385px) { .others[data-count='3'] .unit { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+.extra .along i { display: block; height: 100%; border-radius: 3px; background: var(--c-good); transition: width 0.3s; }
+.wrote { display: inline-flex; align-items: center; gap: 6px; }
+.wrote i { width: 11px; height: 11px; border-radius: 50%; background: var(--hand); box-shadow: 0 0 0 1.5px var(--c-slip); }

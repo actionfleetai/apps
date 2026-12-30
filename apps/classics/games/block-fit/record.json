@@ -1,0 +1,12 @@
+{
+  "presets": {
+    "classic": {"options":{"size":8,"squares":false,"offer":3,"turning":false,"fit":"one","largest":5,"box":1000,"way":"race"},"seed":2029,"seats":2,"moves":"3644880f4df29850fc2485936e0f996812703562046d75e36c27acdd9ac1ee910612f6f35f","end":{"winners":[0],"reason":"Most points","scores":[110,93]}},
+    "squares": {"options":{"size":9,"squares":true,"offer":3,"turning":false,"fit":"one","largest":5,"box":1000,"way":"race"},"seed":2028,"seats":2,"moves":"e81e93f0c1327628b794a4e41c1cc8a279ca70f242d9decb358ef197b0da12a9c53852b3bc59b5270f8e2f863089498625","end":{"winners":[0],"reason":"Most points","scores":[146,137]}},
+    "turning": {"options":{"size":8,"squares":false,"offer":3,"turning":true,"fit":"any","largest":5,"box":100,"way":"race"},"seed":2028,"seats":2,"moves":"2128349728b668a481598d0eef2962064e7dea619b7be5c4fb2285df5a6100d3dc195cb483cb","end":{"winners":[0],"reason":"Most points","scores":[102,82]}},
+    "one": {"options":{"size":8,"squares":false,"offer":1,"turning":false,"fit":"any","largest":5,"box":1000,"way":"race"},"seed":2027,"seats":2,"moves":"a0e5d7dd1e918543092e600076db505071880505e1d32b60a45dbc0345","end":{"winners":[1],"reason":"Most points","scores":[48,55]}},
+    "large": {"options":{"size":10,"squares":false,"offer":3,"turning":false,"fit":"one","largest":5,"box":1000,"way":"race"},"seed":2026,"seats":2,"moves":"6fb7b07f9447138524791b1d266007ac02a45ac0345aaeaa9cad344e6b54c961c1177e3a1bb1a18e7bd2108fc389","end":{"winners":[1],"reason":"Most points","scores":[85,106]}},
+    "gentle": {"options":{"size":8,"squares":false,"offer":3,"turning":false,"fit":"all","largest":4,"box":1000,"way":"race"},"seed":2029,"seats":2,"moves":"2c2a2dbeee9406531012ae0657a8d480057262b2a96d34dcf46a124015fae6b04a91d0ee9cc388e2b50e2315daba68891fef95b3c74c4135ae66","end":{"winners":[1],"reason":"Most points","scores":[178,181]}},
+    "hundred": {"options":{"size":8,"squares":false,"offer":3,"turning":false,"fit":"one","largest":5,"box":100,"way":"race"},"seed":2029,"seats":2,"moves":"775aa1399b2ce5e83218293fdf8dff3ba299ef5c21866d6baf14ea51f16ef82ac36b25bce7","end":{"winners":[0],"reason":"Most points","scores":[110,93]}}
+  },
+  "day": {"edition":1,"puzzle":"c570fdb7775b69c7"}
+}

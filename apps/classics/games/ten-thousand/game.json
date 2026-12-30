@@ -1,0 +1,29 @@
+{
+  "id": "ten-thousand",
+  "title": "Ten Thousand",
+  "about": "Six dice. Set aside what scores, then dare another roll or bank.",
+  "kind": "dice",
+  "engine": "dice",
+  "tags": ["dice", "luck", "family"],
+  "skins": ["tavern", "harbour", "forge"],
+  "how": [
+    { "title": "Goal", "text": "Reach 10,000 points, or 5,000 in the quick game. Once someone does, everyone else gets one more turn, and the most points win." },
+    { "title": "Your turn", "text": "Roll six dice. Tap dice that score to set them aside, one at least. Then roll the rest, or bank the points." },
+    { "title": "A miss", "text": "If nothing in a roll scores, all you won in this turn is lost." },
+    { "title": "What scores", "text": "A one is 100, a five is 50. Three alike are 100 times the face, three ones are 1,000. In the classic game each more of the same doubles it. In Big Kinds four, five and six alike are 1,000, 2,000 and 3,000, whatever the face." },
+    { "title": "All six in one roll", "text": "One to six is 1,500, and so are three pairs; four alike and a pair count as three pairs. Dice only score together with others of the same roll." },
+    { "title": "Every die set aside", "text": "Once all six have scored, you may roll all six again and add to the same points." },
+    { "title": "The first bank", "text": "In the classic game your first bank must be 500 or more, won in one turn. Easy Entry asks for nothing, No Mercy for 1,000. Later banks have no least, unless you must beat another." },
+    { "title": "Going on with another's dice", "text": "In Steal the Roll, once you have banked, you may go on where the player before you banked: with their points and the dice they left. They keep what they banked." },
+    { "title": "Must beat", "text": "In No Mercy you must bank more than the player before you just did. If they missed, you need not." },
+    { "title": "Three misses", "text": "In No Mercy three turns in a row without points cost 1,000. Nobody goes below nothing." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "To 10,000. The first bank must be 500 or more." },
+    { "id": "quick", "name": "Quick 5000", "about": "Half the way, for a short game.", "options": { "target": 5000 } },
+    { "id": "easy", "name": "Easy Entry", "about": "Bank any points from the first turn on.", "options": { "entry": 0 } },
+    { "id": "kinds", "name": "Big Kinds", "about": "Four, five and six alike are 1,000, 2,000 and 3,000, whatever the face.", "options": { "kinds": "fixed" } },
+    { "id": "steal", "name": "Steal the Roll", "about": "Once you have banked, you may go on with the points and the dice that the player before you left.", "options": { "steal": true }, "seats": 3 },
+    { "id": "strict", "name": "No Mercy", "about": "Bank 1,000 first, always beat the player before you, and pay for three misses.", "options": { "entry": 1000, "beat": true, "misses": true }, "seats": 3 }
+  ]
+}

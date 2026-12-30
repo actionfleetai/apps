@@ -1,0 +1,20 @@
+{
+  "name": "Moonlight",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["hearts-7", "pond"],
+  "from": ["cards/night", "tops/night"],
+  "parts": {
+    "pond": {"file": "pond.webp", "about": "The pond that cards are fished from, seen from above: a long round one. The cards that are left lie on the water", "size": [650, 493]}
+  },
+  "colors": {
+    "table": "#13192c",
+    "ink": "#f8f2e4",
+    "mark": "#f2c969",
+    "last": "#d9a64a",
+    "good": "#bfe0a8",
+    "bad": "#f79078",
+    "paper": "#1b2750",
+    "paper-ink": "#f7ecd4"
+  }
+}

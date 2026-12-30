@@ -1,0 +1,95 @@
+/* On a phone the board is as wide as the screen, with the hand under it. */
+.tock-play { --side: 4px; }
+.tock { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; --card: min(17.6cqw, 15cqh, 96px); }
+.field { position: relative; flex: 1; min-height: 0; width: 100%; display: flex; }
+.holds { flex: none; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.tell { min-height: 21px; font-size: 14.5px; line-height: 21px; text-align: center; text-wrap: balance; }
+.cards { display: flex; justify-content: center; gap: 1.4cqw; min-height: calc(var(--card) * 1.4); padding-top: 2px; }
+
+/* The board. */
+.tock .board-art { filter: drop-shadow(0 5px 7px rgb(0 0 0 / 0.42)); }
+/* The board lies lowest, then the hollows, then the lights on them: a collar must never cover the marble in it. */
+.tock .board { isolation: isolate; }
+.tock .board-art { z-index: -3; }
+.tock .spot, .tock .mark { z-index: -2; }
+.tock .spot { border-radius: 50%; }
+.tock .spot:not([data-can]) { pointer-events: none; }
+.tock .spot[data-can] { z-index: -1; }
+.tock .spot > .part { grid-area: 1 / 1; width: 64%; }
+.tock .spot.start > .part { width: 90%; }
+.tock .spot::after { grid-area: 1 / 1; }
+.tock .piece > .part { width: 66%; height: 66%; }
+.tock .piece[data-picked] > .part { scale: 1.2; }
+.tock .mark { border-radius: 50%; background: none; }
+.tock .mark::after { content: ''; position: absolute; inset: 13%; border-radius: 50%; border: calc(var(--u) * 0.1) solid var(--c-last); }
+.tock .mark.left::after { inset: 22%; border-width: calc(var(--u) * 0.07); opacity: 0.6; }
+.tock .spot::before { border-radius: 50%; }
+.tock .spot[data-state='picked']::before { inset: 7%; background: var(--c-lit); box-shadow: 0 0 0 calc(var(--u) * 0.07) var(--c-lit-edge); }
+/* Light with a dark edge: it has to be seen on the board, in a hollow and round any marble. */
+.tock .spot[data-state='from']::after, .tock .spot[data-state='take']::after { content: ''; position: absolute; inset: 16%; border-radius: 50%; border: calc(var(--u) * 0.12) solid var(--c-lit); box-shadow: 0 0 0 calc(var(--u) * 0.06) var(--c-lit-edge), inset 0 0 0 calc(var(--u) * 0.06) var(--c-lit-edge); }
+.tock .spot[data-state='take']::after { animation: glow 0.6s infinite alternate; }
+.tock .spot[data-state='to']::after { width: 34%; background: var(--c-lit); box-shadow: 0 0 0 calc(var(--u) * 0.08) var(--c-lit-edge); opacity: 1; }
+
+/* The card played last lies in the corner that a round board leaves free. */
+.lies { position: absolute; top: 2px; right: 3px; width: min(12.5cqw, 11cqh, 84px); aspect-ratio: 5 / 7; --card: 100%; }
+.lies .card { width: 100%; border-radius: 5px; }
+.stands, .verb { position: absolute; display: grid; place-items: center; background: var(--c-mark); color: var(--c-on-mark); font-weight: 700; line-height: 1; }
+.stands { inset: 26% 18%; border-radius: 22%; font-size: calc(var(--deep, 26px)); }
+.verb { inset: auto 5% 7%; min-height: 25px; border-radius: 7px; font-size: 12.5px; }
+.tock .cards .card.picked { box-shadow: 0 0 0 3px var(--c-mark); translate: 0 -5%; }
+.tock .cards .card { border-radius: calc(var(--card) * 0.09); }
+
+/* What a joker stands for. */
+.ranks { width: min(100%, 420px); min-height: calc(var(--card) * 1.4); display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.rank { border-radius: 9px; font-size: 17px; font-weight: 600; min-height: 38px; background: color-mix(in srgb, var(--c-ink) 15%, transparent); }
+.rank[data-can]:hover { background: color-mix(in srgb, var(--c-ink) 28%, transparent); }
+.ranks .btn { width: 100%; min-height: 0; }
+.rank:disabled { opacity: 0.35; }
+
+/* A low phone: the cards show their upper half, and the board keeps its size. */
+@container (max-height: 440px) and (max-aspect-ratio: 11 / 10) {
+  .tock { --card: 15.5cqw; }
+  .holds { gap: 2px; }
+  .cards, .ranks { min-height: calc(var(--card) * 1.08); }
+  .cards .card { aspect-ratio: 1 / 1.08; overflow: hidden; }
+  .cards .card > .part { object-fit: cover; object-position: top; }
+  .rank { min-height: 28px; }
+}
+/* Wide: the cards stand beside the board. */
+@container (min-aspect-ratio: 11 / 10) {
+  .tock { flex-direction: row; gap: 3cqw; --card: min(10cqw, 21cqh, 116px); }
+  .field { height: 100%; }
+  .holds { width: calc(var(--card) * 2 + 10px); gap: 14px; }
+  .tell { min-height: 63px; }
+  .cards { flex-wrap: wrap; gap: 10px; align-content: flex-start; min-height: calc(var(--card) * 4.2 + 20px); }
+  .ranks { grid-template-columns: repeat(3, 1fr); align-content: start; }
+}
+
+/* Beside the names. */
+.extra .part { height: 17px; }
+.left-over { display: inline-flex; align-items: center; gap: 4px; }
+.left-over::before { content: ''; width: 9px; height: 13px; border-radius: 2px; border: 1.5px solid currentColor; }
+.partner { display: inline-flex; align-items: center; gap: 4px; }
+.partner svg { width: 19px; height: 13px; fill: none; stroke: var(--c-mark); stroke-width: 2.2; }
+@media (max-width: 899px) and (min-height: 521px) {
+  .tock-play .others:not([data-count='1']) > * { flex: 1 1 0; min-width: 0; }
+  .tock-play .others .extra { gap: 5px; font-size: 13px; }
+  .partner { position: absolute; top: 7px; right: 5px; }
+  .partner b { display: none; }
+  .tock-play .others:is([data-count='4'], [data-count='5']) { flex-wrap: wrap; }
+  .tock-play .others[data-count='4'] > * { flex: 1 1 40%; }
+  .tock-play .others[data-count='5'] > * { flex: 1 1 30%; }
+}
+/* Three across a small phone leave no room for a face: the marble tells who it is. */
+@media (max-width: 389px) {
+  .tock-play .others:not([data-count='1']) .face { display: none; }
+}
+/* A phone on its side has little height for them. */
+@media (max-height: 520px) and (min-width: 560px) {
+  .tock-play .others:not([data-count='1']) { display: grid; grid-template-columns: 1fr 1fr; align-content: end; }
+  .tock-play .others .seat { min-height: 40px; padding: 2px 4px; }
+  .tock-play .others .face { display: none; }
+  .tock-play .others .extra { gap: 5px; }
+  .partner { position: absolute; top: 4px; right: 4px; }
+  .partner b { display: none; }
+}

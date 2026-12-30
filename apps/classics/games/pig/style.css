@@ -1,0 +1,118 @@
+.pig { display: contents; }
+/* The boards of the table stay behind the words on them. */
+.pig-play .table-top { opacity: 0.6; }
+.pig .dice-play { --pig: clamp(30px, calc(42cqh / var(--seats) - 28px), var(--pig-most, 84px)); justify-content: space-between; }
+
+/* The board: a lane for each pig, with something good at its end. */
+.pig .track { max-width: 760px; gap: clamp(4px, 1.4cqh, 14px); }
+.pig .track li { position: relative; display: grid; grid-template: 'name note num' auto 'lane lane lane' auto / auto 1fr auto; gap: 0 8px; padding: 0 6px; font-size: 15px; line-height: 20px; }
+.pig .track-name { grid-area: name; width: auto; min-width: 0; }
+.pig .track-note { grid-area: note; font-size: 13.5px; opacity: 1; }
+.pig .track .num { grid-area: num; width: auto; }
+.pig .track .track-lane { grid-area: lane; height: calc(var(--pig) * 0.86); margin: calc(var(--pig) * 0.16) calc(var(--pig) * 0.98) 0 calc(var(--pig) * 0.62); border-radius: 0; box-shadow: none; background: repeating-linear-gradient(90deg, var(--c-line) 0 1px, transparent 1px 10%) 0 50% / 100% 46% no-repeat; }
+.pig .track li[data-on] .track-lane { box-shadow: none; }
+.pig .track-lane::before { content: ''; position: absolute; z-index: -1; inset: 6% calc(var(--pig) * -0.98) 0 calc(var(--pig) * -0.62); border: clamp(4px, calc(var(--pig) * 0.12), 8px) solid; border-image: var(--lane) 26 fill / 1 stretch; }
+.pig .track li { isolation: isolate; }
+.pig .track-lane::after { content: ''; position: absolute; left: calc(100% + var(--pig) * 0.24); bottom: 14%; width: calc(var(--pig) * 0.72); aspect-ratio: 1; background: var(--goal) center / contain no-repeat; }
+.pig .track-lane i { top: auto; bottom: 14%; height: 12%; border-radius: 2px; transition: width 0.45s; }
+/* What is banked is dark up to a peg that stays; what is not yet is the way from there to the pig. */
+.pig .track-run { background: var(--c-lane-ink); }
+/* The peg shows once the pig has left it. */
+.pig .track-pot + .track-run::after { content: ''; position: absolute; right: -2px; bottom: 0; width: 4px; height: calc(var(--pig) * 0.5); border-radius: 2px; background: inherit; }
+.pig .track-pot { background: var(--c-mark); }
+.pig .track .track-piece { top: auto; bottom: 14%; height: var(--pig); translate: -50% 0; transition: left 0.45s cubic-bezier(0.3, 1.3, 0.5, 1); }
+.pig .track li[data-on] .track-name, .pig .track li[data-on] .num { text-decoration: underline 2px var(--c-mark); text-underline-offset: 4px; }
+
+/* What the turn has won: the more, the larger. It is a size container, so that number and words keep to what the lanes and the dice leave. What a rule for the whole space sets for them, it sets here. */
+.pot { --words: 15.5px; container-type: size; flex: 1 1 0; width: 100%; min-height: 62px; max-height: 190px; display: grid; gap: 6px; justify-items: center; align-content: center; text-align: center; }
+.pot b { font-size: var(--number, max(28px, min(60cqh, 100cqh - var(--words) * 1.3 - 7px))); line-height: 1; font-weight: 750; letter-spacing: -0.04em; scale: calc(0.9 + var(--grow)); }
+.pot span { font-size: var(--words); line-height: 1.3; min-height: 1.3em; }
+.pot b:empty { display: none; }
+.pot b:empty + span { font-size: calc(var(--words) * 1.4); font-weight: 600; }
+.pot[data-kind='open'] b { color: var(--c-mark); animation: pig-hop 0.32s ease-out; }
+.pot[data-kind='fell'] b { color: var(--c-bad); animation: pig-shake 0.4s; }
+.pot b[data-gone] { text-decoration: line-through 0.07em var(--c-ink); }
+.pot[data-kind='safe'] b { color: var(--c-good); }
+@keyframes pig-hop { 40% { translate: 0 -14%; } }
+@keyframes pig-shake { 20%, 60% { translate: -7px 0; } 40%, 80% { translate: 7px 0; } }
+
+.pig .tray { max-width: calc(var(--size) * var(--row) * 1.35 + 60px); padding: 20px 18px; border-radius: 0; background: none; box-shadow: none; }
+.pig .tray::before { content: ''; position: absolute; inset: 0; border: 15px solid; border-image: var(--dish) 34 fill / 1 stretch; }
+.pig .tray-empty { color: var(--c-dish-ink); }
+/* What is safe is green, what is dared is the skin's own colour: here, and in the number above. */
+.pig .big:not(.first):not(:disabled) { background: var(--c-good); color: var(--c-on-mark); }
+.many { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.many button { min-height: 48px; border-radius: 14px; font-size: 19px; font-weight: 650; background: var(--c-mark); color: var(--c-on-mark); }
+.many button:disabled { background: color-mix(in srgb, var(--c-ink) 16%, transparent); color: inherit; opacity: 0.55; }
+
+/* Many pigs: a line each. */
+.pig .dice-play:has([data-many]) { --pig: clamp(24px, calc(38cqh / var(--seats)), 48px); }
+.pig .track[data-many] { gap: 2px; }
+.pig .track[data-many] .track-lane { margin-top: 0; }
+.pig .track[data-many] li { grid-template: 'name lane num note' auto / 46px 1fr 22px; align-items: center; font-size: 13px; line-height: 16px; }
+
+.pig .track[data-many]:has(.track-note) li { grid-template-columns: 46px 1fr 22px 58px; }
+
+/* A large screen: everything larger. */
+@container (min-width: 700px) and (min-height: 600px) {
+  .pig .dice-play { --pig-most: 124px; }
+  .pig .dice-play:has([data-many]) { --pig: 46px; }
+  .pig .track { max-width: 860px; }
+  .pig .track li { font-size: 18px; line-height: 24px; }
+  .pig .track[data-many] li { grid-template-columns: 62px 1fr 30px; font-size: 16px; }
+  .pig .track[data-many]:has(.track-note) li { grid-template-columns: 62px 1fr 30px 66px; }
+  .pig .tray { --size: min(calc(620px / var(--row)), calc(17cqh / var(--rows)), 122px); }
+  .pot { --words: 19px; max-height: 230px; }
+}
+
+/* One big roll has two rows of buttons: the rest makes room. */
+@container (max-width: 699px) {
+  [data-mode='hog'] .dice-play { --pig-most: 58px; }
+  [data-mode='hog'] .pot { min-height: 50px; }
+}
+
+/* A small phone: a line each from three pigs on, and two by two when there are many. */
+@container (max-height: 460px) and (max-width: 479px) {
+  /* With rows of players above, what is left can be wider than high. It is no phone on its side for that. */
+  .pig .dice-play { flex-direction: column; }
+  .pig .track, .pig .dice-hand { flex: none; }
+  .pig .track[data-many] { grid-template-columns: 1fr 1fr; column-gap: 14px; }
+  .pig .track:has(li:nth-child(3)) li { grid-template: 'name lane num note' auto / 60px 1fr 24px auto; align-items: center; font-size: 13.5px; }
+  .pig .track:has(li:nth-child(3)) .track-lane { margin-top: 0; }
+  .pig .dice-play { gap: 6px; }
+  .pig .dice-play:has([data-many]) { --pig: 24px; }
+  .pig .track[data-many]:has(li) li, .pig .track[data-many]:has(.track-note) li { grid-template-columns: 38px 1fr 20px; padding: 0; gap: 0 4px; font-size: 12px; }
+  .pig .track[data-many] .track-lane { margin-right: calc(var(--pig) * 0.62); }
+  .pig .track[data-many] .track-lane::before { right: calc(var(--pig) * -0.62); }
+  .pig .track[data-many] .track-lane::after { display: none; }
+  .pig .track[data-many] .track-note { display: none; }
+  .pig .tray { padding: 15px 14px; }
+  .pig .tray::before { border-width: 11px; }
+  [data-mode='hog'] .tray { --size: min(calc(78cqw / var(--row)), calc(15cqh / var(--rows))); padding: 11px 14px; }
+  [data-mode='hog'] .dice-play { --pig-most: 42px; }
+  [data-mode='hog'] .dice-hand { gap: 6px; }
+  [data-mode='hog'] .many { gap: 5px; }
+  [data-mode='hog'] .many button { min-height: 44px; }
+  .pot, [data-mode='hog'] .pot { --words: 14px; min-height: 42px; gap: 1px; }
+}
+/* Less still: the number and its words in one line. */
+@container (max-height: 290px) and (max-width: 479px) {
+  .pig .dice-play:has([data-many]) { --pig: 20px; gap: 4px; }
+  .pig .track[data-many] { gap: 0 14px; }
+  .pig .track[data-many] li { min-height: 20px; }
+  .pig .tray { --size: calc(44px / var(--rows)); padding: 11px 14px; }
+  .pig .dice-hand { gap: 6px; }
+  /* The points are beside the names too, and in one big roll no pig runs ahead: there the buttons need the room more. */
+  [data-mode='hog'] .track { display: none; }
+  .pot, [data-mode='hog'] .pot { --number: 32px; min-height: 34px; grid-auto-flow: column; align-items: center; justify-content: center; gap: 10px; text-align: left; }
+}
+/* A phone on its side: the lanes and what the turn has won to the left, dice and buttons to the right. */
+@container (max-height: 420px) and (min-width: 480px) {
+  .pig .dice-play { display: grid; grid: auto minmax(0, 1fr) / minmax(0, 1.1fr) minmax(0, 1fr); gap: 4px 14px; align-items: center; }
+  .pig .dice-play:not(:has([data-many])) { --pig: clamp(30px, calc(62cqh / var(--seats) - 28px), 66px); }
+  .pig .tray { --size: min(calc(33cqw / var(--row)), calc(42cqh / var(--rows)), 104px); }
+  [data-mode='hog'] .tray { --size: min(calc(33cqw / var(--row)), calc(28cqh / var(--rows)), 104px); height: calc(min(28cqh, 208px) + 50px); }
+  .pig .dice-hand { grid-area: 1 / 2 / 3 / 3; grid-template-columns: minmax(0, 1fr); }
+  .pot, [data-mode='hog'] .pot { --number: 60px; align-self: stretch; min-height: 0; max-height: none; }
+  .pig .big { padding: 0 6px; font-size: 17px; }
+}

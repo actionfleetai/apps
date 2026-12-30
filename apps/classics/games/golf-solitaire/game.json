@@ -1,0 +1,27 @@
+{
+  "id": "golf-solitaire",
+  "title": "Golf Solitaire",
+  "about": "Clear seven columns, one up or one down. What is left is your score, and the lowest wins.",
+  "kind": "solitaire",
+  "engine": "patience",
+  "tags": ["patience", "one player", "quick"],
+  "skins": ["fairway", "bunker"],
+  "how": [
+    { "title": "Goal", "text": "Clear the columns onto the waste, the open card at the bottom. Every card left in a column counts one, and the lowest score is best." },
+    { "title": "Playing a card", "text": "Tap the last card of a column when it is one higher or one lower than the open card. The suit does not matter: on a seven goes any six or any eight." },
+    { "title": "The stock", "text": "When nothing fits, or you would rather wait, tap the stock to turn up a new card. It is gone through only once. When it is empty and nothing fits, the hole is over." },
+    { "title": "Kings, aces, jokers", "text": "A queen goes on a king, but an ace and a king do not go together. The options change that. Where there are jokers, one goes on any card and takes any card." },
+    { "title": "Below nothing", "text": "Clear every column, and each card still in the stock takes one off your score." },
+    { "title": "Holes and par", "text": "Each deal is a hole. Par is 5, or 7 when nothing goes on a king and 3 when aces do. Two jokers take 2 off it. Finish a round in par or less and it is won." },
+    { "title": "Together", "text": "In a race everyone gets the same deals, and the lowest round wins." }
+  ],
+  "presets": [
+    { "id": "one-hole", "name": "One Hole", "about": "One deal, par 5. The classic, in three minutes." },
+    { "id": "nine-holes", "name": "Nine Holes", "about": "Nine deals on one scorecard, par 45.", "options": { "holes": 9 } },
+    { "id": "turn-the-corner", "name": "Turn the Corner", "about": "Aces and kings go together, so a run can go round and round. Par 3.", "options": { "king": "corner" } },
+    { "id": "strict-kings", "name": "Strict Kings", "about": "Nothing goes on a king, so each king ends a run. Par 7.", "options": { "king": "none" } },
+    { "id": "winnable", "name": "Winnable", "about": "Only deals that are known to have a way to clear every column.", "options": { "winnable": true } },
+    { "id": "full-course", "name": "Full Course", "about": "Eighteen deals with two jokers in the pack, par 54.", "options": { "holes": 18, "jokers": 2 } },
+    { "id": "eight-by-six", "name": "Eight by Six", "about": "Eight columns of six from two packs: more to choose from, and more to clear.", "options": { "layout": "eight" } }
+  ]
+}

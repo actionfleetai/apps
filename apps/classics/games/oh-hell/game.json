@@ -1,0 +1,27 @@
+{
+  "id": "oh-hell",
+  "title": "Oh Well",
+  "about": "Say exactly how many tricks you will take, up the river and down again. One too many is as bad as one too few.",
+  "kind": "cards",
+  "tags": ["tricks", "bids", "3 to 7 players"],
+  "engine": "tricks",
+  "skins": ["river", "regatta"],
+  "how": [
+    { "title": "Goal", "text": "Take exactly as many tricks as you said you would. The most points after the last hand win. Players level at the top share the win." },
+    { "title": "The river", "text": "Everyone gets one card in the first hand, two in the second, and so on up to seven. Then it goes down again to one. The deal moves on to the next player each time. Some variants go another way." },
+    { "title": "Trump", "text": "One card is turned up beside the pack. Its suit is trump for this hand: it beats every other suit. One variant has no trump." },
+    { "title": "Bid", "text": "One after the other, say how many tricks you will take. None is a bid too. Everyone hears it, and it stands." },
+    { "title": "The dealer’s hook", "text": "The dealer bids last, and may not say the number that would make all bids add up to the tricks there are. So somebody always misses." },
+    { "title": "Tricks", "text": "The player after the dealer leads any card. Everyone plays a card of the same suit, if they have one; if not, any card, trump too. The highest trump takes the trick, or else the highest card of the suit that was led. Aces are high. Whoever takes it leads the next." },
+    { "title": "Points", "text": "On your bid: ten points, and one for each trick. Off it, too many or too few: nothing. Some variants count another way." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "From one card up to seven, and back down to one.", "seats": 4 },
+    { "id": "short", "name": "Short", "about": "Five hands, from one card up to five.", "seats": 4, "options": { "rounds": "up", "most": 5 } },
+    { "id": "no-hook", "name": "No Hook", "about": "The dealer may bid any number, so everyone can be right.", "seats": 4, "options": { "hook": false } },
+    { "id": "hard", "name": "Hard Scoring", "about": "Big bids count far more. Each trick you are off costs five points.", "seats": 4, "options": { "made": "squares", "miss": "minus" } },
+    { "id": "no-trump", "name": "No Trump", "about": "No suit beats another. Only the suit that was led can win.", "seats": 4, "options": { "trump": "none" } },
+    { "id": "big", "name": "Big Table", "about": "Seven players, from seven cards down to one.", "seats": 7, "options": { "rounds": "down" } },
+    { "id": "long", "name": "Long River", "about": "Up to ten cards and all the way back: nineteen hands.", "seats": 4, "options": { "most": 10 } }
+  ]
+}

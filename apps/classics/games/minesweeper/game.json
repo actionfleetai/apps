@@ -1,0 +1,31 @@
+{
+  "id": "minesweeper",
+  "title": "Minesweeper",
+  "about": "Read the numbers, find the hidden mines and open everything else.",
+  "kind": "puzzle",
+  "engine": "grids",
+  "tags": ["logic", "solo", "daily"],
+  "skins": ["garden", "lake"],
+  "how": [
+    { "title": "Goal", "text": "Mines hide under some of the squares. Open every square that has none. In the garden the mines are sleeping moles, on the lake they are seals under the snow." },
+    { "title": "Lives", "text": "Touch a mine and you have lost. With three lives you go on after the first two; a mine that was touched still counts in the numbers." },
+    { "title": "Open", "text": "Tap a square to open it. Your first tap is always safe and opens an area around it. In a race and on the day’s field that area is open already: go on from its numbers." },
+    { "title": "Numbers", "text": "A number says how many of the squares that touch it hide a mine, corners too. An open square without a number touches none." },
+    { "title": "Flags", "text": "Hold a square, or click it with the right button, to mark a mine with a flag. Or switch to Flag, and every tap sets one. A square with a flag cannot be opened by accident." },
+    { "title": "All around", "text": "Once a number has all its flags, tap the number to open the rest around it. If a flag is wrong, that touches a mine." },
+    { "title": "Large fields", "text": "Drag to move around a large field. Pinch it, or tap See all, to look at the whole of it. Tap there to come closer again." },
+    { "title": "Round the edges", "text": "When the edges join, the row outside the dashed line shows the squares of the other side again. They touch, and count, as if they lay there." },
+    { "title": "With others", "text": "Race on the same field, each on a board of your own: the first to finish wins, and whoever has no life left is out. Or clear one field together, and share its lives." },
+    { "title": "Keys", "text": "Arrows move, Enter opens, F sets a flag, S switches between opening and flags." }
+  ],
+  "presets": [
+    { "id": "beginner", "name": "Beginner", "about": "9 × 9 with 10 mines. A minute or two." },
+    { "id": "phone", "name": "Phone Size", "about": "10 × 16 with 25 mines. It fills a phone held in one hand.", "options": { "field": "tall" } },
+    { "id": "intermediate", "name": "Intermediate", "about": "16 × 16 with 40 mines.", "options": { "field": "middle" } },
+    { "id": "expert", "name": "Expert", "about": "30 × 16 with 99 mines. Long and thick with mines.", "options": { "field": "large" } },
+    { "id": "sure", "name": "No Guessing", "about": "16 × 16 with 40 mines, laid so that the numbers always tell enough.", "options": { "field": "middle", "sure": true } },
+    { "id": "lives", "name": "Three Lives", "about": "10 × 16 with 25 mines. Two of them are forgiven.", "options": { "field": "tall", "lives": 3 } },
+    { "id": "hexagons", "name": "Hexagons", "about": "10 × 16 with 25 mines. Every hexagon touches six others.", "options": { "field": "tall", "shape": "hex" } },
+    { "id": "round", "name": "Round the Edges", "about": "10 × 16 with 25 mines. The left edge touches the right one, and the top the bottom.", "options": { "field": "tall", "wrap": true } }
+  ]
+}

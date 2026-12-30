@@ -1,0 +1,27 @@
+{
+  "id": "pig",
+  "title": "Pig",
+  "about": "Roll as often as you dare. A one takes it all.",
+  "kind": "dice",
+  "engine": "dice",
+  "tags": ["dice", "luck", "quick", "family"],
+  "skins": ["meadow", "piggybank"],
+  "how": [
+    { "title": "Goal", "text": "Be the first to have 100 points, and your pig is at the end of its lane." },
+    { "title": "Your turn", "text": "Roll as often as you like. What you roll adds up, and your pig runs ahead. Bank it, and the points are yours." },
+    { "title": "A one", "text": "The one is a snout. Roll it, and all you won in this turn is gone. Your pig runs back, and the next player rolls." },
+    { "title": "Two dice", "text": "One snout loses the turn. Two snouts lose all your points, also those you banked. With big doubles, any double counts twice, and two snouts are 25." },
+    { "title": "One big roll", "text": "In Hog you roll once a turn, with one to ten dice. The more dice, the more points, and the more likely a snout that takes them all." },
+    { "title": "Everyone at once", "text": "The same dice count for everyone who stands. Before each roll, all choose in secret: stay up, or sit down and keep the points. A snout ends the round, and those still up lose what it brought. The game ends with the round in which someone gets there: the most points win." },
+    { "title": "Last chance", "text": "With this option, once someone has enough, everyone else gets one more turn. Then the most points win." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "One die, first to 100." },
+    { "id": "two", "name": "Two Dice", "about": "A one loses the turn. Two ones lose all your points.", "options": { "dice": 2 } },
+    { "id": "hog", "name": "Hog", "about": "One roll a turn, with as many dice as you dare.", "options": { "mode": "hog" } },
+    { "id": "together", "name": "Everyone at Once", "about": "The same two dice for all. Stay up, or sit down in time.", "options": { "mode": "together", "dice": 2 }, "seats": 4 },
+    { "id": "sprint", "name": "Sprint 50", "about": "One die, first to 50.", "options": { "target": 50 } },
+    { "id": "big", "name": "Big Pig", "about": "Two dice. Doubles count twice, and two ones are 25.", "options": { "dice": 2, "big": true } },
+    { "id": "last", "name": "Last Chance", "about": "When someone has 100, the others get one more turn.", "options": { "chase": true }, "seats": 3 }
+  ]
+}

@@ -1,0 +1,127 @@
+/* --hand is a card in your hand, --mid one in the middle, --far one of the other player's. */
+.speed {
+  --hand: min(14.4cqw, 25cqh); --mid: min(19cqw, 23cqh); --far: min(9cqw, 9cqh); --gap: min(10px, 1.6cqh);
+  width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly;
+  .card { --card: var(--size); display: block; }
+  /* Whether a card can be played is for the player to see. */
+  .card.card:hover { translate: none; }
+  .card.card.picked { translate: 0 -12%; }
+  .card { cursor: default; }
+  .slot .card { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--c-mark); }
+  .count { z-index: 1; font-weight: 600; }
+}
+.speed[data-piles='3'] { --mid: min(16cqw, 23cqh); }
+.speed[data-piles='4'] { --mid: min(12.4cqw, 23cqh); }
+.speed.lent { --hand: min(15cqw, 19cqh); --mid: min(17cqw, 20cqh); }
+
+.hand-near, .hand-far { flex: none; display: flex; align-items: center; justify-content: center; gap: var(--gap); }
+.hand-near, .hand-far.open { --size: var(--hand); }
+.hand-far:not(.open) {
+  --size: var(--far); gap: 0;
+  > .card + .card { margin-left: calc(var(--far) * -0.45); }
+  > .backs { margin-left: calc(var(--far) * 0.5); }
+}
+/* Beside the pile: under it lies a tray. */
+.speed:not(.lent) .hand-far .count { inset: 50% auto auto calc(100% - 7px); translate: 0 -50%; min-width: 22px; height: 22px; padding: 0 5px; font-size: 12px; }
+.speed:not(.lent) .hand-far.open { --size: var(--far); }
+.slot, .backs { position: relative; flex: none; width: var(--size); aspect-ratio: 5 / 7; border-radius: calc(var(--size) * 0.075); }
+.slot { touch-action: none; }
+.slot:empty, .backs[aria-label$=', 0 cards'] { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 22%, transparent); }
+.slot > div { width: 100%; }
+.slot[data-lit] .card > .part { border-radius: calc(var(--size) * 0.075); box-shadow: 0 0 0 3px var(--c-mark); }
+.slot[data-nudge] .card { animation: nudge 1.3s ease-in-out infinite; }
+@keyframes nudge { 30% { translate: 0 -7%; } 60% { translate: none; } }
+.slot .picked > .part { border-radius: calc(var(--size) * 0.075); box-shadow: 0 0 0 3px var(--c-mark), 0 10px 14px rgb(0 0 0 / 0.35); }
+.no { animation: no 0.32s; }
+@keyframes no { 20% { translate: -5% 0; } 45% { translate: 5% 0; } 70% { translate: -3% 0; } }
+.backs > .part { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: calc(var(--size) * 0.075); box-shadow: 0 1px 1.5px rgb(0 0 0 / 0.4); }
+.backs[aria-label$=', 0 cards'] .count { display: none; }
+
+.middle { --size: var(--mid); flex: none; display: flex; align-items: center; justify-content: center; gap: calc(var(--mid) * 0.17); }
+.middle > .backs { --size: calc(var(--mid) * 0.8); .count { display: none; } }
+.piles { position: relative; display: flex; justify-content: center; gap: calc(var(--mid) * 0.3); padding: calc(var(--mid) * 0.12); }
+.middle-pile { position: relative; }
+.rest { position: absolute; left: -12%; top: -8.5%; width: 124%; height: 117%; max-width: none; }
+.speed .pile { --card: var(--mid); display: block; box-shadow: none; }
+.speed .pile .card { position: absolute; inset: 0; }
+.speed .pile[data-can]::after { inset: -5px; animation: call 0.8s infinite alternate; }
+@keyframes call { to { box-shadow: 0 0 0 5px var(--c-mark); } }
+.turned > .part { animation: turned 0.42s; }
+@keyframes turned { from { rotate: y 90deg; } }
+/* Whose card that was: a ring in the colour of the last move, for a moment, when the other played it. */
+.flash { position: absolute; inset: 0; border-radius: calc(var(--mid) * 0.075); opacity: 0; }
+[data-by='far'] .flash { animation: flash 1.1s 0.25s backwards; }
+@keyframes flash { from { opacity: 1; box-shadow: 0 0 0 4px var(--c-last); } to { opacity: 0; box-shadow: 0 0 0 4px var(--c-last); } }
+
+.bells { position: absolute; inset: calc(var(--mid) * -0.04); z-index: 60; display: flex; align-items: center; justify-content: center; gap: 8%; }
+/* The bell stands where the piles will be. */
+.speed:has(.bells) .middle-pile { visibility: hidden; }
+.speed[data-phase='won']:has(.bells) .middle-pile { animation: stay 1.1s; }
+@keyframes stay { from, to { visibility: visible; } }
+.speed[data-phase='won'] .bells { animation: come 0.4s 1.1s backwards; }
+@keyframes come { from { opacity: 0; visibility: hidden; } }
+.bell { display: grid; justify-items: center; gap: 0; min-width: 92px; font-weight: 600; font-size: 17px; line-height: 1.2; transition: scale 0.1s; }
+.bell .part { width: min(112px, calc(var(--mid) * 1.05)); height: auto; }
+.bell:active:not(:disabled) { scale: 0.95; }
+.bell[data-can] .part { animation: ring 2.6s 1.2s infinite; transform-origin: 50% 90%; }
+@keyframes ring { 0%, 16%, 100% { rotate: none; } 3%, 10% { rotate: -5deg; } 7%, 13% { rotate: 5deg; } }
+.bell.done { opacity: 0.6; }
+.bell.for-far { rotate: 180deg; }
+
+.said { flex: none; height: 24px; font-size: 15.5px; font-weight: 600; line-height: 24px; text-align: center; white-space: nowrap; }
+kbd { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .slot, .middle-pile { kbd { position: absolute; left: 50%; bottom: -9px; translate: -50% 0; z-index: 2; display: grid; place-items: center; min-width: 20px; height: 20px; border-radius: 6px; font: 600 12px/1 var(--font-sans); background: var(--c-ink); color: var(--c-table); } }
+}
+
+/* Upright: the hand in two rows, large, for two thumbs. */
+@container (max-width: 620px) and (max-aspect-ratio: 11 / 10) {
+  .speed:not(.lent) {
+    --hand: min(27cqw, 18cqh); --mid: min(20.5cqw, 14.5cqh); --far: min(11cqw, 7cqh); --gap: 8px;
+    &[data-piles='3'] { --mid: min(16.5cqw, 14.5cqh); }
+    &[data-piles='4'] {
+      --hand: min(26cqw, 15.8cqh); --mid: min(20cqw, 11cqh); --far: min(10cqw, 5.6cqh);
+      .piles { flex-wrap: wrap; width: calc(var(--mid) * 2.54); gap: calc(var(--mid) * 0.27) calc(var(--mid) * 0.3); }
+    }
+    .hand-near { display: grid; grid-template-columns: repeat(3, auto); }
+    .hand-near[data-hand='4'] > .backs { grid-area: 1 / 3 / 3; }
+  }
+  .speed.lent { --hand: min(15cqw, 18cqh); --gap: 1.6cqw; --mid: min(20cqw, 17cqh);
+    &[data-piles='3'] { --mid: min(16.5cqw, 17cqh); }
+    &[data-piles='4'] { --mid: min(20cqw, 12cqh); .piles { flex-wrap: wrap; width: calc(var(--mid) * 2.54); gap: calc(var(--mid) * 0.27) calc(var(--mid) * 0.3); } .bells { flex-direction: column; } }
+  }
+}
+
+/* On a tall phone two hands of two rows fit, unless the piles take two as well: each with its stock at that player's right. */
+@container (max-width: 620px) and (max-aspect-ratio: 72 / 100) {
+  .speed.lent:not([data-piles='4']) {
+    --hand: min(21cqw, 13cqh); --gap: 6px; --mid: min(20cqw, 13cqh);
+    &[data-piles='3'] { --mid: min(16.5cqw, 13.5cqh); }
+    .hand-near, .hand-far { display: grid; grid-template-columns: repeat(3, auto); }
+    .hand-near[data-hand='4'] > .backs { grid-area: 1 / 3 / 3; }
+    .hand-far {
+      > :nth-child(1) { grid-area: 2 / 3; } > :nth-child(2) { grid-area: 2 / 2; } > :nth-child(3) { grid-area: 2 / 1; }
+      > :nth-child(4) { grid-area: 1 / 3; } > :nth-child(5) { grid-area: 1 / 2; } > .backs { grid-area: 1 / 1; }
+      &[data-hand='4'] { > :nth-child(3) { grid-area: 1 / 3; } > :nth-child(4) { grid-area: 1 / 2; } > .backs { grid-area: 1 / 1 / 3; } }
+    }
+  }
+}
+
+/* Two on one screen: the far hand is read from the other end. */
+.lent .hand-far { flex-direction: row-reverse; .part { rotate: 180deg; } .count { rotate: 180deg; } }
+/* The kit's words for passing a phone round do not fit a phone that lies between two players. */
+.speed-play:has(.shared) .curtain:has(p) {
+  h2 { font-size: 0; }
+  h2::after { content: 'Put it flat between you'; font-size: 24px; }
+  p { font-size: 0; }
+  p::after { content: 'Each plays from their own end.'; font-size: 15px; }
+}
+
+/* Both play all the time, though the table knows only the first of them. */
+.speed-play:has(.shared) .seat[data-on] { box-shadow: none; }
+
+.left { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+.left.few { color: var(--c-mark); }
+.does { padding: 0 7px; border-radius: 8px; font-size: 12.5px; line-height: 18px; background: color-mix(in srgb, currentColor 20%, transparent); }
+.wins { display: inline-flex; gap: 4px; i { width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px currentColor; } i[data-won] { background: currentColor; } }

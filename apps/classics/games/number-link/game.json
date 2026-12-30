@@ -1,0 +1,28 @@
+{
+  "id": "number-link",
+  "title": "Number Link",
+  "about": "Join each pair of equal numbers. Lines never cross, and every cell is used.",
+  "kind": "puzzle",
+  "tags": ["logic", "solo", "daily"],
+  "skins": ["linen", "slate"],
+  "how": [
+    { "title": "Goal", "text": "Join each number to its twin with a line, and use every cell of the board." },
+    { "title": "Draw", "text": "Put a finger on a number and pull. The line follows, up, down, left and right. Pull it back to undo a step." },
+    { "title": "Taps and keys", "text": "Or tap a number without a line, then a cell straight ahead of it, and so on. On a keyboard the arrows move, and Enter picks up a line or lets go of it." },
+    { "title": "No crossing", "text": "Two lines never cross or share a cell. Pull one line through another and the other one is cut." },
+    { "title": "From both ends", "text": "Lift your finger when you like, and go on from the loose end later. You can also work from the twin and let the two meet." },
+    { "title": "Clear", "text": "Tap a number to take its line away. Clear all takes every line." },
+    { "title": "Look", "text": "There is exactly one answer. Begin in the corners and along the edges, where a line has only one way to go." },
+    { "title": "Empty cells", "text": "In Open and in puzzles without Use every cell, joining all pairs is enough: a few cells stay empty at the end." },
+    { "title": "With others", "text": "Race on the same puzzle, each on your own board, or draw on one board together." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "8 × 8, medium. Every cell is used." },
+    { "id": "small", "name": "Small", "about": "6 × 6, easy. The place to start, at any age.", "options": { "board": "6", "level": "easy" } },
+    { "id": "tall", "name": "Tall", "about": "7 × 10, medium. It fills a phone from top to bottom.", "options": { "board": "7x10" } },
+    { "id": "hard", "name": "Hard", "about": "8 × 8 with fewer lines, and longer ones.", "options": { "level": "hard" } },
+    { "id": "large", "name": "Large", "about": "10 × 10, medium. A dozen lines side by side.", "options": { "board": "10" } },
+    { "id": "open", "name": "Open", "about": "8 × 8, medium. Join every pair, and a few cells stay empty.", "options": { "fill": false } },
+    { "id": "sprint", "name": "Sprint", "about": "5 × 5, easy. Done in a minute: good for a race.", "options": { "board": "5", "level": "easy" } }
+  ]
+}

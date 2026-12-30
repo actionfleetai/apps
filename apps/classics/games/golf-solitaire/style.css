@@ -1,0 +1,49 @@
+/* Seven columns need the whole width of a phone. */
+.golf-solitaire-play { --side: 4px; }
+.golf { flex: 1; align-self: stretch; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.golf-head { flex: none; width: min(100%, 860px); display: grid; justify-items: center; gap: 6px; }
+
+/* A strip of the course: every hole has its place, and the one being played its flag. */
+.golf-card { width: 100%; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 2px; }
+.golf-card li { position: relative; display: grid; grid-template-columns: auto auto; align-items: end; justify-content: center; height: 34px; padding: 2px 0 3px; border-radius: 9px; }
+.golf-card li[data-now] { background: color-mix(in srgb, var(--c-ink) 15%, transparent); }
+.golf-card .part { width: 25px; height: 25px; margin-right: -5px; }
+.golf-card span { min-width: 1.1ch; font-size: 13px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.golf-card li[data-done] span { font-size: 16px; font-weight: 650; line-height: 1.1; }
+
+.golf-figures { display: flex; justify-content: center; gap: 22px; font-variant-numeric: tabular-nums; }
+.golf-figures > div { display: flex; align-items: baseline; gap: 6px; }
+.golf-figures dt { font-size: 14px; }
+.golf-figures dd { margin: 0; min-width: 2ch; font-size: 19px; font-weight: 650; line-height: 1.2; }
+
+/* Cards further up a column have to be read to plan ahead: only a little darker. */
+.golf .piece.covered > .part { filter: brightness(0.86); }
+
+/* The sign at a finished hole stands on the stock and the waste, and hides them: they are of no more use. */
+.golf-end { position: absolute; z-index: 700; left: 50%; top: calc(var(--at) * 100% - 6px); min-height: calc(var(--tall) * 100% + 12px); min-width: calc(var(--broad) * 100% + 12px); translate: -50% 0; width: max-content; max-width: calc(100% - 8px); display: flex; align-items: center; justify-content: center; gap: 10px; padding: 8px 12px 8px 8px; border-radius: 14px; background: var(--c-sign); color: var(--c-on-sign); box-shadow: 0 1px 0 rgb(255 255 255 / 0.4) inset, 0 8px 18px rgb(0 0 0 / 0.36); animation: golf-end 0.3s 0.35s backwards cubic-bezier(0.2, 0.8, 0.2, 1); }
+.golf-end .part { width: 54px; height: 54px; }
+.golf-end p { display: grid; }
+.golf-end b { font-size: 17px; font-weight: 650; line-height: 1.25; }
+.golf-end b::first-letter { text-transform: uppercase; }
+.golf-end span { font-size: 14px; }
+.golf-end .btn { flex: none; margin-left: 6px; background: var(--c-on-sign); color: var(--c-sign); }
+.golf-end .btn:hover:not(:disabled) { background: color-mix(in srgb, var(--c-on-sign) 86%, var(--c-sign)); }
+@keyframes golf-end { from { opacity: 0; translate: -50% 14px; } }
+
+@container (min-width: 700px) {
+  .golf { gap: 14px; }
+  .golf-card[data-long] { grid-template-columns: repeat(18, minmax(0, 1fr)); }
+  .golf-card li { height: 40px; }
+  .golf-card .part { width: 34px; height: 34px; margin-right: -3px; }
+  .golf-card[data-long] .part { width: 26px; height: 26px; }
+  .golf-figures { gap: 34px; }
+  .golf-end .part { width: 84px; height: 84px; }
+  .golf-end b { font-size: 21px; }
+  .golf-end span { font-size: 16px; }
+}
+/* Three rivals on a phone: "Hole 12 +15" must stay on one line, or the board jumps when they reach the next hole. */
+@media (max-width: 480px) {
+  .others[data-count='3'] .seat { padding-inline: 5px 3px; gap: 4px; }
+  .others[data-count='3'] .seat .seat-name { font-size: 12px; white-space: nowrap; letter-spacing: -0.02em; word-spacing: -1px; }
+  .others[data-count='3'] .seat .face { width: 24px; height: 24px; }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Slate",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["tile-2", "tile-picked"],
+  "parts": {
+    "tile-1": {"file": "tile-1.webp", "about": "A letter tile, blank: the page writes the letter in its middle", "size": [194, 194]},
+    "tile-2": {"file": "tile-2.webp", "about": "Another of them, so that not all look the same", "size": [194, 194]},
+    "tile-3": {"file": "tile-3.webp", "about": "Another of them", "size": [194, 194]},
+    "tile-4": {"file": "tile-4.webp", "about": "Another of them", "size": [194, 194]},
+    "tile-back": {"file": "tile-back.webp", "about": "A tile face down, before the time starts", "size": [194, 194]},
+    "tile-picked": {"file": "tile-picked.webp", "about": "A tile in the word that is being made", "size": [194, 194]},
+    "tile-gold": {"file": "tile-gold.webp", "about": "A gold letter, told by its star: a word through it counts double", "size": [194, 194]},
+    "tile-gold-picked": {"file": "tile-gold-picked.webp", "about": "The same, in the word that is being made", "size": [194, 194]},
+    "table": {"file": "table.webp", "about": "What lies behind everything, from above. It is cut to the shape of the screen, so keep it even", "size": [1000, 1000]}
+  },
+  "colors": {
+    "table": "#d3bf9b",
+    "ink": "#2a2118",
+    "mark": "#0d5c50",
+    "last": "#ab9468",
+    "good": "#1d5230",
+    "bad": "#8a2413",
+    "way": "#f3d27a",
+    "letter": "#f1ecdd",
+    "picked": "#fffaf0",
+    "golden": "#f6d27a"
+  }
+}

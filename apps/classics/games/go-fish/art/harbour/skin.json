@@ -1,0 +1,20 @@
+{
+  "name": "Harbour",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["spades-7", "pond"],
+  "from": ["cards/classic", "tops/slate"],
+  "parts": {
+    "pond": {"file": "pond.webp", "about": "The pond that cards are fished from, seen from above: a long round one. The cards that are left lie on the water", "size": [650, 493]}
+  },
+  "colors": {
+    "table": "#434950",
+    "ink": "#f8f2e4",
+    "mark": "#ffcf5c",
+    "last": "#e9b44c",
+    "good": "#b2e29a",
+    "bad": "#ffa08f",
+    "paper": "#fbf6ea",
+    "paper-ink": "#1d1c20"
+  }
+}

@@ -1,0 +1,4 @@
+/* Ten columns need the whole width of a phone. */
+.spider-solitaire-play { --side: 4px; }
+/* Most of the table is cards, so what is pointed at has to show on them rather than on the table. */
+.spider-solitaire-play :is(.goes, .hint) { stroke: var(--c-lit); stroke-width: 0.09; fill: color-mix(in srgb, var(--c-lit) 18%, transparent); filter: drop-shadow(0 0 0.04px rgb(0 0 0 / 0.7)); }

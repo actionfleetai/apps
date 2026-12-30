@@ -1,0 +1,91 @@
+.sudoku { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+
+/* ---------- on the board ---------- */
+.sudoku .board-art { filter: drop-shadow(0 3px 5px rgb(0 0 0 / 0.32)); }
+.sudoku .notes { width: 94%; height: 94%; display: grid; grid-template: repeat(var(--rows), minmax(0, 1fr)) / repeat(var(--cols), minmax(0, 1fr)); place-items: center; font: 600 max(9.6px, calc(var(--u) * 0.29)) / 1 var(--font-sans); font-variant-numeric: tabular-nums; color: var(--c-note); }
+.sudoku .notes i { display: grid; place-items: center; width: 1.06em; height: 1.06em; max-width: 100%; max-height: 100%; border-radius: 0.3em; font-style: normal; }
+.sudoku .notes .on { background: var(--c-chosen); color: var(--c-board); }
+.sudoku .missed { opacity: 0.38; }
+.sudoku .piece.wrong > .part { animation: shake 0.32s; }
+@keyframes shake { 20%, 60% { translate: -5% 0; } 40%, 80% { translate: 5% 0; } }
+
+/* On a dark board it changes the colour of what is there and not its light: every digit stays as clear as it was. */
+.sudoku .mark.extra { z-index: 540; background: var(--c-extra); mix-blend-mode: color; }
+/* Laid over the digits, so that a tile is tinted as well as the bare board. */
+.sudoku.bright :is(.lines.over, .mark.extra) { mix-blend-mode: multiply; }
+/* Lines are in cells: a little thinner where the cells are large. */
+.lit { --pen: calc((0.03 + 0.006 * var(--n)) * 1px); }
+.lit rect { stroke: none; }
+.lit .near { fill: var(--c-near); }
+.lit .same { fill: var(--c-same); stroke: var(--c-chosen); stroke-width: calc(var(--pen) / 2); }
+.lit .chosen { stroke: var(--c-chosen); stroke-width: var(--pen); }
+.lit .by, .lit .theirs { stroke: var(--c-chosen); stroke-width: 0.05; stroke-dasharray: 0.12 0.1; }
+.lit .hinted { fill: var(--c-same); animation: here 0.8s infinite alternate ease-in-out; }
+@keyframes here { to { opacity: 0.45; } }
+.lit .strike { stroke: var(--c-bad); stroke-width: var(--pen); }
+.lit .finished { fill: var(--c-good); opacity: 0; animation: finish 0.7s calc(var(--late) * 45ms) ease-out; }
+@keyframes finish { 25% { opacity: 0.62; } }
+
+/* ---------- under the thumb: digits in the middle, the rest at both sides ---------- */
+.pad { flex: none; width: min(100%, 430px); display: flex; gap: 8px; --key: clamp(44px, calc((100cqh - 100cqw - 30px) / var(--rows)), 76px); touch-action: manipulation; }
+.pad .digits { flex: 3; display: grid; grid-template-columns: repeat(var(--cols), 1fr); grid-auto-rows: var(--key); gap: 7px; }
+.pad .tools { flex: 1; display: grid; grid-auto-rows: 1fr; gap: 7px; }
+.pad button { position: relative; min-width: 0; border-radius: 12px; background: var(--c-key); color: var(--c-key-ink); box-shadow: 0 1px 2px rgb(0 0 0 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.14); transition: scale 0.08s, opacity 0.15s, box-shadow 0.12s; }
+.pad button:active { scale: 0.95; }
+.pad button:disabled { opacity: 0.4; }
+.pad .digit { display: grid; place-items: center; }
+.digit .part { position: absolute; left: 0; top: 1px; width: 100%; height: calc(100% - 16px); object-fit: contain; transition: scale 0.14s; }
+.digit small { position: absolute; left: 0; bottom: 4px; width: 100%; font-size: 11.5px; line-height: 1; font-weight: 500; color: inherit; opacity: 0.76; font-variant-numeric: tabular-nums; }
+.pad.small .digit .part { scale: 0.6; }
+.pad [aria-pressed='true'] { box-shadow: 0 0 0 3px var(--c-chosen), 0 1px 2px rgb(0 0 0 / 0.3); }
+.pad .tool { display: grid; place-content: center; justify-items: center; gap: 4px; font-size: 11.5px; font-weight: 500; line-height: 1.1; background: color-mix(in srgb, var(--c-ink) 13%, transparent); color: var(--c-ink); }
+.pad .tool[aria-pressed='true'] { background: var(--c-chosen); color: var(--c-board); }
+
+/* Not much height left: the digits in one row, the rest in another. */
+@container (min-aspect-ratio: 0.67) and (max-aspect-ratio: 1.1) {
+  .pad { width: min(100%, 620px); flex-wrap: wrap; gap: 6px; }
+  .pad .digits { flex: none; order: -1; width: 100%; grid-template-columns: repeat(var(--n), 1fr); grid-auto-rows: clamp(46px, 6.6cqh, 72px); gap: 4px; }
+  .pad .tools { display: contents; }
+  .pad .tool { flex: 1; height: clamp(38px, 5cqh, 56px); gap: 2px; font-size: 10.5px; }
+  .pad .tool .icon { width: 17px; height: 17px; }
+  .digit .part { top: 0; height: calc(100% - 15px); }
+  .digit small { bottom: 3px; font-size: 10.5px; }
+}
+/* A small phone in a race: every point goes to the board. */
+@container (min-aspect-ratio: 0.67) and (max-aspect-ratio: 1.1) and (max-height: 400px) {
+  .sudoku { gap: 6px; }
+  .pad .digits { grid-auto-rows: 44px; }
+  .pad .tool { height: 34px; }
+}
+/* A wide screen, or a phone on its side: the pad beside the board. */
+@container (min-aspect-ratio: 1.1) {
+  .sudoku { flex-direction: row; justify-content: center; gap: min(36px, 3cqw); }
+  .sudoku .board-fit { flex: 0 1 100cqh; align-self: stretch; }
+  .pad { width: clamp(170px, 21cqw, 280px); flex-wrap: wrap; --key: min(84px, 17cqh); }
+  .pad .digits { flex: none; order: -1; width: 100%; }
+  .pad .tools { display: contents; }
+  .pad .tool { flex: 1 0 40%; height: min(56px, 15cqh); }
+  .pad:has(.tools > :nth-child(3)) .tool { flex-basis: 28%; font-size: 10.5px; }
+}
+
+/* ---------- beside a name ---------- */
+.extra .along { flex: none; width: 54px; height: 6px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, currentColor 24%, transparent); }
+.extra .along i { display: block; height: 100%; border-radius: 3px; background: var(--c-good); transition: width 0.3s; }
+.extra .count-of { white-space: nowrap; }
+.extra .slips { display: inline-flex; gap: 3px; margin-left: 4px; }
+.extra .slips i { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; font-style: normal; font-weight: 700; font-size: 14px; line-height: 1; background: color-mix(in srgb, var(--c-ink) 20%, transparent); color: var(--c-bad); }
+.extra .slips i:not(:empty) { background: var(--c-board); }
+/* All of the others are seen at once. With three, the line goes under the number. */
+@media (max-width: 559px) {
+  .sudoku-play .others[data-count='3'] .seat { padding-block: 3px; }
+  .sudoku-play .others[data-count='3'] .extra { flex-wrap: wrap; row-gap: 2px; font-size: 12.5px; line-height: 1.2; }
+  .sudoku-play .others[data-count='3'] .along { order: 1; width: 100%; height: 4px; }
+}
+@media (max-height: 680px) and (max-width: 559px) { .sudoku-play .play { padding-block: 3px; } }
+/* On its side: each in one line, so that all of them are seen. */
+@media (max-height: 520px) and (min-width: 560px) {
+  .sudoku-play .extra .along { width: 34px; }
+  .sudoku-play .others .seat { min-height: 0; padding-block: 3px; }
+  .sudoku-play .others .seat .seat-name { display: flex; }
+  .sudoku-play .slips i { width: 16px; height: 16px; font-size: 12px; }
+}

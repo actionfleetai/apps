@@ -1,0 +1,32 @@
+{
+  "name": "Turned Wood",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["stone-1", "stone-3"],
+  "parts": {
+    "stone-1": {"file": "stone-1.webp", "about": "One of a heap, from the front and a little above. Its foot is on the lower part of the picture, and the next lies 0.37 of a stone higher", "size": [230, 192]},
+    "stone-2": {"file": "stone-2.webp", "about": "One of a heap, from the front and a little above. Its foot is on the lower part of the picture, and the next lies 0.37 of a stone higher", "size": [230, 192]},
+    "stone-3": {"file": "stone-3.webp", "about": "One of a heap, from the front and a little above. Its foot is on the lower part of the picture, and the next lies 0.37 of a stone higher", "size": [230, 192]},
+    "stone-4": {"file": "stone-4.webp", "about": "One of a heap, from the front and a little above. Its foot is on the lower part of the picture, and the next lies 0.37 of a stone higher", "size": [230, 192]},
+    "stone-5": {"file": "stone-5.webp", "about": "One of a heap, from the front and a little above. Its foot is on the lower part of the picture, and the next lies 0.37 of a stone higher", "size": [230, 192]},
+    "stone-6": {"file": "stone-6.webp", "about": "One of a heap, from the front and a little above. Its foot is on the lower part of the picture, and the next lies 0.37 of a stone higher", "size": [230, 192]},
+    "pin-1": {"file": "pin-1.webp", "about": "One pin of a row, standing. Its foot is on the lower part of the picture", "size": [120, 210]},
+    "pin-2": {"file": "pin-2.webp", "about": "One pin of a row, standing. Its foot is on the lower part of the picture", "size": [120, 210]},
+    "pin-3": {"file": "pin-3.webp", "about": "One pin of a row, standing. Its foot is on the lower part of the picture", "size": [120, 210]},
+    "table": {"file": "table.webp", "about": "What it all stands on, behind everything", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#1f3040",
+    "ink": "#f3ead6",
+    "mark": "#ffd76a",
+    "last": "#d9a75a",
+    "good": "#8fd18a",
+    "bad": "#ef8a7a",
+    "hole": "#0e1822",
+    "less": "#ffc46b"
+  },
+  "sounds": {
+    "take": {"file": "../sounds/place.mp3", "about": "One is taken from a heap"},
+    "topple": {"file": "../sounds/capture.mp3", "about": "A pin falls over"}
+  }
+}

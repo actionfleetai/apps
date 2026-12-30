@@ -1,0 +1,32 @@
+{
+  "name": "Pictures",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["red-elephant", "black-cannon"],
+  "parts": {
+    "red-general": {"file": "red-general.webp", "about": "Red's general: a general in a plumed helmet. A disc from above, nearly as wide as a cell", "size": [168, 168]},
+    "red-adviser": {"file": "red-adviser.webp", "about": "Red's adviser: a folding fan. A disc from above, nearly as wide as a cell", "size": [168, 168]},
+    "red-elephant": {"file": "red-elephant.webp", "about": "Red's elephant: an elephant. A disc from above, nearly as wide as a cell", "size": [168, 168]},
+    "red-horse": {"file": "red-horse.webp", "about": "Red's horse: a horse's head. A disc from above, nearly as wide as a cell", "size": [168, 168]},
+    "red-rook": {"file": "red-rook.webp", "about": "Red's rook: a chariot with a canopy. A disc from above, nearly as wide as a cell", "size": [168, 168]},
+    "red-cannon": {"file": "red-cannon.webp", "about": "Red's cannon: a cannon on wheels. A disc from above, nearly as wide as a cell", "size": [168, 168]},
+    "red-soldier": {"file": "red-soldier.webp", "about": "Red's soldier: a man in a straw hat with a spear. A disc from above, nearly as wide as a cell", "size": [168, 168]},
+    "black-general": {"file": "black-general.webp", "about": "Black's general: a general in a plumed helmet. A disc from above, nearly as wide as a cell", "size": [168, 168]},
+    "black-adviser": {"file": "black-adviser.webp", "about": "Black's adviser: a folding fan. A disc from above, nearly as wide as a cell", "size": [168, 168]},
+    "black-elephant": {"file": "black-elephant.webp", "about": "Black's elephant: an elephant. A disc from above, nearly as wide as a cell", "size": [168, 168]},
+    "black-horse": {"file": "black-horse.webp", "about": "Black's horse: a horse's head. A disc from above, nearly as wide as a cell", "size": [168, 168]},
+    "black-rook": {"file": "black-rook.webp", "about": "Black's rook: a chariot with a canopy. A disc from above, nearly as wide as a cell", "size": [168, 168]},
+    "black-cannon": {"file": "black-cannon.webp", "about": "Black's cannon: a cannon on wheels. A disc from above, nearly as wide as a cell", "size": [168, 168]},
+    "black-soldier": {"file": "black-soldier.webp", "about": "Black's soldier: a man in a straw hat with a spear. A disc from above, nearly as wide as a cell", "size": [168, 168]},
+    "board": {"file": "board.webp", "about": "The board from above: 9 × 10 points in the middles of cells, with a frame 0.1 cells wide at the sides and 0.34 at top and bottom", "size": [1034, 1200]}
+  },
+  "colors": {
+    "table": "#e9dfc9",
+    "ink": "#24303a",
+    "mark": "#e0861a",
+    "last": "#fffaea",
+    "good": "#3f8f6b",
+    "bad": "#d5301f",
+    "names": "#2f5a58"
+  }
+}

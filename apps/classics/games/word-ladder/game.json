@@ -1,0 +1,25 @@
+{
+  "id": "word-ladder",
+  "title": "Word Ladder",
+  "about": "Climb from one word to another by changing one letter at a time.",
+  "kind": "words",
+  "tags": ["words", "letters", "daily", "alone", "race"],
+  "skins": ["treetop", "library"],
+  "how": [
+    { "title": "Goal", "text": "Get from the word at the foot of the ladder to the word at its top, in as few steps as you can." },
+    { "title": "A step", "text": "Change one letter to make another real word, such as COLD to CORD. Tap the letter, then choose the new one." },
+    { "title": "From both ends", "text": "You can work down from the top word too, and change sides whenever you like. The ladder stands as soon as one letter is all that parts the two sides." },
+    { "title": "Stepping back", "text": "Step back takes the last word off again and costs nothing: only the steps of the finished ladder count. If you come to a word that is on the ladder already, what was built past it falls away." },
+    { "title": "The fewest steps", "text": "The game says how many steps the shortest way takes. Common words are enough for it, and no rare word makes it shorter. The ladder has room for a few steps more, unless you play without rungs to spare." },
+    { "title": "Race", "text": "Everyone has the same two words. The fewest steps win, and if two are level, whoever was first. A ladder that stands is final. The race ends at once when someone finds a shortest way." },
+    { "title": "Together", "text": "Everyone builds one ladder, in any order." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic Four", "about": "Four letters, five steps at best." },
+    { "id": "three", "name": "Three Letters", "about": "Four steps at best, and you see how many are left.", "options": { "letters": 3, "steps": 4, "left": true } },
+    { "id": "five", "name": "Five Letters", "about": "Long words have few neighbours. Four steps at best.", "options": { "letters": 5, "steps": 4 } },
+    { "id": "quick", "name": "Quick", "about": "Four letters, three steps at best.", "options": { "steps": 3 } },
+    { "id": "climb", "name": "Long Climb", "about": "Four letters, seven steps at best.", "options": { "steps": 7 } },
+    { "id": "exact", "name": "No Rung to Spare", "about": "Only a shortest way fits on the ladder.", "options": { "steps": 4, "spare": 0 } }
+  ]
+}

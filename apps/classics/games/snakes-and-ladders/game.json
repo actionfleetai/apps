@@ -1,0 +1,28 @@
+{
+  "id": "snakes-and-ladders",
+  "title": "Snakes and Ladders",
+  "about": "Race to the last square. Ladders lift you up, snakes take you down.",
+  "kind": "board",
+  "tags": ["family", "easy", "quick", "1 to 6 players"],
+  "engine": "race",
+  "skins": ["painted", "paper"],
+  "how": [
+    { "title": "Goal", "text": "Be the first to reach the last square: 100, or 50 on the short board. Playing alone, get there with as few rolls as you can." },
+    { "title": "Your turn", "text": "Tap the dice to roll. Your piece starts beside square 1 and walks as many squares as you rolled, row by row, up the board. Where there is a choice, tap a button to make it." },
+    { "title": "Ladders and snakes", "text": "Stop at the foot of a ladder and you climb to its top. Stop on the head of a snake and you slide down to its tail. Walking past them does nothing." },
+    { "title": "A six", "text": "A six gives you another roll. With two dice to choose from, only a six that you use does. With two dice added, a double does." },
+    { "title": "The last square", "text": "You need the exact number to stop on it. If you roll too much, your piece walks back by what is left over, and may meet a snake there. In some variants it stays where it is instead, or any number that is enough takes it home." },
+    { "title": "Two dice to choose from", "text": "You use only one of the two. The buttons show the square each one leads to, and where a ladder or a snake takes you from there." },
+    { "title": "Two pieces", "text": "Choose which piece moves. You win when both are on the last square." },
+    { "title": "Bumping", "text": "If the variant says so, landing on another player’s piece sends it back to the start. That counts where a ladder or a snake leaves you, too." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "One die, one piece, 100 squares.", "seats": 2 },
+    { "id": "choose", "name": "Choose Your Die", "about": "Roll two dice and use the one you like better.", "options": { "dice": "choose" }, "seats": 2 },
+    { "id": "pieces", "name": "Two Pieces", "about": "Two pieces each. You decide which one moves.", "options": { "pieces": 2 }, "seats": 2 },
+    { "id": "new", "name": "New Board Every Time", "about": "Snakes and ladders move for every game. Choose one of two dice.", "options": { "board": "new", "dice": "choose" }, "seats": 2 },
+    { "id": "short", "name": "Short", "about": "50 squares, and no exact number at the end.", "options": { "size": 50, "finish": "over" }, "seats": 2 },
+    { "id": "galore", "name": "Snakes Galore", "about": "Thirteen snakes, two dice to choose from, and a way past them.", "options": { "snakes": "many", "dice": "choose" }, "seats": 2 },
+    { "id": "bump", "name": "Bump", "about": "Two pieces, two dice, and landing on a rival sends it back.", "options": { "pieces": 2, "dice": "choose", "bump": true }, "seats": 3 }
+  ]
+}

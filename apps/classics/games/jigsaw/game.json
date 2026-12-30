@@ -1,0 +1,28 @@
+{
+  "id": "jigsaw",
+  "title": "Jigsaw",
+  "about": "A picture cut into pieces that click. Alone, in a race, or many hands at one table.",
+  "kind": "puzzle",
+  "tags": ["relaxed", "solo", "together", "daily", "children"],
+  "skins": ["still-life", "cut-paper"],
+  "how": [
+    { "title": "Goal", "text": "Put the pieces together until the picture is whole." },
+    { "title": "Move a piece", "text": "Drag it out of the tray and let go where it belongs. Or tap it, then tap the place." },
+    { "title": "Click", "text": "Near enough is enough. A piece clicks onto its neighbour, or into its own place in the frame, and stays. Pieces that are joined move as one. If pieces hold only to each other, the frame takes just the corners and what joins them." },
+    { "title": "Turned pieces", "text": "In some variants pieces lie turned. Tap one to turn it a quarter. While you drag, the R key or a second finger turns it too." },
+    { "title": "Round the frame", "text": "There is room on the table to sort loose pieces. Tidy puts single ones back in the tray." },
+    { "title": "Help", "text": "Lid shows the finished picture. Edges leaves only the pieces with a straight side in the tray. The bulb shows where a piece goes, but not in online games." },
+    { "title": "Look closer", "text": "Pinch, turn the wheel, or use + and −. Drag the empty table to look round." },
+    { "title": "With others", "text": "Do one puzzle together, up to eight at once, or race: the same puzzle for each, and the first picture wins." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "48 pieces. Each clicks into its place in the frame.", "options": {} },
+    { "id": "tea", "name": "Tea Break", "about": "24 pieces, for five quiet minutes.", "options": { "pieces": 24 } },
+    { "id": "first", "name": "First Jigsaw", "about": "12 big pieces over a faint picture. For small hands.", "options": { "pieces": 12, "guide": "picture" } },
+    { "id": "together", "name": "Together", "about": "96 pieces on one table, and everyone helps.", "options": { "pieces": 96, "way": "together" }, "seats": 4 },
+    { "id": "evening", "name": "Long Evening", "about": "96 pieces, with only the lid to go by.", "options": { "pieces": 96, "guide": "none" } },
+    { "id": "turned", "name": "Turned", "about": "48 pieces, and each may lie on its side or on its head.", "options": { "turned": true } },
+    { "id": "real", "name": "As on a Table", "about": "Pieces hold only to each other. The frame holds the four corners.", "options": { "holds": "pieces", "guide": "none", "turned": true } },
+    { "id": "sprint", "name": "Sprint", "about": "24 turned pieces. Made for a race.", "options": { "pieces": 24, "turned": true } }
+  ]
+}

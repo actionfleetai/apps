@@ -1,0 +1,27 @@
+{
+  "id": "okey",
+  "title": "Okey",
+  "about": "The tile rummy of Turkey: fourteen tiles, a joker that changes with each hand, and one tile put down last.",
+  "kind": "cards",
+  "engine": "melds",
+  "tags": ["tiles", "classic", "up to four"],
+  "skins": ["coffeehouse", "terrace"],
+  "how": [
+    { "title": "Goal", "text": "Be the first to bring all fourteen of your tiles into sets and runs, or into seven pairs." },
+    { "title": "Sets and runs", "text": "A set is three or four tiles of one number, each in another colour. A run is three or more numbers in a row, in one colour. A 1 goes before the 2 or after the 13, but a run stops there." },
+    { "title": "The joker", "text": "One tile is turned up. The next number in its colour is the joker of this hand, and stands for any tile. After a 13 it is the 1. Both copies have a golden edge." },
+    { "title": "False jokers", "text": "The two tiles with a star are not wild. They count as the tile that became the joker, and show its number." },
+    { "title": "Your turn", "text": "Draw from the stock, or take the last tile that the player before you discarded. Then discard one. Whoever begins has fifteen tiles and only discards." },
+    { "title": "Your rack", "text": "Drag a tile to its place, or tap it and then tap the place. Or let the buttons sort: by runs, by sets or by pairs. A line under your tiles marks a set or a run that is whole." },
+    { "title": "Finish", "text": "When fourteen tiles fit together, put the last one down with Finish. In Classic each of the others loses 2 points; 4 if you have seven pairs, or if the last tile is a joker; 8 for both." },
+    { "title": "The twin", "text": "Were you dealt the other copy of the tile turned up? Press Show twin in your first turn: when the hand is over, each of the others loses 1 point, whoever finishes." },
+    { "title": "The end", "text": "Everyone starts with 20 points, or as many as the table has chosen. When someone has none left, whoever has the most wins. If the stock runs out first, nobody wins the hand and it is dealt again." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Four players, 20 points each, and they only go down.", "seats": 4 },
+    { "id": "one", "name": "One Hand", "about": "Whoever finishes first wins.", "seats": 4, "options": { "hands": 1 } },
+    { "id": "pairs", "name": "Pairs Count Double", "about": "Seven pairs cost the others 8 points, twice as much as in Classic.", "seats": 4, "options": { "pairs": 4 } },
+    { "id": "two", "name": "Two Players", "about": "One against one, 10 points each.", "seats": 2, "options": { "points": 10 } },
+    { "id": "short", "name": "Short", "about": "Three hands. The most points left wins.", "seats": 4, "options": { "hands": 3 } }
+  ]
+}

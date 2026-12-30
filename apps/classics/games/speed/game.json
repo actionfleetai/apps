@@ -1,0 +1,27 @@
+{
+  "id": "speed",
+  "title": "Speed",
+  "about": "No turns. Spot a card one up or one down, and play it before the other player does.",
+  "kind": "cards",
+  "tags": ["fast", "reflexes", "2 players"],
+  "skins": ["harbour", "lantern", "sunroom"],
+  "how": [
+    { "title": "Goal", "text": "Be the first to get rid of all your cards. You both start with twenty: a few in your hand, the rest face down in your own stock." },
+    { "title": "No turns", "text": "Tap Ready. Once you are both ready, a card is turned up on each middle pile, and you both play at the same time, as fast as you can." },
+    { "title": "One up or one down", "text": "Play a card from your hand on any middle pile whose top card is one higher or one lower. Suits do not matter. On a seven goes a six or an eight. Aces and kings are neighbours too." },
+    { "title": "Just tap the card", "text": "It goes to the pile that takes it. If two different piles do, the card is held up: tap the pile you mean, or drag the card there. With a keyboard, 1 to 5 are your cards, and then 1 to 4 the piles." },
+    { "title": "Your hand fills up", "text": "Each card you play is replaced from your stock by itself, until the stock is empty. After that your hand gets smaller." },
+    { "title": "Too late", "text": "If the other player covers a pile just before you, and your card does not fit any more, it comes back to your hand. Nothing else happens." },
+    { "title": "Both stuck", "text": "When neither of you has a card that fits, a new card is turned on every middle pile after a moment. When too few are left to turn, the cards under the middle piles are shuffled and used again. A game stops after new cards have come 60 times: then the fewest cards left win, and if you have as many, whoever played last." },
+    { "title": "Doubles and jokers", "text": "With doubles, a card also goes on its own rank: a seven on a seven. With jokers, two are in the pack. A joker goes on any card, and any card goes on a joker." },
+    { "title": "On one device", "text": "Put it flat between you. Each of you has a hand at your own end, both lie open, and both of you tap at the same time." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Five in hand, two middle piles. One game." },
+    { "id": "three-piles", "name": "Three Piles", "about": "A third pile in the middle: more goes, more to watch.", "options": { "piles": 3 } },
+    { "id": "doubles", "name": "Doubles", "about": "A card also goes on its own rank, a seven on a seven.", "options": { "doubles": true } },
+    { "id": "best-of-three", "name": "Best of Three", "about": "The classic game. Win two of them to win the match.", "options": { "best": 3 } },
+    { "id": "calm", "name": "Calm", "about": "A slow computer, and the cards that fit stand out. Good for learning.", "options": { "pace": "slow", "lit": true } },
+    { "id": "wild", "name": "Wild", "about": "Four piles, doubles, and two jokers that go on anything.", "options": { "piles": 4, "doubles": true, "jokers": true } }
+  ]
+}

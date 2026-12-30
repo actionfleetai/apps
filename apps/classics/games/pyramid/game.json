@@ -1,0 +1,26 @@
+{
+  "id": "pyramid",
+  "title": "Pyramid",
+  "about": "Take the pyramid apart two cards at a time: each pair makes thirteen.",
+  "kind": "solitaire",
+  "engine": "patience",
+  "tags": ["patience", "one player", "think ahead"],
+  "skins": ["sandstone", "lapis"],
+  "how": [
+    { "title": "Goal", "text": "Take away all the cards, first those of the pyramid and then what is left of the stock." },
+    { "title": "Thirteen", "text": "Tap two free cards that add up to thirteen: 6 and 7, 5 and 8, 4 and 9, 3 and 10, 2 and jack, ace and queen. A king is thirteen by itself: one tap." },
+    { "title": "Free cards", "text": "A card of the pyramid is free once neither of the two cards on it is left. Those still covered are dim." },
+    { "title": "Stock", "text": "Tap the stock to draw a card. It lies beside the waste until you draw the next, so you can play it and the top of the waste, also with each other." },
+    { "title": "Again", "text": "When the stock is empty, tap it to turn the waste over. The variant says how often you may." },
+    { "title": "Think first", "text": "Do not take every pair you see. A card can be the only partner left for one further up. Look through the stock before you choose." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Every card has to go. Turn the stock over as often as you like." },
+    { "id": "three-passes", "name": "Three Passes", "about": "Every card has to go, in three times through the stock.", "options": { "passes": 3 } },
+    { "id": "one-pass", "name": "One Pass", "about": "The strict old way: once through the stock, and hardly ever won.", "options": { "passes": 1 } },
+    { "id": "spare-cell", "name": "With a Spare Cell", "about": "Put one card aside. Three times through the stock.", "options": { "passes": 3, "cells": 1 } },
+    { "id": "winnable", "name": "Winnable", "about": "Three times through the stock, and only deals that are known to have a way to win.", "options": { "passes": 3, "winnable": true } },
+    { "id": "relaxed", "name": "Relaxed", "about": "Won as soon as the pyramid is gone, with a spare cell to help.", "options": { "relaxed": true, "cells": 1 } },
+    { "id": "neighbours", "name": "Neighbours", "about": "A pair is two cards next to each other in rank, ace and king too.", "options": { "match": "next", "relaxed": true, "passes": 1 } }
+  ]
+}

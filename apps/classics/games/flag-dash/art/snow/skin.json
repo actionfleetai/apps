@@ -1,0 +1,30 @@
+{
+  "name": "Snow",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["blue-runner", "red-carrier", "blue-flag", "hedge"],
+  "parts": {
+    "red-runner": {"file": "red-runner.webp", "about": "A red runner, who runs to the right on a round foot. The foot is in the lower part", "size": [176, 256]},
+    "red-carrier": {"file": "red-carrier.webp", "about": "The same red runner with the blue flag in hand", "size": [176, 256]},
+    "red-flag": {"file": "red-flag.webp", "about": "The red flag on its stand: a pennant that runs to a point", "size": [176, 256]},
+    "red-stand": {"file": "red-stand.webp", "about": "The stand of the red flag, empty", "size": [176, 256]},
+    "blue-runner": {"file": "blue-runner.webp", "about": "A blue runner, who runs to the left on a square foot. The foot is in the lower part", "size": [176, 256]},
+    "blue-carrier": {"file": "blue-carrier.webp", "about": "The same blue runner with the red flag in hand", "size": [176, 256]},
+    "blue-flag": {"file": "blue-flag.webp", "about": "The blue flag on its stand: a banner with a notch", "size": [176, 256]},
+    "blue-stand": {"file": "blue-stand.webp", "about": "The stand of the blue flag, empty", "size": [176, 256]},
+    "hedge": {"file": "hedge.webp", "about": "What nobody steps on: it fills its square", "size": [176, 256]},
+    "small": {"file": "small.webp", "about": "The 5 × 6 field from above, with an edge 0.3 squares wide, a line across the middle and one round each flag", "size": [848, 1000]},
+    "big": {"file": "big.webp", "about": "The 7 × 8 field from above, with an edge 0.3 squares wide, a line across the middle and one round each flag", "size": [884, 1000]}
+  },
+  "colors": {
+    "table": "#c3d3e0",
+    "ink": "#1d2f42",
+    "mark": "#e08a1e",
+    "last": "#f0b24a",
+    "good": "#2f8a5a",
+    "bad": "#c23b2c",
+    "red": "#c8322c",
+    "blue": "#234f9a",
+    "names": "#eaf2f8"
+  }
+}

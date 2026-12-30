@@ -1,0 +1,79 @@
+.powers-of-two-play { --side: 8px; }
+.slide { width: 100%; height: 100%; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; touch-action: none; user-select: none; -webkit-user-select: none; }
+
+/* ---------- the board ---------- */
+.bench-fit { flex: 0 1 100cqw; min-height: 0; width: 100%; container-type: size; display: grid; place-items: center; }
+.bench { position: relative; width: min(100cqw, 100cqh); aspect-ratio: 1; container-type: inline-size; }
+.bench > *, .rival > * { --u: calc(92cqw / var(--n)); }
+.bench-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.at { position: absolute; left: calc(4cqw + var(--x) * var(--u)); top: calc(4cqw + var(--y) * var(--u)); width: var(--u); height: var(--u); }
+.block, .rung { display: grid; place-items: center; font-weight: 700; line-height: 1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+.block > *, .rung > * { grid-area: 1 / 1; }
+.block > .part, .rung > .part, .rival .part { width: 100%; height: 100%; }
+.block.gone { opacity: 0; }
+.worth { z-index: 1; font-size: calc(var(--u) * 0.4); }
+.worth[data-long='3'] { font-size: calc(var(--u) * 0.33); }
+.worth[data-long='4'] { font-size: calc(var(--u) * 0.27); }
+.worth[data-long='5'] { font-size: calc(var(--u) * 0.215); }
+.worth[data-long='6'] { font-size: calc(var(--u) * 0.18); }
+.block.prize { isolation: isolate; z-index: 1; }
+.block.prize .part { filter: drop-shadow(0 0 2px var(--c-mark)) drop-shadow(0 0 calc(var(--u) * 0.08) var(--c-mark)); }
+.block.prize::after { content: ''; position: absolute; inset: 7%; border-radius: 50%; z-index: -1; border: calc(var(--u) * 0.05) solid var(--c-mark); opacity: 0; animation: made 0.9s 0.2s ease-out; }
+@keyframes made { from { scale: 1; opacity: 1; } to { scale: 2.1; opacity: 0; } }
+
+/* ---------- the way up ---------- */
+.ladder { --u: min(36px, 100cqw / 12.4); flex: none; display: flex; justify-content: center; }
+.rung { position: relative; width: var(--u); height: var(--u); }
+.rung .worth { font-size: max(10px, var(--u) * 0.36); letter-spacing: -0.06em; }
+.rung .worth[data-long='1'], .rung .worth[data-long='2'] { font-size: calc(var(--u) * 0.44); }
+.rung[data-made] .part { filter: drop-shadow(0 0 1px color-mix(in srgb, var(--c-ink) 60%, transparent)); }
+.rung:not([data-made]) .part { filter: saturate(0.35); opacity: 0.38; }
+.rung:not([data-made]) .worth { color: var(--c-ink) !important; opacity: 0.85; }
+.rung[data-goal]::after { content: ''; position: absolute; left: 22%; right: 22%; bottom: -5px; height: 3px; border-radius: 2px; background: var(--c-mark); }
+
+/* ---------- what to press ---------- */
+.side { flex: none; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.keys { width: min(100%, 420px); display: flex; justify-content: center; gap: 6px; }
+.arrow { flex: 1 1 0; max-width: 72px; min-width: 40px; height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 3px; border-radius: 14px; background: color-mix(in srgb, var(--c-ink) 15%, transparent); transition: scale 0.08s, opacity 0.12s, background 0.12s; }
+.arrow:hover:not(:disabled) { background: color-mix(in srgb, var(--c-ink) 24%, transparent); }
+.arrow:active:not(:disabled) { scale: 0.93; }
+.arrow:disabled { opacity: 0.32; }
+.arrow .icon { stroke-width: 2.2; }
+.arrow.back { margin-left: 10px; background: transparent; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c-ink) 30%, transparent); }
+.keys .finish { min-height: 48px; padding: 0 13px; background: var(--c-ink); color: var(--c-table); }
+.keys [data-hint]:not(:disabled) { background: var(--c-mark); color: var(--c-table); animation: hinted 0.5s infinite alternate ease-in-out; }
+@keyframes hinted { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c-mark) 55%, transparent); } to { box-shadow: 0 0 0 6px color-mix(in srgb, var(--c-mark) 55%, transparent); } }
+
+/* ---------- the others in a race ---------- */
+.rivals { --wide: 48px; height: 48px; display: flex; justify-content: center; gap: 14px; }
+.rivals figure { margin: 0; text-align: center; }
+.rivals figcaption { display: none; margin-top: 3px; font-size: 13px; line-height: 1.2; }
+.rival { position: relative; width: var(--wide); height: var(--wide); container-type: inline-size; }
+/* They hang below their row, so that the board stays where it was. */
+@container (min-height: 480px) { .rivals { --wide: 78px; } .rivals figcaption { display: block; } }
+.rung.chip { --u: 30px; margin: -3px 0; }
+.others:not([data-count='1'], [data-count='2']) .rung.chip { --u: 24px; margin: 0; }
+.points { position: relative; }
+.points small { color: inherit; opacity: 0.85; }
+.points b { font-weight: 700; }
+.points i { position: absolute; left: calc(100% + 8px); font-style: normal; font-weight: 600; color: var(--c-good); opacity: 0; animation: gained 0.9s ease-out; }
+@keyframes gained { from { opacity: 1; translate: 0 6px; } 60% { opacity: 1; } to { opacity: 0; translate: 0 -5px; } }
+
+/* A wide screen, or a phone on its side: the way up on the left, the keys on the right. */
+@container (min-aspect-ratio: 1 / 1) {
+  .slide { flex-direction: row; gap: clamp(10px, 2.4cqw, 28px); }
+  .ladder { --u: min(52px, 100cqh / 12.4); flex-direction: column-reverse; }
+  .rung[data-goal]::after { left: -7px; right: auto; top: 22%; bottom: 22%; width: 3px; height: auto; }
+  .bench-fit { flex: 0 1 100cqh; height: 100%; }
+  .side { --key: clamp(44px, 6cqw, 58px); width: calc(3 * var(--key) + 10px); gap: 22px; }
+  .keys { width: auto; display: grid; grid-template-columns: repeat(3, var(--key)); gap: 5px; }
+  .arrow { height: var(--key); max-width: none; }
+  .arrow.up { grid-area: 1 / 2; }
+  .arrow.left { grid-area: 2 / 1; }
+  .arrow.down { grid-area: 2 / 2; }
+  .arrow.right { grid-area: 2 / 3; }
+  .arrow.back { grid-area: 3 / 1 / auto / span 3; margin: 8px 0 0; }
+  .keys .finish { grid-area: 4 / 1 / auto / span 3; }
+  .rivals { --wide: 78px; height: auto; flex-direction: column; align-items: center; }
+}
+@container (min-aspect-ratio: 1 / 1) and (min-height: 600px) { .rivals { --wide: 124px; } }

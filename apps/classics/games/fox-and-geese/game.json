@@ -1,0 +1,25 @@
+{
+  "id": "fox-and-geese",
+  "title": "Fox and Geese",
+  "about": "One quick fox against a patient flock. Hem it in, or eat your way out.",
+  "kind": "board",
+  "tags": ["hunt", "two players", "traditional"],
+  "skins": ["meadow", "porcelain"],
+  "how": [
+    { "title": "Goal", "text": "The geese win when the fox cannot move. With two foxes, neither may be able to move. The fox wins when fewer than six geese are left, or when no goose can move." },
+    { "title": "Moving", "text": "The geese go first. On your turn, move one piece along a line to the next free point." },
+    { "title": "The fox jumps", "text": "A fox takes a goose by jumping over it to the free point right behind. It may go on jumping in the same turn, or stop. In some games it must jump whenever it can, for as long as it can. Geese never jump." },
+    { "title": "Playing the geese", "text": "Stay close together. A goose with another behind it cannot be jumped." },
+    { "title": "Slanting lines", "text": "They meet at every second point only. From the other points you go straight." },
+    { "title": "Asalto", "text": "The officers choose their places in the fort first, and must jump whenever they can. The rebels only go ahead, or in from the wings. They win by filling all nine points of the fort, or by trapping both officers. The officers win when fewer than nine rebels are left, or when none can move." },
+    { "title": "A draw", "text": "If 100 moves go by, counting both sides, and nothing is taken, nobody wins." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic 13", "about": "Thirteen geese that may go any way, and one fox." },
+    { "id": "seventeen", "name": "Seventeen Geese", "about": "A bigger flock, but geese never go back.", "options": { "geese": 17, "steps": "side" } },
+    { "id": "two-foxes", "name": "Two Foxes", "about": "Seventeen geese, and two foxes that must jump whenever they can.", "options": { "geese": 17, "foxes": 2, "must": true } },
+    { "id": "asalto", "name": "Asalto", "about": "Twenty-four rebels storm a fort that two officers hold.", "options": { "geese": 24, "foxes": 2, "steps": "ahead", "must": true, "goal": "fort", "place": true } },
+    { "id": "hungry", "name": "Hungry Fox", "about": "The fox must jump if it can. Lead it astray.", "options": { "must": true } },
+    { "id": "straight", "name": "Straight Lines", "about": "Nobody goes along the slanting lines. The geese like that.", "options": { "slants": "none" } }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Lake House",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["peg-0", "diamonds-5", "peg-1"],
+  "from": ["cards/four-colour"],
+  "parts": {
+    "table": {"file": "table.webp", "about": "A cream felt: fills the screen behind the game", "size": [1000, 1000]},
+    "board-121-2": {"file": "board-121-2.webp", "about": "The board to 121 with 2 lanes, edge to edge. Its holes are where track.ts puts them", "size": [1160, 533]},
+    "board-121-3": {"file": "board-121-3.webp", "about": "The board to 121 with 3 lanes, edge to edge. Its holes are where track.ts puts them", "size": [1160, 637]},
+    "board-61-2": {"file": "board-61-2.webp", "about": "The board to 61 with 2 lanes, edge to edge. Its holes are where track.ts puts them", "size": [1160, 326]},
+    "board-61-3": {"file": "board-61-3.webp", "about": "The board to 61 with 3 lanes, edge to edge. Its holes are where track.ts puts them", "size": [1160, 390]},
+    "peg-0": {"file": "peg-0.webp", "about": "A peg of player 1, with a round knob, standing in its hole", "size": [74, 96]},
+    "peg-1": {"file": "peg-1.webp", "about": "A peg of player 2, with a flat head with a waist, standing in its hole", "size": [74, 96]},
+    "peg-2": {"file": "peg-2.webp", "about": "A peg of player 3, with a pointed head, standing in its hole", "size": [74, 96]}
+  },
+  "colors": {
+    "table": "#e7dcc6",
+    "ink": "#24303a",
+    "mark": "#1767a8",
+    "on-mark": "#ffffff",
+    "last": "#d99a2b",
+    "good": "#1d7045",
+    "bad": "#b93328"
+  }
+}

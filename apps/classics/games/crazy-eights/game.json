@@ -1,0 +1,27 @@
+{
+  "id": "crazy-eights",
+  "title": "Crazy Eights",
+  "about": "Match the suit or the rank, change the suit with an eight, and be first to run out of cards.",
+  "kind": "cards",
+  "tags": ["easy", "family", "2 to 7 players"],
+  "skins": ["baize", "midnight", "picnic"],
+  "how": [
+    { "title": "Goal", "text": "Be the first to play your last card. Everyone starts with the same number of cards, most often five or seven, and one card lies face up." },
+    { "title": "Your turn", "text": "Play one card that matches the top card by suit or by rank. On the seven of hearts goes any heart, or any seven." },
+    { "title": "Eights are wild", "text": "An eight goes on anything. Whoever plays it names a suit, and the next player must follow that suit or play another eight." },
+    { "title": "Nothing fits", "text": "Tap the draw pile. The variant says whether you draw until a card fits, or at most one, or three. If none fits, the turn passes. You may also draw one when you could play, unless the variant says that you must play." },
+    { "title": "The pile runs out", "text": "The played cards, all but the top one, are shuffled into a new draw pile. With that rule off, or with none to shuffle, a hand can get stuck: when nobody can play, the fewest points left win. A hand is also stopped after 100 turns each." },
+    { "title": "Points", "text": "Played to 100 or 200, whoever goes out scores the cards left in the other hands: 50 for a wild card, 10 for a ten, jack, queen or king, 1 for an ace, and the rest their number. When a hand gets stuck, the winner scores only what the others hold more. Then a new hand is dealt." },
+    { "title": "Cards with powers", "text": "Some variants give ranks a power. Draw two: the next player draws two and misses the turn, or passes it on with another. Skip: the next player misses a turn. Turn round: play goes the other way, or with two players it is a skip. Go again: play once more. The card turned up at the start has no power." },
+    { "title": "Cousins", "text": "In Mau-Mau jacks are wild, sevens draw two, eights skip and aces go again. In Switch aces are wild, twos draw two, eights skip and queens turn play round." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Eights are wild. Draw until something fits. One hand." },
+    { "id": "quick", "name": "Quick", "about": "Five cards each, and never more than one to draw.", "options": { "cards": 5, "draw": "one" } },
+    { "id": "party", "name": "Party", "about": "Twos draw two, queens skip, aces turn round, jacks go again.", "seats": 4, "options": { "cards": 7, "draw": "one", "two": 1, "skip": 11, "turn": 0, "again": 10 } },
+    { "id": "hundred", "name": "To 100", "about": "Hand after hand, until someone has 100 points.", "seats": 3, "options": { "points": 100 } },
+    { "id": "mau-mau", "name": "Mau-Mau", "about": "32 cards. Jacks are wild, sevens draw two, eights skip, aces go again.", "seats": 3, "options": { "cards": 5, "draw": "one", "wild": 10, "two": 6, "skip": 7, "again": 0, "pack": "short" } },
+    { "id": "switch", "name": "Switch", "about": "Aces are wild, twos draw two, eights skip, queens turn round.", "seats": 4, "options": { "cards": 7, "draw": "one", "must": true, "wild": 0, "two": 1, "skip": 7, "turn": 11 } },
+    { "id": "old", "name": "Old Rules", "about": "The draw pile is never shuffled again. Get stuck, and the fewest points win.", "options": { "refill": false, "points": 100 } }
+  ]
+}

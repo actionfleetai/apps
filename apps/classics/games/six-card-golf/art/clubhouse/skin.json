@@ -1,0 +1,24 @@
+{
+  "name": "Clubhouse",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["flag", "spades-king", "back"],
+  "from": ["cards/night"],
+  "parts": {
+    "flag": {"file": "flag.webp", "about": "The flag of the hole, seen from across. It stands between the two piles", "size": [195, 240]},
+    "marker": {"file": "marker.webp", "about": "The marker on cards that cancel each other: they count 0. It is seen as small as 18 points", "size": [112, 112]},
+    "table": {"file": "table.webp", "about": "What the cards lie on: fills the screen behind the game, lit from the top left", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#43291f",
+    "ink": "#f8ecd9",
+    "mark": "#f2c96e",
+    "on-mark": "#2b1c0c",
+    "last": "#e0a94c",
+    "good": "#c3e2a4",
+    "bad": "#ffa58c",
+    "face": "#1a2446",
+    "black": "#f7ecd4",
+    "red": "#ff8a6c"
+  }
+}

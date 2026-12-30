@@ -1,0 +1,20 @@
+{
+  "name": "Garden",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["corner", "clubs-king"],
+  "from": ["cards/classic"],
+  "parts": {
+    "corner": {"file": "corner.webp", "about": "An empty corner, where a king goes: a place as large as a card, with a crown in it", "size": [200, 280]},
+    "table": {"file": "table.webp", "about": "A garden table of painted boards: fills the screen behind the game", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#a9cdbb",
+    "ink": "#1d3329",
+    "mark": "#1f5fd0",
+    "on-mark": "#ffffff",
+    "last": "#c4611f",
+    "good": "#176b3c",
+    "bad": "#a32318"
+  }
+}

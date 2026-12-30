@@ -1,0 +1,41 @@
+{
+  "name": "Paint pots",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["tile-3", "tile-1"],
+  "parts": {
+    "tile-1": {"file": "tile-1.webp", "about": "A round white pot of paint with the sign on it, seen from above: circle", "size": [192, 192]},
+    "tile-2": {"file": "tile-2.webp", "about": "A round white pot of paint with the sign on it, seen from above: triangle", "size": [192, 192]},
+    "tile-3": {"file": "tile-3.webp", "about": "A round white pot of paint with the sign on it, seen from above: square", "size": [192, 192]},
+    "tile-4": {"file": "tile-4.webp", "about": "A round white pot of paint with the sign on it, seen from above: diamond", "size": [192, 192]},
+    "tile-5": {"file": "tile-5.webp", "about": "A round white pot of paint with the sign on it, seen from above: cross", "size": [192, 192]},
+    "tile-6": {"file": "tile-6.webp", "about": "A round white pot of paint with the sign on it, seen from above: star", "size": [192, 192]},
+    "tile-7": {"file": "tile-7.webp", "about": "A round white pot of paint with the sign on it, seen from above: moon", "size": [192, 192]},
+    "pool-1": {"file": "pool-1.webp", "about": "One cell of an area of this colour, edge to edge so that many make one smooth face; the sign (circle) is faint", "size": [144, 144]},
+    "pool-2": {"file": "pool-2.webp", "about": "One cell of an area of this colour, edge to edge so that many make one smooth face; the sign (triangle) is faint", "size": [144, 144]},
+    "pool-3": {"file": "pool-3.webp", "about": "One cell of an area of this colour, edge to edge so that many make one smooth face; the sign (square) is faint", "size": [144, 144]},
+    "pool-4": {"file": "pool-4.webp", "about": "One cell of an area of this colour, edge to edge so that many make one smooth face; the sign (diamond) is faint", "size": [144, 144]},
+    "pool-5": {"file": "pool-5.webp", "about": "One cell of an area of this colour, edge to edge so that many make one smooth face; the sign (cross) is faint", "size": [144, 144]},
+    "pool-6": {"file": "pool-6.webp", "about": "One cell of an area of this colour, edge to edge so that many make one smooth face; the sign (star) is faint", "size": [144, 144]},
+    "pool-7": {"file": "pool-7.webp", "about": "One cell of an area of this colour, edge to edge so that many make one smooth face; the sign (moon) is faint", "size": [144, 144]},
+    "board": {"file": "board.webp", "about": "Under the tiles: a square tray whose rim is 3 parts in 100 of its width", "size": [1000, 1000]},
+    "table": {"file": "table.webp", "about": "Behind everything, dark or light enough for the text on it", "size": [900, 900]}
+  },
+  "colors": {
+    "table": "#e8cb9a",
+    "ink": "#2c2a30",
+    "mark": "#c2380a",
+    "last": "#e9b44c",
+    "good": "#2f7f4a",
+    "bad": "#b3261a",
+    "edge": "#ffffff",
+    "edge-under": "#26242b",
+    "paint1": "#3f8bd4",
+    "paint2": "#f8cf37",
+    "paint3": "#e9503f",
+    "paint4": "#37a068",
+    "paint5": "#3b3e49",
+    "paint6": "#8c5cc6",
+    "paint7": "#f6a8c0"
+  }
+}

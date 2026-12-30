@@ -1,0 +1,97 @@
+.twenty-nine-play { --side: 8px; }
+.nines { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.nines > .tricks { flex: 1; min-height: 0; height: auto; --card: min(22cqw, 14.5cqh, 122px); --pile: min(20cqw, 13.5cqh, 112px); }
+.suit-sign.clubs path { fill: var(--c-clubs); }
+.suit-sign.diamonds path { fill: var(--c-diamonds); }
+
+/* The bid: what the bidders took fills up from the left, what the others took from the right. */
+.race { flex: none; width: 100%; max-width: 720px; display: grid; gap: 4px; font-size: 13.5px; line-height: 1.25; }
+.race p { display: flex; justify-content: space-between; gap: 10px; padding: 0 3px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.race p span { overflow: hidden; text-overflow: ellipsis; }
+.race p span:first-child { flex-shrink: 0; max-width: 70%; }
+.race b { font-weight: 700; }
+.race .made { color: var(--c-good); }
+.race .missed { color: var(--c-bad); }
+.race-bar { position: relative; height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--c-ink) 17%, transparent); }
+.race-bar i { position: absolute; inset: 0 auto 0 0; width: calc(var(--took) * 100%); border-radius: 5px; background: var(--c-bidders); transition: width 0.5s 1.3s; }
+.race-bar i + i { inset: 0 0 0 auto; width: calc(var(--stopped) * 100%); background: repeating-linear-gradient(115deg, var(--c-others) 0 4px, color-mix(in srgb, var(--c-others) 62%, transparent) 4px 7px); }
+.race-bar u { position: absolute; left: calc(var(--need) * 100%); top: -4px; bottom: -4px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--c-ink); transition: left 0.5s; }
+
+/* The order of the cards. */
+.ranks { flex: none; width: 100%; max-width: 440px; display: flex; gap: 3px; }
+.ranks li { flex: 1; height: 33px; display: grid; justify-items: center; align-content: center; gap: 3px; border-radius: 8px; line-height: 1; background: color-mix(in srgb, var(--c-table) 80%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 20%, transparent); }
+.ranks b { font-size: 14.5px; font-weight: 600; }
+.ranks i { display: flex; gap: 3px; height: 6px; }
+.ranks li:not([data-counts]) i { display: none; }
+.ranks s { width: 6px; height: 6px; border-radius: 50%; background: var(--c-mark); }
+.ranks li[data-counts] { box-shadow: inset 0 0 0 1.5px var(--c-mark); }
+
+/* The trump, between the cards. */
+.trump { display: grid; justify-items: center; gap: 4px; }
+.trump .part { width: min(17.5cqw, 11.5cqh, 92px); height: auto; }
+.trump:has(p) .part { width: min(13cqw, 8.5cqh, 74px); }
+.trump[data-shown] .part { animation: turned 0.55s cubic-bezier(0.3, 0.7, 0.3, 1) backwards; }
+@keyframes turned { from { transform: perspective(420px) rotateY(178deg) scale(1.5); } }
+.trump-says { font-size: 13px; line-height: 1.3; font-weight: 500; text-align: center; white-space: nowrap; }
+.trump-says b { font-size: 26px; font-weight: 700; line-height: 1.15; }
+.trump-says .suit-sign { width: 18px; height: 18px; vertical-align: -4px; margin-right: 5px; }
+.aside { min-height: 48px; display: flex; align-items: center; gap: 7px; padding: 0 13px 0 6px; border-radius: 24px; font-size: 14px; font-weight: 600; white-space: nowrap; background: var(--c-mark); color: var(--c-on-mark); box-shadow: 0 2px 8px rgb(0 0 0 / 0.3); }
+.aside:hover { background: color-mix(in srgb, var(--c-mark) 86%, var(--c-ink)); }
+.aside.hinted { outline: 3px solid var(--c-ink); outline-offset: 2px; }
+.aside .part { width: 36px; height: 36px; }
+.in-bar { display: none; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 500; }
+.in-bar > .part { width: 30px; height: 30px; }
+
+/* Before play. */
+.before { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.before .round { --pile: min(16cqw, 10cqh, 88px); }
+.before .lies { height: calc(var(--pile) * 0.72); aspect-ratio: auto; }
+.before .said { font-size: 17px; }
+.before .said[data-best] { font-size: 23px; }
+.sayings { flex: none; width: 100%; max-width: 420px; display: flex; gap: 8px; font-size: 13px; text-align: center; }
+.sayings p { flex: 1; min-width: 0; display: grid; align-content: center; gap: 4px; min-height: 52px; border-radius: 12px; line-height: 1.15; background: color-mix(in srgb, var(--c-table) 80%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent); }
+.sayings span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.before .bid-pad > p { text-wrap: balance; }
+/* All bids: seven to a row, and the way out under them. */
+.before .bid-keys:has(> :nth-child(5)) { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); width: min(100%, 420px); gap: 6px; }
+.before .bid-keys:has(> :nth-child(5)) > .wide { grid-column: 1 / -1; }
+/* The four suits side by side. */
+.before .bid-keys:has(.suit-sign) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, 420px); }
+/* Solid enough that the print of the table does not run through the figures. */
+.before .bid-key { min-width: 44px; min-height: 46px; padding: 0; background: color-mix(in srgb, var(--c-ink) 14%, color-mix(in srgb, var(--c-table) 88%, transparent)); }
+.before .bid-key:hover { background: color-mix(in srgb, var(--c-ink) 24%, var(--c-table)); }
+.tricks .score-sheet table { background: color-mix(in srgb, var(--c-ink) 9%, color-mix(in srgb, var(--c-table) 88%, transparent)); }
+.before .bid-key.wide { padding: 4px 14px; }
+.before .bid-key.wide:has(.suit-sign) { padding: 6px 2px; }
+.before .bid-key:has(.suit-sign) b { font-size: 15px; }
+
+/* The count. */
+.score-note { display: grid; gap: 12px; justify-items: center; font-size: 15.5px; text-wrap: balance; }
+.standing { display: grid; gap: 6px; font-size: 14px; font-weight: 500; }
+.standing p { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.sixes { display: inline-flex; gap: 5px; }
+.sixes i { width: 13px; height: 13px; rotate: 45deg; border-radius: 3px; box-shadow: inset 0 0 0 1.5px currentColor; opacity: 0.55; }
+.sixes i[data-on] { opacity: 1; background: var(--c-good); box-shadow: none; }
+.sixes[data-under] i[data-on] { background: var(--c-bad); border-radius: 50%; }
+
+.bidder, .deals { padding: 0 6px; border-radius: 7px; font-size: 12.5px; white-space: nowrap; }
+.bidder { font-weight: 600; background: var(--c-mark); color: var(--c-on-mark); }
+.deals { box-shadow: inset 0 0 0 1px currentColor; }
+.extra { flex-wrap: wrap; }
+
+/* Little height: the trump goes up into the line at the top, and the bids of the others into one line. */
+@container (max-height: 470px) {
+  .in-bar { display: flex; }
+  .round .aside, .lying .trump, .lying .trump-says { display: none; }
+  .in-bar .aside { min-height: 36px; padding-right: 10px; font-size: 13.5px; }
+  .in-bar .aside .part { width: 28px; height: 28px; }
+  .felt-bar:has(.aside) .trump-is { display: none; }
+  .lying .round { max-width: calc(var(--pile) * 5); }
+  .sayings p { grid-template-columns: auto auto; justify-content: center; align-items: baseline; gap: 6px; min-height: 30px; }
+  .sayings .said, .sayings .said[data-best] { font-size: 15px; }
+  .before { gap: 3px; }
+  .before .bid-pad { gap: 6px; }
+  .before .bid-keys:has(> :nth-child(5)) { gap: 5px; }
+  .before .bid-key { min-height: 40px; }
+  .ranks li { height: 29px; gap: 2px; }
+}

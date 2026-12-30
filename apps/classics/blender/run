@@ -1,0 +1,8 @@
+#!/bin/sh
+# Runs a script with Blender's Python, one at a time on this machine:
+#   blender/run games/chess/art.py [what it takes]
+here=$(cd "$(dirname "$0")" && pwd)
+py=${CLASSICS_PY:-$HOME/.cache/classics-blender/bin/python}
+export PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}"
+exec flock "${TMPDIR:-/tmp}/classics-blender.lock" "$py" "$@"

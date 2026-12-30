@@ -1,0 +1,28 @@
+{
+  "id": "canasta",
+  "title": "Canasta",
+  "about": "Partners build sevens of a kind, and fight for the pile.",
+  "kind": "cards",
+  "engine": "melds",
+  "tags": ["partners", "2 to 4 players"],
+  "skins": ["parlour", "veranda", "lagoon"],
+  "how": [
+    { "title": "Goal", "text": "Lay down cards of one rank with your partner. Seven of them are a canasta: 500 points, or 300 with wild cards in it. The first side with 5000 points wins." },
+    { "title": "Your turn", "text": "Draw from the stock, or take the whole discard pile. Lay down what you like. Then discard one card." },
+    { "title": "Melds", "text": "Three or more of one rank, four to ace. Suits do not matter. Jokers and twos are wild: three at most in a meld, with two natural cards at least. Add to any meld of your own side." },
+    { "title": "The first melds", "text": "What your side lays down first has to count enough, in one turn: 50, then 90 from 1500 points and 120 from 3000; below zero 15 will do. A joker counts 50, a two or an ace 20, eight to king 10, the others 5." },
+    { "title": "Taking the pile", "text": "You take all of it, and lay down its top card at once: with a pair from your hand, with one card and a wild card, or on a meld of your side. Until your side has melds, only a pair will do, and the rest of the pile cannot help you reach the count." },
+    { "title": "The frozen pile", "text": "A wild card in the pile freezes it: now it takes two natural cards like the top one, from your hand. Nobody can take a pile with a wild card or a black three on top." },
+    { "title": "Threes", "text": "Red threes lie on the table by themselves: 100 points each and 800 for all four, but they count against a side without melds. In Hand and Foot four have no extra. Black threes are laid down only as you go out." },
+    { "title": "Going out", "text": "With a canasta, your side may play its last card: 100 points, or 200 for a whole hand in one turn. You may ask your partner first. The hand also ends when the stock is gone and nobody takes the pile. Cards still held count against their side." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Two against two, to 5000 points.", "seats": 4 },
+    { "id": "two", "name": "Two Players", "about": "Fifteen cards each. Draw two, and go out with two canastas.", "seats": 2, "options": { "draw": 2, "out": 2 } },
+    { "id": "quick", "name": "Quick to 1500", "about": "Partners, and two or three hands.", "seats": 4, "options": { "to": 1500 } },
+    { "id": "three", "name": "Three Players", "about": "Thirteen cards each, and everyone for themselves.", "seats": 3 },
+    { "id": "modern", "name": "Modern", "about": "Draw two, always take the pile with a pair, and go out with two canastas.", "seats": 4, "options": { "draw": 2, "out": 2, "pile": "pair" } },
+    { "id": "hand-and-foot", "name": "Hand and Foot", "about": "Five packs, and a second hand for everyone once the first is played.", "seats": 4, "options": { "foot": true, "draw": 2, "out": 2, "pile": "pair" } },
+    { "id": "one-hand", "name": "One Hand", "about": "Two against two, and the best hand wins.", "seats": 4, "options": { "to": 0 } }
+  ]
+}

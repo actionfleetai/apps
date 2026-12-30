@@ -1,0 +1,26 @@
+{
+  "id": "six-card-golf",
+  "title": "Card Golf",
+  "about": "Swap your hidden cards for better ones, pair up the bad ones, and finish with the fewest points.",
+  "kind": "cards",
+  "engine": "melds",
+  "tags": ["easy", "family", "2 to 6 players"],
+  "skins": ["fairway", "clubhouse", "seaside"],
+  "how": [
+    { "title": "Goal", "text": "Have the fewest points when the last hole is played. A hole is one deal, and the points of all holes are added. Your cards lie face down in a grid, and not even you know what they are. To begin, turn two of them face up." },
+    { "title": "Your turn", "text": "Draw the top card of the stock, or take the top discard. Tap any card of your grid, face up or face down, to put the new one in its place, face up. The old one goes to the discards. If it lay face down, you may not look at it first." },
+    { "title": "No use for it", "text": "A card drawn from the stock may go straight to the discards. Tap the discards for that. A card taken from the discards has to be used." },
+    { "title": "What cards count", "text": "An ace counts 1, a two takes 2 away, a king counts nothing, a jack or a queen 10, and the rest their number. The options can change twos and kings, and add jokers that take 2 away." },
+    { "title": "Equal cards", "text": "Two equal cards in one column cancel each other: they count nothing. That is good for queens and a waste of twos. With nine cards it takes a whole row or column of three." },
+    { "title": "The end of a hole", "text": "When all cards of a player are face up, the others have one more turn each. Then everything is turned up and counted. A hole is also stopped after 40 turns each. Equal lowest scores share the win; if all are equal it is a draw." },
+    { "title": "Look once", "text": "In Four Cards you look at your nearest row once, before the first turn. After that every card stays face down, new ones too, so remember them. Knock instead of drawing when you think you are lowest: the others have one more turn each." }
+  ],
+  "presets": [
+    { "id": "six", "name": "Six Cards", "about": "The classic: two rows of three, pairs in a column cancel. Three holes.", "options": { "holes": 3 } },
+    { "id": "four", "name": "Four Cards", "about": "Look at two cards once, remember them, and knock when you feel low.", "options": { "grid": "2x2", "start": "look", "holes": 3 } },
+    { "id": "nine", "name": "Nine Cards", "about": "Three rows of three. Three equal cards in a line cancel.", "options": { "grid": "3x3", "equal": "line", "holes": 1 } },
+    { "id": "one-hole", "name": "One Hole", "about": "Six cards, a single deal, over in a few minutes.", "options": { "holes": 1 } },
+    { "id": "nine-holes", "name": "Nine Holes", "about": "Six cards and the whole course.", "options": { "holes": 9 } },
+    { "id": "jokers", "name": "Jokers", "about": "Six cards, and jokers that take two points away. Three holes.", "options": { "holes": 3, "jokers": -2 } }
+  ]
+}

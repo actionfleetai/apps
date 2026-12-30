@@ -1,0 +1,5 @@
+/* Eight columns need the whole width of a phone. */
+.freecell-play { --side: 4px; }
+/* On a high screen the cards come down a little, towards the thumb. */
+.freecell-play .patience { margin-top: clamp(0px, 45cqh - 58cqw, 40px); }
+.freecell-play .slot > .slot-mark { opacity: 0.75; }

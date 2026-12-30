@@ -1,0 +1,27 @@
+{
+  "id": "dou-dizhu",
+  "title": "Dou Dizhu",
+  "about": "Fight the landlord: one against two, with runs, bombs and the rocket. China’s favourite card game.",
+  "kind": "cards",
+  "tags": ["climbing", "partners", "bidding", "3 players"],
+  "engine": "shedding",
+  "skins": ["teahouse", "porcelain", "lantern"],
+  "how": [
+    { "title": "Goal", "text": "Be the first to run out of cards. One player, the landlord, plays alone against the two farmers. If either farmer goes out first, both have won." },
+    { "title": "The bidding", "text": "Everyone gets 17 cards. In turn, each may bid one, two or three points, more than was bid before, or pass. Three ends the bidding. Jokers, twos and bombs make a hand worth a bid. The highest bid makes the landlord, who takes the last three cards, gets the square seal and leads. The farmers have a round one with rice. If all pass, the cards are dealt again; the third time, whoever is first to bid has to be the landlord, for one point." },
+    { "title": "The order", "text": "Three is the lowest card, then four, up to king, ace and two. Above them come the small joker, with a moon, and the big joker, with a sun. Suits do not matter." },
+    { "title": "What you can play", "text": "One card, a pair, or three alike, with one more card or a pair if you like. A run of five or more. Three or more pairs in a row. A plane: three alike of two or more ranks in a row, each with one more card or each with a pair, or with none. Four alike with two cards or two pairs. Rows end at the ace: twos and jokers are never part of one." },
+    { "title": "Going higher", "text": "Play the same kind, with as many cards, but higher, or pass. You may play again after a pass. When both others pass, you lead anything you like." },
+    { "title": "Bombs and the rocket", "text": "Four alike are a bomb. It beats all but a higher bomb. Both jokers are the rocket, which beats everything. Each one doubles the points." },
+    { "title": "Points", "text": "Each farmer wins or loses the points that were bid, and the landlord twice as many. They double once more for a spring: the farmers never got to play, or the landlord played only once. After the last round the most points win." },
+    { "title": "Call and grab", "text": "In this variant nobody bids points. The first to call would be the landlord, for one point. Each player after that may grab it once, and at the end so may whoever called. Each grab doubles the points, and the last one makes the landlord." },
+    { "title": "Picking cards", "text": "Tap cards, or sweep across them. The button says what they are, or offers to finish them. Hint shows what you could play, one after another." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Bid one, two or three. Three rounds, most points win.", "seats": 3 },
+    { "id": "one", "name": "One Round", "about": "One deal, one landlord, and it is over.", "seats": 3, "options": { "rounds": 1 } },
+    { "id": "six", "name": "Six Rounds", "about": "A long evening, with time to make up for a bad hand.", "seats": 3, "options": { "rounds": 6 } },
+    { "id": "grab", "name": "Call and Grab", "about": "One calls, the others may grab it, and each grab doubles the points.", "seats": 3, "options": { "bidding": "grab" } },
+    { "id": "open", "name": "Open Hand", "about": "The landlord’s cards lie face up. Good for learning.", "seats": 3, "options": { "open": true, "rounds": 1 } }
+  ]
+}

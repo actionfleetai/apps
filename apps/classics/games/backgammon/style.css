@@ -1,0 +1,60 @@
+.backgammon-play { --side: 4px; }
+.backgammon { height: 100%; }
+/* What is laid over the board lies over its checkers too. */
+.backgammon .board { isolation: isolate; }
+/* The case stands on the table. */
+.backgammon .board-art { border-radius: 4px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 6px 16px rgb(0 0 0 / 0.28); }
+
+/* The board: each point is one place, and only the top checker of a stack is picked up. */
+.backgammon .spot { place-items: start; border-radius: 6px; }
+.backgammon .spot::after, .backgammon .spot[data-state='picked']::before { display: none; }
+.backgammon .spot[data-can] { width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); margin: 0; }
+.backgammon .piece[data-picked]:not(.top) > .part { translate: none; scale: none; filter: none; }
+.backgammon .piece-text { font-size: calc(var(--u) * 0.4); color: var(--c-dark); font-variant-numeric: tabular-nums; }
+.backgammon .dark .piece-text { color: var(--c-light); }
+.backgammon .checker::after { grid-area: 1 / 1; border-radius: 50%; pointer-events: none; }
+.backgammon .able::after { content: ''; width: 100%; height: 100%; box-shadow: inset 0 0 0 max(2px, calc(var(--u) * 0.055)) var(--c-mark); }
+.backgammon .able[data-picked]::after { display: none; }
+.backgammon .went:not(.able)::after { content: ''; width: 30%; height: 30%; background: var(--c-last); box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.75); }
+.backgammon .went:has(.piece-text)::after { translate: 0 105%; }
+.backgammon .left { stroke: var(--c-last); stroke-width: 0.06; stroke-dasharray: 0.12 0.14; }
+
+/* Where the checker that is picked up would land. */
+.lands { position: relative; left: calc(var(--lx) * var(--u)); top: calc(var(--ly) * var(--u)); width: calc(var(--u) * 0.92); height: calc(var(--u) * 0.92); border-radius: 50%; background: color-mix(in srgb, var(--c-mark) 48%, transparent); box-shadow: inset 0 0 0 2.5px var(--c-mark), 0 0 0 1px rgb(0 0 0 / 0.5); }
+.lands.hits { background: color-mix(in srgb, var(--c-bad) 25%, transparent); box-shadow: inset 0 0 0 4px var(--c-bad), 0 0 0 1.5px #fff; }
+/* Over the checker that would be hit. */
+.backgammon .spot:has(.hits), .backgammon .spot[data-over] { z-index: 540; }
+.backgammon .spot[data-over] .lands { scale: 1.15; }
+
+.lands.tray { display: block; position: absolute; inset: 0; width: auto; height: auto; border-radius: 6px; background: color-mix(in srgb, var(--c-mark) 30%, transparent); }
+
+/* The numbers of the points, on the rim. */
+.backgammon .number { font-size: 0.25px; font-weight: 600; text-anchor: middle; dominant-baseline: central; fill: var(--c-number); stroke: none; }
+
+/* The doubling cube. */
+.backgammon .cube .piece-text { font-size: calc(var(--u) * 0.42); font-weight: 700; color: var(--c-cube-ink); }
+.backgammon .cube.asleep { opacity: 0.4; }
+.to-double { width: 100%; height: 100%; border-radius: 26%; box-shadow: 0 0 0 3px var(--c-mark); animation: glow 0.9s infinite alternate; }
+
+/* The dice, each side's on its own half. They are only to look at: taps go through. */
+.backgammon .race-over .race-place { pointer-events: none; }
+.backgammon .race-over .btn, .backgammon .to-double { pointer-events: auto; }
+.tray-dice > * { grid-area: 1 / 1; }
+.thrown { visibility: hidden; }
+.thrown[data-lie] { visibility: visible; }
+.thrown .dice { --die: calc(var(--u) * 1.12); flex-wrap: nowrap; gap: calc(var(--u) * 0.14); }
+.backgammon[data-tall] .thrown .dice { flex-direction: column; }
+.thrown .die.dim { opacity: 0.32; }
+.to-roll { min-width: 84px; min-height: 48px; font-size: 17px; }
+.backgammon .btn[data-hint], .to-double[data-hint] { box-shadow: 0 0 0 4px var(--c-mark); animation: glow 0.7s infinite alternate; }
+
+/* A question, or how a game of the match ended. */
+.over-all { z-index: 3; place-content: center; }
+.ask { pointer-events: auto; display: grid; justify-items: center; gap: 10px; width: max-content; max-width: min(320px, 92cqw); padding: 14px 16px; border-radius: 18px; background: var(--pop); color: var(--ink); box-shadow: var(--float); text-align: center; font-size: 15px; }
+.ask h2 { font-size: 21px; }
+.ask > div { display: flex; gap: 8px; }
+
+.extra .part { border-radius: 50%; box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent); }
+.backgammon-play .extra { flex-wrap: wrap; white-space: nowrap; }
+.extra .score { margin-left: 6px; font-weight: 600; }
+.extra .owns { min-width: 22px; padding: 1px 5px; border-radius: 6px; text-align: center; font-weight: 700; font-size: 12.5px; background: var(--c-cube); color: var(--c-cube-ink); }

@@ -1,0 +1,28 @@
+{
+  "id": "whist",
+  "title": "Whist",
+  "about": "Four players, two sides, thirteen tricks. Take more than six of them.",
+  "kind": "cards",
+  "tags": ["tricks", "partners", "2 to 7 players"],
+  "engine": "tricks",
+  "skins": ["parlour", "veranda", "lacquer"],
+  "how": [
+    { "title": "Goal", "text": "Take more tricks than the other side. Your partner sits across from you, and what you take counts together." },
+    { "title": "Tricks", "text": "Everyone plays one card of the suit that was led, if they have one. The highest card of that suit takes the trick, and leads the next. Aces are high." },
+    { "title": "Trump", "text": "The last card dealt is turned up: its suit is trump. Without a card of the suit that was led you may play any card, and a trump beats every other suit." },
+    { "title": "Points", "text": "There are thirteen tricks. The first six count nothing. Each one more is a point. The first side with five points wins." },
+    { "title": "Play with your partner", "text": "What you lead first tells your partner where you are strong. Let a trick go that your partner is already winning, and lead your partner’s suit back." },
+    { "title": "Honours", "text": "In some variants the ace, king, queen and jack of trumps count. A side dealt three of them scores 2 points, and 4 for all four. A side one point from the end cannot count them, and tricks count first." },
+    { "title": "Alone", "text": "Everyone for themselves. Each trick over an even share is a point: over three with four players, over five with three." },
+    { "title": "Knockout", "text": "Seven cards each, then six, and so on. Whoever takes no trick is out. Whoever took the most looks at the new cards and chooses trump; if several did, chance picks one of them. The last player left wins." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Partners. A card turned up makes trump, and five points win.", "seats": 4 },
+    { "id": "one-hand", "name": "One Hand", "about": "One deal: seven tricks or more win.", "seats": 4, "options": { "target": 0 } },
+    { "id": "no-trump", "name": "No Trump", "about": "Only the suit that was led can win. To five points.", "seats": 4, "options": { "trump": "none" } },
+    { "id": "in-turn", "name": "In Turn", "about": "Hearts, clubs, diamonds, spades: each is trump for one hand. To seven points.", "seats": 4, "options": { "trump": "turns", "target": 7 } },
+    { "id": "honours", "name": "Honours", "about": "The old long game: high trumps count too, to ten points.", "seats": 4, "options": { "honours": true, "target": 10 } },
+    { "id": "alone", "name": "Alone", "about": "Everyone for themselves, to seven points. Two to seven players.", "seats": 3, "options": { "play": "alone", "target": 7 } },
+    { "id": "knockout", "name": "Knockout", "about": "One card fewer every hand. Take no trick, and you are out.", "seats": 5, "options": { "play": "knockout", "trump": "winner", "target": 0 } }
+  ]
+}

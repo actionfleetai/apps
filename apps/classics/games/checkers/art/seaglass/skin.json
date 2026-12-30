@@ -1,0 +1,27 @@
+{
+  "name": "Sea Glass",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["light-man", "dark-king"],
+  "parts": {
+    "light-man": {"file": "light-man.webp", "about": "The light man, seen from above", "size": [192, 192]},
+    "light-king": {"file": "light-king.webp", "about": "The light king: thicker, with a crown let into it", "size": [192, 192]},
+    "dark-man": {"file": "dark-man.webp", "about": "The dark man, seen from above", "size": [192, 192]},
+    "dark-king": {"file": "dark-king.webp", "about": "The dark king: thicker, with a crown let into it", "size": [192, 192]},
+    "board": {"file": "board.webp", "about": "The 8 × 8 board from above, with a frame 0.32 squares wide. The square at the lower left is dark", "size": [1000, 1000]},
+    "board-6": {"file": "board-6.webp", "about": "The 6 × 6 board from above, with a frame 0.32 squares wide. The square at the lower left is dark", "size": [600, 600]},
+    "board-10": {"file": "board-10.webp", "about": "The 10 × 10 board from above, with a frame 0.32 squares wide. The square at the lower left is dark", "size": [900, 900]},
+    "board-12": {"file": "board-12.webp", "about": "The 12 × 12 board from above, with a frame 0.32 squares wide. The square at the lower left is dark", "size": [900, 900]}
+  },
+  "colors": {
+    "table": "#e8dcc6",
+    "ink": "#2c3a3c",
+    "mark": "#d9642f",
+    "last": "#e9a13b",
+    "good": "#2f8a6a",
+    "bad": "#c4452f",
+    "numbers": "#fff8ea",
+    "dark": "#1f4675",
+    "light": "#c9ebdd"
+  }
+}

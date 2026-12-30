@@ -1,0 +1,10 @@
+{
+  "name": "Chalk", "by": "Actionfleet", "license": "CC0-1.0",
+  "show": ["cross", "nought"],
+  "parts": {
+    "cross": { "file": "cross.webp", "about": "The cross", "size": [256, 256] },
+    "nought": { "file": "nought.webp", "about": "The nought", "size": [256, 256] },
+    "table": { "file": "table.webp", "about": "Behind everything: a slate", "size": [1200, 1200] }
+  },
+  "colors": { "table": "#22332c", "ink": "#f1efe6", "line": "#cfd6cc", "mark": "#ffd76a", "last": "#6f8f7f", "good": "#a5e08c", "bad": "#ef8a7a" }
+}

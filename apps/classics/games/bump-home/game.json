@@ -1,0 +1,27 @@
+{
+  "id": "bump-home",
+  "title": "Bump Home",
+  "about": "A quick race once round the ring and home. Land on the others to bump them back.",
+  "kind": "board",
+  "tags": ["family", "quick", "easy", "dice", "2 to 4 players"],
+  "engine": "race",
+  "skins": ["meadow", "harbour"],
+  "how": [
+    { "title": "Goal", "text": "Be the first with all your pieces home, in the middle of the ring." },
+    { "title": "Your turn", "text": "Tap the die to roll it, then tap the piece to move, or where it should go. Pieces that can move stand in a ring, a dot shows where each would land, and a broken red ring marks whoever would be bumped. If any piece can move, you have to move one." },
+    { "title": "Out of the yard", "text": "A one or a six brings a piece out to your start, the cell with the arrow. In Long Way Round only a six does, in Trading Places any roll. A six also rolls again." },
+    { "title": "Bumps", "text": "Land on another player's piece to bump it back to its yard. No cell of the ring is safe, not even a start. You cannot land on your own piece, but any piece can be passed." },
+    { "title": "Home", "text": "Once round, your pieces turn up the lane of your colour, where nobody can bump them. The last roll has to be exact, except in Trading Places." },
+    { "title": "No move", "text": "If none of your pieces can use the roll, the turn passes on by itself. After a six you still roll again." },
+    { "title": "Slides", "text": "Stop at the top of a slide to be carried to its foot. A rival waiting there is bumped; if your own piece is there, you cannot stop at the top. Passing over the top does nothing." },
+    { "title": "Swaps", "text": "In Trading Places a bumped piece goes back only as far as the cell yours came from. It still goes to its yard if yours came out of the yard, or if it had not come that far itself." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Two pieces each on a ring of 20. A one or a six comes out.", "seats": 4 },
+    { "id": "sprint", "name": "Sprint", "about": "One piece each: just roll, and it runs by itself.", "options": { "pieces": 1, "auto": "all" } },
+    { "id": "long", "name": "Long Way Round", "about": "A ring of 28, three pieces each, and only a six comes out.", "options": { "ring": 28, "pieces": 3, "out": "six" } },
+    { "id": "slides", "name": "Slides", "about": "Stop at the top of a slide and it carries you on.", "options": { "slides": true } },
+    { "id": "bumpy", "name": "Bumpy", "about": "Every bump rolls again, for whoever makes it.", "seats": 4, "options": { "again": true } },
+    { "id": "trading", "name": "Trading Places", "about": "A bump swaps the two pieces. Any roll comes out, and any that is enough goes home.", "options": { "bump": "swap", "out": "any", "exact": false } }
+  ]
+}

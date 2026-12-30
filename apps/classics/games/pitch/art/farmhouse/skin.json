@@ -1,0 +1,30 @@
+{
+  "name": "Farmhouse",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["dealer", "hearts-jack"],
+  "from": ["cards/classic"],
+  "parts": {
+    "point-high": {"file": "point-high.webp", "about": "The counter for high, the highest trump: an arrow up. 1 × 1, seen at 20 to 34 px", "size": [112, 112]},
+    "point-low": {"file": "point-low.webp", "about": "The counter for low, the lowest trump: an arrow down. 1 × 1, seen at 20 to 34 px", "size": [112, 112]},
+    "point-jack": {"file": "point-jack.webp", "about": "The counter for the jack of trumps: J. 1 × 1, seen at 20 to 34 px", "size": [112, 112]},
+    "point-off": {"file": "point-off.webp", "about": "The counter for the off jack: J, light and dark the other way round. 1 × 1, seen at 20 to 34 px", "size": [112, 112]},
+    "point-joker": {"file": "point-joker.webp", "about": "The counter for a joker: a star. 1 × 1, seen at 20 to 34 px", "size": [112, 112]},
+    "point-game": {"file": "point-game.webp", "about": "The counter for game, the most in card points: a plus. 1 × 1, seen at 20 to 34 px", "size": [112, 112]},
+    "dealer": {"file": "dealer.webp", "about": "Marks who dealt: a horseshoe, 1 × 1. Seen at 20 px", "size": [112, 112]},
+    "table": {"file": "table.webp", "about": "The table from above, behind everything. A phone shows its middle from top to bottom, a wide screen from side to side", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#642a23",
+    "ink": "#fbf1e0",
+    "mark": "#ffd76a",
+    "on-mark": "#2a2310",
+    "last": "#e9b44c",
+    "good": "#c9ecaa",
+    "bad": "#ffb9a0",
+    "clubs": "#23262e",
+    "diamonds": "#c8322b",
+    "hearts": "#c8322b",
+    "spades": "#23262e"
+  }
+}

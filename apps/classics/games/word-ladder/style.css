@@ -1,0 +1,108 @@
+/* The ladder is as high as there is room for, and the rungs share it. Where
+   there are many, the two words that can be changed stay large enough to tap. */
+.climbing {
+  width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  --keys: calc(3 * clamp(42px, 9cqh, 56px) + 14px); --hands: calc(var(--keys) + 56px);
+  --room: calc(100cqh - var(--hands) - 8px); --across: 100cqw; --most: 74px; --tap: 32px;
+}
+.ladder {
+  position: relative; flex: none; margin-block: auto; padding-block: var(--ends); height: calc(var(--words) + 2 * var(--ends)); width: calc(var(--inner) + var(--rail) * 3.2);
+  --rows: var(--all);
+  --high: calc(var(--room) * 0.94 - 10px);
+  --even: calc(var(--high) / var(--rows));
+  --large: min(var(--most), max(var(--even), var(--tap)));
+  --small: min(var(--large), calc((var(--high) - var(--tips) * var(--large)) / max(1, var(--rows) - var(--tips))));
+  --words: calc(var(--tips) * var(--large) + (var(--rows) - var(--tips)) * var(--small));
+  --ends: min(110px, calc((var(--room) - var(--words)) / 2));
+  --widest: calc((var(--across) - 84px) / var(--letters) / 1.08);
+  /* On a low screen the tiles are wider than high: a finger needs the room. */
+  --w: min(var(--widest), max(min(38px, var(--widest)), calc(min(var(--most), var(--even) * 1.12) * 0.9)));
+  --inner: calc(var(--letters) * var(--w) * 1.08);
+  --rail: clamp(15px, calc(var(--w) * 0.38), 24px);
+}
+.ladder ol { position: relative; display: grid; }
+.ladder .part { position: absolute; pointer-events: none; max-width: none; }
+.rail { filter: drop-shadow(3px 4px 3px rgb(0 0 0 / 0.3)); top: 0; height: 100%; width: calc(var(--rail) * 2.06); }
+.rail.left { left: calc(var(--rail) * 0.17); }
+.rail.right { right: calc(var(--rail) * 0.17); }
+.crown, .foot { left: 50%; width: min(var(--reach, 100cqw), 128%); translate: -50% 0; }
+.crown { top: 0; }
+.foot { bottom: 0; }
+
+.rung { position: relative; display: flex; align-items: center; justify-content: center; gap: calc(var(--w) * 0.08); height: var(--small); }
+.rung.tip { height: var(--large); }
+.rung::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 50%; height: calc(var(--rail) * 2.4); translate: 0 -50%;
+  border: 0 solid; border-image: var(--img-rung) 0 14% fill / 0 calc(var(--rail) * 2.35);
+}
+.rung .tile {
+  --tall: min(var(--w), calc(var(--small) * 0.92)); position: relative; width: var(--w); height: var(--tall); aspect-ratio: auto; border-radius: calc(var(--tall) * 0.14); background: none; transition: none;
+  font-size: calc(var(--tall) * 0.66); font-weight: 750; color: var(--letter);
+}
+/* The picture is a fifth larger than the tile, for its shadow. */
+.rung .tile::before { content: ''; position: absolute; inset: -10%; background: var(--face) 0 0 / 100% 100%; }
+.rung .tile span { position: relative; }
+.rung.tip .tile { --tall: min(var(--large) * 0.92, var(--w)); }
+.tile.plain { --face: var(--img-tile); --letter: var(--c-tile-ink); }
+.tile.end { --face: var(--img-tile-end); --letter: var(--c-end-ink); }
+.tile.new { --face: var(--img-tile-new); --letter: var(--c-new-ink); }
+
+.rung.dots { display: none; }
+.rung.dots b { position: relative; padding: 0 12px; border-radius: 9px; background: color-mix(in srgb, var(--c-table) 80%, transparent); font-size: 16px; line-height: 14px; }
+
+/* The side in hand has a line round its letters, and the places of its next word show. */
+.tip .tile::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; }
+.tip.active .tile::after { box-shadow: 0 0 0 1px var(--c-table), 0 0 0 3px var(--c-mark); }
+.rung.next i { position: relative; width: var(--w); height: min(var(--w), calc(var(--small) * 0.9)); border-radius: calc(var(--w) * 0.14); border: 1.5px dashed color-mix(in srgb, var(--c-ink) 55%, transparent); background: color-mix(in srgb, var(--c-table) 55%, transparent); }
+.tip .tile.picked { translate: 0 -9%; scale: 1.1; z-index: 2; box-shadow: none; }
+.tip .tile.picked::after { box-shadow: 0 0 0 2px var(--c-table), 0 0 0 5px var(--c-mark), 0 6px 12px rgb(0 0 0 / 0.4); }
+.tile.refused { animation: shake 0.36s; }
+.ladder[data-solved] .rung .tile { animation: hop 0.5s calc(420ms + var(--k) * 90ms); }
+@keyframes shake { 20%, 60% { translate: -6px -9%; } 40%, 80% { translate: 6px -9%; } }
+@keyframes hop { 40% { translate: 0 -26%; } }
+
+/* ---------- the keys ---------- */
+.hands { flex: none; width: 100%; height: var(--hands); display: grid; justify-items: center; align-content: end; gap: 8px; }
+.tools { width: min(100%, 560px); min-height: 48px; display: flex; align-items: center; gap: 8px; }
+.tools p { flex: 1; text-align: center; font-size: 16px; font-weight: 600; line-height: 1.2; }
+.tools p b { text-transform: uppercase; font-weight: 800; }
+.tools .btn { flex: none; background: var(--c-key); color: var(--c-key-ink); }
+.tools .btn.main, .climbing .btn.pointed, .climbing .key.pointed { background: var(--c-mark); color: var(--c-mark-ink); }
+.tools .btn:hover:not(:disabled) { background: color-mix(in srgb, var(--c-key) 86%, var(--c-ink)); }
+.tools .btn.main:hover, .tools .btn.pointed:hover:not(:disabled) { background: color-mix(in srgb, var(--c-mark) 88%, var(--c-ink)); }
+.climbing .pointed { animation: glow 0.7s infinite alternate; }
+.climbing .key { box-shadow: 0 1px 2px rgb(0 0 0 / 0.22); }
+
+/* ---------- after ---------- */
+.after { height: 100%; display: grid; place-content: center; justify-items: center; gap: 12px; font-size: 16px; font-weight: 600; animation: rise 0.3s; }
+.climbing:has(.after) { --hands: max(var(--keys), calc(var(--lines) * 15px + 58px)); }
+.hands:has(.after) { align-content: center; }
+.ways { display: flex; justify-content: center; gap: 22px; }
+.ways figure { display: grid; justify-items: center; align-content: start; gap: 3px; font-size: 13.5px; }
+.ways figcaption { white-space: nowrap; }
+.ways ol { padding: 5px 12px; border-radius: 10px; background: color-mix(in srgb, var(--c-key) 88%, transparent); color: var(--c-key-ink); font-size: 13px; font-weight: 700; line-height: 15px; letter-spacing: 0.14em; text-align: center; text-transform: uppercase; }
+/* Three others and a shortest way have to fit side by side on the smallest phone. */
+.ways:has(figure:nth-child(4)) { gap: 6px; }
+.ways:has(figure:nth-child(4)) figure { font-size: 12.5px; }
+.ways:has(figure:nth-child(4)) figcaption { max-width: 86px; overflow: hidden; text-overflow: ellipsis; }
+.ways:has(figure:nth-child(4)) ol { padding-inline: 8px; }
+.ways small { color: inherit; font-weight: 500; opacity: 0.85; }
+
+.word-ladder-play .extra.solo:empty { display: none; }
+
+/* A low screen upright: a high ladder leaves out words that are done with. */
+@container (max-height: 480px) and (max-width: 459px) {
+  .ladder { --rows: var(--few); }
+  .rung.spare { display: none; }
+  .rung.dots { display: flex; }
+}
+/* Wide, or a phone on its side: the ladder has the whole height, and the keys are beside it. */
+@container (min-width: 700px), (max-height: 400px) and (min-width: 460px) {
+  .climbing { flex-direction: row; justify-content: center; gap: 5cqw; --room: 100cqh; --across: 46cqw; --reach: 56cqw; --most: 84px; }
+  .hands { flex: 0 1 480px; align-content: center; }
+  .ways ol { font-size: 16px; line-height: 19px; padding: 9px 18px; }
+}
+@container (max-height: 400px) and (min-width: 460px) {
+  .climbing { gap: 10px; --across: 48cqw; }
+  .ways ol { font-size: 13px; line-height: 15px; padding: 5px 12px; }
+}

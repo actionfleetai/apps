@@ -1,0 +1,23 @@
+{
+  "name": "Blue Cloth",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["diamonds-7", "spades-king"],
+  "from": ["cards/classic", "tops/felt-blue"],
+  "parts": {
+    "sign-coins": {"file": "sign-coins.webp", "about": "The sign of coins: beside the number a player took, and on the small tags of cards", "size": [96, 96]},
+    "sign-cups": {"file": "sign-cups.webp", "about": "The sign of cups, on the small tags of cards", "size": [96, 96]},
+    "sign-swords": {"file": "sign-swords.webp", "about": "The sign of swords, on the small tags of cards", "size": [96, 96]},
+    "sign-clubs": {"file": "sign-clubs.webp", "about": "The sign of clubs, on the small tags of cards", "size": [96, 96]},
+    "sign-scopa": {"file": "sign-scopa.webp", "about": "A hand brush: a scopa. Small beside a name, and large when the table is swept", "size": [192, 192]}
+  },
+  "colors": {
+    "table": "#264e77",
+    "ink": "#f4f1e6",
+    "mark": "#ffd76a",
+    "on-mark": "#2a2310",
+    "last": "#9fd3f7",
+    "good": "#b5e59a",
+    "bad": "#f58d79"
+  }
+}

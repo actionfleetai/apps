@@ -1,0 +1,143 @@
+/* Upright: growth, words, the word being made, the plate, the keys. The words
+   get what the plate leaves, and at least two rows. */
+.letters { --w: min(100cqw, 100cqh - 292px, 470px); position: relative; width: 100%; height: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 8px; }
+.side { flex: 1; min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.list { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+.making { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+
+/* ---------- growth ---------- */
+.growth { display: grid; gap: 8px; }
+.growth p { display: flex; align-items: baseline; gap: 10px; min-height: 30px; }
+.growth b { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; animation: grow 0.5s; }
+.growth small { color: inherit; opacity: 0.82; margin-left: auto; font-size: 13.5px; }
+.growth .clock { font-size: 18px; }
+.track { position: relative; height: 8px; margin: 9px 7px 3px 0; border-radius: 4px; background: color-mix(in srgb, currentColor 18%, transparent); }
+.track i { position: absolute; }
+.grown { inset: 0 auto 0 0; border-radius: 4px; background: var(--c-mark); transition: width 0.5s; }
+.step { top: 50%; width: 12px; height: 12px; margin: -6px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--c-ink) 55%, var(--c-table)); background: var(--c-table); }
+.step[data-on] { background: var(--c-mark); border-color: var(--c-mark); }
+/* The flag on its pole: this one wins. */
+.step[data-goal]::before { content: ''; position: absolute; left: 3px; bottom: 5px; width: 2px; height: 18px; background: var(--c-ink); }
+.step[data-goal]::after { content: ''; position: absolute; left: 5px; bottom: 13px; width: 13px; height: 10px; background: var(--c-mark); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+@keyframes grow { from { scale: 1.3; } }
+
+/* ---------- the words ---------- */
+.tally { display: flex; align-items: center; justify-content: space-between; font-size: 15px; }
+.tally b { font-weight: 700; }
+.tally .btn, .ask .btn { position: relative; min-height: 38px; padding: 0 14px; border-radius: 12px; font-size: 14.5px; }
+/* Low, but a finger's height to tap. */
+.tally .btn::after, .ask .btn::after { content: ''; position: absolute; inset: -3px 0; }
+.tally .btn:not(.main), .ask .btn:not(.main) { background: var(--c-key); color: var(--c-key-ink); }
+.tally .btn.main, .ask .btn.main { background: var(--c-mark); color: var(--c-mark-ink); }
+/* The kit's own hover colours are the page's, not the table's. */
+.tally .btn:not(.main):hover:not(:disabled), .ask .btn:not(.main):hover:not(:disabled) { background: color-mix(in srgb, var(--c-key) 88%, var(--c-key-ink)); }
+.tally .btn.main:hover:not(:disabled), .ask .btn.main:hover:not(:disabled) { background: color-mix(in srgb, var(--c-mark) 88%, var(--c-mark-ink)); }
+.ask { display: flex; align-items: center; gap: 6px; font-size: 14.5px; font-weight: 600; line-height: 1.2; animation: rise 0.16s; }
+.ask span { flex: 1; }
+.found { min-height: 0; flex: 1; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 5px; overflow-y: auto; scrollbar-width: none; padding-bottom: 8px; mask-image: linear-gradient(#000 calc(100% - 12px), transparent); }
+.found li { display: flex; align-items: center; gap: 5px; height: 28px; padding: 0 9px; border-radius: 9px; font-size: 15px; font-weight: 600; background: color-mix(in srgb, var(--c-key) 78%, transparent); color: var(--c-key-ink); }
+.found li:first-child { background: var(--c-key); box-shadow: inset 0 0 0 1.5px var(--c-mark); }
+.found li:first-child { animation: set 0.3s; }
+.found small { color: inherit; opacity: 0.72; font-weight: 500; }
+.found [data-rare] { font-weight: 500; font-style: italic; }
+.all { color: var(--c-mark); font-style: normal; font-size: 0.95em; }
+
+/* ---------- the word being made ---------- */
+.typed { width: 100%; height: 46px; flex: none; display: grid; place-items: center; min-width: 0; }
+.typed p { white-space: nowrap; line-height: 1; }
+.typed [role='img'] { font-size: min(34px, 7.4cqw); font-weight: 750; letter-spacing: 0.045em; text-transform: uppercase; }
+.typed .must { color: var(--c-mark); }
+.typed [role='img'] > span { display: inline-block; animation: set 0.11s; }
+.dots i { display: inline-block; width: 0.5em; height: 3px; margin-left: 0.16em; border-radius: 2px; background: currentColor; opacity: 0.55; }
+.typed[data-refused] p { animation: shake 0.34s; }
+.typed .prompt { font-size: 16px; opacity: 0.85; }
+.news { max-width: 100%; display: flex; align-items: center; gap: 9px; animation: rise 0.22s; }
+.news b { font-size: 23px; font-weight: 700; }
+.news small { min-width: 0; color: inherit; font-size: 14.5px; font-weight: 500; white-space: normal; }
+.news .more { padding: 5px 9px; border-radius: 9px; font-size: 16px; font-weight: 700; background: var(--c-mark); color: var(--c-mark-ink); }
+@keyframes set { from { scale: 1.25; opacity: 0.4; } }
+@keyframes shake { 20%, 60% { translate: -8px; } 40%, 80% { translate: 8px; } }
+
+/* ---------- the plate ---------- */
+.plate { position: relative; flex: none; width: var(--w); aspect-ratio: 1; margin: 0 auto; }
+.under { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stone { --step: calc(var(--w) * 1.25 / 4.6); position: absolute; left: 50%; top: 50%; width: calc(var(--w) * 1.05 / 4.6); aspect-ratio: 1; margin: calc(var(--w) * -0.525 / 4.6); border-radius: 50%; display: grid; place-items: center; transform: translate(calc(var(--x, 0) * var(--step)), calc(var(--y, 0) * var(--step))); transition: transform 0.42s cubic-bezier(0.3, 0.1, 0.2, 1); }
+.stone > * { grid-area: 1 / 1; }
+.stone .part { width: 123.8%; max-width: none; height: 123.8%; margin: -11.9%; }
+.stone > span { position: relative; font-size: calc(var(--w) * 0.098); font-weight: 750; line-height: 1; text-transform: uppercase; color: var(--c-letter); }
+.stone.middle > span { color: var(--c-middle-ink); }
+/* Two rings: one of them stands out on any plate. */
+.stone:focus-visible { outline: 3px solid var(--c-mark); outline-offset: 3px; box-shadow: 0 0 0 3px var(--c-key); }
+@media (hover: hover) { .stone[data-can]:hover .part { filter: brightness(1.06); } }
+[data-idle] .plate { filter: saturate(0.45) brightness(0.86); }
+[data-prize] .stone { animation: hop 0.5s calc(var(--n, 0) * 70ms); }
+@keyframes hop { 40% { translate: 0 -14%; } }
+
+/* ---------- the keys ---------- */
+.keys { width: 100%; padding-bottom: 6px; display: flex; justify-content: center; align-items: center; gap: 14px; }
+.ctl { height: 52px; flex: 0 1 104px; display: grid; place-items: center; border-radius: 26px; background: var(--c-key); color: var(--c-key-ink); transition: scale 0.08s, opacity 0.15s; }
+.ctl.shuffle { flex: 0 0 60px; }
+.ctl .icon { width: 24px; height: 24px; stroke-width: 2.2; }
+.ctl:active { scale: 0.94; }
+.ctl:disabled { opacity: 0.5; }
+.ctl.enter:not(:disabled) { background: var(--c-mark); color: var(--c-mark-ink); }
+
+/* ---------- after ---------- */
+.letters[data-over] { --w: min(30cqh, 230px); }
+.answers { flex: 1; min-height: 0; overflow-y: auto; display: grid; align-content: start; gap: 12px; padding: 4px 0 14px; scrollbar-width: thin; mask-image: linear-gradient(#000 calc(100% - 16px), transparent); }
+.answers h2 { font-size: 13.5px; margin-bottom: 4px; opacity: 0.85; }
+.answers ul { display: flex; flex-wrap: wrap; gap: 5px; }
+.answers li { display: flex; align-items: center; gap: 4px; min-height: 28px; padding: 0 9px; border-radius: 9px; font-size: 15px; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 32%, transparent); }
+.answers [data-found] { font-weight: 600; background: var(--c-key); color: var(--c-key-ink); box-shadow: none; }
+.answers [data-rare] { font-style: italic; }
+.answers .icon { width: 15px; height: 15px; stroke-width: 2.6; }
+.answers small { color: inherit; font-size: 12px; opacity: 0.8; }
+
+/* ---------- beside a name ---------- */
+.seven-letters-play .extra.solo:empty { display: none; }
+.extra .icon { width: 14px; height: 14px; vertical-align: -2px; }
+
+/* A low screen: the keys go into the corners that a round plate leaves free, and the words into one row. */
+@container (max-height: 500px) {
+  .letters:not([data-over]) { --w: min(100cqw, 100cqh - 142px); gap: 4px; }
+  .making { gap: 2px; }
+  .typed { height: 38px; }
+  .list { flex-direction: row-reverse; align-items: flex-start; }
+  .tally { flex: none; gap: 8px; }
+  .tally span span { display: none; }
+  .ask { flex: 1 0 100%; }
+  .ask + .found { display: none; }
+  /* One row, which a finger pulls along. */
+  .found { flex-wrap: nowrap; padding: 5px 14px 5px 0; max-height: 38px; overflow: auto hidden; mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent); }
+  .found li { flex: none; }
+  .growth { gap: 0; }
+  .keys { position: absolute; inset: auto 0 0; padding: 0; height: var(--w); pointer-events: none; display: grid; grid: 'shuffle .' auto 'delete enter' auto / auto auto; justify-content: space-between; align-content: space-between; }
+  .ctl { pointer-events: auto; width: 56px; }
+  .ctl.shuffle { grid-area: shuffle; }
+  .ctl.delete { grid-area: delete; }
+  .ctl.enter { grid-area: enter; }
+}
+/* Low and over: the plate goes beside the words, which need the height. */
+@container (max-height: 500px) and (min-width: 460px) {
+  .letters[data-over] { --w: min(34cqw, 60cqh); flex-direction: row-reverse; align-items: center; gap: 16px; }
+  [data-over] .side { align-self: stretch; }
+}
+/* A tablet held upright: all of it larger. */
+@container (min-width: 600px) and (min-height: 700px) and (max-aspect-ratio: 1) {
+  .letters { --w: min(84cqw, 100cqh - 390px, 620px); max-width: 680px; gap: 16px; }
+  .letters[data-over] { --w: min(40cqw, 32cqh); }
+  .making { gap: 16px; }
+  .typed { height: 60px; }
+  .typed [role='img'] { font-size: 42px; }
+}
+/* Wide: the plate at the left, in the middle of the height, and the words beside it. */
+@container (min-width: 600px) and (min-height: 420px) and (min-aspect-ratio: 1) {
+  .letters, .letters:not([data-over]) { --w: min(58cqw, 100cqh - 150px, 580px); max-width: 1080px; flex-direction: row-reverse; justify-content: center; align-items: center; gap: 36px; }
+  .side { align-self: stretch; max-width: 360px; }
+  .letters[data-over] { --w: min(40cqw, 80cqh, 400px); }
+  [data-over] .side { max-width: none; }
+  .making { gap: 10px; }
+  .typed { height: 54px; }
+  .typed [role='img'] { font-size: 38px; }
+  .found { gap: 6px; }
+}

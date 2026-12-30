@@ -1,0 +1,136 @@
+/* The table top is there to be felt, not read: it steps back behind the words. */
+.twenty-one-play .table-top { opacity: 0.72; }
+/* Four ways to play need the whole width of a phone on the start screen. */
+@media (max-width: 420px) { .home .segments button { padding: 0 3px; font-size: 13px; } }
+
+/* From the top: the dealer, your cards, a line of words, and what to do under the thumb. */
+.twenty-one { width: 100%; height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; justify-items: center; align-items: center; gap: min(10px, 1.4cqh); 
+  /* What the words and the buttons leave for the cards: --tall is the height of one card of the dealer's and one of yours. */
+  --tall: calc(100cqh - 236px); --card: min(24cqw, var(--tall) * 0.31, 150px); }
+
+/* --step is from one card to the next: half a card, or less when many have to fit in --room. */
+.fan { --step: min(var(--card) * 0.5, (var(--room, 100cqw) - var(--card)) / (var(--n) - 1)); display: flex; justify-content: center; }
+.fan > * + * { margin-left: calc(var(--step) - var(--card)); }
+.fan .slot { width: var(--card); height: auto; opacity: 0.7; }
+.fan .slot + .slot { margin-left: calc(var(--card) * -0.5); }
+/* Seen as two cards, one on the other: their lines do not cross. */
+.fan .slot:not(:last-child) { clip-path: inset(0 50% 0 0); }
+.fan .turned > .part { animation: turn-over 0.36s; }
+.hand-of { display: grid; justify-items: center; gap: min(8px, 1cqh); }
+.tag { display: flex; align-items: center; justify-content: center; gap: 8px; height: 30px; padding: 0 4px; font-size: 15px; font-weight: 600; white-space: nowrap; }
+.tag .sum { min-width: 34px; height: 30px; padding: 0 10px; display: grid; place-items: center; border-radius: 15px; font-size: 18px; font-variant-numeric: tabular-nums; background: var(--c-ink); color: var(--c-table); }
+.tag em { font-style: normal; }
+
+/* The dealer sits in the middle; the cards to come at one side, the house rule at the other. */
+.dealer { width: 100%; max-width: 760px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; }
+.dealer .hand-of { --room: 58cqw; }
+.shoe { --card: min(13cqw, 11cqh, 84px); justify-self: start; margin: 5px 0 0 5px; box-shadow: none; }
+.shoe .count { inset: auto -7px -9px auto; }
+.rule { justify-self: end; display: grid; text-align: right; font-size: 13px; line-height: 1.35; width: 72px; text-wrap: balance; }
+
+.own { width: 100%; display: flex; justify-content: center; align-items: center; gap: 3cqw; position: relative; }
+.own .hand-of { --room: calc((100cqw - 3cqw * (var(--many, 1) - 1)) / var(--many, 1)); padding: 4px 0; border-radius: 14px; }
+.own[data-many='1'] { --card: min(32cqw, var(--tall) * 0.4, 190px); }
+.own[data-many='2'] { --card: min(25cqw, var(--tall) * 0.4, 160px); --many: 2; }
+.own[data-many='3'] { --card: min(18cqw, var(--tall) * 0.4, 140px); --many: 3; }
+.own[data-many='4'] { --card: min(15cqw, var(--tall) * 0.4, 130px); --many: 4; }
+.own:is([data-many='3'], [data-many='4']) { .tag { gap: 4px; padding: 0; } .staked .part { width: 26px; height: 26px; } .staked .part + .part { margin-left: -21px; } }
+.own:has([data-now]) .hand-of:not([data-now], [data-end]) { filter: brightness(0.75); }
+.hand-of[data-now] .tag { gap: 13px; }
+.hand-of[data-now] .sum { box-shadow: 0 0 0 3px var(--c-table), 0 0 0 5.5px var(--c-mark); }
+.hand-of[data-end='good'] .tag { color: var(--c-good); }
+.hand-of[data-end='bad'] .tag { color: var(--c-bad); }
+.hand-of[data-end] em { animation: tell 0.35s backwards; }
+.hand-of[data-end='good'] .sum { background: var(--c-good); }
+.hand-of[data-end='bad'] .card > .part { filter: brightness(0.8) drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.35)); }
+@keyframes tell { from { scale: 1.6; opacity: 0; } }
+.staked { display: flex; align-items: center; }
+.staked b { margin-left: 5px; }
+.staked .part { width: 34px; height: 34px; animation: tell 0.3s backwards; }
+.staked .part + .part { margin-left: -28px; }
+.safe { position: absolute; right: 0; bottom: -4px; font-size: 13px; }
+
+/* Nothing is to be done while the dealer plays, so nothing asks for it. */
+.twenty-one-play:has([data-dealing]) .status { visibility: hidden; }
+.twenty-one-play:has([data-dealing]) .seat { box-shadow: none; }
+
+.news { min-height: 40px; max-width: 40ch; display: grid; place-items: center; text-align: center; font-size: 14.5px; line-height: 20px; }
+
+.acts { width: 100%; max-width: 560px; min-height: 76px; display: flex; justify-content: center; align-items: center; gap: 8px; }
+.acts .btn { flex: 1 1 0; max-width: 180px; min-height: 58px; padding: 0 6px; font-size: 17px; font-weight: 600; }
+.acts .btn:not(.main) { background: color-mix(in srgb, var(--c-ink) 20%, var(--c-table)); color: var(--c-ink); }
+.acts .btn.main { color: var(--c-table); }
+/* After a tap a phone takes the finger to be over the button still: it must not look pressed or grey. */
+.acts .btn.main, .acts .btn.main:hover:not(:disabled) { background: var(--c-ink); }
+@media (hover: hover) { .acts .btn.main:hover:not(:disabled) { background: color-mix(in srgb, var(--c-ink) 88%, var(--c-table)); } }
+.acts .btn span { display: grid; justify-items: center; }
+.acts .btn small { color: inherit; font-size: 13px; font-weight: 500; }
+.acts .hinted { box-shadow: 0 0 0 3px var(--c-table), 0 0 0 6px var(--c-mark); }
+.stakes { gap: min(6cqw, 34px); }
+.counter { width: 76px; height: 76px; border-radius: 24px; transition: translate 0.14s, scale 0.14s; }
+.counter .part { width: 100%; height: 100%; }
+.counter:disabled { opacity: 0.3; }
+.counter:active { scale: 0.94; }
+@media (hover: hover) { .counter:not(:disabled):hover { translate: 0 -5px; } }
+.chosen { display: flex; align-items: center; gap: 8px; }
+.chosen .part { width: 48px; height: 48px; }
+
+/* ---------- beside the names ---------- */
+.out { font-size: 12px; padding: 0 6px; border-radius: 7px; line-height: 16px; box-shadow: inset 0 0 0 1px currentColor; }
+.twenty-one-play .seat .extra { display: contents; }
+.twenty-one-play :is(.others, .mine) .seat .seat-name { display: flex; gap: 1px 8px; }
+.points { white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 13.5px; }
+.twenty-one-play .extra .next { height: 24px; margin: -3px 0; }
+.minis { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.mini { display: flex; align-items: center; gap: 3px; }
+.mini i { min-width: 21px; padding: 0 2.5px; border-radius: 4px; font: 600 13px/20px var(--font-sans); text-align: center; letter-spacing: -0.03em; background: var(--c-paper); box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-ink) 40%, transparent); }
+.mini b { margin-left: 3px; font-weight: 600; }
+.mini[data-now] b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--c-mark); }
+.mini[data-end='good'] b { color: var(--c-good); }
+.mini[data-end='bad'] b { color: var(--c-bad); }
+
+/* On a phone two players go in a row, so that everyone's cards are in sight. */
+@media (max-width: 899px) and (min-height: 521px) {
+  .twenty-one-play .others:not([data-count='1']) {
+    flex-wrap: wrap;
+    > * { flex: 1 1 40%; }
+    .seat { align-items: center; min-height: 56px; padding: 5px 4px; gap: 5px; }
+    .seat .face { width: 28px; height: 28px; }
+    .seat-name { font-size: 13.5px; }
+    .minis { flex-basis: 100%; }
+    .mini { flex-wrap: wrap; gap: 2px; }
+    .mini b { margin-left: 1px; }
+    .mini i { min-width: 20px; padding: 0 1.5px; font-size: 12.5px; }
+    /* A stake lies on the corner of a face, so that no line gets longer for it. */
+    .extra .next { position: absolute; left: 18px; bottom: 3px; height: 24px; margin: 0; }
+  }
+}
+/* On its side there is one narrow column for them. */
+@media (max-height: 520px) and (min-width: 560px) {
+  .twenty-one-play .mine .seat { min-height: 38px; padding: 2px 7px; }
+  .twenty-one-play .others:not([data-count='1']) {
+    gap: 3px;
+    .seat { min-height: 36px; padding: 1px 5px; gap: 6px; }
+    .seat .face { width: 24px; height: 24px; }
+    .seat-name { row-gap: 0; font-size: 13px; line-height: 15px; }
+    .points { font-size: 12.5px; }
+    .minis { flex-basis: 100%; }
+    .mini i { font-size: 12px; line-height: 15px; }
+  }
+}
+/* Where there is little height, counts go beside the cards. */
+@container (max-height: 380px) {
+  .twenty-one { --tall: calc(100cqh - 124px); gap: 6px; }
+  .news { min-height: 36px; line-height: 18px; font-size: 13.5px; }
+  .acts { min-height: 54px; }
+  .acts .btn { min-height: 52px; }
+  .counter { width: 58px; height: 58px; margin: -2px 0; }
+  .tag { padding: 0; }
+  .dealer .tag, .own[data-many='1'] .tag { flex-direction: column; align-items: flex-start; height: auto; gap: 8px; }
+  .dealer .hand-of { position: relative; }
+  .dealer .tag { position: absolute; left: calc(100% + 10px); top: 0; bottom: 0; }
+  .own[data-many='1'] .hand-of { --room: calc(100cqw - 100px); display: flex; align-items: center; gap: 12px; padding: 0; }
+  .own:not([data-many='1']) { --card: min(15cqw, var(--tall) * 0.4 - 28px); }
+  .own:not([data-many='1']) .hand-of { padding: 0; gap: 3px; }
+  @container (max-width: 480px) { .rule { display: none; } }
+}

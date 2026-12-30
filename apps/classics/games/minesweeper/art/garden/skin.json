@@ -1,0 +1,42 @@
+{
+  "name": "Garden",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["lid-1", "mine"],
+  "from": ["tops/linen"],
+  "parts": {
+    "lid-1": {"file": "lid-1.webp", "about": "A covered square, 1 of 1.2 wide. There are three, so that no two side by side look the same", "size": [180, 180]},
+    "hex-1": {"file": "hex-1.webp", "about": "A covered hexagon, standing on its point, 1 of 1.2 wide", "size": [180, 208]},
+    "lid-2": {"file": "lid-2.webp", "about": "A covered square, 1 of 1.2 wide. There are three, so that no two side by side look the same", "size": [180, 180]},
+    "hex-2": {"file": "hex-2.webp", "about": "A covered hexagon, standing on its point, 1 of 1.2 wide", "size": [180, 208]},
+    "lid-3": {"file": "lid-3.webp", "about": "A covered square, 1 of 1.2 wide. There are three, so that no two side by side look the same", "size": [180, 180]},
+    "hex-3": {"file": "hex-3.webp", "about": "A covered hexagon, standing on its point, 1 of 1.2 wide", "size": [180, 208]},
+    "number-1": {"file": "number-1.webp", "about": "The number 1, on the open ground", "size": [112, 112]},
+    "number-2": {"file": "number-2.webp", "about": "The number 2, on the open ground", "size": [112, 112]},
+    "number-3": {"file": "number-3.webp", "about": "The number 3, on the open ground", "size": [112, 112]},
+    "number-4": {"file": "number-4.webp", "about": "The number 4, on the open ground", "size": [112, 112]},
+    "number-5": {"file": "number-5.webp", "about": "The number 5, on the open ground", "size": [112, 112]},
+    "number-6": {"file": "number-6.webp", "about": "The number 6, on the open ground", "size": [112, 112]},
+    "number-7": {"file": "number-7.webp", "about": "The number 7, on the open ground", "size": [112, 112]},
+    "number-8": {"file": "number-8.webp", "about": "The number 8, on the open ground", "size": [112, 112]},
+    "flag": {"file": "flag.webp", "about": "A flag, on a covered square, on the switch and beside the count", "size": [160, 160]},
+    "mine": {"file": "mine.webp", "about": "What hides under a square", "size": [170, 170]},
+    "ground": {"file": "ground.webp", "about": "The ground under everything. It is cut to the shape of the field, so keep it even", "size": [1000, 1000]},
+    "board": {"file": "board.webp", "about": "The edge around the field: its outer 45 points are used, and stretched along the sides", "size": [1000, 1000]}
+  },
+  "colors": {
+    "table": "#ded2bd",
+    "ink": "#2f2a1c",
+    "mark": "#ff8a1f",
+    "last": "#e05a9c",
+    "good": "#4b8a33",
+    "bad": "#d8402a",
+    "ground": "#6a4a33",
+    "open": "#3a241555",
+    "line": "#2a180e66",
+    "key": "#c8b88f",
+    "key-ink": "#39401f",
+    "key-on": "#f8f2e0",
+    "life": "#c8402c"
+  }
+}

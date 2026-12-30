@@ -1,0 +1,26 @@
+{
+  "name": "Cut Paper",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["picture-1", "picture-6"],
+  "parts": {
+    "picture-1": {"file": "picture-1.webp", "about": "Picture 1, called Harbour on the start screen. Any photo will do; it is cut to 4 wide and 3 high", "size": [960, 720]},
+    "picture-2": {"file": "picture-2.webp", "about": "Picture 2, called Toy shelf on the start screen. Any photo will do; it is cut to 4 wide and 3 high", "size": [960, 720]},
+    "picture-3": {"file": "picture-3.webp", "about": "Picture 3, called Garden table on the start screen. Any photo will do; it is cut to 4 wide and 3 high", "size": [960, 720]},
+    "picture-4": {"file": "picture-4.webp", "about": "Picture 4, called Night window on the start screen. Any photo will do; it is cut to 4 wide and 3 high", "size": [960, 720]},
+    "picture-5": {"file": "picture-5.webp", "about": "Picture 5, called Sewing box on the start screen. Any photo will do; it is cut to 4 wide and 3 high", "size": [960, 720]},
+    "picture-6": {"file": "picture-6.webp", "about": "Picture 6, called Village on the start screen. Any photo will do; it is cut to 4 wide and 3 high", "size": [960, 720]},
+    "frame": {"file": "frame.webp", "about": "Lies under the pieces: its opening is 2400 × 1800 of its 2544 × 1944", "size": [800, 611]},
+    "table": {"file": "table.webp", "about": "What it all lies on, seen from above", "size": [1200, 900]}
+  },
+  "colors": {
+    "table": "#e6d9c0",
+    "ink": "#3a3028",
+    "mark": "#d1440c",
+    "last": "#b07d2a",
+    "good": "#2c7444",
+    "bad": "#a32c17",
+    "cut": "rgb(58 48 40 / 0.24)",
+    "tray": "#c4b08c"
+  }
+}

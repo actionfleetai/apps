@@ -1,0 +1,22 @@
+{
+  "name": "Café",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["hearts-queen", "spades-7"],
+  "from": ["cards/four-colour"],
+  "parts": {
+    "pad": {"file": "pad.webp", "about": "The score pad beside the piles, from above, with a shadow round it. The page writes on it, between its two lines and in color pad-ink: keep it plain", "size": [204, 256]},
+    "table": {"file": "table.webp", "about": "The table from above, behind everything. A phone shows its middle from top to bottom, a wide screen from side to side", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#dfe0dc",
+    "ink": "#242a2e",
+    "mark": "#1a5fb4",
+    "on-mark": "#ffffff",
+    "last": "#c7811a",
+    "good": "#1b7443",
+    "bad": "#b3301d",
+    "pad-ink": "#1d3557",
+    "meld": "#1b7443"
+  }
+}

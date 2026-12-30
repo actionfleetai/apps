@@ -1,0 +1,10 @@
+{
+  "name": "Pebbles", "by": "Actionfleet", "license": "CC0-1.0",
+  "show": ["cross", "nought"],
+  "parts": {
+    "cross": { "file": "cross.webp", "about": "The cross: two twigs", "size": [256, 256] },
+    "nought": { "file": "nought.webp", "about": "The nought: a ring of pebbles", "size": [256, 256] },
+    "table": { "file": "table.webp", "about": "Behind everything: sand", "size": [1200, 1200] }
+  },
+  "colors": { "table": "#cdb98f", "ink": "#2b2118", "line": "#927a4c", "mark": "#a3480f", "last": "#a58a55", "good": "#2f6b2a", "bad": "#a32c17" }
+}

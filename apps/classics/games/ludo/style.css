@@ -1,0 +1,82 @@
+.ludo-play { --side: 4px; }
+.ludo-fit { container: ludo / size; flex: 1 1 0; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+/* The picture is turned with the board, so that your corner is the nearest. */
+.quarter-1 .board-art { rotate: 90deg; }
+.quarter-2 .board-art { rotate: 180deg; }
+.quarter-3 .board-art { rotate: 270deg; }
+
+.ludo-signs { stroke: none; fill: var(--c-star); }
+.ludo-signs .start { fill: var(--c-light); }
+/* Somebody stands there who can be sent back. */
+.mark.catch { margin: calc(var(--u) * -0.1); border-radius: 26%; background: var(--c-bad); box-shadow: 0 0 0 calc(var(--u) * 0.1) var(--c-bad), 0 0 0 calc(var(--u) * 0.16) #fff; }
+
+/* A capture comes first: the lane is shut. */
+.ludo-signs .lock { fill: var(--c-light); }
+.ludo-signs .lock circle { fill: rgb(0 0 0 / 0.72); }
+.ludo-signs .lock path { fill: none; stroke: var(--c-light); stroke-width: 0.075; }
+
+/* Every piece stands on what is lit, the first of them too. */
+.ludo-fit .board { isolation: isolate; }
+.ludo-fit .board > :is(.board-art, .mark, .under, .spot) { z-index: -2; }
+.ludo-fit .board > .spot[data-can] { z-index: -1; }
+/* Which of your pieces can move: a lit disc under the foot, with a dark edge that shows on every colour. */
+.ludo-fit .spot:is([data-state='take'], [data-state='from'], [data-state='picked'])::after { content: ''; position: absolute; inset: 5% 5% 3%; border-radius: 50%; border: max(3px, calc(var(--u) * 0.1)) solid var(--c-ring); background: color-mix(in srgb, var(--c-ring) 55%, transparent); box-shadow: 0 0 0 1.5px rgb(0 0 0 / 0.7), inset 0 0 0 1px rgb(0 0 0 / 0.45); opacity: 1; animation: ludo-ready 0.8s infinite alternate ease-in-out; }
+@keyframes ludo-ready { from { scale: 0.92; } to { scale: 1.1; } }
+.ludo-fit .spot[data-state='picked']::after { animation: none; scale: 1.1; }
+.ludo-fit .spot[data-state='picked']::before { display: none; }
+/* Where it would land: a counter of your own colour. */
+.ludo-fit .spot.aim::before, .ludo-fit .spot[data-state='to']::after { content: ''; position: absolute; inset: 30%; width: auto; height: auto; border: 0; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 max(2px, calc(var(--u) * 0.07)) #fff, 0 0 0 max(3px, calc(var(--u) * 0.11)) rgb(0 0 0 / 0.65); opacity: 1; }
+.ludo-fit .race-dice[data-can]::after { box-shadow: 0 0 0 4px var(--c-mark), 0 0 0 5.5px rgb(0 0 0 / 0.45), inset 0 0 0 1.5px rgb(0 0 0 / 0.3); }
+/* Still the last throw, for whoever throws next: it lies in the shade, and nothing shows through it. */
+.ludo-fit .race-dice[data-next] { opacity: 1; filter: brightness(0.78) saturate(0.8); }
+
+/* The dice lie in the yard of whoever throws them, */
+.ludo-yard { align-content: center; }
+/* shells in a dish, so that the pattern under them does not show between, and so are dice with steps won. */
+.ludo-yard:is(:has([data-dice='6']), :has(.ludo-worth)) { border-radius: 38%; background: var(--c-light); box-shadow: inset 0 1px 4px rgb(0 0 0 / 0.45); }
+.ludo-yard .race-dice { padding: calc(var(--u) * 0.16); border-radius: calc(var(--u) * 0.5); }
+.ludo-yard .dice { --die: calc(var(--u) * 1.9); gap: calc(var(--u) * 0.06); }
+/* On the board the die is lit as a piece is: tap what is lit. */
+.ludo-yard .race-dice[data-can] { isolation: isolate; }
+.ludo-yard .race-dice[data-can]::after { z-index: -1; background: var(--c-ring); box-shadow: 0 0 0 1.5px rgb(0 0 0 / 0.7), inset 0 0 0 calc(var(--u) * 0.08) color-mix(in srgb, var(--c-ring) 70%, #000); animation: ludo-ready 0.8s infinite alternate ease-in-out; }
+.ludo-yard [data-dice='2'] .dice { --die: calc(var(--u) * 1.3); gap: calc(var(--u) * 0.16); }
+.ludo-yard [data-dice='6'] .dice { --die: calc(var(--u) * 0.86); flex-wrap: wrap; width: calc(var(--u) * 2.7); }
+.ludo-yard .race-dice[data-dice='6'] { padding: calc(var(--u) * 0.05); border-radius: calc(var(--u) * 1.1); }
+.ludo-yard:not(:has(.ludo-worth)) .race-dice[data-dice='6'] { align-content: center; height: calc(var(--u) * 2.9); }
+.ludo-yard .ludo-worth { font-size: calc(var(--u) * 0.88); line-height: 0.95; color: var(--c-star); }
+.ludo-worth { font-weight: 700; font-variant-numeric: tabular-nums; animation: ludo-counted 0.7s; }
+@keyframes ludo-counted { from, 88% { opacity: 0; } }
+
+/* Steps won are what counts now: the number is large, and the dice are small above it. */
+.ludo-yard:not(:has([data-dice='6'])) .ludo-worth { font-size: calc(var(--u) * 1.35); }
+.ludo-yard:has(.ludo-worth) [data-dice='2'] .dice { --die: calc(var(--u) * 1.05); gap: calc(var(--u) * 0.08); }
+
+/* or, where a phone has room below the board, large and close to the thumb. */
+.ludo-tray { display: none; }
+.corner-0 { --c: var(--c-seat1); }
+.corner-1 { --c: var(--c-seat2); }
+.corner-2 { --c: var(--c-seat3); }
+.corner-3 { --c: var(--c-seat4); }
+@container ludo (max-aspect-ratio: 21 / 25) {
+  .ludo-yard { display: none; }
+  .ludo-fit > .race { flex: 0 1 calc(100cqw + 1px); }
+  .ludo-tray { flex: none; position: relative; display: flex; align-items: center; justify-content: center; min-width: 190px; border-radius: 26px; background: color-mix(in srgb, var(--c) 88%, #000); box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.4), 0 1px 0 rgb(255 255 255 / 0.14); transition: background 0.1s; }
+  .ludo-tray .race-dice { padding: 11px 64px; border-radius: inherit; }
+  .ludo-tray .race-dice[data-dice='6'] { padding: 15px 14px; }
+  .ludo-tray .race-dice[data-dice='6']:has(+ .ludo-worth) { padding-right: 64px; }
+  .ludo-tray .dice { --die: 60px; gap: 10px; }
+  .ludo-tray [data-dice='6'] .dice { --die: 42px; gap: 1px; }
+  .ludo-tray .ludo-worth { position: absolute; right: 8px; width: 52px; pointer-events: none; font-size: 25px; text-align: center; color: #fff; text-shadow: 0 1px 2px rgb(0 0 0 / 0.5); }
+}
+/* Partners stand together beside their names. */
+.ludo-ally { display: inline-flex; margin-right: -13px; }
+.ludo-ally + .part { position: relative; filter: drop-shadow(-1px 0 1px rgb(0 0 0 / 0.5)); }
+/* Who did what and who is next may take two lines on a phone: there is always room for them, so that the board stays where it is. */
+@media (max-width: 559px) {
+  .ludo-play .status { min-height: 2.5em; line-height: 1.25; }
+}
+/* On a phone on its side the names of all four are there to see. */
+@media (max-height: 520px) and (min-width: 560px) {
+  .ludo-play .others { gap: 0; }
+  .ludo-play .others .seat { min-height: 38px; padding-block: 1px; }
+}

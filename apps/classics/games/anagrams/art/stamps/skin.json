@@ -1,0 +1,32 @@
+{
+  "name": "Stamps",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["tile", "tile-given"],
+  "parts": {
+    "tile": {"file": "tile.webp", "about": "A letter: a red stamp", "size": [204, 204]},
+    "tile-given": {"file": "tile-given.webp", "about": "A letter that was given away: a blue stamp", "size": [204, 204]},
+    "well": {"file": "well.webp", "about": "Where a letter goes: a broken line, as on a parcel", "size": [204, 204]},
+    "edge": {"file": "edge.webp", "about": "What is printed along the edge of the paper: the page keeps its corners and repeats what is between them", "size": [512, 512]},
+    "sheet": {"file": "sheet.webp", "about": "The paper with the words, plain: it is cut to the shape it needs", "size": [900, 900]},
+    "table": {"file": "table.webp", "about": "What lies behind everything, from above. It is cut to the shape of the screen, so keep it even", "size": [900, 900]}
+  },
+  "colors": {
+    "table": "#d3b487",
+    "ink": "#33230f",
+    "mark": "#1f5480",
+    "mark-ink": "#ffffff",
+    "last": "#f1dcab",
+    "good": "#1f5c37",
+    "bad": "#8f2413",
+    "tile-ink": "#fffaf0",
+    "given-ink": "#f5fafc",
+    "paper-ink": "#1f2c3a",
+    "paper-soft": "#56636f",
+    "paper-line": "#93a6b2",
+    "paper-good": "#1f5480",
+    "paper-bad": "#b03420",
+    "key": "#f3e6cf",
+    "key-ink": "#33230f"
+  }
+}

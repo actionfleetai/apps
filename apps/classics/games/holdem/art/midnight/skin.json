@@ -1,0 +1,28 @@
+{
+  "name": "Midnight",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["chip-100", "hearts-ace", "chip-2500"],
+  "from": ["cards/night"],
+  "parts": {
+    "chip-5": {"file": "chip-5.webp", "about": "The counter worth 5 points, seen from above and a little from the front, so that it can be stacked: each lies 11 % higher than the one below", "size": [112, 112]},
+    "chip-25": {"file": "chip-25.webp", "about": "The counter worth 25 points, seen from above and a little from the front, so that it can be stacked: each lies 11 % higher than the one below", "size": [112, 112]},
+    "chip-100": {"file": "chip-100.webp", "about": "The counter worth 100 points, seen from above and a little from the front, so that it can be stacked: each lies 11 % higher than the one below", "size": [112, 112]},
+    "chip-500": {"file": "chip-500.webp", "about": "The counter worth 500 points, seen from above and a little from the front, so that it can be stacked: each lies 11 % higher than the one below", "size": [112, 112]},
+    "chip-2500": {"file": "chip-2500.webp", "about": "The counter worth 2500 points, seen from above and a little from the front, so that it can be stacked: each lies 11 % higher than the one below", "size": [112, 112]},
+    "button": {"file": "button.webp", "about": "The button: it lies before whoever deals this hand", "size": [112, 112]},
+    "cloth": {"file": "cloth.webp", "about": "The playing cloth. The outer third on each side is its edge and keeps its shape; the middle is stretched to fit", "size": [840, 840]},
+    "table": {"file": "table.webp", "about": "The table under the cloth, behind everything", "size": [900, 900]}
+  },
+  "colors": {
+    "table": "#12161f",
+    "ink": "#eef0f4",
+    "mark": "#8fd6c9",
+    "on-mark": "#0d2320",
+    "last": "#d9a64a",
+    "good": "#9fdf9f",
+    "bad": "#ff9a86",
+    "plate": "#0c1018",
+    "cloth-ink": "#e6e9f2"
+  }
+}

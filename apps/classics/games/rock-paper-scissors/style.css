@@ -1,0 +1,119 @@
+.throwing { width: 100%; height: 100%; max-width: 980px; display: flex; flex-direction: column; align-items: center; gap: clamp(6px, 1.6cqh, 16px); }
+
+.told { flex: none; width: 100%; height: 52px; display: grid; align-content: center; justify-items: center; text-align: center; line-height: 1.2; }
+.told b { font-size: clamp(20px, 3.6cqh, 28px); font-weight: 650; letter-spacing: -0.02em; animation: told 0.22s; }
+.told[data-count] b { font-size: clamp(30px, 5cqh, 40px); animation: beat 0.35s; }
+.told > span { min-height: 1.3em; font-size: 14px; color: color-mix(in srgb, currentColor 82%, transparent); }
+@keyframes told { from { opacity: 0; translate: 0 6px; } }
+@keyframes beat { from { opacity: 0; scale: 1.5; } 40% { opacity: 1; scale: 1; } }
+.told > .shot { position: relative; width: min(260px, 70cqw); height: 20px; margin-top: 2px; border-radius: 10px; overflow: hidden; background: color-mix(in srgb, currentColor 18%, transparent); color: var(--c-ink); }
+.shot i { position: absolute; inset: 0 auto 0 0; background: color-mix(in srgb, var(--c-mark) 36%, transparent); }
+.shot[data-low] i { background: color-mix(in srgb, var(--c-bad) 65%, transparent); }
+.shot em { position: relative; font-style: normal; font-weight: 600; font-size: 13px; line-height: 20px; font-variant-numeric: tabular-nums; }
+
+.hands { flex: 1 1 0; min-height: 0; width: 100%; container-type: size; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 0; }
+/* A picture is 4 wide and 5 high, with the name under it. No hand reaches its
+   sides, so two pictures side by side may overlap a little. */
+.hands figure { --wide: min(calc(100cqw / var(--cols) * 1.12), calc((100cqh / var(--rows) - 28px) * 0.8), 340px); flex: none; width: calc(100cqw / var(--cols)); display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: center; }
+.hands { --cols: 2; --rows: 1; }
+.hands[data-many='3'] { --cols: 3; }
+.hands[data-many='4'] { --cols: 2; --rows: 2; }
+.hands:is([data-many='5'], [data-many='6']) { --cols: 3; --rows: 2; }
+@container (min-aspect-ratio: 1 / 1) {
+  .hands[data-many='4'] { --cols: 4; --rows: 1; }
+}
+.big { position: relative; width: var(--wide); aspect-ratio: 4 / 5; transition: opacity 0.25s, scale 0.25s; }
+.big > .part { width: 100%; height: 100%; object-fit: contain; }
+.hands figcaption { height: 24px; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 1; white-space: nowrap; }
+.hands figcaption b { font-weight: 600; }
+.hands figcaption span { display: inline-flex; align-items: center; gap: 2px; color: color-mix(in srgb, currentColor 82%, transparent); }
+.hands figcaption em { min-width: 20px; padding: 3px 5px; border-radius: 9px; font-style: normal; font-weight: 600; font-size: 12.5px; text-align: center; font-variant-numeric: tabular-nums; background: color-mix(in srgb, currentColor 20%, transparent); }
+.hands figcaption .icon { width: 15px; height: 15px; stroke-width: 2.6; color: var(--c-good); }
+.hands:not([data-many='2'], [data-many='3']) figcaption { font-size: 13px; gap: 5px; }
+/* "Player 2 Scissors", three times side by side. */
+@media (max-width: 400px) { .hands[data-many='3'] figcaption { font-size: 12.5px; gap: 4px; } }
+.hands [data-state='rest'] .big { opacity: 0.66; }
+.hands [data-state='ready'] .big { animation: ready 0.3s; }
+.hands [data-state='count'] .big { transform-origin: 50% 100%; animation: pump 0.35s 3; }
+.hands [data-state='won'] .big { animation: open 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.3); scale: 1.04; }
+.hands [data-state='even'] .big { animation: open 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.3); }
+.hands [data-state='lost'] .big { animation: open 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.3); opacity: 0.5; scale: 0.88; }
+.hands [data-state='out'] .big { opacity: 0.18; scale: 0.8; }
+.hands:not([data-many='2'], [data-many='3']) .big { scale: 1; }
+@keyframes ready { 40% { translate: 0 -7%; } }
+@keyframes pump { 45% { transform: translateY(-13%) rotate(-3deg); } 85%, 100% { transform: none; } }
+@keyframes open { from { transform: scale(0.72); } }
+/* Beside the cuff, where no hand has a finger. */
+.up { position: absolute; --high: clamp(22px, calc(var(--wide) * 0.18), 36px); left: 76%; bottom: 2%; min-width: calc(var(--high) * 1.15); height: var(--high); padding: 0 calc(var(--high) * 0.2); display: grid; place-items: center; border-radius: 18px; background: var(--c-good); color: var(--c-up); font: 700 calc(var(--high) * 0.52)/1 var(--font-sans); animation: told 0.3s 0.15s backwards; }
+
+/* Two rows of the throws so far, the newest at the right end. */
+.past { flex: none; display: flex; align-items: center; gap: 10px; max-width: 100%; height: 66px; }
+.past .who { flex: none; display: grid; grid-template-rows: 31px 31px; gap: 4px; align-items: center; font-size: 12.5px; text-align: right; }
+.past ol { flex: 0 1 auto; min-width: 0; display: flex; justify-content: flex-end; gap: 2px; overflow: hidden; }
+.past li { flex: none; display: grid; gap: 4px; }
+.past li > span { width: 29px; height: 31px; padding: 1px 2px; border-radius: 7px; opacity: 0.8; }
+.past li > span[data-won] { opacity: 1; box-shadow: inset 0 0 0 1.5px var(--c-good); }
+.past .part { width: 100%; height: 100%; object-fit: contain; }
+.past .late { opacity: 0.3; }
+
+.picks { flex: none; width: 100%; max-width: 620px; display: flex; justify-content: center; gap: 8px; }
+.pick { flex: 1 1 0; min-width: 0; max-width: 150px; display: grid; justify-items: center; align-content: start; padding: 7px 2px 8px; border-radius: 16px; line-height: 1.2; background: color-mix(in srgb, var(--c-press) 86%, transparent); color: var(--c-ink); transition: opacity 0.2s, translate 0.14s, box-shadow 0.14s; }
+.pick .part { width: auto; height: clamp(58px, 12.5cqh, 104px); }
+.pick b { margin-top: 3px; font-size: 15px; font-weight: 600; }
+.pick small { font-size: 12px; color: color-mix(in srgb, currentColor 84%, transparent); }
+.pick[data-can] { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c-mark) 75%, transparent); }
+.pick:focus-visible { outline: 3px solid var(--c-mark); }
+.pick[data-can]:active { translate: 0 2px; }
+.pick[aria-disabled='true'] { cursor: default; opacity: 0.45; }
+.pick[aria-pressed='true'] { opacity: 1; box-shadow: inset 0 0 0 3px var(--c-mark); }
+@media (hover: hover) { .pick[data-can]:hover { translate: 0 -4px; } }
+[data-five] .picks { gap: 5px; max-width: 760px; }
+[data-five] .pick b { font-size: 14px; }
+[data-five] .pick small { display: grid; font-size: 11.5px; }
+
+.pips { display: flex; gap: 4px; }
+.pips i { width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px currentColor; opacity: 0.6; }
+.pips i[data-on] { background: var(--c-good); box-shadow: none; opacity: 1; }
+
+/* A small phone: the hands get the room. */
+@container (max-height: 400px) {
+  .past { height: 48px; }
+  .past .who { grid-template-rows: 23px 23px; gap: 2px; font-size: 12px; }
+  .past li { gap: 2px; }
+  .past li > span { width: 23px; height: 23px; }
+  .told { height: 46px; }
+  .pick { padding: 5px 2px 6px; }
+  .pick .part { height: 52px; }
+}
+
+/* Each look at the hands is a timer of the table's, for which the page offers
+   to pause, and a button that comes and goes every few seconds is in the way. */
+.table:has(.throwing:not([data-shot])) .actions [aria-label='Pause'] { display: none; }
+
+/* A phone on its side: the hands beside the choices. */
+@container (max-height: 400px) and (min-aspect-ratio: 6 / 5) {
+  .throwing { display: grid; grid: 'told picks' auto 'hands picks' minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); gap: 4px 12px; }
+  .told { grid-area: told; }
+  .hands { grid-area: hands; height: 100%; }
+  .hands[data-many='4'] { --cols: 2; --rows: 2; }
+  .past { display: none; }
+  .picks { grid-area: picks; align-self: center; flex-wrap: wrap; gap: 5px; }
+  .pick small { font-size: 11.5px; }
+  .pick { flex: 0 1 32%; }
+  .throwing:not([data-five]) .pick .part { height: 84px; }
+}
+
+/* With many players, a phone has no room to say everything twice. Upright, the
+   hands have the names and points already; the row above is there only when it
+   has to say that someone is away. */
+@media (max-width: 899px) and (min-height: 521px), (max-width: 559px) {
+  .rock-paper-scissors-play .others:is([data-count='3'], [data-count='4'], [data-count='5']):not(:has([data-away])) { display: none; }
+}
+/* On its side, the list of players has the points. */
+@media (max-height: 520px) and (min-width: 560px) {
+  .rock-paper-scissors-play .others { gap: 4px; }
+  .rock-paper-scissors-play .others:is([data-count='3'], [data-count='4'], [data-count='5']) .seat { min-height: 31px; padding: 1px 9px 1px 5px; }
+  .rock-paper-scissors-play .others:is([data-count='3'], [data-count='4'], [data-count='5']) .seat-name { display: flex; }
+  .hands:not([data-many='2'], [data-many='3']) figcaption em { display: none; }
+  .hands:is([data-many='5'], [data-many='6']) figcaption .word { display: none; }
+}

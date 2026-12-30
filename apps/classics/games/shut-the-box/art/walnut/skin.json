@@ -1,0 +1,43 @@
+{
+  "name": "Walnut and brass",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["flap-7", "flap-9", "die-5"],
+  "parts": {
+    "box": {"file": "box.webp", "about": "The open box from above, 8 wide and 6 deep. The page cuts it 3/20 of its width from each edge: corners stay, sides and felt stretch", "size": [1000, 750]},
+    "bed": {"file": "bed.webp", "about": "What the flaps lie on, stretched to fit", "size": [900, 340]},
+    "flap-1": {"file": "flap-1.webp", "about": "The flap of 1 while it is open. Its hinge is at the lower edge", "size": [150, 255]},
+    "flap-2": {"file": "flap-2.webp", "about": "The flap of 2 while it is open. Its hinge is at the lower edge", "size": [150, 255]},
+    "flap-3": {"file": "flap-3.webp", "about": "The flap of 3 while it is open. Its hinge is at the lower edge", "size": [150, 255]},
+    "flap-4": {"file": "flap-4.webp", "about": "The flap of 4 while it is open. Its hinge is at the lower edge", "size": [150, 255]},
+    "flap-5": {"file": "flap-5.webp", "about": "The flap of 5 while it is open. Its hinge is at the lower edge", "size": [150, 255]},
+    "flap-6": {"file": "flap-6.webp", "about": "The flap of 6 while it is open. Its hinge is at the lower edge", "size": [150, 255]},
+    "flap-7": {"file": "flap-7.webp", "about": "The flap of 7 while it is open. Its hinge is at the lower edge", "size": [150, 255]},
+    "flap-8": {"file": "flap-8.webp", "about": "The flap of 8 while it is open. Its hinge is at the lower edge", "size": [150, 255]},
+    "flap-9": {"file": "flap-9.webp", "about": "The flap of 9 while it is open. Its hinge is at the lower edge", "size": [150, 255]},
+    "flap-10": {"file": "flap-10.webp", "about": "The flap of 10 while it is open. Its hinge is at the lower edge", "size": [150, 255]},
+    "flap-11": {"file": "flap-11.webp", "about": "The flap of 11 while it is open. Its hinge is at the lower edge", "size": [150, 255]},
+    "flap-12": {"file": "flap-12.webp", "about": "The flap of 12 while it is open. Its hinge is at the lower edge", "size": [150, 255]},
+    "flap-shut": {"file": "flap-shut.webp", "about": "The other side of a flap, seen once it is shut. Its hinge is at the upper edge here", "size": [150, 255]},
+    "hinge": {"file": "hinge.webp", "about": "The rod and the hinge between the two halves, one for each flap, side by side", "size": [150, 54]},
+    "die-1": {"file": "die-1.webp", "about": "A die that shows 1", "size": [160, 160]},
+    "die-2": {"file": "die-2.webp", "about": "A die that shows 2", "size": [160, 160]},
+    "die-3": {"file": "die-3.webp", "about": "A die that shows 3", "size": [160, 160]},
+    "die-4": {"file": "die-4.webp", "about": "A die that shows 4", "size": [160, 160]},
+    "die-5": {"file": "die-5.webp", "about": "A die that shows 5", "size": [160, 160]},
+    "die-6": {"file": "die-6.webp", "about": "A die that shows 6", "size": [160, 160]},
+    "table": {"file": "table.webp", "about": "What the box stands on, from above. It is cut to the shape of the screen, so keep it even", "size": [1000, 1000]}
+  },
+  "colors": {
+    "table": "#39434d",
+    "ink": "#f6efe0",
+    "mark": "#ffcf5c",
+    "last": "#ffcf5c",
+    "good": "#9bd98f",
+    "bad": "#ff9c86",
+    "on-mark": "#2a1c0c",
+    "cloth-ink": "#fbf6e8",
+    "wood": "#4a2f20",
+    "bed": "#1d1512"
+  }
+}

@@ -1,0 +1,59 @@
+.hanoi-play { --side: 4px; background-image: radial-gradient(120% 90% at 32% 18%, var(--c-glow), var(--c-table) 72%); }
+.hanoi { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.hanoi .board-fit { flex: 0 1 calc(100cqw * var(--tall)); }
+
+/* Where it is to go, and how well it is going. */
+.plan { flex: none; display: flex; align-items: center; justify-content: center; gap: 26px; }
+.plan figure { display: grid; justify-items: center; gap: 3px; }
+.plan svg { display: block; width: min(46cqw, clamp(52px, 17cqh, 128px) * var(--wide)); height: auto; }
+.plan .rod { fill: color-mix(in srgb, var(--c-ink) 55%, var(--c-table)); }
+.plan .band { fill: var(--c-light); }
+.plan rect:not([class]) { stroke: color-mix(in srgb, var(--c-ink) 45%, transparent); stroke-width: 0.08; }
+.plan :is(figcaption, dt) { font-size: 13px; color: color-mix(in srgb, var(--c-ink) 84%, transparent); }
+.plan dl { display: flex; gap: 22px; }
+.plan dl > div { display: grid; justify-items: center; min-width: 48px; }
+.plan dd { margin: 0; order: -1; font-size: clamp(28px, 5.5cqh, 38px); line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+
+/* The whole of a peg's part is one place: its disc rises and an arrow points down, so the place itself needs no mark. */
+.hanoi .spot::before, .hanoi .spot::after { display: none !important; }
+.hanoi .spot:focus-visible { border-radius: calc(var(--u) * 0.4); outline-offset: -2px; }
+.hanoi .aim { stroke-width: 0.17; animation: glow 0.8s infinite alternate; }
+.hanoi .advice { stroke-width: 0.2; animation: glow 0.8s infinite alternate; }
+.hanoi .number { font: 600 0.5px var(--font-sans); text-anchor: middle; stroke: none; fill: var(--c-number); opacity: 0.75; }
+.hanoi .number.came { fill: var(--c-last); opacity: 1; }
+
+/* Cut off at the foot, not squeezed. */
+.piece.peg > .part { position: absolute; inset: 0; object-fit: cover; object-position: top; }
+.piece.stand > .part { filter: drop-shadow(0 0.7cqw 0.8cqw rgb(0 0 0 / 0.34)); }
+.piece.disc[data-held] > .part { scale: none; }
+/* The peg stands before the far half of a disc's top: so the near picture begins at the middle of the hole, and dips round the peg. */
+.piece.front > .part { clip-path: polygon(0 25%, 46% 25%, 46.8% 27%, 50% 28%, 53.2% 27%, 54% 25%, 100% 25%, 100% 100%, 0 100%); }
+/* Its shadow, on whatever is under it. */
+.piece.front > .piece-text { position: absolute; inset: 0; z-index: -1; display: grid; place-items: end center; transition: opacity 0.12s; }
+.piece.front > .piece-text i { height: 54%; translate: 2% 9%; background: radial-gradient(closest-side, rgb(0 0 0 / 0.5) 62%, transparent); }
+.piece.front > .piece-text i.flat { position: relative; top: 78%; align-self: start; translate: 1% -50%; }
+.piece.front:is(.up, [data-held]) > .piece-text { opacity: 0; }
+.piece.shine > .part { animation: hanoi-shine 0.9s 0.45s; }
+@keyframes hanoi-shine { 40% { filter: brightness(1.3); } }
+
+.along { width: 54px; height: 6px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, currentColor 24%, transparent); }
+.along i { display: block; height: 100%; border-radius: 3px; background: var(--c-good); transition: width 0.3s; }
+/* Three beside each other on a phone: the bar goes along the foot of each. */
+@media (max-width: 559px) {
+  .others:not([data-count='1'], [data-count='2']) .along { position: absolute; left: 9px; right: 9px; bottom: 3px; width: auto; height: 3px; }
+}
+
+/* A phone on its side: three others are to fit above you. */
+@media (max-height: 520px) and (min-width: 560px) {
+  .others[data-count='3'] .seat { min-height: 40px; }
+  .others[data-count='3'] .seat-name { display: flex; }
+  .others[data-count='3'] .along { position: absolute; left: 9px; right: 9px; bottom: 3px; width: auto; height: 3px; }
+}
+
+/* And there the goal is beside the pegs. */
+@container (min-aspect-ratio: 5 / 4) and (max-height: 480px) {
+  .hanoi { flex-direction: row; }
+  .hanoi .board-fit { flex: 1; height: 100%; }
+  .plan, .plan dl { flex-direction: column; gap: 10px; }
+  .plan svg { width: min(120px, 30cqh * var(--wide)); }
+}

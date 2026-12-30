@@ -1,0 +1,51 @@
+.fox-and-geese-play { --side: 4px; }
+
+.fox-and-geese-play .board-art { filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.35)); }
+.fox-and-geese-play .field { stroke: var(--c-line); stroke-width: 0.05; opacity: 0.82; }
+.fox-and-geese-play .field .slant { stroke-width: 0.034; }
+.fox-and-geese-play .field .fox-only { stroke-dasharray: 0.02 0.09; }
+.fox-and-geese-play .fort { stroke: var(--c-fort); stroke-width: 0.075; fill: color-mix(in srgb, var(--c-fort) 26%, transparent); }
+.fort-taken .fort { stroke: var(--c-good); fill: color-mix(in srgb, var(--c-good) 45%, transparent); }
+.fox-and-geese-play .went { stroke: var(--c-last); stroke-width: 0.13; opacity: 0.75; }
+.fox-and-geese-play .aim { stroke-width: 0.16; animation: glow 0.9s infinite alternate; }
+
+/* Points are round, and so is all that marks them. */
+.fox-and-geese-play .mark { border-radius: 50%; }
+.fox-and-geese-play .mark.last { scale: 0.86; background: color-mix(in srgb, var(--c-last) 55%, transparent); }
+/* Where a goose was taken: a cross. */
+.fox-and-geese-play .took { stroke: var(--c-line); stroke-width: 0.17; }
+.fox-and-geese-play .took path + path { stroke: var(--c-bad); stroke-width: 0.09; }
+.fox-and-geese-play .spot::before, .fox-and-geese-play .spot:focus-visible { border-radius: 50%; }
+.fox-and-geese-play .spot[data-state='to']::after { width: 38%; }
+
+/* A figure is picked up by its foot. */
+.fox-and-geese-play .piece > .part { transform-origin: 50% 80%; }
+.hop-0 > .part { animation: hop-0 0.28s ease-out; }
+.hop-1 > .part { animation: hop-1 0.28s ease-out; }
+@keyframes hop-0 { 45% { translate: 0 -38%; scale: 1.1; } }
+@keyframes hop-1 { 45% { translate: 0 -38%; scale: 1.1; } }
+.beaten > .part { animation: droop 0.5s 0.35s both; }
+@keyframes droop { 30% { rotate: -9deg; } 60% { rotate: 7deg; } 100% { rotate: 0deg; scale: 1 0.88; } }
+
+/* A goose that can be taken: a ring round its foot. */
+.fox-and-geese-play .mark.prey { box-shadow: inset 0 0 0 calc(var(--u) * 0.06) var(--c-bad), 0 0 0 calc(var(--u) * 0.03) var(--c-line); }
+
+/* The button to stop: in the corner that a round board leaves free. */
+.foot { position: absolute; right: 0; bottom: 0; z-index: 610; }
+/* Where there is height to spare it has a row, kept free so that the board never moves. */
+@container (max-aspect-ratio: 4 / 5) {
+  .foot { position: static; flex: none; display: grid; place-items: center; }
+  .foot.stops { height: 44px; }
+}
+.foot .btn { min-height: 44px; background: var(--c-ink); color: var(--c-table); font-weight: 600; }
+.foot .btn:hover:not(:disabled) { background: var(--c-mark); color: #2b2118; }
+.foot .hinted { box-shadow: 0 0 0 4px var(--c-mark); }
+
+.who { display: inline-flex; align-items: center; gap: 2px; }
+.fox-and-geese-play .extra .who .part { height: 30px; margin: -8px 0 -4px; }
+.fox-and-geese-play .extra b { font-weight: 600; }
+/* A phone on its side: a narrow bar. The figure says who it is. */
+@media (max-height: 520px) and (min-width: 560px) {
+  .fox-and-geese-play .who .word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .fox-and-geese-play .extra .who .part { height: 24px; margin: -3px 0 -4px; }
+}

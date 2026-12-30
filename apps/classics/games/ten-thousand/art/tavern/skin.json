@@ -1,0 +1,25 @@
+{
+  "name": "Tavern",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["die-1", "die-6"],
+  "parts": {
+    "die-1": {"file": "die-1.webp", "about": "A die that shows 1, from above", "size": [224, 224]},
+    "die-2": {"file": "die-2.webp", "about": "A die that shows 2, from above", "size": [224, 224]},
+    "die-3": {"file": "die-3.webp", "about": "A die that shows 3, from above", "size": [224, 224]},
+    "die-4": {"file": "die-4.webp", "about": "A die that shows 4, from above", "size": [224, 224]},
+    "die-5": {"file": "die-5.webp", "about": "A die that shows 5, from above", "size": [224, 224]},
+    "die-6": {"file": "die-6.webp", "about": "A die that shows 6, from above", "size": [224, 224]},
+    "tray": {"file": "tray.webp", "about": "What the dice are rolled on: no edges, it is cut to fit", "size": [960, 750]},
+    "table": {"file": "table.webp", "about": "The table top under everything, cut to fit any screen", "size": [1200, 900]}
+  },
+  "colors": {
+    "table": "#2a1c14",
+    "ink": "#f6ecd9",
+    "felt": "#4a1a1e",
+    "mark": "#f0b849",
+    "last": "#e9b44c",
+    "good": "#a5d48c",
+    "bad": "#ff9c84"
+  }
+}

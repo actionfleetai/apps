@@ -1,0 +1,20 @@
+{
+  "name": "Veranda",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["point", "hearts-queen"],
+  "from": ["cards/four-colour"],
+  "parts": {
+    "point": {"file": "point.webp", "about": "A counter for one point: a fish, 1.56 × 0.8. A side has as many as it has points", "size": [156, 84]},
+    "table": {"file": "table.webp", "about": "The table from above, behind everything. A phone shows its middle from top to bottom, a wide screen from side to side: keep the middle plain", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#e6dcc6",
+    "ink": "#2b2a2e",
+    "mark": "#1a5fb4",
+    "on-mark": "#ffffff",
+    "last": "#c98a1b",
+    "good": "#1d7a45",
+    "bad": "#b8331f"
+  }
+}

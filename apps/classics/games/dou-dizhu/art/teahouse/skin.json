@@ -1,0 +1,25 @@
+{
+  "name": "Teahouse",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["landlord", "farmer", "joker-red"],
+  "from": ["cards/classic"],
+  "parts": {
+    "table": {"file": "table.webp", "about": "The table from above, behind everything. A phone shows its middle from top to bottom, a wide screen from side to side: keep it plain", "size": [1200, 1200]},
+    "landlord": {"file": "landlord.webp", "about": "The mark of the landlord: a square seal with a roof. 24 px beside a name, so it must differ from the farmer’s in shape", "size": [128, 128]},
+    "farmer": {"file": "farmer.webp", "about": "The mark of a farmer: a round token with an ear of rice", "size": [128, 128]},
+    "joker-red": {"file": "joker-red.webp", "about": "The big joker, the highest card: a sun", "size": [240, 336]},
+    "joker-black": {"file": "joker-black.webp", "about": "The small joker, below the big one: a moon", "size": [240, 336]}
+  },
+  "colors": {
+    "table": "#4a2419",
+    "ink": "#fbf0dc",
+    "mark": "#f6c65a",
+    "on-mark": "#2b1a0c",
+    "last": "#e9b44c",
+    "good": "#c0e39a",
+    "bad": "#ff9c80",
+    "paper": "#fdf7ea",
+    "on-paper": "#2a1c14"
+  }
+}

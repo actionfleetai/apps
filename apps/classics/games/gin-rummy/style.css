@@ -1,0 +1,39 @@
+/* The other player's cards lie across the table, and melds stay in the hand: the piles have the middle, and the score pad lies beside them. */
+.gin-rummy-play .view { gap: 0; }
+.gin-rummy-play .melding { flex: 1; min-height: 0; height: auto; --pile: min(23cqw, 17cqh, 126px); }
+.gin-rummy-play .piles { gap: min(5cqw, 26px); }
+
+.far { flex: none; width: 100%; padding-top: 4px; display: grid; justify-items: center; gap: 8px; --back: min(12cqw, 8.6cqh, 62px); }
+.backs { display: flex; padding-left: calc(var(--back) * 0.56); }
+.backs > i { width: var(--back); margin-left: calc(var(--back) * -0.56); }
+.backs .part { display: block; width: 100%; filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.35)); }
+.far > p { font-size: 14.5px; min-height: 20px; }
+
+.pad { position: relative; width: calc(var(--pile) * 1.2); aspect-ratio: 1.32 / 1.66; display: grid; grid-template-rows: 34% 34% 21%; justify-items: center; align-items: center; color: var(--c-pad-ink); font-size: clamp(11px, calc(var(--pile) * 0.155), 17px); line-height: 1.1; white-space: nowrap; }
+.pad > .part { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+.pad > span:first-of-type { align-self: end; padding-bottom: 0.45em; }
+.pad > b { font-size: 1.95em; font-weight: 600; line-height: 1; padding: 0.08em 0.36em; }
+/* Ringed, as with a pencil: low enough to knock. */
+.pad > .low { border: 2px solid currentColor; border-radius: 52% 48% 55% 45% / 55% 50% 50% 45%; rotate: -4deg; }
+.beside { max-width: none; font-size: inherit; isolation: isolate; }
+.pad > em { position: absolute; right: -4%; top: 2%; padding: 0.25em 0.5em; border-radius: 1em; font-style: normal; font-weight: 700; background: var(--c-mark); color: var(--c-on-mark); }
+
+/* Cards that make a meld have one rim along their tops. */
+.rack .melded { box-shadow: 0 -4px 0 var(--c-meld), 0 1px 3px rgb(0 0 0 / 0.35); }
+/* A card that may go with a knock has a tab on its upper edge. */
+.rack .knocks::after { content: ''; position: absolute; left: 50%; top: -5px; width: 26%; height: 9px; translate: -50% 0; border-radius: 5px; background: var(--c-mark); box-shadow: 0 0 0 1.5px var(--c-on-mark); }
+/* Laid off on the other's meld: it stands out above it. */
+.gin-rummy-play .outcome .hands { padding-top: calc(var(--m) * 0.13); }
+.outcome .added { translate: 0 -9%; box-shadow: 0 0 0 2.5px var(--c-last); }
+.outcome > h2 > small { display: block; margin-top: 5px; font-size: 14.5px; font-weight: 400; color: inherit; font-variant-numeric: tabular-nums; text-wrap: balance; }
+/* Deadwood is greyed, also in a hand that has nothing else. */
+.outcome .hands .loose > .part { filter: brightness(0.8) saturate(0.8); }
+
+/* There is room for larger cards at the end of a hand. */
+@container (min-width: 700px) and (min-height: 600px) {
+  .gin-rummy-play .outcome > ol { width: min(100%, 780px); --m: min(13cqw, 13cqh, 104px); }
+}
+@container (max-height: 430px) and (min-aspect-ratio: 5 / 4) {
+  .gin-rummy-play .melding { --pile: min(12cqw, 28cqh); --card: min(11cqw, 26cqh); }
+  .far { grid-auto-flow: column; align-items: center; justify-content: center; gap: 14px; --back: min(5cqw, 10cqh); }
+}

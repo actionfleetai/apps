@@ -1,0 +1,12 @@
+{
+  "presets": {
+    "classic": {"options":{"letters":5,"guesses":6,"boards":1,"strict":false,"way":"race"},"seed":2035,"seats":2,"moves":"4b5c0cb36fe256483b1bcdb268835e33a1a54ace","end":{"winners":[],"reason":"Nobody solved it: the word was cream","scores":[7,7]}},
+    "short": {"options":{"letters":4,"guesses":6,"boards":1,"strict":false,"way":"race"},"seed":2035,"seats":2,"moves":"0c510b891e552b04546081233d903c839bf162a5","end":{"winners":[],"reason":"Nobody solved it: the word was tape","scores":[7,7]}},
+    "long": {"options":{"letters":7,"guesses":6,"boards":1,"strict":false,"way":"race"},"seed":2035,"seats":2,"moves":"834c3fc5765e23335fcf7fe2eea87a088c942e6b","end":{"winners":[],"reason":"Nobody solved it: the word was current","scores":[7,7]}},
+    "strict": {"options":{"letters":5,"guesses":6,"boards":1,"strict":true,"way":"race"},"seed":2033,"seats":2,"moves":"7e2d3ec86233c4dbc9d11437ff84","end":{"winners":[],"reason":"Nobody solved it: the word was fever","scores":[7,7]}},
+    "two": {"options":{"letters":5,"guesses":6,"boards":2,"strict":false,"way":"race"},"seed":2035,"seats":2,"moves":"534a8bf9aa6783b003dac876cb5a4e34a79ed991a7e5a8","end":{"winners":[],"reason":"Nobody solved it: the words were cream and bunch","scores":[8,8]}},
+    "four": {"options":{"letters":5,"guesses":6,"boards":4,"strict":false,"way":"race"},"seed":2035,"seats":2,"moves":"17e10b22bb069421e3570d1fd2495127ba31a6b1ecc418eb9b32fa2230","end":{"winners":[],"reason":"Nobody solved it: the words were cream, bunch, sixth and stork","scores":[10,10]}},
+    "quick": {"options":{"letters":4,"guesses":5,"boards":1,"strict":false,"way":"race"},"seed":2035,"seats":2,"moves":"6550ee432d93a1d54e6a6faf7697367b69","end":{"winners":[],"reason":"Nobody solved it: the word was tape","scores":[6,6]}}
+  },
+  "day": {"edition":1,"puzzle":"3548b648cb7f303d"}
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Garden",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["worker-down", "crate", "crate-home"],
+  "parts": {
+    "crate": {"file": "crate.webp", "about": "A pumpkin", "size": [240, 232]},
+    "crate-home": {"file": "crate-home.webp", "about": "A pumpkin on its straw: it has a face now, and a light inside", "size": [240, 232]},
+    "worker-right": {"file": "worker-right.webp", "about": "A hedgehog, facing right", "size": [240, 232]},
+    "worker-down": {"file": "worker-down.webp", "about": "A hedgehog, facing down", "size": [240, 232]},
+    "worker-left": {"file": "worker-left.webp", "about": "A hedgehog, facing left", "size": [240, 232]},
+    "worker-up": {"file": "worker-up.webp", "about": "A hedgehog, facing up", "size": [240, 232]},
+    "wall-1": {"file": "wall-1.webp", "about": "A clipped hedge: one of two, for cells that nothing can enter", "size": [240, 232]},
+    "wall-2": {"file": "wall-2.webp", "about": "A clipped hedge: one of two, for cells that nothing can enter", "size": [240, 232]},
+    "mark": {"file": "mark.webp", "about": "A round bed of straw where a pumpkin belongs", "size": [240, 232]},
+    "floor": {"file": "floor.webp", "about": "Four cells of the floor by four, 1 wide and 0.85 high each. It is laid again and again", "size": [640, 544]},
+    "table": {"file": "table.webp", "about": "What lies behind everything, from above. It is cut to the shape of the screen, so keep it even", "size": [900, 900]}
+  },
+  "colors": {
+    "table": "#33482c",
+    "ink": "#f8f4e2",
+    "mark": "#fff27a",
+    "last": "#8fae74",
+    "good": "#c5ec8f",
+    "bad": "#ffb199",
+    "glow": "#ffb02e",
+    "plan-floor": "#e2d2ac",
+    "plan-wall": "#4f8a3c",
+    "plan-crate": "#e07a22"
+  }
+}

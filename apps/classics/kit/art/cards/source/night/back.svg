@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 336">
+<defs>
+<pattern id="clouds" width="28" height="14" patternUnits="userSpaceOnUse" patternTransform="translate(106 154)">
+<g id="scale" fill="none" stroke="var(--mid)" stroke-width="1.6"><circle cx="14" cy="14" r="13.2" fill="var(--deep)"/><circle cx="14" cy="14" r="8.4"/><circle cx="14" cy="14" r="3.6"/></g>
+<g id="low"><use href="#scale" x="-14" y="7"/><use href="#scale" x="14" y="7"/></g><use href="#scale" y="14"/>
+</pattern>
+<g id="corner"><path fill="var(--gold)" d="M-1.5 -27L0 -38L1.5 -27zM5.5 -26.4L8.5 -31.9L8.4 -25.6zM12.2 -24.1L19 -32.9L14.8 -22.6zM18 -20.1L23.3 -23.3L20.1 -18zM22.6 -14.8L32.9 -19L24.1 -12.2zM25.6 -8.4L31.9 -8.5L26.4 -5.5zM27 -1.5L38 -0L27 1.5zM26.4 5.5L31.9 8.5L25.6 8.4zM24.1 12.2L32.9 19L22.6 14.8zM20.1 18L23.3 23.3L18 20.1zM14.8 22.6L19 32.9L12.2 24.1zM8.4 25.6L8.5 31.9L5.5 26.4zM1.5 27L0 38L-1.5 27zM-5.5 26.4L-8.5 31.9L-8.4 25.6zM-12.2 24.1L-19 32.9L-14.8 22.6zM-18 20.1L-23.3 23.3L-20.1 18zM-22.6 14.8L-32.9 19L-24.1 12.2zM-25.6 8.4L-31.9 8.5L-26.4 5.5zM-27 1.5L-38 0L-27 -1.5zM-26.4 -5.5L-31.9 -8.5L-25.6 -8.4zM-24.1 -12.2L-32.9 -19L-22.6 -14.8zM-20.1 -18L-23.3 -23.3L-18 -20.1zM-14.8 -22.6L-19 -32.9L-12.2 -24.1zM-8.4 -25.6L-8.5 -31.9L-5.5 -26.4z"/><circle r="25" fill="var(--mid)" stroke="var(--gold)" stroke-width="2"/><circle r="16" fill="var(--gold)"/></g>
+<clipPath id="field"><rect x="21" y="21" width="198" height="294" rx="4"/></clipPath>
+</defs>
+<rect width="240" height="336" fill="var(--paper)"/>
+<g clip-path="url(#field)"><rect x="21" y="21" width="198" height="294" fill="url(#clouds)"/>
+<use href="#corner" x="21" y="21"/><use href="#corner" x="219" y="21"/><use href="#corner" x="21" y="315"/><use href="#corner" x="219" y="315"/></g>
+<g fill="none" stroke="var(--gold)"><rect x="21" y="21" width="198" height="294" rx="4" stroke-width="2.4"/><rect x="14.5" y="14.5" width="211" height="307" rx="8" stroke-width="1.2"/></g>
+<g transform="translate(120 168)">
+<circle r="72" fill="var(--deep)" stroke="var(--gold)" stroke-width="2.4"/><circle r="40" fill="none" stroke="var(--steel)" stroke-width="1.2" stroke-dasharray="1.2 4"/>
+<g id="moons"><circle cx="0" cy="-56" r="7.5" fill="var(--cream)"/><path fill="var(--cream)" d="M39.6 -47.1A7.5 7.5 0 0 0 39.6 -32.1A3.4 7.5 0 0 1 39.6 -47.1z"/><circle cx="56" cy="-0" r="6.7" fill="none" stroke="var(--gold)" stroke-width="1.6"/><path fill="var(--cream)" d="M39.6 32.1A7.5 7.5 0 0 1 39.6 47.1A3.4 7.5 0 0 0 39.6 32.1z"/></g><use href="#moons" transform="rotate(180)"/>
+<path fill="var(--gold)" d="M-2.1 -19.9L0 -35L2.1 -19.9zM5.7 -19.2L10.7 -25.9L9.5 -17.6zM12.6 -15.5L24.7 -24.7L15.5 -12.6zM17.6 -9.5L25.9 -10.7L19.2 -5.7zM19.9 -2.1L35 -0L19.9 2.1zM19.2 5.7L25.9 10.7L17.6 9.5zM15.5 12.6L24.7 24.7L12.6 15.5zM9.5 17.6L10.7 25.9L5.7 19.2zM2.1 19.9L0 35L-2.1 19.9zM-5.7 19.2L-10.7 25.9L-9.5 17.6zM-12.6 15.5L-24.7 24.7L-15.5 12.6zM-17.6 9.5L-25.9 10.7L-19.2 5.7zM-19.9 2.1L-35 0L-19.9 -2.1zM-19.2 -5.7L-25.9 -10.7L-17.6 -9.5zM-15.5 -12.6L-24.7 -24.7L-12.6 -15.5zM-9.5 -17.6L-10.7 -25.9L-5.7 -19.2z"/><circle r="18" fill="var(--gold)"/><circle r="14" fill="var(--deep)"/><path fill="var(--cream)" d="M0 -12L2.9 -2.9 12 0 2.9 2.9 0 12 -2.9 2.9 -12 0 -2.9 -2.9z"/>
+</g>
+<g id="stars" fill="var(--gold)"><path d="M120 55L123.1 64.9 133 68 123.1 71.1 120 81 116.9 71.1 107 68 116.9 64.9zM94 74L95.4 78.6 100 80 95.4 81.4 94 86 92.6 81.4 88 80 92.6 78.6zM146 74L147.4 78.6 152 80 147.4 81.4 146 86 144.6 81.4 140 80 144.6 78.6z"/></g><use href="#stars" transform="rotate(180 120 168)"/>
+</svg>

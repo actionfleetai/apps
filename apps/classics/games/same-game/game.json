@@ -1,0 +1,28 @@
+{
+  "id": "same-game",
+  "title": "Same Colours",
+  "about": "Take groups of one colour. The rest falls, and bigger groups come together.",
+  "kind": "puzzle",
+  "tags": ["colours", "solo", "daily", "quick", "race"],
+  "skins": ["shore", "marbles"],
+  "how": [
+    { "title": "Goal", "text": "Score as much as you can. Take groups of two or more pieces of one colour that touch side by side. Corners do not count." },
+    { "title": "Take", "text": "Tap a group: it lights up and shows its worth. Tap it again to take it. With the button by the board set to 1 tap, the first tap takes it." },
+    { "title": "Fall", "text": "The pieces above fall into the gap. When a column is empty, those to its right close up." },
+    { "title": "Points", "text": "Bigger is far better. A group of n scores n − 2, times itself: two give nothing, five give 9, twelve give 100. In Pairs Count it is n × (n − 1): two give 2, five give 20." },
+    { "title": "The end", "text": "It ends when no two alike touch. Take every piece for 1000 points more. A piece on its own can only go once another of its colour falls beside it." },
+    { "title": "A good plan", "text": "Leave the colour there is most of until late, and clear the others from around it. The numbers by the board say how many are left of each." },
+    { "title": "Refill and middle", "text": "With refill, new pieces fill every gap, and the game ends when your moves are played. To the middle, pieces above fall down, pieces below rise, and columns close from both sides." },
+    { "title": "With others", "text": "In a race everyone has the same board of their own, and the most points win once all have finished. Or play one board together." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "10 × 10 in four colours. Clear it all for 1000 points more." },
+    { "id": "phone", "name": "Phone Size", "about": "8 × 12: large pieces, tall columns, one hand.", "options": { "size": "8x12" } },
+    { "id": "three", "name": "Three Colours", "about": "Great groups, and a good chance to clear the board.", "options": { "colours": 3 } },
+    { "id": "five", "name": "Five Colours", "about": "Hard: small groups, and every one matters.", "options": { "colours": 5 } },
+    { "id": "refill", "name": "Refill 20 Moves", "about": "New pieces fill every gap. Make the most of 20 moves.", "options": { "refill": 20 } },
+    { "id": "middle", "name": "To the Middle", "about": "Pieces fall from every side to the middle of the board.", "options": { "falls": "middle" } },
+    { "id": "pairs", "name": "Pairs Count", "about": "Every group scores, a pair too: n × (n − 1).", "options": { "scoring": "times" } },
+    { "id": "wide", "name": "Wide Board", "about": "15 × 10 in four colours. Best on a large screen.", "options": { "size": "15x10" } }
+  ]
+}

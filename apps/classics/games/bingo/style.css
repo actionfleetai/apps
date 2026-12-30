@@ -1,0 +1,200 @@
+.bingo-play { --side: 8px; }
+/* From the top: what is called, your cards, and the buttons by the thumb. */
+.bingo { --ball: clamp(76px, 19cqh, 128px); width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; gap: clamp(6px, 1.6cqh, 14px); }
+.bingo[data-cards='4'] { --ball: clamp(64px, 15cqh, 104px); }
+.bingo .dice-bar { max-width: 520px; }
+.bingo .big { min-height: clamp(48px, 9cqh, 62px); }
+/* The word is there to be read before it can be pressed. */
+.bingo .big:disabled { opacity: 0.62; }
+.bingo .hold { flex: none; min-height: 48px; width: 52px; background: color-mix(in srgb, var(--c-ink) 12%, transparent); color: var(--c-ink); }
+.bingo .hold[aria-pressed='true'] { background: var(--c-mark); color: var(--c-on-mark); }
+.has-it { display: inline-block; animation: has-it 0.5s infinite alternate ease-in-out; }
+@keyframes has-it { to { transform: scale(1.12); } }
+.bingo-watch { flex: 1; display: grid; place-items: center; }
+
+/* ---------- the caller ---------- */
+.caller { flex: none; width: 100%; max-width: 560px; display: flex; align-items: center; gap: 12px; }
+.now { position: relative; flex: none; width: var(--ball); height: var(--ball); display: grid; place-items: center; }
+.ring { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; fill: none; stroke: var(--c-mark); stroke-width: 1.7; }
+.now-call { width: 90%; aspect-ratio: 1; animation: roll-in 0.6s cubic-bezier(0.2, 0.7, 0.3, 1.1); }
+/* A square picture keeps its corners inside the ring. */
+.now-call:has(.picture) { width: 66%; animation-name: deal-in; }
+@keyframes roll-in { from { transform: rotate(-270deg) scale(0.4); opacity: 0; } 70% { transform: rotate(-25deg) scale(0.86); } }
+@keyframes deal-in { from { transform: rotateY(90deg) scale(0.8); } }
+.now-wait { font-weight: 600; font-size: 15px; }
+.call { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1; container-type: inline-size; }
+.call > * { grid-area: 1 / 1; }
+.call > .part { width: 100%; height: 100%; }
+.call-text { position: relative; display: grid; justify-items: center; line-height: 0.95; color: var(--c-ball-ink); font-variant-numeric: tabular-nums; letter-spacing: -0.04em; }
+.call-text b { font-size: 32cqw; font-weight: 700; }
+.call-text small { font-size: max(14cqw, 9.6px); font-weight: 700; color: inherit; letter-spacing: 0; }
+.call.picture { border-radius: 14%; box-shadow: 0 2px 5px rgb(0 0 0 / 0.35), inset 0 0 0 1px rgb(0 0 0 / 0.08); }
+.call.picture > .part:not(.paper-art) { position: relative; width: 88%; height: 88%; }
+.now-call .picture { width: 80%; margin: 10%; }
+.got { color: var(--c-mark); animation: got 0.5s cubic-bezier(0.2, 1.6, 0.4, 1); }
+@keyframes got { from { transform: scale(0.5); opacity: 0; } }
+.caller-side { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.caller-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; line-height: 1.1; }
+.caller-name b { font-size: clamp(19px, 5cqh, 30px); font-weight: 700; letter-spacing: -0.02em; }
+.caller-name[data-before] b { font-size: 17px; }
+.caller-name small { color: inherit; font-size: 14px; opacity: 0.85; }
+.before { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 5px 10px 5px 6px; border-radius: 14px; background: var(--c-well); justify-self: start; max-width: 100%; }
+.before .call { flex: none; width: 29px; }
+.before .call-text b { font-size: 40cqw; }
+.before-count { flex: none; display: grid; margin-left: 4px; line-height: 1.05; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.before-count small { color: inherit; font-size: 11px; font-weight: 500; opacity: 0.85; }
+.aim { flex: none; width: 58px; display: grid; justify-items: center; gap: 5px; text-align: center; }
+.aim small { color: inherit; font-size: 11.5px; line-height: 1.1; font-weight: 600; }
+.goal { width: 40px; }
+.bingo[data-kind='90'] .goal { width: 56px; }
+.goal rect { fill: color-mix(in srgb, var(--c-ink) 26%, transparent); }
+.goal .lit { fill: var(--c-mark); }
+
+/* ---------- the cards ---------- */
+.hand-area { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; gap: 8px; }
+.whose { flex: none; display: flex; align-items: center; justify-content: center; gap: 14px; }
+.whose .btn { background: color-mix(in srgb, var(--c-ink) 14%, transparent); color: inherit; }
+/* `--w` and `--h` are the room of one card, `--shape` how wide it is for its height;
+   where the height is there, it takes a little more. */
+.hand-cards { flex: 1; min-height: 0; container-type: size; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 8px; }
+.hand-cards[data-kind='90'] { flex-flow: column; justify-content: center; align-items: center; }
+.hand-cards > .paper { flex: none; }
+.paper { --w: 100cqw; --h: 100cqh; --shape: 0.86; width: min(var(--w), var(--h) * var(--shape), 620px); height: min(var(--h), min(var(--w), var(--h) * var(--shape), 620px) / var(--shape) / 0.84); }
+[data-kind='30'] > .paper { --shape: 1; }
+[data-many='2'] > .paper { --h: calc(50cqh - 4px); }
+[data-many='4'] > .paper { --w: calc(50cqw - 4px); --h: calc(50cqh - 4px); }
+[data-many='4'][data-kind='75'] > .paper { --shape: 1; }
+@container (min-aspect-ratio: 6 / 7) {
+  [data-many='2']:not([data-kind='90']) > .paper { --w: calc(50cqw - 4px); --h: 100cqh; height: min(100cqh, min(var(--w), 100cqh * var(--shape), 620px) / var(--shape) / 0.76); }
+}
+/* 3 × 9 cards always lie below each other, and may be lower than they like. */
+[data-kind='90'] > .paper { --shape: 3.3; height: min(var(--h), min(var(--w), var(--h) * var(--shape), 620px) / 2.2); }
+[data-kind='90'][data-many='4'] > .paper { --w: 100cqw; --h: calc(25cqh - 6px); --shape: 5.4; }
+
+.paper { position: relative; container-type: inline-size; display: flex; flex-direction: column; padding: 2.2%; border-radius: 7px; color: var(--c-card-ink); box-shadow: 0 1px 0 rgb(255 255 255 / 0.5) inset, 0 3px 9px rgb(0 0 0 / 0.32); }
+.paper-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.paper > :not(.paper-art) { position: relative; }
+.heads { flex: 0.72; display: grid; grid-template-columns: repeat(5, 1fr); place-items: center; font-size: 11.5cqw; font-weight: 800; line-height: 1; color: var(--c-letter); }
+.heads b { font-weight: inherit; }
+[data-many='4'] .heads { display: none; }
+.cells { flex: 5; min-height: 0; display: grid; grid-template-columns: repeat(var(--cols), 1fr); grid-auto-rows: 1fr; border: 1.5px solid var(--c-rule); }
+.cell { position: relative; min-width: 0; min-height: 0; display: grid; place-items: center; align-content: center; box-shadow: inset 0 0 0 0.75px var(--c-rule); font-variant-numeric: tabular-nums; touch-action: manipulation; }
+.cell > b { font-size: 9.4cqw; font-weight: 650; line-height: 1; letter-spacing: -0.03em; }
+[data-kind='30'] > .cells > .cell > b { font-size: 15cqw; }
+/* Rows of a 3 × 9 card can be low: the figure follows whichever side is short. */
+[data-kind='90'] > .cells > .cell { container-type: size; }
+[data-kind='90'] > .cells > .cell > b { font-size: min(56cqw, 88cqh); }
+.cell.blank { background: color-mix(in srgb, var(--c-card-ink) 9%, transparent); }
+.cell.free > .part { position: absolute; width: 84%; }
+.cell.free > small { position: relative; font-size: max(3.7cqw, 9.5px); font-weight: 700; color: inherit; }
+/* On a small card the star alone says it. */
+@container (max-width: 230px) { .cell.free > small { display: none; } }
+.paper[data-kind='36'] .cell > .part { width: 74%; }
+.paper[data-kind='36'] .cell > small { font-size: max(4.1cqw, 9.5px); font-weight: 600; line-height: 1.05; color: inherit; }
+.cell:focus-visible { outline: 3px solid var(--c-letter); outline-offset: -3px; z-index: 2; }
+.cell[data-wrong] { animation: shake 0.4s; }
+@keyframes shake { 20%, 60% { transform: translateX(-6%); } 40%, 80% { transform: translateX(6%); } }
+.cell[data-hint] { box-shadow: inset 0 0 0 4px var(--c-letter); animation: point 0.7s infinite alternate ease-in-out; }
+/* The number stays dark while the line round it breathes. */
+@keyframes point { to { box-shadow: inset 0 0 0 1.5px var(--c-letter); } }
+/* What won keeps a line round it, for whoever does not see the ink. */
+.cell[data-win] { box-shadow: inset 0 0 0 max(2px, 0.9cqw) var(--c-letter); }
+[data-win] > .dab, .free[data-win] > .part { animation: won 0.42s calc(var(--nth) * 70ms + 0.2s) ease-in-out; }
+@keyframes won { 45% { scale: 1.22; } }
+/* The sponge comes down, spreads, and leaves its ink. */
+.dab { position: absolute; inset: 0; container-type: size; pointer-events: none; mix-blend-mode: multiply; animation: dab 0.26s cubic-bezier(0.2, 0.9, 0.3, 1); }
+/* Four low cards leave little ink to see, so the whole place is tinted too. */
+[data-kind='90'][data-many='4'] > .paper .cell:has(> .dab) { background: color-mix(in srgb, var(--c-letter) 24%, transparent); }
+.dab .part { position: absolute; left: 50%; top: 50%; width: min(108cqw, 118cqh); aspect-ratio: 1; translate: -50% -50%; rotate: var(--turn); }
+[data-kind='36'] > .cells .dab { bottom: 16%; }
+@keyframes dab { from { transform: scale(1.75); opacity: 0; } 55% { transform: scale(0.88); opacity: 1; } }
+
+/* ---------- all that was called ---------- */
+.bingo-board { display: none; }
+.called { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; font-variant-numeric: tabular-nums; }
+.called li { display: grid; place-items: center; align-content: center; min-height: 24px; border-radius: 6px; font-size: 13px; line-height: 1; opacity: 0.62; }
+.called [data-is] { opacity: 1; font-weight: 700; background: color-mix(in srgb, currentColor 20%, transparent); }
+.called .part:not(.paper-art) { width: 34px; }
+.called [data-last] { box-shadow: 0 0 0 2px currentColor; }
+.called[data-kind='75'] { grid-template: repeat(15, auto) / repeat(5, 1fr); grid-auto-flow: column; }
+.called[data-kind='30'] { grid-template-columns: repeat(6, 1fr); }
+.called[data-kind='36'] { grid-template-columns: repeat(6, 1fr); }
+.called[data-kind='36'] li { padding: 3px 0; }
+.called[data-kind='36'] small { color: inherit; font-size: 10px; }
+/* Small cards of the same paper, so that dark lines are seen on a dark table. */
+.called[data-kind='36'] li { position: relative; color: var(--c-card-ink); background: none; opacity: 0.4; }
+.called[data-kind='36'] li > :not(.paper-art, .heard) { position: relative; }
+.called[data-kind='36'] [data-is] { opacity: 1; }
+.called[data-kind='36'] [data-last] { box-shadow: 0 0 0 3px var(--c-mark); }
+
+/* One 3 × 9 card, or two cards side by side, leave room on a tall phone for all that was called. */
+@container (max-aspect-ratio: 11 / 10) and (min-height: 520px) {
+  .bingo:is([data-kind='90'][data-cards='1'], [data-cards='2']:not([data-kind='90'])) .bingo-board { display: block; width: 100%; max-width: 520px; }
+  .bingo[data-kind='90'][data-cards='1'] .called li { min-height: 19px; }
+  .bingo[data-cards='2'] .called { gap: 2px; }
+  .bingo[data-cards='2'] .called li { min-height: 20px; font-size: 12px; }
+  .bingo[data-cards='2'] .called[data-kind='75'] { grid-template: none / repeat(15, 1fr); grid-auto-flow: row; }
+  .bingo[data-cards='2'] .called[data-kind='30'] { grid-template-columns: repeat(10, 1fr); }
+  .bingo[data-cards='2'] .called[data-kind='36'] { grid-template-columns: repeat(12, 1fr); }
+  /* The names are on the cards and beside the call. */
+  .bingo[data-cards='2'] .called[data-kind='36'] small { display: none; }
+  .bingo[data-cards='2'] .called[data-kind='36'] .part:not(.paper-art) { width: 25px; }
+}
+
+/* ---------- beside each player ---------- */
+.togo { white-space: nowrap; }
+.togo[data-near] b, .prizes, .claims { color: var(--c-mark); }
+
+/* A small phone with four cards: the call and the buttons share one row. */
+@container (max-height: 470px) and (max-aspect-ratio: 5 / 4) {
+  .bingo { --ball: 76px; }
+  .bingo[data-cards='4'] { display: grid; grid: 'caller bar' auto 'cards cards' minmax(0, 1fr) / auto minmax(0, 1fr); --ball: 62px; }
+  .bingo[data-cards='4'] .hand-area { grid-area: cards; align-self: stretch; }
+  .bingo[data-cards='4'] .dice-bar { grid-area: bar; }
+  .bingo[data-cards='4'] .caller { width: auto; gap: 4px; }
+  .bingo[data-cards='4'] :is(.caller-name, .aim, .before > .call) { display: none; }
+  .bingo[data-cards='4'] .before { padding: 4px 8px; }
+  .bingo[data-cards='4'] .before-count { margin: 0; }
+  .hand-cards[data-many='4'] { gap: 5px; }
+  [data-many='4'] > .paper { padding: 3px; }
+  [data-many='4'] > .paper[data-kind='90'] { --h: calc(25cqh - 4px); }
+  [data-many='4'] > .paper[data-kind='36'] { --shape: 1.12; }
+  [data-many='4'] > .paper[data-kind='36'] .cell > .part { width: 58%; }
+}
+/* A low room for one card: places wider than high are a bigger target. */
+@container (max-height: 320px) and (min-aspect-ratio: 6 / 5) {
+  [data-many='1']:not([data-kind='90'], [data-kind='30']) > .paper { --shape: 1.12; height: var(--h); }
+  [data-many='1'] > .paper[data-kind='36'] .cell > .part { width: 58%; }
+}
+/* Wide: the calls and the buttons on the left, the cards beside them. */
+@container (min-aspect-ratio: 11 / 10) {
+  .bingo { --ball: clamp(84px, 21cqh, 170px); display: grid; grid: 'caller cards' auto 'board cards' minmax(0, 1fr) 'bar cards' auto / clamp(176px, 31cqw, 290px) minmax(0, 1fr); column-gap: clamp(12px, 3cqw, 36px); }
+  .bingo .hand-area { grid-area: cards; height: 100%; }
+  .bingo .dice-bar { grid-area: bar; }
+  .caller { grid-area: caller; display: grid; justify-items: center; grid-template-columns: auto auto; justify-content: center; }
+  .caller-side { grid-row: 2; grid-column: 1 / -1; justify-items: center; }
+  .before { justify-self: center; }
+  .caller-name { justify-content: center; }
+  .aim { width: 74px; }
+  .goal { width: 54px; }
+  .bingo[data-kind='90'] .goal { width: 72px; }
+  .paper { width: min(var(--w), var(--h) * var(--shape), 640px); }
+}
+@container (min-aspect-ratio: 11 / 10) and (min-height: 600px) {
+  .bingo-board { display: block; grid-area: board; width: 100%; align-self: center; }
+}
+@container (min-aspect-ratio: 11 / 10) and (max-height: 599px) {
+  .bingo { --ball: 84px; }
+  .caller { gap: 6px; }
+  .before > .call:nth-child(n + 4) { display: none; }
+}
+@container (min-aspect-ratio: 11 / 10) {
+  [data-kind='90'][data-many='4'] > .paper, [data-kind='90'] > .paper { width: min(var(--w), 640px); height: min(var(--h), 640px / 2.1, var(--w) / 2.1); }
+}
+
+/* Many players on a low phone: one row of names, which scrolls, leaves the cards their room. */
+@media (max-height: 740px) and (max-width: 500px) {
+  .bingo-play .others:is([data-count='4'], [data-count='5'], [data-count='6'], [data-count='7']) { flex-wrap: nowrap; }
+  .bingo-play .others:is([data-count='4'], [data-count='5'], [data-count='6'], [data-count='7']) > * { flex: 1 0 auto; }
+  .bingo-play .others:is([data-count='4'], [data-count='5'], [data-count='6'], [data-count='7']) .face { display: none; }
+}

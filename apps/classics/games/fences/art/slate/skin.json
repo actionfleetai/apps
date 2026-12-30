@@ -1,0 +1,31 @@
+{
+  "name": "Brass on slate",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["clue-2", "line-across"],
+  "parts": {
+    "table": {"file": "table.webp", "about": "What lies behind everything, from above. It is cut to the shape of the screen, so keep it even", "size": [1000, 1000]},
+    "board": {"file": "board.webp", "about": "The bare ground for every square size: the cells begin 5.5 in a hundred of its width from its edge", "size": [1000, 1000]},
+    "board-tall": {"file": "board-tall.webp", "about": "The same for 7 × 10 cells, with an edge as wide", "size": [1000, 1390]},
+    "line-across": {"file": "line-across.webp", "about": "A line from post to post, seen from above, 1.2 × 0.5 cells: the posts are 0.1 from its ends", "size": [240, 100]},
+    "line-down": {"file": "line-down.webp", "about": "The same standing up, 0.5 × 1.2 cells: its shadow falls the same way", "size": [100, 240]},
+    "post": {"file": "post.webp", "about": "A post, where lines meet: 0.4 of a cell", "size": [96, 96]},
+    "clue-0": {"file": "clue-0.webp", "about": "The number 0, in the middle of a cell and 0.8 of it wide", "size": [160, 160]},
+    "clue-1": {"file": "clue-1.webp", "about": "The number 1, in the middle of a cell and 0.8 of it wide", "size": [160, 160]},
+    "clue-2": {"file": "clue-2.webp", "about": "The number 2, in the middle of a cell and 0.8 of it wide", "size": [160, 160]},
+    "clue-3": {"file": "clue-3.webp", "about": "The number 3, in the middle of a cell and 0.8 of it wide", "size": [160, 160]},
+    "cross": {"file": "cross.webp", "about": "Nothing goes here: 0.36 of a cell. Keep it quiet", "size": [86, 86]},
+    "inside": {"file": "inside.webp", "about": "What comes out inside the loop once it is closed", "size": [144, 144]}
+  },
+  "colors": {
+    "table": "#4a3426",
+    "ink": "#f6efe2",
+    "mark": "#8fd8ff",
+    "last": "#e6c07a",
+    "good": "#9ad58f",
+    "bad": "#ff6a52",
+    "lit": "#e0a83c",
+    "chosen": "#e0b050",
+    "board": "#2a1d14"
+  }
+}

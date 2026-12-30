@@ -1,0 +1,36 @@
+.sixteen-soldiers-play { --side: 4px; }
+.field { flex: 1 1 0; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+/* Room above and below: the board takes just what it needs, and the rows lie close to it. */
+.field.roomy .board-fit { flex: none; height: calc(100cqw * var(--high)); }
+.row { --slot: min(38px, (100cqw - 12px) / var(--all)); flex: none; display: flex; height: 38px; align-items: center; }
+.row i { position: relative; width: var(--slot); height: var(--slot); display: grid; place-items: center; }
+.row i::before { content: ''; position: absolute; width: 26%; height: 26%; border-radius: 50%; background: color-mix(in srgb, var(--c-ink) 30%, transparent); }
+/* It comes once the soldier has left the board. */
+.row .part { position: relative; width: 94%; height: 94%; border-radius: 50%; background: color-mix(in srgb, var(--c-ink) 38%, transparent); animation: laid 0.25s 0.3s backwards; }
+@keyframes laid { from { opacity: 0; scale: 1.3; } }
+/* The picture of a long board stands; on a wide screen it is turned with the points. */
+.field.lying .board-art { inset: auto; left: 50%; top: 50%; width: calc(var(--u) * var(--cols)); height: calc(var(--u) * var(--rows)); translate: -50% -50%; rotate: 90deg; }
+
+/* Points are round, and so is all that marks them. */
+.field .spot::before, .field .spot:focus-visible { border-radius: 50% !important; }
+.field .spot:focus-visible { outline-offset: -1px; }
+.field .mark { border-radius: 50%; }
+.field .mark.last { background: none; box-shadow: inset 0 0 0 calc(var(--u) * 0.055) var(--c-last); }
+.field .mark.left { scale: 0.5; box-shadow: inset 0 0 0 calc(var(--u) * 0.1) var(--c-last); }
+.field .way { stroke: var(--c-last); stroke-width: 0.07; }
+.field .way .took { stroke-width: 0.075; }
+/* Whoever can take, where one of them must. */
+.field .mark.able { box-shadow: inset 0 0 0 calc(var(--u) * 0.045) var(--c-mark); }
+/* Around whoever would be taken. */
+.field .mark.prey { box-shadow: inset 0 0 0 calc(var(--u) * 0.075) var(--c-prey); animation: glow 0.7s infinite alternate; }
+
+/* At the foot of its own place: the soldier shows, and the next point is not hidden. */
+.field .piece-text:has(.stop) { align-self: end; }
+.stop { display: block; padding: 0.32em 0.6em; border-radius: 9px; font: 700 clamp(12px, calc(var(--u) * 0.23), 16px)/1 var(--font-sans); background: var(--c-mark); color: var(--c-stop); box-shadow: 0 1px 4px rgb(0 0 0 / 0.4); }
+.piece.hinted .stop { animation: glow 0.7s infinite alternate; }
+
+.colour { display: inline-flex; align-items: center; gap: 5px; }
+/* A dark bead on a dark table needs an edge of light. */
+.colour .part { width: 20px; height: 20px; border-radius: 50%; background: color-mix(in srgb, var(--c-ink) 45%, transparent); }
+.score { transform-origin: left; animation: scored 0.5s; }
+@keyframes scored { from { color: var(--c-mark); scale: 1.15; } }

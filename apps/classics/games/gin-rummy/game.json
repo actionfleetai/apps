@@ -1,0 +1,27 @@
+{
+  "id": "gin-rummy",
+  "title": "Gin Rummy",
+  "about": "Two players, ten cards each. Match your cards, then knock before the other does.",
+  "kind": "cards",
+  "engine": "melds",
+  "tags": ["two players", "classic"],
+  "skins": ["club", "cafe", "night"],
+  "how": [
+    { "title": "Goal", "text": "Put your ten cards into sets and runs. A set is three or four of one rank, a run three or more in a row of one suit. Aces are low, and a card counts in one set or run only. What fits nowhere is deadwood." },
+    { "title": "Your turn", "text": "Draw the top card of the stock or of the discard pile. Then discard one, but not the card you just took from the discards." },
+    { "title": "The first card", "text": "The card turned up is offered first to whoever did not deal, then to the dealer. If both pass, the first draw is from the stock." },
+    { "title": "Deadwood", "text": "Face cards count 10, aces 1, and the rest their number. The pad beside the piles shows what you have, and what you may knock with." },
+    { "title": "Knock", "text": "When your discard leaves 10 or less you may knock. Cards that will do have a tab: pick one and press Knock. Then the other player’s loose cards are laid off on your melds where they fit. The table lays both hands out for you." },
+    { "title": "The count", "text": "Whoever knocked scores the difference in deadwood. If the other has as little or less, it is an undercut: they score the difference and 25 more." },
+    { "title": "Gin", "text": "With no deadwood at all it is gin: 25 points more, nothing may be laid off, and nobody can undercut it. All eleven cards in melds, with none to discard, is big gin: 31 more." },
+    { "title": "Nobody knocks", "text": "When only two cards are left in the stock, the hand counts for nobody and the same player deals again." },
+    { "title": "Who wins", "text": "You deal in turn. The first to 100 points wins, or to what you chose. After 60 hands the game goes to whoever is ahead, and a single hand that nobody wins is dealt ten times at most." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic to 100", "about": "Knock with 10 or less. The first to 100 points wins." },
+    { "id": "one", "name": "One Hand", "about": "A single hand decides.", "options": { "to": 0 } },
+    { "id": "oklahoma", "name": "Oklahoma", "about": "The first card says what you may knock with. Spades count double.", "options": { "knock": -1, "spades": true } },
+    { "id": "straight", "name": "Straight Gin", "about": "No knocking: only gin ends a hand.", "options": { "knock": 0 } },
+    { "id": "long", "name": "Long Game", "about": "The first to 250 points wins.", "options": { "to": 250 } }
+  ]
+}

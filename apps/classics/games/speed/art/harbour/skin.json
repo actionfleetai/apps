@@ -1,0 +1,21 @@
+{
+  "name": "Harbour",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["bell", "hearts-7", "spades-8"],
+  "from": ["cards/classic"],
+  "parts": {
+    "table": {"file": "table.webp", "about": "The table, seen from above. It fills the screen whatever its shape, so its edges are cut off", "size": [1200, 1200]},
+    "rest": {"file": "rest.webp", "about": "What a middle pile lies in: a tray, 1.24 of a card wide and 1.17 of a card high", "size": [211, 279]},
+    "bell": {"file": "bell.webp", "about": "The bell that is tapped to say you are ready", "size": [253, 253]}
+  },
+  "colors": {
+    "table": "#1d4652",
+    "ink": "#f6f0e2",
+    "mark": "#ffcf5c",
+    "last": "#ff9d6b",
+    "good": "#a9dfa0",
+    "bad": "#ff8f78",
+    "on-bad": "#2a0f0a"
+  }
+}

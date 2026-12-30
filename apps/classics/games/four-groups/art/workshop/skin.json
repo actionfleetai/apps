@@ -1,0 +1,33 @@
+{
+  "name": "Workshop",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["tag-1", "bow"],
+  "parts": {
+    "tag-1": {"file": "tag-1.webp", "about": "A tag for a word, which the page writes on it: keep the middle plain", "size": [256, 232]},
+    "tag-2": {"file": "tag-2.webp", "about": "A tag for a word, which the page writes on it: keep the middle plain", "size": [256, 232]},
+    "tag-3": {"file": "tag-3.webp", "about": "A tag for a word, which the page writes on it: keep the middle plain", "size": [256, 232]},
+    "tag-4": {"file": "tag-4.webp", "about": "A tag for a word, which the page writes on it: keep the middle plain", "size": [256, 232]},
+    "tied-1": {"file": "tied-1.webp", "about": "A tag of a group that is found, hanging on its cord", "size": [256, 184]},
+    "tied-2": {"file": "tied-2.webp", "about": "A tag of a group that is found, hanging on its cord", "size": [256, 184]},
+    "cord-first": {"file": "cord-first.webp", "about": "The cord of the first group found. It repeats from left to right", "size": [144, 29]},
+    "cord-second": {"file": "cord-second.webp", "about": "The cord of the second group found. It repeats from left to right", "size": [144, 29]},
+    "cord-third": {"file": "cord-third.webp", "about": "The cord of the third group found. It repeats from left to right", "size": [144, 29]},
+    "cord-fourth": {"file": "cord-fourth.webp", "about": "The cord of the fourth group found. It repeats from left to right", "size": [144, 29]},
+    "cord-missed": {"file": "cord-missed.webp", "about": "The cord of a group that was not found", "size": [144, 29]},
+    "bow": {"file": "bow.webp", "about": "On a tag that is picked", "size": [152, 106]},
+    "bead": {"file": "bead.webp", "about": "One for each mistake that is left", "size": [64, 64]},
+    "table": {"file": "table.webp", "about": "What lies behind everything, from above. It is cut to the shape of the screen, so keep it even", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#3a261b",
+    "ink": "#f6ecdb",
+    "mark": "#f2b84b",
+    "mark-ink": "#2b1b10",
+    "last": "#8a6a4a",
+    "good": "#9ad0a0",
+    "bad": "#f39a80",
+    "tag-ink": "#2e1c10",
+    "button": "#33211a"
+  }
+}

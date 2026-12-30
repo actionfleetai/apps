@@ -1,0 +1,13 @@
+{
+  "presets": {
+    "classic": {"options":{"goal":"fill","size":12,"colours":6,"spare":"fair","start":"corner"},"seed":2029,"seats":2,"moves":"c333695bf88fba01b9b80c2520fb55e1932a327ea699015b444a9c427d34fe5c1ed2fabfc56c814aa54d6da979e9","end":{"winners":[],"reason":"Nobody filled the board in time"}},
+    "small": {"options":{"goal":"fill","size":8,"colours":5,"spare":"fair","start":"corner"},"seed":2031,"seats":2,"moves":"400f81cbc034934b203afc9630598f8b289f816b8898697c494ba7738dece784","end":{"winners":[],"reason":"Nobody filled the board in time"}},
+    "large": {"options":{"goal":"fill","size":16,"colours":6,"spare":"fair","start":"corner"},"seed":2032,"seats":2,"moves":"38f779a3142cd75d992a650316be22588c19417ef0c353c7024ef380482ed71d1a5beae55770a2543667a386f4001b64c72ae90d136961ef7dec7eba","end":{"winners":[],"reason":"Nobody filled the board in time"}},
+    "tight": {"options":{"goal":"fill","size":12,"colours":6,"spare":"tight","start":"corner"},"seed":2029,"seats":2,"moves":"5c228d1dd23406588fea74b9aa39c4b31bf02284259200fd4b21abed71e9332fc371b253dd809cb3","end":{"winners":[],"reason":"Nobody filled the board in time"}},
+    "duel": {"options":{"goal":"duel","size":12,"colours":6,"spare":"fair","start":"corner"},"seed":2035,"seats":2,"moves":"01b941c9dd39421fc7df25c2f7718f500b0d2f6a1387b275c6d179a8d2151395fc903cdcee6ea37c03602f650f24e1d0a830994b7fbdbe7f5624fa2005295079b716af69e3b637","end":{"winners":[0],"reason":"More than half of the board: 76 tiles to 46"}},
+    "quick-duel": {"options":{"goal":"duel","size":8,"colours":5,"spare":"fair","start":"corner"},"seed":2030,"seats":2,"moves":"72634dae4d4e1c22f39d3aff6f2c49b39e13a26496a6049810adc7e5594686faf0f856ab9fbbcbad8ca3fee9c2","end":{"winners":[0],"reason":"More than half of the board: 34 tiles to 29"}},
+    "anywhere": {"options":{"goal":"fill","size":14,"colours":7,"spare":"fair","start":"pick"},"seed":2037,"seats":2,"moves":"e6477c640eb2ec9649369177cf6dec5160d6ffe7d09c38dfb36204b2502e0446da67fe2510c8319b94f40df7324fe3fe8bc4","end":{"winners":[],"reason":"Nobody filled the board in time"}},
+    "calm": {"options":{"goal":"fill","size":10,"colours":4,"spare":"open","start":"corner"},"seed":2028,"seats":2,"moves":"fa15f05702b501e8cd45ee13684efd4bf074bce866bfe57afe3aee061fbda9fe6f56","end":{"winners":[0],"scores":[17,17],"reason":"Filled in 17 moves, and nobody else could do as well"}}
+  },
+  "day": {"edition":1,"puzzle":"b574ef82a44ed311"}
+}

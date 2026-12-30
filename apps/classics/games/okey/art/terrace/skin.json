@@ -1,0 +1,28 @@
+{
+  "name": "Terrace",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["false-joker", "back"],
+  "parts": {
+    "tile": {"file": "tile.webp", "about": "A tile from above; the page writes its number and sign on it", "size": [183, 256]},
+    "joker": {"file": "joker.webp", "about": "A tile that is a joker in this hand: with a metal line round it", "size": [183, 256]},
+    "false-joker": {"file": "false-joker.webp", "about": "A false joker: a star with room for a number", "size": [183, 256]},
+    "back": {"file": "back.webp", "about": "A tile from behind", "size": [183, 256]},
+    "rack": {"file": "rack.webp", "about": "The rack from above: two rows of 9 places, each 1 × 1.4", "size": [1200, 430]},
+    "table": {"file": "table.webp", "about": "Behind everything: sand-coloured cotton, edge to edge", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#d8ccb4",
+    "ink": "#2a2621",
+    "mark": "#a8480f",
+    "on-mark": "#fff6ea",
+    "last": "#b9772a",
+    "good": "#23683a",
+    "bad": "#a3291b",
+    "black": "#f4efe6",
+    "red": "#ff9a86",
+    "green": "#8fdc9b",
+    "blue": "#8cc4ff",
+    "whole": "#1d7a40"
+  }
+}

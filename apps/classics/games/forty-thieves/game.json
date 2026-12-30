@@ -1,0 +1,31 @@
+{
+  "id": "forty-thieves",
+  "title": "Forty Thieves",
+  "about": "Two packs, ten columns, and one single pass through the stock.",
+  "kind": "solitaire",
+  "engine": "patience",
+  "tags": ["patience", "one player", "think ahead"],
+  "skins": ["lamplight", "courtyard"],
+  "licenses": [
+    { "file": "art/lamplight/hearts-king.webp", "license": "CC0-1.0", "from": "The courts and suits of this skin are drawn from those of Adrian Kennard, https://www.me.uk/cards/" }
+  ],
+  "how": [
+    { "title": "Goal", "text": "Bring all 104 cards home: eight foundations, two for each suit, from the ace up to the king. A card that is home stays there." },
+    { "title": "Columns", "text": "Forty cards lie open in ten columns. Build down in one suit: the six of hearts goes on a seven of hearts." },
+    { "title": "One at a time", "text": "Only the last card of a column can be moved, one card at a time. Any card may go into an empty column, so an empty column is worth a lot." },
+    { "title": "Stock", "text": "Tap the stock to draw a card onto the waste. The last card of the waste can be played. The others stay in sight beside it." },
+    { "title": "Once only", "text": "When the stock is used up it is not turned over. Draw only when nothing better is left to do." },
+    { "title": "Moving", "text": "Tap a card and it goes where it fits best, or drag it. Cards that nothing needs any more go home by themselves. Take back as much as you like." },
+    { "title": "The end", "text": "You win when every card is home. If you get stuck, your score is the number of cards that are. A race goes to the first with every card home, or else to the most. Even good players win only some of the time." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Ten columns of four, in one suit, one card at a time. Hard." },
+    { "id": "josephine", "name": "Josephine", "about": "Cards that lie in order in one suit move together.", "options": { "move": "run" } },
+    { "id": "streets", "name": "Streets", "about": "Build down in turns of red and black.", "options": { "build": "colours" } },
+    { "id": "limited", "name": "Limited", "about": "Twelve columns of three: more to choose from.", "options": { "columns": 12 } },
+    { "id": "lucas", "name": "Lucas", "about": "The aces begin at home, over thirteen columns of three.", "options": { "columns": 13, "aces": true } },
+    { "id": "rank-and-file", "name": "Rank and File", "about": "Three of each four cards are face down. Red and black, and runs move together.", "options": { "build": "colours", "move": "run", "closed": true } },
+    { "id": "relaxed", "name": "Relaxed", "about": "Aces at home, red and black, runs move together, and twice through the stock.", "options": { "build": "colours", "move": "run", "aces": true, "passes": 2 } },
+    { "id": "winnable", "name": "Winnable", "about": "The classic, and only deals that are known to have a way to win.", "options": { "winnable": true } }
+  ]
+}

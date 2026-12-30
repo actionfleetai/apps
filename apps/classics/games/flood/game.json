@@ -1,0 +1,28 @@
+{
+  "id": "flood",
+  "title": "Flood",
+  "about": "One area, one colour at a time, until the whole board is yours.",
+  "kind": "puzzle",
+  "tags": ["quick", "daily", "race", "two players"],
+  "skins": ["glaze", "paint"],
+  "how": [
+    { "title": "Goal", "text": "Turn the whole board into one colour before your moves run out. Your area is the smooth, outlined patch. It begins in the top left corner, in the middle, or where you choose, as the game is set up." },
+    { "title": "Your move", "text": "Tap one of the large colours, or any tile of that colour on the board. Your area takes that colour, and every tile of it that touches your area joins in. Tiles that meet only at a corner do not touch." },
+    { "title": "What it wins", "text": "The number under each colour is how many tiles it would add now. The largest catch is not always the best: reach for the far side too." },
+    { "title": "Signs", "text": "Each colour has a sign of its own, the same in every look: circle, triangle, square, diamond, cross, star and moon." },
+    { "title": "Moves", "text": "The computer finds a short way first. You get a few moves more: many with Plenty, one with Tight. With No limit, only count them. If you choose where to start, it counts from the middle." },
+    { "title": "Race", "text": "Everyone has the same board. The fewest moves win, not the fastest hand, and equals win together. You are out once you can no longer do as well as the best. On one device, one plays it first and the next tries to do better." },
+    { "title": "Duel", "text": "Two areas grow from opposite corners of one board, turn by turn. You may not choose your own colour or the other side’s. More than half of the tiles wins." },
+    { "title": "End of a duel", "text": "A choice that wins no tile is allowed, for it keeps that colour from the other side. If no tile is won in two turns for each colour in the game, so 12 turns with six colours, the larger area wins." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "12 × 12 tiles in six colours, from the corner." },
+    { "id": "small", "name": "Small", "about": "8 × 8 tiles in five colours, for a short break.", "options": { "size": 8, "colours": 5 } },
+    { "id": "large", "name": "Large", "about": "16 × 16 tiles. The far corner is a long way off.", "options": { "size": 16 } },
+    { "id": "tight", "name": "Tight", "about": "Only one move more than the computer needs.", "options": { "spare": "tight" } },
+    { "id": "duel", "name": "Duel", "about": "Two on one board, from opposite corners. More than half wins.", "options": { "goal": "duel" }, "seats": 2 },
+    { "id": "quick-duel", "name": "Quick Duel", "about": "Two on 8 × 8 tiles in five colours.", "options": { "goal": "duel", "size": 8, "colours": 5 }, "seats": 2 },
+    { "id": "anywhere", "name": "Anywhere", "about": "14 × 14 tiles in seven colours. Choose the tile you start from.", "options": { "size": 14, "colours": 7, "start": "pick" } },
+    { "id": "calm", "name": "Calm", "about": "10 × 10 tiles in four colours, and no limit. Good for a first time.", "options": { "size": 10, "colours": 4, "spare": "open" } }
+  ]
+}

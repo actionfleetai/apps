@@ -1,0 +1,11 @@
+{
+  "presets": {
+    "classic": {"options":{"given":2,"code":"letters","shown":true,"length":"any","way":"race"},"seed":2034,"seats":2,"moves":"019edc7eeb109d178365c82b8751cd0c213253569bad3b5fc7656c08e4417e4331c8d7453e40b67116a197834ace6c","end":{"winners":[0],"reason":"Solved"}},
+    "easy": {"options":{"given":4,"code":"letters","shown":true,"length":"any","way":"race"},"seed":2034,"seats":2,"moves":"03a4538a9cc219cea4397f9b148b159db9b07906daf091c3acf55790be9a16b2e60da3db986ef0","end":{"winners":[1],"reason":"Solved"}},
+    "hard": {"options":{"given":0,"code":"letters","shown":false,"length":"any","way":"race"},"seed":2032,"seats":2,"moves":"29d0de319702eb7826f8bb4e060329ad1daf8e2aeab9f8cddf6a4a8483de0d03420ac53e18cee21025848849f9c854","end":{"winners":[0],"reason":"Solved"}},
+    "numbers": {"options":{"given":2,"code":"numbers","shown":true,"length":"any","way":"race"},"seed":2034,"seats":2,"moves":"5d8be9e0142da58b29db9e9f51d8089e29597da0c8327adae3ab5b8f2cfff6e6ba34b7a5c3625dfb1141e2589eb704","end":{"winners":[0],"reason":"Solved"}},
+    "short": {"options":{"given":2,"code":"letters","shown":true,"length":"short","way":"race"},"seed":2033,"seats":2,"moves":"6ff7133f980be11e3b65ffcf407e540f0bc66adfc289cf0bf51921b890f7a55dd32c7ef8283ac376e78ec4710b1f1d6f","end":{"winners":[0],"reason":"Solved"}},
+    "long": {"options":{"given":0,"code":"letters","shown":true,"length":"long","way":"race"},"seed":2037,"seats":2,"moves":"b14deea4490770283349f0667cb4050c0b8bf5d32a8de60f1889a87e0e517c252789abf469b901f44820db880b681abb9bc7159fe007435fded72d3fa643e625ca8efe","end":{"winners":[1],"reason":"Solved"}}
+  },
+  "day": {"edition":1,"puzzle":"dcf918ce3a756d2e"}
+}

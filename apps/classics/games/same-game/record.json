@@ -1,0 +1,13 @@
+{
+  "presets": {
+    "classic": {"options":{"size":"10x10","colours":4,"falls":"down","scoring":"square","refill":0,"way":"race"},"seed":2028,"seats":2,"moves":"1ee008e941c773b77c9aa3a77b88e95fd28989a5e7c9dc828e414fb2d79e8381d251830683c931279f6c75af591d4f2605c268c8427328142317dd91","end":{"winners":[1],"reason":"Everyone has finished","scores":[63,74]}},
+    "phone": {"options":{"size":"8x12","colours":4,"falls":"down","scoring":"square","refill":0,"way":"race"},"seed":2032,"seats":2,"moves":"35a827e92cd6910f773a7c7dd90cbd966a21edd1c3b8b7c306f90a9e52711d44171bcb7920f78ce82a4c1eb7d3b278d4c61ed0a1f44532","end":{"winners":[1],"reason":"Everyone has finished","scores":[92,260]}},
+    "three": {"options":{"size":"10x10","colours":3,"falls":"down","scoring":"square","refill":0,"way":"race"},"seed":2027,"seats":2,"moves":"524c13e5ba411ef4387a001d4daa7107e2060b7a52146395f3d4ea80b288a25f34cd84e52e5a0deccfb4ef94f4a400","end":{"winners":[1],"reason":"Everyone has finished","scores":[1282,1346]}},
+    "five": {"options":{"size":"10x10","colours":5,"falls":"down","scoring":"square","refill":0,"way":"race"},"seed":2027,"seats":2,"moves":"efafbefd856659acce357d0ecac5f01cb1dce1094d6e5bc1ef5c8e7ff126d6da5493b16d8ec25f4aaa79408b7a15389cb4b15e4c14eb9e5957bae41bd3abeb","end":{"winners":[1],"reason":"Everyone has finished","scores":[79,105]}},
+    "refill": {"options":{"size":"10x10","colours":4,"falls":"down","scoring":"square","refill":20,"way":"race"},"seed":2026,"seats":2,"moves":"d07fa6b915bc66ee0b772c9ec061629ec6f34083a5b2bfa27a0b2bb09a8285dba8fc50c29e02c8e5","end":{"winners":[1],"reason":"Everyone has finished","scores":[85,379]}},
+    "middle": {"options":{"size":"10x10","colours":4,"falls":"middle","scoring":"square","refill":0,"way":"race"},"seed":2031,"seats":2,"moves":"3d987c2f6a714df7c22707e7fde55b497d20269868004e89fab5a96f37027cd45c56fb531a4358be2f60b5e5d1a78c66b0eb0d8e8596ee","end":{"winners":[1],"reason":"Everyone has finished","scores":[77,151]}},
+    "pairs": {"options":{"size":"10x10","colours":4,"falls":"down","scoring":"times","refill":0,"way":"race"},"seed":2028,"seats":2,"moves":"623f65634c4b26fe1a94bafa12ea391950318e86c83535aa8df80109b50ee8a1e26d5bf5658d6c16462e78ed3d6c25100fc4a248f3968b9e2e26884d","end":{"winners":[0,1],"reason":"Everyone has finished","scores":[208,208]}},
+    "wide": {"options":{"size":"15x10","colours":4,"falls":"down","scoring":"square","refill":0,"way":"race"},"seed":2026,"seats":2,"moves":"e227c1ef55827ae4fcf3948a6a69f12846eb3886ca9697625fc853196d52572a7142c6bd64c0d773bc9f92850e9575607bd69af048d1262748b7944ad29f02d60877720bfb2c64da44027844ce68be003c43892c7a3a","end":{"winners":[1],"reason":"Everyone has finished","scores":[241,399]}}
+  },
+  "day": {"edition":1,"puzzle":"1f56048b46d63f61"}
+}

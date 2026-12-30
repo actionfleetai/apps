@@ -1,0 +1,34 @@
+/* Beside a name: what its cards on the table count, when melds score. */
+.rummy-play .down { padding: 0 6px; border-radius: 8px; font-weight: 600; background: color-mix(in srgb, var(--c-ink) 16%, transparent); }
+
+/* Where several share a row on a phone, there is room for the cards left and the points, no more. */
+@media (max-width: 899px) and (min-height: 521px) {
+  .rummy-play .others:not([data-count='1'], [data-count='2']) .down { display: none; }
+}
+@media (max-height: 520px) and (min-width: 560px) {
+  .rummy-play .others:is([data-count='4'], [data-count='5']) .down { display: none; }
+}
+
+/* The table is empty for the first turns, so the piles may be as large as the melds. */
+.rummy-play .melding[data-lays]:not([data-spread]) { --pile: min(19cqw, 13cqh, 100px); }
+/* A card on its way to a hand passes under the number. */
+.rummy-play .stock .count { z-index: 1; }
+.rummy-play .pile > .pile-empty { padding: 0; font-size: clamp(9.6px, var(--pile) * 0.2, 13px); }
+/* The stock's ring, clear of the edge of the screen. */
+.rummy-play [data-spread] .piles { padding: 0 6px; }
+
+/* In two rows a card pulled up is easy to miss, so what is picked has a ring too. */
+.rummy-play .rack .picked::before { content: ''; position: absolute; z-index: 1; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 3px var(--c-pick); }
+
+/* Clipped, a name still stands on the same line as the words beside it. */
+.rummy-play .outcome .whose b { overflow: clip; }
+/* "109 laid, 21 left" on one line, where each player has one. */
+.rummy-play .outcome:not([data-seats='2'], [data-seats='3']) li { grid-template-columns: 110px minmax(0, 1fr) auto; }
+
+/* On its side: what can be done stands under the piles, in a column as wide
+   whatever is in it, or the hand would move with every card picked. */
+@container (max-height: 430px) and (min-aspect-ratio: 5 / 4) {
+  .rummy-play .melding[data-lays]:not([data-spread]) { grid-template-columns: 36cqw minmax(0, 1fr); --pile: min(11cqw, 22cqh); }
+  .rummy-play .melding:not([data-spread]) > .does { flex-wrap: wrap; align-content: center; gap: 4px 8px; }
+  .rummy-play .melding:not([data-spread]) .acts { flex: none; width: 100%; flex-wrap: wrap; justify-content: flex-start; }
+}

@@ -1,0 +1,43 @@
+.xiangqi-play { --side: 4px; }
+
+.xiangqi-play .lines .names text { fill: var(--c-names); stroke: none; font: 600 0.23px var(--font-sans); text-anchor: middle; dominant-baseline: central; }
+/* The way a check comes, under the discs. */
+.xiangqi-play .lines .threat { stroke: var(--c-bad); stroke-width: 0.13; stroke-dasharray: 0.001 0.23; }
+/* What is in the way of the horse or the elephant in hand. */
+.xiangqi-play .lines .blocks { stroke: #fff; stroke-width: 0.09; paint-order: stroke; filter: drop-shadow(0 0 0.03px #000) drop-shadow(0 0 0.05px #000); }
+
+/* Everything on this board is round: marks are rings about the discs. */
+.xiangqi-play .mark { border-radius: 50%; }
+.xiangqi-play .mark.last { background: none; box-shadow: 0 0 0 calc(var(--u) * 0.035) var(--c-last), inset 0 0 0 calc(var(--u) * 0.06) var(--c-last); }
+.xiangqi-play .mark.left::after { content: ''; position: absolute; inset: 27%; border-radius: 50%; border: calc(var(--u) * 0.05) solid var(--c-last); }
+.xiangqi-play .mark.check { background: none; box-shadow: 0 0 0 calc(var(--u) * 0.05) var(--c-bad), 0 0 calc(var(--u) * 0.22) calc(var(--u) * 0.12) var(--c-bad); }
+.xiangqi-play .spot[data-state='picked']::before { inset: -9%; border-radius: 50%; background: var(--c-mark); }
+/* Outside the disc, which lies over it and may be as light as the ring. */
+.xiangqi-play .spot[data-state='take']::after { inset: -8%; border-width: calc(var(--u) * 0.1); }
+.xiangqi-play .spot[data-hint]::before { inset: 0; border-radius: 50%; box-shadow: 0 0 0 calc(var(--u) * 0.07) var(--c-mark); }
+.xiangqi-play .spot[data-over='square']::before { border-radius: 50%; box-shadow: 0 0 0 calc(var(--u) * 0.1) var(--c-mark); }
+.xiangqi-play .spot[data-can]:hover::before, .xiangqi-play .spot:focus-visible { border-radius: 50%; }
+.xiangqi-play .lines .arrow { fill: var(--c-mark); stroke: none; filter: drop-shadow(0 0.02px 0.04px rgb(0 0 0 / 0.6)); }
+
+/* On a small phone it lies over the frame, below the discs: there is no other room. */
+.xiangqi-play .tell { position: absolute; z-index: 700; bottom: -8px; padding: 0 12px; border-radius: 11px; background: var(--c-table); font-size: 13px; line-height: 21px; white-space: nowrap; }
+/* On a larger one it stands where the last moves are otherwise. */
+@container (max-aspect-ratio: 4 / 5) { .xiangqi-play .tell { position: static; flex: none; font-size: 14.5px; line-height: 30px; } }
+/* The board is 9.2 wide to 10.68 high, in the middle: beside it is what is left. */
+@container (min-aspect-ratio: 11 / 10) {
+  .xiangqi-play .tell { left: 0; bottom: auto; top: 50%; translate: 0 -50%; width: calc(50cqw - 43.1cqh - 12px); padding: 0; font-size: 14.5px; line-height: 1.35; text-align: right; white-space: normal; text-wrap: balance; }
+  .xiangqi-play .tell b { display: block; }
+}
+
+.xiangqi-play .piece.beaten > .part { rotate: 24deg; filter: grayscale(0.7) brightness(0.72); transition: rotate 0.5s 0.4s, filter 0.5s 0.4s; }
+
+.xiangqi-play .extra { display: contents; }
+.colour { opacity: 0.85; }
+/* What was taken lies in a row: the more there is, the closer it lies. */
+.taken { display: flex; min-width: 0; max-width: 100%; height: 22px; }
+.taken i { width: 9px; min-width: 2px; }
+.taken i[data-last] { width: 21px; flex: none; }
+/* A thin edge of light, for dark discs on a dark table. */
+.taken .part { height: 22px; max-width: none; filter: drop-shadow(0 0 0.6px var(--c-ink)); }
+/* A phone on its side has no room for it beside a clock. */
+@media (max-height: 520px) { .seat:has(.clock) .taken { display: none; } }

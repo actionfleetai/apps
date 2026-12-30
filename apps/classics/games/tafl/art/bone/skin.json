@@ -1,0 +1,26 @@
+{
+  "name": "Bone and Bog Oak",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["king", "attacker"],
+  "parts": {
+    "attacker": {"file": "attacker.webp", "about": "An attacker. Its foot is on the lower part of the picture; nothing else is in it", "size": [192, 250]},
+    "defender": {"file": "defender.webp", "about": "A defender. Its foot is on the lower part of the picture; nothing else is in it", "size": [192, 250]},
+    "king": {"file": "king.webp", "about": "The king, with a crown. Its foot is on the lower part of the picture; nothing else is in it", "size": [192, 250]},
+    "corner": {"file": "corner.webp", "about": "A square where the king gets out: a knot, edge to edge, from above", "size": [192, 192]},
+    "throne": {"file": "throne.webp", "about": "The square in the middle: a larger knot, edge to edge, from above", "size": [192, 192]},
+    "gate": {"file": "gate.webp", "about": "On each square of the edge where that is the way out: an arrow that points up", "size": [96, 96]},
+    "board-7": {"file": "board-7.webp", "about": "The 7 × 7 board from above, with a frame 0.34 squares wide", "size": [760, 760]},
+    "board-9": {"file": "board-9.webp", "about": "The 9 × 9 board from above, with a frame 0.36 squares wide", "size": [860, 860]},
+    "board-11": {"file": "board-11.webp", "about": "The 11 × 11 board from above, with a frame 0.36 squares wide", "size": [960, 960]}
+  },
+  "colors": {
+    "table": "#2b2a26",
+    "ink": "#f3ead9",
+    "mark": "#ffd873",
+    "last": "#f2c14e",
+    "good": "#9bd48a",
+    "bad": "#e4573f",
+    "names": "#e6d2ab"
+  }
+}

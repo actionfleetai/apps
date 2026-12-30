@@ -1,0 +1,22 @@
+{
+  "name": "Green felt",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["spades-ace", "hearts-queen", "back"],
+  "from": ["cards/classic"],
+  "parts": {
+    "home-clubs": {"file": "home-clubs.webp", "about": "The empty foundation for clubs: the suit by itself, on the empty place for a card", "size": [128, 128]},
+    "home-diamonds": {"file": "home-diamonds.webp", "about": "The empty foundation for diamonds: the suit by itself, on the empty place for a card", "size": [128, 128]},
+    "home-hearts": {"file": "home-hearts.webp", "about": "The empty foundation for hearts: the suit by itself, on the empty place for a card", "size": [128, 128]},
+    "home-spades": {"file": "home-spades.webp", "about": "The empty foundation for spades: the suit by itself, on the empty place for a card", "size": [128, 128]},
+    "table": {"file": "table.webp", "about": "The table from above, behind everything. A phone shows its middle from top to bottom, a wide screen from side to side", "size": [1000, 1000]}
+  },
+  "colors": {
+    "table": "#21523d",
+    "ink": "#f6f1e3",
+    "mark": "#ffd76a",
+    "last": "#e9b44c",
+    "good": "#b5e59a",
+    "bad": "#f58a6e"
+  }
+}

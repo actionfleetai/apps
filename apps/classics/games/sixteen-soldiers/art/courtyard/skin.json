@@ -1,0 +1,24 @@
+{
+  "name": "Courtyard",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["light", "dark"],
+  "parts": {
+    "light": {"file": "light.webp", "about": "A soldier of the light side, the lighter in colour, with rings or a coil, from above. It is 0.8 of a cell wide", "size": [192, 192]},
+    "dark": {"file": "dark.webp", "about": "A soldier of the dark side, the darker in colour, with white spots, from above. It is 0.8 of a cell wide", "size": [192, 192]},
+    "soldiers-board": {"file": "soldiers-board.webp", "about": "The board from above, edge to edge: the points are a cell apart, and the outer ones 0.66 cells from the edge", "size": [685, 1200]},
+    "alquerque-board": {"file": "alquerque-board.webp", "about": "The board from above, edge to edge: the points are a cell apart, and the outer ones 0.66 cells from the edge", "size": [900, 900]},
+    "hourglass-board": {"file": "hourglass-board.webp", "about": "The board from above, edge to edge: the points are a cell apart, and the outer ones 0.66 cells from the edge", "size": [900, 900]},
+    "table": {"file": "table.webp", "about": "Behind everything: a cloth", "size": [1100, 1100]}
+  },
+  "colors": {
+    "table": "#26364d",
+    "ink": "#f6eddc",
+    "mark": "#ffd76a",
+    "last": "#9fe0e0",
+    "good": "#9bd48a",
+    "bad": "#ff9a80",
+    "prey": "#ffffff",
+    "stop": "#20170c"
+  }
+}

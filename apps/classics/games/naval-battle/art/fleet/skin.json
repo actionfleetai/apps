@@ -1,0 +1,35 @@
+{
+  "name": "Grey Fleet",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["ship-3", "hit"],
+  "parts": {
+    "ship-5": {"file": "ship-5.webp", "about": "The flagship, 5 squares long, its bow to the right", "size": [480, 96]},
+    "ship-5-down": {"file": "ship-5-down.webp", "about": "The flagship, its bow down", "size": [96, 480]},
+    "ship-4": {"file": "ship-4.webp", "about": "The cruiser, 4 squares long, its bow to the right", "size": [384, 96]},
+    "ship-4-down": {"file": "ship-4-down.webp", "about": "The cruiser, its bow down", "size": [96, 384]},
+    "ship-3": {"file": "ship-3.webp", "about": "The frigate, 3 squares long, its bow to the right", "size": [288, 96]},
+    "ship-3-down": {"file": "ship-3-down.webp", "about": "The frigate, its bow down", "size": [96, 288]},
+    "ship-2": {"file": "ship-2.webp", "about": "The cutter, 2 squares long, its bow to the right", "size": [192, 96]},
+    "ship-2-down": {"file": "ship-2-down.webp", "about": "The cutter, its bow down", "size": [96, 192]},
+    "ship-1": {"file": "ship-1.webp", "about": "The launch, 1 square long, its bow to the right", "size": [96, 96]},
+    "hit": {"file": "hit.webp", "about": "On a square where a shot hit a ship", "size": [160, 160]},
+    "miss": {"file": "miss.webp", "about": "On a square where a shot fell into the water", "size": [128, 128]},
+    "sea": {"file": "sea.webp", "about": "The water under the squares, edge to edge", "size": [1000, 1000]},
+    "table": {"file": "table.webp", "about": "Behind everything", "size": [1000, 1000]}
+  },
+  "colors": {
+    "table": "#14212b",
+    "ink": "#eef3f2",
+    "line": "#bfe0e6",
+    "rim": "#0d161d",
+    "mark": "#ffd45e",
+    "last": "#ffffff",
+    "good": "#8fd6a0",
+    "bad": "#ff8a70",
+    "shot": "#ffffff"
+  },
+  "sounds": {
+    "sink": {"file": "sink.mp3", "about": "A ship goes down"}
+  }
+}

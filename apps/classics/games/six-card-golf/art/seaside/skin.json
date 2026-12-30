@@ -1,0 +1,24 @@
+{
+  "name": "Seaside",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["flag", "diamonds-king", "back"],
+  "from": ["cards/four-colour"],
+  "parts": {
+    "flag": {"file": "flag.webp", "about": "The flag of the hole, seen from across. It stands between the two piles", "size": [195, 240]},
+    "marker": {"file": "marker.webp", "about": "The marker on cards that cancel each other: they count 0. It is seen as small as 18 points", "size": [112, 112]},
+    "table": {"file": "table.webp", "about": "What the cards lie on: fills the screen behind the game, lit from the top left", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#ecd9b2",
+    "ink": "#2b2620",
+    "mark": "#1763c4",
+    "on-mark": "#ffffff",
+    "last": "#c26a10",
+    "good": "#1c6e3d",
+    "bad": "#b3261e",
+    "face": "#fffefa",
+    "black": "#25242c",
+    "red": "#d92c39"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "kakuro",
+  "title": "Kakuro",
+  "about": "A crossword of sums: each run adds up to its clue, no digit twice.",
+  "kind": "puzzle",
+  "engine": "grids",
+  "tags": ["logic", "solo", "daily"],
+  "skins": ["enamel", "paper", "lacquer"],
+  "how": [
+    {
+      "title": "Goal",
+      "text": "Fill the empty cells with 1 to 9. Each run across or down adds up to the number at its start, and holds no digit twice."
+    },
+    {
+      "title": "Clues",
+      "text": "The number at the upper right is for the run to its right, the one at the lower left for the run below it. Tap a clue to see every set of digits that makes it."
+    },
+    {
+      "title": "Where to begin",
+      "text": "Begin with sums that go only one way: 3 in two cells is 1 and 2, and 17 is 8 and 9. Then see what fits where two runs cross. You never need to guess."
+    },
+    {
+      "title": "Write",
+      "text": "Tap an empty cell, then a digit. Or tap a digit first, then every cell where it goes. Tap the digit again to let go of it."
+    },
+    {
+      "title": "Notes",
+      "text": "With Notes on, digits go in small: write down what a cell could still be. All notes writes them for you."
+    },
+    {
+      "title": "Mistakes",
+      "text": "A wrong digit is struck through, and a right one stays. You can also choose to be told only when you tap Check, or that the third mistake ends the game."
+    },
+    {
+      "title": "With others",
+      "text": "Race on the same puzzle, each on your own board: first to finish wins. Or fill one board together."
+    },
+    {
+      "title": "Keys",
+      "text": "Arrows move, digits write, N turns notes on and off, Backspace clears, Z takes back."
+    }
+  ],
+  "presets": [
+    {
+      "id": "medium",
+      "name": "Medium",
+      "about": "8 × 8. Weigh two sums against each other."
+    },
+    {
+      "id": "small",
+      "name": "Small",
+      "about": "5 × 5, for a short break.",
+      "options": {
+        "size": "small",
+        "level": "easy"
+      }
+    },
+    {
+      "id": "easy",
+      "name": "Easy",
+      "about": "8 × 8. Short runs, and one look at a sum finds the next digit.",
+      "options": {
+        "level": "easy"
+      }
+    },
+    {
+      "id": "hard",
+      "name": "Hard",
+      "about": "8 × 8. Long runs: notes help.",
+      "options": {
+        "level": "hard"
+      }
+    },
+    {
+      "id": "large",
+      "name": "Large",
+      "about": "8 × 11, medium. It fills a phone.",
+      "options": {
+        "size": "large"
+      }
+    },
+    {
+      "id": "three",
+      "name": "Three and Out",
+      "about": "8 × 8, medium. The third mistake ends it. Good for a race.",
+      "options": {
+        "mistakes": "three"
+      }
+    }
+  ]
+}

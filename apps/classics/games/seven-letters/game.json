@@ -1,0 +1,26 @@
+{
+  "id": "seven-letters",
+  "title": "Seven Letters",
+  "about": "One letter in the middle, six round it. How many words can you make?",
+  "kind": "words",
+  "tags": ["words", "letters", "daily", "alone", "race"],
+  "skins": ["pebbles", "glass"],
+  "how": [
+    { "title": "Goal", "text": "Make words from the letters on the plate. Each word must use the letter in the middle." },
+    { "title": "Words", "text": "A word has four letters or more, or three in some games. You may use a letter as often as you like. No set has an S. A word that does not count costs nothing." },
+    { "title": "Points", "text": "The shortest words give 1 point, and every letter more gives 1 more. In the usual game ROAD gives 1, and TRADER gives 3." },
+    { "title": "The prize", "text": "At least one word in every set uses all the letters. It gives 5 points more." },
+    { "title": "Rarer words", "text": "The words to find are ones that most people know. Any other word in the dictionary gives 1 point, however long it is, and still 5 more if it uses all the letters. In the puzzle of the day only the words to find count." },
+    { "title": "Ranks", "text": "You grow from Seed to Sprout, Leaf, Bud, Bloom and Garden, by your share of all the points. The flag shows the rank you need to win." },
+    { "title": "The end", "text": "Go on for as long as you like, then press Finish. You win if you have reached the flag. It also ends when you have found every word to find, or when time is up. In the puzzle of the day the flag is at Leaf: reach it to be on the day’s list, where the most points come first." },
+    { "title": "With others", "text": "In a race all have the same letters. Without a clock, the first to reach the flag wins. With one there is no flag: the most points when time is up win, even if someone has found every word. If everyone presses Finish before that, the most points win. Together, everyone finds words for one list, and it ends as when you play alone." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Seven letters, words of four and up, no clock." },
+    { "id": "quick", "name": "Quick", "about": "Five minutes to find what you can. Alone, reach Bud to win.", "options": { "time": 5, "goal": 35 } },
+    { "id": "six", "name": "Six Letters", "about": "Five letters round the middle. Fewer words, and harder.", "options": { "letters": 6 } },
+    { "id": "little", "name": "Little Ones", "about": "Six letters, everyday words, three letters and up.", "options": { "letters": 6, "shortest": 3, "words": "everyday", "goal": 35 } },
+    { "id": "sprint", "name": "Sprint", "about": "Three minutes, and short words count.", "options": { "time": 3, "shortest": 3, "goal": 20 } },
+    { "id": "marathon", "name": "Marathon", "about": "A set of 45 words or more, and you need most of the points.", "options": { "size": "large", "goal": 70 } }
+  ]
+}

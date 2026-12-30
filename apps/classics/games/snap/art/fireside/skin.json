@@ -1,0 +1,23 @@
+{
+  "name": "Fireside",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["button", "hearts-7"],
+  "from": ["cards/classic"],
+  "parts": {
+    "button": {"file": "button.webp", "about": "The button everyone hits, from above, round, 1 × 1. The page writes the word on it, so keep its middle even", "size": [400, 400]},
+    "table": {"file": "table.webp", "about": "The table under everything. A tall screen shows its middle, a wide one all but its upper and lower edge: keep it even and calm", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#1f5a4e",
+    "ink": "#fbf1df",
+    "mark": "#ffd76a",
+    "on-mark": "#2a2310",
+    "last": "#e9b44c",
+    "good": "#c6ec9f",
+    "on-good": "#1d2b10",
+    "bad": "#ffb39c",
+    "on-bad": "#3a120a",
+    "on-button": "#fff6e6"
+  }
+}

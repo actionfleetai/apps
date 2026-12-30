@@ -1,0 +1,20 @@
+{
+  "name": "Sun and Moon",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["light", "dark"],
+  "parts": {
+    "dark": {"file": "dark.webp", "about": "The dark stone from above, 0.88 of the picture wide", "size": [192, 192]},
+    "light": {"file": "light.webp", "about": "The light stone from above, 0.88 of the picture wide", "size": [192, 192]},
+    "board": {"file": "board.webp", "about": "The ground, for boards of any size: the page draws the lines, and leaves 0.9 of a cell free around them", "size": [1100, 1100]}
+  },
+  "colors": {
+    "table": "#171a2b",
+    "ink": "#efe6d2",
+    "line": "#c79f52",
+    "mark": "#7fd0c8",
+    "last": "#7fd0c8",
+    "good": "#7fd0c8",
+    "bad": "#ef7d66"
+  }
+}

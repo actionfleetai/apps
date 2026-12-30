@@ -1,0 +1,26 @@
+{
+  "id": "twenty-one",
+  "title": "Twenty-One",
+  "about": "Get nearer to 21 than the dealer without going over, and end with the most points.",
+  "kind": "cards",
+  "tags": ["easy", "quick", "solo", "1 to 5 players"],
+  "skins": ["study", "terrace", "night"],
+  "how": [
+    { "title": "Goal", "text": "Come nearer to 21 than the dealer, but not over it. Everyone plays against the dealer, not against each other. All start with 100 points, and after the last hand the most points win. Alone, you win with more than you started with, or, without stakes, by winning more hands than you lose. With fewer than 4 points you can only look on." },
+    { "title": "What cards count", "text": "Cards from 2 to 10 count their number, and a jack, queen or king counts 10. An ace counts 11, or 1 when 11 would be too many. A hand whose ace still counts 11 is called soft: one more card cannot put it over." },
+    { "title": "Your turn", "text": "First choose a stake: 4, 10 or 20 points. You get two cards, and see one of the dealer’s. Hit takes a card, as often as you like. Stand keeps what you have; a hand of 21 stands by itself. Over 21, the stake is lost at once." },
+    { "title": "The dealer", "text": "When all have played, the dealer turns the other card over, draws up to 16 and stands on 17 or more. If the dealer goes over or has less than you, you win your stake. A tie costs nothing." },
+    { "title": "A natural", "text": "An ace with a ten, jack, queen or king as your first two cards wins at once, 3 points for every 2 staked. It beats any other 21. If the dealer has one, the hand ends before anyone plays, and only another natural ties with it." },
+    { "title": "Double and split", "text": "Double: stake as much again and take exactly one more card. Split: play two cards that count the same as two hands, with a stake on each. Split aces get one card each. An ace and a ten after a split are 21, but not a natural." },
+    { "title": "Insurance", "text": "Some variants offer it when the dealer shows an ace. Half your stake goes on the dealer having a natural, and wins double if that is so. It costs more than it brings, over time." },
+    { "title": "Pontoon", "text": "Hit is called twist and stand is called stick, and you may stick on 15 or more. Both of the dealer’s cards stay face down, and ties are the dealer’s. Five cards that are not over 21 are a trick: they beat all but a natural. Both win double. Buy a card to stake as much again and still go on; once you have twisted, you can no longer buy." }
+  ],
+  "presets": [
+    { "id": "ten", "name": "Ten Hands", "about": "The classic: one pack, 100 points, ten hands. The dealer stands on 17.", "seats": 3 },
+    { "id": "quick", "name": "Quick Five", "about": "Five hands, and it is over in two minutes.", "options": { "hands": 5 } },
+    { "id": "pontoon", "name": "Pontoon", "about": "Twist, buy or stick. Five cards are a trick, the dealer shows nothing and takes ties.", "seats": 3, "options": { "natural": "two", "tie": "dealer", "double": "buy", "five": true, "least": 15, "hole": "both", "words": "twist" } },
+    { "id": "six", "name": "Six Decks", "about": "Six packs, a dealer who hits a soft 17, and insurance against an ace.", "seats": 3, "options": { "decks": 6, "soft": "hit", "insurance": true } },
+    { "id": "wins", "name": "No Stakes", "about": "No points to look after: whoever wins the most of ten hands.", "seats": 2, "options": { "count": "wins" } },
+    { "id": "long", "name": "Long Evening", "about": "Twenty hands with two packs: time to fall behind and catch up.", "seats": 4, "options": { "hands": 20, "decks": 2 } }
+  ]
+}

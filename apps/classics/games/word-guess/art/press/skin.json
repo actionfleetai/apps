@@ -1,0 +1,31 @@
+{
+  "name": "Wooden type",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["tile-typed", "tile-near"],
+  "parts": {
+    "tile-empty": {"file": "tile-empty.webp", "about": "Where a letter will go: a shallow place in the table", "size": [192, 192]},
+    "tile-typed": {"file": "tile-typed.webp", "about": "A letter that is typed and not yet sent", "size": [192, 192]},
+    "tile-right": {"file": "tile-right.webp", "about": "A letter in its place: a square tile", "size": [192, 192]},
+    "tile-near": {"file": "tile-near.webp", "about": "A letter that is elsewhere in the word: a round tile, told by its shape", "size": [192, 192]},
+    "tile-none": {"file": "tile-none.webp", "about": "A letter that is not in the word: flat, plain and easy to look past", "size": [192, 192]},
+    "table": {"file": "table.webp", "about": "What lies behind everything, from above. It is cut to the shape of the screen, so keep it even", "size": [900, 900]}
+  },
+  "colors": {
+    "table": "#2d3132",
+    "ink": "#f3eadb",
+    "mark": "#efc98e",
+    "mark-ink": "#2a1f14",
+    "last": "#5d6a72",
+    "good": "#8fcfae",
+    "bad": "#ef8a6a",
+    "tile-ink": "#2a1a10",
+    "right": "#28739f",
+    "right-ink": "#fff8ea",
+    "near": "#bb4e2a",
+    "near-ink": "#fff8ea",
+    "none-ink": "#cfc1b0",
+    "key": "#4a5157",
+    "key-ink": "#f6eee0"
+  }
+}

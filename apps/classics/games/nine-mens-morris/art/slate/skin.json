@@ -1,0 +1,29 @@
+{
+  "name": "Slate and Brass",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["light", "dark"],
+  "parts": {
+    "light": {"file": "light.webp", "about": "A light man, with a ring and a dot", "size": [192, 192]},
+    "dark": {"file": "dark.webp", "about": "A dark man, with a flower let in", "size": [192, 192]},
+    "board": {"file": "board.webp", "about": "The bare board from above, with its frame", "size": [800, 800]},
+    "table": {"file": "table.webp", "about": "Behind everything", "size": [640, 640]},
+    "roads-nine": {"file": "roads-nine.webp", "about": "The roads for nine men, to lie on the board: clear but for the lines", "size": [800, 800]},
+    "corners-nine": {"file": "corners-nine.webp", "about": "The lines across the corners for nine men, to lie on the roads", "size": [800, 800]},
+    "roads-six": {"file": "roads-six.webp", "about": "The roads for six men, to lie on the board: clear but for the lines", "size": [800, 800]},
+    "corners-six": {"file": "corners-six.webp", "about": "The lines across the corners for six men, to lie on the roads", "size": [800, 800]},
+    "roads-three": {"file": "roads-three.webp", "about": "The roads for three men, to lie on the board: clear but for the lines", "size": [800, 800]},
+    "corners-three": {"file": "corners-three.webp", "about": "The lines across the corners for three men, to lie on the roads", "size": [800, 800]}
+  },
+  "colors": {
+    "table": "#1f2f3b",
+    "ink": "#eef1ef",
+    "mark": "#ffd98a",
+    "last": "#fff0c8",
+    "good": "#9fdcb0",
+    "bad": "#f2553a",
+    "mill": "#ffe6ad",
+    "tray": "#6f7f89",
+    "shade": "#000000"
+  }
+}

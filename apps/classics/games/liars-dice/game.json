@@ -1,0 +1,28 @@
+{
+  "id": "liars-dice",
+  "title": "Liar’s Dice",
+  "about": "Hidden dice, bold bids and a good straight face. The last one with dice wins.",
+  "kind": "dice",
+  "engine": "dice",
+  "tags": ["dice", "bluffing", "2 to 6 players"],
+  "skins": ["saddle", "orchard"],
+  "how": [
+    { "title": "Goal", "text": "Be the last player with dice." },
+    { "title": "Under the cups", "text": "Everyone rolls, and looks only at their own dice. You always see how many dice are in play." },
+    { "title": "Bid", "text": "Say how many dice of one face there are under all the cups together: five fours, for instance. Each bid has to be higher: more dice of any face, or as many of a higher face." },
+    { "title": "Ones are wild", "text": "A one counts as whatever face the bid is on. So nobody bids on ones, and there are more of each face than you may think." },
+    { "title": "Call liar", "text": "If you doubt the last bid, call liar on your turn. All the cups lift and the dice are counted. Fewer than the bid, and the bidder loses a die. As many or more, and you do." },
+    { "title": "The next round", "text": "Whoever was wrong bids first in the next round. With no dice left you are out, and the next player begins." },
+    { "title": "Spot on", "text": "In some variants you can also say that the last bid is exactly right. If it is, you win a die back, though never more than you began with, or all the others lose one; and you bid first. If not, you lose a die yourself." },
+    { "title": "Dudo", "text": "Ones are wild, and may be bid too, for half as many, but not as the first bid. Going back to another face takes twice as many and one more. When a player starts a round with their last die, for the first time, ones are not wild in it and the face stays the same: only players with one die may change it. There is no such round between the last two." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Five dice each, and ones are wild.", "seats": 4 },
+    { "id": "no-wilds", "name": "No Wilds", "about": "A one is only a one, and can be bid like any face.", "seats": 4, "options": { "ones": "plain" } },
+    { "id": "quick", "name": "Quick", "about": "Three dice each: over in a few minutes.", "seats": 4, "options": { "dice": 3 } },
+    { "id": "spot-on", "name": "Spot On", "about": "Say that a bid is exactly right, and win a die back.", "seats": 4, "options": { "spot": "back" } },
+    { "id": "two", "name": "Two Players", "about": "Head to head. Whoever is wrong loses as many dice as the bid was out by.", "seats": 2, "options": { "lose": "difference" } },
+    { "id": "dudo", "name": "Dudo", "about": "The South American game: ones for half, spot on, and last-die rounds.", "seats": 4, "options": { "ones": "halves", "spot": "back", "last": true } },
+    { "id": "crowd", "name": "Full Table", "about": "Six players. A bid that is spot on costs all the others a die.", "seats": 6, "options": { "spot": "others" } }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Four colours",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["clubs-queen", "diamonds-9", "hearts-jack", "spades-king"],
+  "card": { "edge": "#c9c5d0", "slot": ["#ffffff", "#23242e"], "round": 16 },
+  "colors": {
+    "paper": "#fffefb", "ink": "#23242e", "white": "#fffaf0", "gold": "#ffc83d", "orange": "#ee8a2a", "leaf": "#3f9d6a", "pink": "#ff9a8f",
+    "clubs": "#1f9d57", "clubs-dark": "#0f7040", "clubs-pale": "#d5efdc",
+    "diamonds": "#2374e1", "diamonds-dark": "#1552ab", "diamonds-light": "#5b9bf2", "diamonds-pale": "#d9e8fd",
+    "hearts": "#e63946", "hearts-dark": "#ac1f33", "hearts-pale": "#fde0da",
+    "spades": "#2b2c38", "spades-dark": "#23242e", "spades-light": "#4b4d60", "spades-pale": "#e4e1ec",
+    "rose": "#ffd9bd", "blush": "#f2ae8a", "honey": "#e9b07c", "amber": "#cc8a55", "brown": "#9a5f3d", "umber": "#774428",
+    "coal": "#2c2530", "slate": "#5a4f63", "chestnut": "#6d3b2a", "rust": "#a65d3c", "ginger": "#d9672b", "silver": "#c9ced9"
+  },
+  "joker-black": {
+    "gold": "#d9d6dd", "orange": "#a9a6b2", "clubs": "#8b8996", "diamonds": "#5b5a69", "hearts": "#3c3c49", "hearts-dark": "#23242e", "pink": "#e3c3b2"
+  },
+  "suits": { "clubs": "#1f9d57", "diamonds": "#2374e1", "hearts": "#e63946", "spades": "#23242e", "red": "#e63946", "black": "#23242e" },
+  "index": { "x": 40, "top": 14, "rank": 80, "gap": 5, "suit": 54 },
+  "turned": { "x": 23, "top": 13, "rank": 42, "gap": 1, "suit": 32, "joker": "star" },
+  "pips": { "middle": 136, "across": 34, "top": 50, "size": 40, "ace": 130 },
+  "court": { "x": 20, "y": 20, "notch": [80, 164], "turned": [50, 98], "line": "none", "width": 0, "fill": "#fffefb", "round": 12, "joker": { "turned": [50, 54] } }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Paper",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["table"],
+  "parts": {
+    "table": {"file": "table.webp", "about": "Warm heavy drawing paper: fills the screen behind the game, lit from the top left", "size": [1600, 1600]}
+  },
+  "colors": { "table": "#ebe0cb", "ink": "#2a221b", "mark": "#0b5680", "last": "#b8480c", "good": "#1b5f37", "bad": "#a61c1a" }
+}

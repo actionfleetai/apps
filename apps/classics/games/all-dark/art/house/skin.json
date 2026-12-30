@@ -1,0 +1,23 @@
+{
+  "name": "Night House",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["amber", "dark"],
+  "parts": {
+    "dark": {"file": "dark.webp", "about": "A window with a stone sill, without light. All three are drawn from the same place", "size": [256, 256]},
+    "amber": {"file": "amber.webp", "about": "A window with a stone sill, with a warm light. All three are drawn from the same place", "size": [256, 256]},
+    "blue": {"file": "blue.webp", "about": "A window with a stone sill, with the other light, told by its shape as well as its colour. All three are drawn from the same place", "size": [256, 256]},
+    "board": {"file": "board.webp", "about": "Under the lamps, whatever their number; the rim is 1/20 of its width", "size": [1000, 1000]},
+    "table": {"file": "table.webp", "about": "Behind everything: the sky and the town", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#141a30",
+    "ink": "#eef0fa",
+    "mark": "#ffffff",
+    "last": "#aab6dd",
+    "good": "#9fdca8",
+    "bad": "#ff9d92",
+    "amber": "#ff9c3a",
+    "blue": "#4aa8ff"
+  }
+}

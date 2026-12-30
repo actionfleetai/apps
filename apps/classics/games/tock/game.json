@@ -1,0 +1,27 @@
+{
+  "id": "tock",
+  "title": "Tock",
+  "about": "Four marbles, a hand of cards, and one race home. Bump the others back on your way round.",
+  "kind": "board",
+  "tags": ["marbles", "partners", "2 to 6 players"],
+  "skins": ["maple", "harbour"],
+  "how": [
+    { "title": "Goal", "text": "Bring all your marbles once round the ring and into your home. In pairs, both partners have to be home." },
+    { "title": "Play a card", "text": "Everyone gets five cards, then four, then four again. Play one each turn: tap a card, then a marble, then where it goes. If you can move, you must. If not, throw a card away." },
+    { "title": "Coming out", "text": "An ace or a king brings a marble out onto your start. There it is safe, and nobody can get past it, not even you." },
+    { "title": "What the cards do", "text": "An ace is 1 or 11 steps, a queen 12 and a king 13. A four goes 4 steps back. The other numbers go forward." },
+    { "title": "Seven and jack", "text": "Share the seven steps of a seven among your marbles, and use them all. A jack swaps one of your marbles with someone else’s on the ring." },
+    { "title": "Bumping", "text": "Land on another marble and it goes back to where it began, even your partner’s. You cannot land on your own." },
+    { "title": "Going home", "text": "The way home leaves the ring two hollows before your start. You need the exact number, and marbles at home cannot jump each other. After 60 hands, whoever is furthest along wins." },
+    { "title": "Partners", "text": "Before each hand you each pass one card across. Once your marbles are home, your cards move your partner’s." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic Partners", "about": "Two pairs, and a card passed across before each hand.", "seats": 4 },
+    { "id": "two", "name": "Two Players", "about": "One against one, across the board.", "seats": 2, "options": { "sides": "alone" } },
+    { "id": "alone", "name": "Alone", "about": "Everyone for themselves.", "seats": 4, "options": { "sides": "alone" } },
+    { "id": "quick", "name": "Quick", "about": "Three marbles each, and one of them already out.", "seats": 3, "options": { "sides": "alone", "marbles": 3, "ready": true } },
+    { "id": "jokers", "name": "With Jokers", "about": "Pairs, and two jokers that can be any card.", "seats": 4, "options": { "jokers": true } },
+    { "id": "six", "name": "Three Pairs", "about": "Six at a bigger board, with two packs of cards.", "seats": 6, "options": { "sides": "three" } },
+    { "id": "steps", "name": "Only Steps", "about": "No swaps and no sharing: a jack is 11 steps, a seven is 7.", "seats": 4, "options": { "sides": "alone", "jack": "steps", "seven": "steps", "ready": true } }
+  ]
+}

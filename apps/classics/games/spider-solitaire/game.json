@@ -1,0 +1,25 @@
+{
+  "id": "spider-solitaire",
+  "title": "Spider Solitaire",
+  "about": "Ten columns, two packs: spin whole suits from king to ace.",
+  "kind": "solitaire",
+  "engine": "patience",
+  "tags": ["patience", "one player", "think ahead"],
+  "skins": ["dew", "silk"],
+  "how": [
+    { "title": "Goal", "text": "Build runs of one suit, from the king down to the ace. A whole run goes off by itself. Take off all of them to win." },
+    { "title": "Columns", "text": "A card goes on one that is next above it, whatever the suit: any six on any seven." },
+    { "title": "Runs", "text": "Cards of one suit that are in order move together. With another suit between them they do not, so build in suit where you can." },
+    { "title": "Empty columns", "text": "Any card or run may go into an empty column. It is the best place to sort out a mixed one." },
+    { "title": "Stock", "text": "Tap the stock to deal one more card onto every column. First put a card into each empty column." },
+    { "title": "Moving", "text": "Tap a card and it goes where it fits best, with all that lies in order on it, or drag it. Take back as much as you like." },
+    { "title": "The end", "text": "If nothing more can come of it, or 160 moves in a row brought nothing, you are told that it is stuck. Take some moves back, or give up." }
+  ],
+  "presets": [
+    { "id": "one-suit", "name": "One Suit", "about": "All spades: every run moves. The way to learn it." },
+    { "id": "two-suits", "name": "Two Suits", "about": "Hearts and spades. Now it matters what lies on what.", "options": { "suits": 2 } },
+    { "id": "four-suits", "name": "Four Suits", "about": "The whole two packs, and one of the hardest patiences there is.", "options": { "suits": 4 } },
+    { "id": "spiderette", "name": "Spiderette", "about": "One pack and seven columns: small, quick and tricky.", "options": { "layout": "spiderette", "suits": 4 } },
+    { "id": "relaxed", "name": "Relaxed", "about": "Two suits with all cards face up, and rows dealt over empty columns.", "options": { "suits": 2, "open": true, "gaps": true } }
+  ]
+}

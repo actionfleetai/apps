@@ -1,0 +1,10 @@
+{
+  "presets": {
+    "classic": {"options":{"board":"square","need":5,"first":"goats"},"seed":2027,"seats":2,"moves":"85c92d3b3c1a6c095cb0d5cd9c28fc3e60570cde0237cb7320a8bfc5f615dd1c813b6b2bcce4f59986f5c93453d0711a4d2d6ea57621b97ba973c16b2b991971124729abd657c34c","end":{"winners":[1],"reason":"Five goats taken"}},
+    "short": {"options":{"board":"square","need":3,"first":"goats"},"seed":2033,"seats":2,"moves":"ab6763ac63ca74ce108682d22645bc6d0e6a90c08577805b18633697c45b1147dbc65dbc08f651dba85e0dc69b50b3dee24a64d198c352744b5c5486fa73","end":{"winners":[1],"reason":"Three goats taken"}},
+    "long": {"options":{"board":"square","need":7,"first":"goats"},"seed":2027,"seats":2,"moves":"fe2a5c304756a2ace93f189aeda77c6ca9dae516216192483eea2b6920f622de5c381907f99bf07b308f16f4c1b59b21a1f793e050921c1153b9c5a5a48d52e789fe5e03b2d818d8c0cfebeb193539fe7ae8","end":{"winners":[1],"reason":"Seven goats taken"}},
+    "hill": {"options":{"board":"hill","need":5,"first":"goats"},"seed":2034,"seats":2,"moves":"dc492fab75a70cd52911d59c2fd573894d65be202f3898108740429df62465be5b223249adcfe31647ba3cf44818a6e549886bc99e7c2ef62bde299da77fb9d3f472e3d8375ab248f2ede99f437b4aa152ae0f85fd54e1aa76d97f1a41eee58df5e262b1c254aaaa","end":{"winners":[1],"reason":"Five goats taken"}},
+    "hungry": {"options":{"board":"square","need":5,"first":"tigers"},"seed":2028,"seats":2,"moves":"ef1ecdc6989c441e84b650b29af0aadc917d19339cf0c611ffabb4f45e43f17986aa8b56b473290717d1684acbdc72a1e5d1cb3c0a1b4002b4feaea8843be3523b065c59a3fc2ea12d19e9de5f430c15ac055584fa","end":{"winners":[1],"reason":"Five goats taken"}},
+    "quick": {"options":{"board":"square","need":5,"first":"goats"},"seed":2027,"seats":2,"moves":"85c92d3b3c1a6c095cb0d5cd9c28fc3e60570cde0237cb7320a8bfc5f615dd1c813b6b2bcce4f59986f5c93453d0711a4d2d6ea57621b97ba973c16b2b991971124729abd657c34c","end":{"winners":[1],"reason":"Five goats taken"}}
+  }
+}

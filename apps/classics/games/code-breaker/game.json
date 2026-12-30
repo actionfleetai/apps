@@ -1,0 +1,27 @@
+{
+  "id": "code-breaker",
+  "title": "Code Breaker",
+  "about": "Find the hidden code. Every guess tells you how close you are.",
+  "kind": "puzzle",
+  "tags": ["logic", "daily", "alone", "race", "two players"],
+  "skins": ["walnut", "sweets"],
+  "how": [
+    { "title": "Goal", "text": "Find the hidden code: which pegs it has, and which hole each is in. Do it before your guesses run out." },
+    { "title": "Guess", "text": "Tap pegs to fill the holes, then tap Check. Tap a peg in its hole to take it out again." },
+    { "title": "Marks", "text": "A full mark is a right peg in the right hole. A ring is a right peg in the wrong hole. The marks stand in no order: they never tell which peg they are for." },
+    { "title": "Repeats", "text": "The code may have the same peg twice or more. Each peg of the code gives one mark at most: if you guess two stars and the code has one, you get one mark. In Easy and Bulls and Cows every peg is different, in the code and in your guesses." },
+    { "title": "Empty holes", "text": "In With Gaps, a hole of the code may be empty. Empty counts as one more kind of peg, with marks of its own." },
+    { "title": "Digits", "text": "In Bulls and Cows the pegs are the digits 0 to 9, and the code may begin with 0. A full mark is a bull, a ring is a cow." },
+    { "title": "Race", "text": "Everyone looks for the same code, each on their own board. The fewest guesses win. Once someone finds it, the others may go on only until they have made as many guesses. If only some are level they share the win; if all are, it is a draw. In the result, not finding it counts as one guess more than there were. You see the others’ marks, but not their pegs." },
+    { "title": "Duel", "text": "Set a code for the other player, and find the one they set for you. The fewest guesses win, and the same number is a draw. Once one is found, the other player may only draw level or do better. On one device, one player makes all their guesses, then the other." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Four holes, six shapes, ten guesses." },
+    { "id": "easy", "name": "Easy", "about": "Every peg in the code is different.", "options": { "repeats": false, "guesses": 12 } },
+    { "id": "hard", "name": "Hard", "about": "Five holes and eight shapes.", "options": { "holes": 5, "kinds": 8, "guesses": 12 } },
+    { "id": "gaps", "name": "With Gaps", "about": "A hole of the code may be empty.", "options": { "gaps": true } },
+    { "id": "bulls", "name": "Bulls and Cows", "about": "Four different digits. The old pencil game.", "options": { "kinds": 10, "repeats": false } },
+    { "id": "duel", "name": "Duel", "about": "Two players, each with a code for the other.", "options": { "play": "duel" } },
+    { "id": "digits-duel", "name": "Digit Duel", "about": "Bulls and Cows for two. Set four different digits.", "options": { "kinds": 10, "repeats": false, "play": "duel" } }
+  ]
+}

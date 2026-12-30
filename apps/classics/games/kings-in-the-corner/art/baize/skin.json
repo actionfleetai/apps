@@ -1,0 +1,19 @@
+{
+  "name": "Card Room",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["corner", "hearts-king"],
+  "from": ["cards/classic", "tops/felt-green"],
+  "parts": {
+    "corner": {"file": "corner.webp", "about": "An empty corner, where a king goes: a place as large as a card, with a crown in it", "size": [200, 280]}
+  },
+  "colors": {
+    "table": "#256045",
+    "ink": "#f8f2e4",
+    "mark": "#ffd76a",
+    "on-mark": "#2a2310",
+    "last": "#e9b44c",
+    "good": "#a6e09a",
+    "bad": "#ffa08f"
+  }
+}

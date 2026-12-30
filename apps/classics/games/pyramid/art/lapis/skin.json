@@ -1,0 +1,24 @@
+{
+  "name": "Lapis",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["spades-6", "hearts-7", "back"],
+  "from": ["cards/night"],
+  "parts": {
+    "table": {"file": "table.webp", "about": "The table under everything. It fills the screen: a phone shows the middle half of its width, a wide screen the middle of its height", "size": [1200, 1200]},
+    "cell": {"file": "cell.webp", "about": "The sign on a spare cell while it is empty: a pyramid and the sun", "size": [160, 160]}
+  },
+  "colors": {
+    "table": "#2f5f9e",
+    "ink": "#ffffff",
+    "mark": "#ffd36b",
+    "on-mark": "#1c1a2e",
+    "last": "#e0b25a",
+    "hollow": "#0c1c40",
+    "count": "#f3d58e",
+    "on-count": "#141a33",
+    "good": "#c4f0b4",
+    "bad": "#ffc2b2",
+    "on-bad": "#2a0f0c"
+  }
+}

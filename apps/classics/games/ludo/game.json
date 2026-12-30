@@ -1,0 +1,29 @@
+{
+  "id": "ludo",
+  "title": "Ludo",
+  "about": "Race your four pieces round the board and home, and send the others back to their yard.",
+  "kind": "board",
+  "tags": ["family", "easy", "2 to 4 players"],
+  "engine": "race",
+  "skins": ["painted", "cloth", "candy"],
+  "how": [
+    { "title": "Goal", "text": "Be the first to bring all your pieces once round the board, up the lane of your colour and home to the middle. The last roll has to be exact." },
+    { "title": "Your turn", "text": "Tap the die to roll it, then tap the piece to move. Pieces that can move are lit, and a dot shows where each would land. Red under a rival means it can be sent back. If any can move, one has to; if none can, the turn passes." },
+    { "title": "Out of the yard", "text": "A six brings a piece out to your start square. A six also gives another roll, but a third in a row loses the turn." },
+    { "title": "Captures", "text": "Land on another player's piece to send it back to its yard. On a square with a star nobody is captured." },
+    { "title": "Two together", "text": "Two of your pieces on one square bar the way: the others can neither capture them nor pass." },
+    { "title": "Mean", "text": "A capture rolls again. Until you have made one, there is a lock on your lane, and your pieces go past it and round again. Two together cannot be captured, but can be passed, and only the start squares are safe." },
+    { "title": "Partners", "text": "You and the player opposite win together: your pieces stand side by side next to your names. One piece of each bars the way like two of yours. Once your own pieces are home, your rolls move your partner's." },
+    { "title": "Cowries", "text": "Six shells are thrown in place of dice. The ones that show their opening count 2 to 6. One alone counts 10, none at all 25. A 6, a 10 or a 25 brings a piece out and rolls again. In Pachisi a capture does too. More than enough takes a piece home." },
+    { "title": "Parchís", "text": "Two dice, one move for each. A five, or two dice that add up to it, brings a piece out, and has to. Nobody passes a bridge of two, not even its owner. A double rolls again and has to open a bridge of yours; the third in a row loses the turn, and the piece you moved last goes back to its yard, unless it is home or in its lane. A capture is worth 20 more steps, a piece home 10, for any one piece on the board. If your start square is full, the piece that comes out sends a rival away from it." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Four pieces each. A six brings one out and rolls again.", "seats": 4 },
+    { "id": "quick", "name": "Quick", "about": "Two pieces each, out with a one or a six.", "options": { "pieces": 2, "out": "ones" } },
+    { "id": "pachisi", "name": "Pachisi", "about": "Partners throw six cowrie shells, for up to 25 steps.", "seats": 4, "options": { "dice": "cowries", "partners": true, "prize": "roll" } },
+    { "id": "partners", "name": "Partners", "about": "Two against two. Win together, or not at all.", "seats": 4, "options": { "partners": true } },
+    { "id": "mean", "name": "Mean", "about": "A capture rolls again, and nobody goes home without one.", "seats": 4, "options": { "prize": "roll", "blood": true, "safe": "starts", "blocks": "safe" } },
+    { "id": "family", "name": "Family", "about": "Everyone starts out on the board. Two pieces each.", "seats": 4, "options": { "pieces": 2, "begin": true, "out": "any", "blocks": "none", "burn": false } },
+    { "id": "parchis", "name": "Parchís", "about": "Spanish rules: two dice, fives, bridges, and 20 steps for a capture.", "seats": 4, "options": { "dice": "two", "out": "five", "blocks": "bridge", "prize": "steps" } }
+  ]
+}

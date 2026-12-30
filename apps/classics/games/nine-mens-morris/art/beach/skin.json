@@ -1,0 +1,29 @@
+{
+  "name": "Beach",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["light", "dark"],
+  "parts": {
+    "light": {"file": "light.webp", "about": "A light man: a white shell", "size": [192, 192]},
+    "dark": {"file": "dark.webp", "about": "A dark man: a dark pebble", "size": [192, 192]},
+    "board": {"file": "board.webp", "about": "Bare sand, with shells at two corners, clear at the edge", "size": [800, 800]},
+    "table": {"file": "table.webp", "about": "Behind everything: sand", "size": [640, 640]},
+    "roads-nine": {"file": "roads-nine.webp", "about": "The roads for nine men, to lie on the board: clear but for the lines", "size": [800, 800]},
+    "corners-nine": {"file": "corners-nine.webp", "about": "The lines across the corners for nine men, to lie on the roads", "size": [800, 800]},
+    "roads-six": {"file": "roads-six.webp", "about": "The roads for six men, to lie on the board: clear but for the lines", "size": [800, 800]},
+    "corners-six": {"file": "corners-six.webp", "about": "The lines across the corners for six men, to lie on the roads", "size": [800, 800]},
+    "roads-three": {"file": "roads-three.webp", "about": "The roads for three men, to lie on the board: clear but for the lines", "size": [800, 800]},
+    "corners-three": {"file": "corners-three.webp", "about": "The lines across the corners for three men, to lie on the roads", "size": [800, 800]}
+  },
+  "colors": {
+    "table": "#d5b483",
+    "ink": "#33261a",
+    "mark": "#c2410c",
+    "last": "#8a5a2c",
+    "good": "#1f6f5c",
+    "bad": "#c22d17",
+    "mill": "#fff4dc",
+    "tray": "#bf9a66",
+    "shade": "#d5b483"
+  }
+}

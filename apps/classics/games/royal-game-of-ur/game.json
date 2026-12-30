@@ -1,0 +1,29 @@
+{
+  "id": "royal-game-of-ur",
+  "title": "The Royal Game of Ur",
+  "about": "The game of twenty squares, played in Mesopotamia 4,600 years ago. Race your pieces past the other side’s.",
+  "kind": "board",
+  "tags": ["ancient", "two players", "dice"],
+  "engine": "race",
+  "skins": ["inlay", "carved"],
+  "how": [
+    { "title": "Goal", "text": "Bring all your pieces onto the board, along their path and off it again, before the other side does." },
+    { "title": "Your turn", "text": "Tap your four dice to roll them. Each one with a marked tip counts 1, so you move 0 to 4 squares. Then tap a ringed piece, or the dot where it would land." },
+    { "title": "The path", "text": "Small arrows show your way: in on your own side, down it, up the middle row, and out on your own side again. Only you use your side; both use the middle." },
+    { "title": "Captures", "text": "Land on a piece of the other side to send it back to the start. A square holds one piece, so you cannot land on your own." },
+    { "title": "Rosettes", "text": "The five squares with a flower give you another roll. A piece there is safe: nobody can land on it." },
+    { "title": "Getting off", "text": "The last roll has to be exact: one more than the squares ahead of the piece." },
+    { "title": "No move", "text": "If you roll nothing, or no piece can move that far, the turn passes. If a piece can move, you have to move one." },
+    { "title": "The long path", "text": "In Masters’ Path the way has 16 squares, with a rosette on every fourth. At the far end your pieces cross the other side’s squares before they come home, so you can meet there too." },
+    { "title": "Three dice", "text": "In Three Dice you roll three, not four. One, two or three marked tips count as many, and none at all counts 4." },
+    { "title": "No shelter", "text": "In No Shelter a rosette still gives another roll, but a piece on one can be captured like any other." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "The full game: seven pieces each on the short path." },
+    { "id": "masters", "name": "Masters’ Path", "about": "Two squares longer, across the far end, where the other side can still catch you.", "options": { "path": "long" } },
+    { "id": "quick", "name": "Quick", "about": "Five pieces each, for a shorter game.", "options": { "pieces": 5 } },
+    { "id": "sprint", "name": "Sprint", "about": "Three pieces each. One capture can decide it.", "options": { "pieces": 3 } },
+    { "id": "no-shelter", "name": "No Shelter", "about": "Rosettes still give another roll, but pieces on them can be captured.", "options": { "safe": false } },
+    { "id": "three-dice", "name": "Three Dice", "about": "Every roll is 1 to 4: when all three tips are plain, it counts 4.", "options": { "dice": 3 } }
+  ]
+}

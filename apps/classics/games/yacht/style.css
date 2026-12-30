@@ -1,0 +1,125 @@
+/* The sheet, the dice and the buttons are the engine's: kit/engines/dice/style.css.
+   Here the sheet becomes one leaf of paper, written on in ink, with what the dice would bring in pencil. */
+.yacht { flex: 1; min-height: 0; width: 100%; display: flex; }
+
+.yacht .sheet-columns { gap: 14px; padding: 5px 9px; border-radius: 6px; background: var(--c-paper); color: var(--c-paper-ink); box-shadow: 0 1px 1px rgb(0 0 0 / 0.25), 0 8px 22px -6px rgb(0 0 0 / 0.45); }
+.yacht .sheet-column { gap: 0; }
+.yacht .sheet-row { position: relative; padding: 0 0 0 4px; border-radius: 5px; background: none; color: inherit; box-shadow: none; }
+/* The ruled line is a thing of its own: a border or a shadow would bend round the corners. */
+.yacht .sheet-row:not(:last-child, [data-sure])::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; background: color-mix(in srgb, var(--c-paper-ink) 18%, transparent); }
+.yacht .sheet-art { margin-right: 6px; }
+.yacht .sheet-label { font-weight: 500; }
+.yacht .sheet-row.total .sheet-label { font-weight: 400; font-style: italic; }
+.yacht .sheet-cell.might { color: var(--c-pencil); font-weight: 600; opacity: 1; }
+.yacht .sheet-cell.none { opacity: 0.6; font-weight: 400; }
+.yacht .sheet-row[data-can]:not(:has(.none)) { background: color-mix(in srgb, var(--c-pencil) 13%, transparent); }
+@media (hover: hover) { .yacht .sheet-row[data-can]:hover { background: color-mix(in srgb, var(--c-pencil) 22%, transparent); } }
+.yacht .sheet-row[data-sure] { box-shadow: inset 0 0 0 2px var(--c-bad); }
+.yacht .sheet-row[data-sure] .might { color: inherit; opacity: 1; }
+.yacht .sheet-cell[data-last] { align-self: center; padding: 2px 0; border-radius: 6px; background: color-mix(in srgb, var(--c-last) 45%, transparent); text-decoration: none; opacity: 1; animation: written 0.45s cubic-bezier(0.3, 1.5, 0.5, 1); }
+@keyframes written { from { scale: 1.9; opacity: 0; } }
+
+/* What the dice bring is not told before they lie still. */
+.yacht:has(.tumbling) .sheet-row { pointer-events: none; }
+.yacht:has(.tumbling) .sheet-row[data-can] { background: none; }
+.yacht:has(.tumbling) .sheet-cell.might { opacity: 0; }
+
+/* The tray is a picture with a rim. It gives a little, and the dice lie inside the rim.
+   What is kept moves up, away from the others: --aside, by as much as there is room. */
+.yacht .tray { --size: min(calc(86cqw / var(--row)), 19cqh, calc(560px / var(--row)), 108px); --aside: clamp(3px, calc((100cqh - 480px) * 0.2), calc(var(--size) * 0.26)); padding: calc(14px + var(--aside)) 3.5cqw; background: none; box-shadow: 0 8px 20px -6px rgb(0 0 0 / 0.5); border-radius: 12px; }
+.yacht .tray-art { object-fit: fill; }
+.yacht .tray .dice { gap: 0; max-width: none; flex-wrap: nowrap; }
+.yacht .tray-empty { min-height: var(--size); color: var(--c-tray-ink, #fff); opacity: 1; font-weight: 500; }
+/* Dice never land quite straight. Those that are kept are put in line. */
+.yacht .die .part { transition: rotate 0.16s; }
+.yacht .die:nth-child(3n + 1):not(.held) .part { rotate: -4deg; }
+.yacht .die:nth-child(3n + 2):not(.held) .part { rotate: 3deg; }
+.yacht .die:nth-child(4n):not(.held) .part { rotate: 6deg; }
+.yacht .die:nth-child(odd) { translate: 0 calc(var(--aside) * 0.35); }
+.yacht .die:nth-child(3n + 2) { translate: 0 calc(var(--aside) * -0.1); }
+.yacht .die.held { translate: 0 calc(var(--aside) * -0.9); }
+.yacht .die.held::after { inset: 2%; border-radius: 20%; }
+/* Not see-through: ivory on green would turn green. */
+.yacht .die.dim { opacity: 1; filter: brightness(0.78) saturate(0.8); }
+/* All alike: they jump one after the other, once they have landed. */
+.yacht[data-alike] .die:not(.loose) .part { animation: jump 0.5s calc(var(--n) * 90ms) 2; }
+@keyframes jump { 40% { translate: 0 -22%; } }
+
+@container (max-width: 599px) {
+  .yacht .sheet-row { gap: 2px; padding-left: 3px; }
+  .yacht .sheet-label { font-size: 13px; }
+  .yacht [data-columns='1'] .sheet-label { font-size: 15px; }
+  .yacht [data-seats='2'] .sheet-cell { width: 26px; }
+  .yacht [data-seats='2'] .sheet-cell[data-own] { width: 32px; }
+  .yacht .sheet-row.total .sheet-cell { font-size: 12px; }
+  /* The names of the numbers are short, so their column leaves room to the others. */
+  .yacht [data-columns='3'] .sheet-columns { grid-template-columns: 0.86fr 1fr 1fr; gap: 6px; padding: 4px 6px; }
+  .yacht [data-columns='3'] .sheet-row { gap: 0; padding-left: 2px; }
+  .yacht [data-columns='3'] .sheet-label { font-size: 11.5px; }
+  .yacht [data-columns='3'] .sheet-art { margin-right: 3px; }
+  .yacht [data-columns='3'] .sheet-cell[data-own] { width: 26px; font-size: 14.5px; }
+  /* "Sure?" takes no more room than the number did, so that nothing moves under the finger. */
+  .yacht [data-sure] .sheet-cell[data-own] { font-size: 11.5px; margin-right: 2px; letter-spacing: -0.02em; }
+  .yacht [data-columns='3'] [data-sure] .sheet-cell[data-own] { width: 28px; margin-right: 3px; font-size: 11px; }
+}
+/* A phone on its side: the dice lie in two rows, larger so, and leave the width to the sheet. */
+@container (max-height: 420px) and (min-aspect-ratio: 5 / 4) {
+  .yacht .dice-play { gap: 10px; }
+  .yacht .dice-play > .dice-hand { flex: 0 0 34cqw; }
+  .yacht .tray { --size: min(calc(27cqw / 3), 22cqh); --aside: 8px; padding: 22px 1.5cqw; }
+  .yacht .tray .dice { flex-wrap: wrap; width: calc(var(--size) * 3); row-gap: 8px; }
+  .yacht .tray-empty { min-height: calc(var(--size) * 2 + 8px); }
+  .yacht .sheet-columns { gap: 8px; padding-inline: 6px; }
+  .yacht .sheet-row { gap: 0; }
+  .yacht .sheet-label { font-size: 12.5px; }
+  .yacht [data-seats='2']:not([data-columns='3']) .sheet-cell { display: block; width: 24px; }
+  .yacht [data-seats='2']:not([data-columns='3']) .sheet-cell[data-own] { width: 30px; }
+}
+/* The smallest phones on their side: three columns have no room for the pictures, two have if the first is narrower. */
+@container (max-height: 420px) and (min-aspect-ratio: 5 / 4) and (max-width: 500px) {
+  .yacht .sheet-label { font-size: 12px; letter-spacing: -0.01em; }
+  .yacht [data-columns='2'] .sheet-columns { grid-template-columns: 0.9fr 1fr; }
+  .yacht [data-columns='3'] .sheet-columns { grid-template-columns: 0.96fr 1fr 1fr; }
+  .yacht [data-columns='3'] .sheet-art { display: none; }
+  .yacht [data-columns='3'] .total .sheet-label { font-size: 11px; letter-spacing: -0.03em; white-space: nowrap; }
+}
+@container (max-width: 310px) {
+  .yacht .sheet-row .sheet-label { font-size: 11px; letter-spacing: -0.02em; }
+}
+/* A small phone with the names of many above the sheet. */
+@container (max-height: 420px) and (max-aspect-ratio: 5 / 4) {
+  .yacht .dice-play, .yacht .dice-hand { gap: 6px; }
+  .yacht .score-sheet { --line: clamp(24px, calc(44cqh / var(--lines)), 40px); gap: 4px; }
+  .yacht .sheet-names button { min-height: 26px; display: flex; justify-content: center; gap: 4px; align-items: center; }
+  .yacht .sheet-columns { padding-block: 2px; }
+  .yacht .tray { --size: min(calc(86cqw / var(--row)), 13.6cqh); padding-block: calc(6px + var(--aside)); }
+  .yacht .big { min-height: 46px; }
+}
+@container (max-width: 345px) {
+  .yacht .sheet-label { font-size: 12px; letter-spacing: -0.01em; }
+  .yacht [data-seats='2']:not([data-columns='3']) .sheet-cell { width: 23px; }
+  .yacht [data-seats='2']:not([data-columns='3']) .sheet-cell[data-own] { width: 30px; }
+}
+/* The oldest small phones: low rows are better than a Roll button under the player's name. */
+@container (max-height: 320px) and (max-aspect-ratio: 5 / 4) {
+  .yacht .dice-play, .yacht .dice-hand { gap: 4px; }
+  .yacht .score-sheet { --line: clamp(19px, calc(56cqh / var(--lines)), 26px); }
+  .yacht .sheet-heads { height: 16px; }
+  .yacht .tray { --aside: 3px; padding-block: 7px; }
+  .yacht .big { min-height: 40px; font-size: 16px; line-height: 1.1; }
+  .yacht .big small { margin-top: 0; font-size: 12px; }
+}
+@container (min-width: 600px) and (min-height: 500px) {
+  .yacht .score-sheet { --line: clamp(24px, calc(50cqh / var(--lines)), 46px); }
+  /* As wide as the tray, unless many stand side by side. */
+  .yacht .score-sheet:not([data-columns='3'], [data-seats='4'], [data-seats='5'], [data-seats='6']) { max-width: 640px; }
+  .yacht .sheet-label { font-size: clamp(14px, calc(var(--line) * 0.38), 17px); }
+  .yacht .sheet-row:not(.sheet-heads) .sheet-cell[data-own] { font-size: 19px; }
+  .yacht .sheet-row[data-sure]:not(.sheet-heads) .sheet-cell[data-own] { font-size: 14px; }
+  .yacht .sheet-cell, .yacht .score-sheet:not([data-seats='1']) .sheet-cell { width: 46px; }
+}
+.yacht .big:disabled { opacity: 0.6; }
+/* Many players on a low phone: the names over the sheet show everyone's points already, and the sheet needs the room. */
+@media (max-height: 740px) and (max-width: 500px) {
+  .yacht-play .others:is([data-count='4'], [data-count='5']) { display: none; }
+}

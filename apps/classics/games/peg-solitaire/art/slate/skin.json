@@ -1,0 +1,27 @@
+{
+  "name": "Brass and Slate",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["peg-1", "peg-4"],
+  "parts": {
+    "peg-1": {"file": "peg-1.webp", "about": "A brass peg, one of 6 that differ only for the eye", "size": [192, 192]},
+    "peg-2": {"file": "peg-2.webp", "about": "A brass peg, one of 6 that differ only for the eye", "size": [192, 192]},
+    "peg-3": {"file": "peg-3.webp", "about": "A brass peg, one of 6 that differ only for the eye", "size": [192, 192]},
+    "peg-4": {"file": "peg-4.webp", "about": "A brass peg, one of 6 that differ only for the eye", "size": [192, 192]},
+    "peg-5": {"file": "peg-5.webp", "about": "A brass peg, one of 6 that differ only for the eye", "size": [192, 192]},
+    "peg-6": {"file": "peg-6.webp", "about": "A brass peg, one of 6 that differ only for the eye", "size": [192, 192]},
+    "hole": {"file": "hole.webp", "about": "A hole, cut out of the board to lay on it anywhere", "size": [192, 192]},
+    "goal": {"file": "goal.webp", "about": "The hole where the last one has to stand: with four dots let in round it", "size": [192, 192]},
+    "board": {"file": "board.webp", "about": "The board without its holes, edge to edge, with the groove for what is off", "size": [1000, 1000]},
+    "table": {"file": "table.webp", "about": "Behind everything: a cloth", "size": [700, 700]}
+  },
+  "colors": {
+    "table": "#d3c6ae",
+    "ink": "#2a2f33",
+    "can": "#9fd3d6",
+    "mark": "#8fe9e6",
+    "last": "#dfe7ea",
+    "good": "#2f6b3a",
+    "bad": "#a3301f"
+  }
+}

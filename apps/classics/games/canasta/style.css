@@ -1,0 +1,68 @@
+/* The table from the top: their melds, the piles, your melds, what can be done, your hand. */
+.canasta { width: 100%; height: 100%; display: flex; flex-direction: column; gap: 6px; --card: min(17cqw, 13cqh, 96px); --pile: min(14.5cqw, 11cqh, 84px); }
+.canasta button { user-select: none; -webkit-user-select: none; }
+.canasta .btn.main { background: var(--c-mark); color: var(--c-on-mark); }
+.theirs { flex: 1 1 0; min-height: 0; display: flex; gap: 8px; }
+.canasta > .ours { flex: 1.35 1 0; }
+
+.side { container-type: inline-size; flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 5px; padding: 5px 8px 7px; border-radius: 13px; background: color-mix(in srgb, var(--c-table) 62%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-ink) 13%, transparent); }
+.side > header { flex: none; display: flex; align-items: center; gap: 9px; min-height: 20px; font-size: 13px; line-height: 1.25; white-space: nowrap; }
+.side > header b { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.side .ready { font-weight: 600; color: var(--c-good); }
+/* Two sides next to each other: a name says more than the words after a number. */
+.side > header i { font-style: normal; }
+@container (max-width: 270px) { .side > header i { display: none; } }
+.side .points { margin-left: auto; }
+.reds { margin-left: auto; display: flex; --card: 15px; }
+.points + .reds { margin-left: 0; }
+.reds .card + .card { margin-left: -4px; }
+.stacks { flex: 1; min-height: 0; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 9px; --card: var(--m); }
+
+/* A meld: the edges of the wild cards to the right of a natural one. */
+.stack-of { position: relative; flex: none; margin: 3px; width: calc(var(--m) * (1 + 0.228 * var(--wild))); height: calc(var(--m) * 1.4); border-radius: calc(var(--m) * 0.08); }
+.stack-of > span { position: absolute; top: 0; left: 0; }
+.stack-of > .edge { left: calc(var(--m) * 0.228 * var(--n)); }
+.stack-of > .top { translate: calc(var(--n) * -1.5px) calc(var(--n) * -1.5px); }
+.stack-of > .many { position: absolute; left: -5px; bottom: -6px; min-width: 20px; height: 20px; padding: 0 5px; display: grid; place-items: center; border-radius: 10px; font-size: 13px; font-weight: 700; line-height: 1; background: var(--c-ink); color: var(--c-table); font-variant-numeric: tabular-nums; }
+.stack-of > .seal { position: absolute; right: -6px; bottom: -7px; width: max(24px, calc(var(--m) * 0.52)); }
+.stack-of.fresh { box-shadow: 0 0 0 2.5px var(--c-last); }
+.stack-of[data-can] { cursor: pointer; box-shadow: 0 0 0 3px var(--c-mark); }
+
+/* The piles, and beside them what stands in the way. */
+.middle { flex: none; display: flex; align-items: center; justify-content: center; gap: calc(var(--pile) * 0.26); min-height: calc(var(--pile) * 1.4 + 8px); padding: 0 4px; --card: var(--pile); }
+.heap { position: relative; }
+.heap > .count { pointer-events: none; }
+.heap > .ice { position: absolute; top: -9px; right: -13px; width: calc(var(--pile) * 0.52); pointer-events: none; }
+.tip { flex: 0 1 300px; min-width: 0; font-size: 14px; line-height: 1.3; text-wrap: pretty; }
+
+.canasta > .does { min-height: 44px; }
+
+/* The end of a hand. */
+.canasta.ended { align-items: center; justify-content: center; gap: min(14px, 2cqh); animation: fade 0.25s; }
+.ended > h2 { font-size: 18px; font-weight: 600; }
+.ended > table { width: min(100%, 560px); border-collapse: collapse; table-layout: fixed; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.ended tr > * { padding: min(6px, 0.9cqh) 8px; border-top: 1px solid color-mix(in srgb, var(--c-ink) 16%, transparent); text-align: right; }
+.ended thead tr > * { border: 0; line-height: 1.2; }
+.ended tr > :first-child { width: 134px; text-align: left; font-weight: 500; }
+.ended[data-sides='3'] tr > :first-child { width: 35%; font-size: 13px; }
+.ended small { margin-right: 8px; font-size: 12.5px; color: inherit; }
+.ended .sum > * { font-size: 16px; font-weight: 700; }
+.ended > ul { width: min(100%, 560px); display: grid; gap: 5px; --m: min(9cqw, 6.6cqh, 48px); }
+.ended li { display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: center; gap: 8px; font-size: 14px; }
+.ended li b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.extra .second { font-weight: 600; }
+
+@container (max-height: 470px) { .canasta { gap: 4px; } .side { padding-block: 3px 5px; gap: 3px; } .tip { font-size: 13px; } }
+/* A phone on its side: the piles, their melds and yours stand next to each other. */
+@container (max-height: 430px) and (min-aspect-ratio: 5 / 4) {
+  .canasta:not(.ended) { display: grid; grid: 'middle theirs ours' minmax(0, 1fr) 'does does does' auto 'rack rack rack' auto / 148px minmax(0, 1fr) minmax(0, 1.2fr); --card: min(11cqw, 21cqh); --pile: min(9cqw, 17cqh); }
+  .canasta > .middle { grid-area: middle; flex-wrap: wrap; align-content: center; gap: 8px 16px; }
+  .middle > .tip { flex: 1 0 100%; font-size: 12.5px; line-height: 1.2; }
+  .canasta > .theirs { grid-area: theirs; flex-direction: column; }
+  .canasta > .ours { grid-area: ours; }
+  .canasta > .does { grid-area: does; min-height: 40px; }
+  .canasta > .rack { grid-area: rack; }
+  .side > header { font-size: 12px; gap: 6px; }
+  .ended > ul { display: none; }
+}

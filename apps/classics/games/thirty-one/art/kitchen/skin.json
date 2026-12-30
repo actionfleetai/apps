@@ -1,0 +1,26 @@
+{
+  "name": "Kitchen Table",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["knocker", "clubs-ace", "life"],
+  "from": ["cards/four-colour"],
+  "parts": {
+    "knocker": {"file": "knocker.webp", "about": "What you tap to knock: a gavel across its round block, seen from above", "size": [258, 258]},
+    "life": {"file": "life.webp", "about": "One life. It is seen as small as 14 points", "size": [96, 96]},
+    "table": {"file": "table.webp", "about": "The kitchen table: fills the screen behind the game, lit from the top left", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#e6d2ac",
+    "ink": "#2b231b",
+    "mark": "#1b62b8",
+    "on-mark": "#ffffff",
+    "last": "#b86a12",
+    "good": "#1f6f3f",
+    "bad": "#b3261e",
+    "on-bad": "#ffffff",
+    "red": "#b3261e",
+    "black": "#2b231b",
+    "clubs": "#1a6432",
+    "diamonds": "#17529c"
+  }
+}

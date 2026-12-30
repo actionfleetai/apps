@@ -1,0 +1,23 @@
+{
+  "name": "Carnival",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["lie", "spades-king"],
+  "from": ["cards/night"],
+  "parts": {
+    "bell": {"file": "bell.webp", "about": "The bell on the button that doubts a play, seen from the front", "size": [176, 167]},
+    "lie": {"file": "lie.webp", "about": "A counter with a mask: a card that is not what was said, and a bluff", "size": [160, 160]},
+    "true": {"file": "true.webp", "about": "A counter with a tick: what was said is true", "size": [160, 160]},
+    "table": {"file": "table.webp", "about": "The table top, behind everything. Words are read on it, so keep it calm and as dark, or as light, as it is", "size": [1000, 1000]}
+  },
+  "colors": {
+    "table": "#0f4a4c",
+    "ink": "#fbf1da",
+    "mark": "#f7c95f",
+    "on-mark": "#23190a",
+    "last": "#e9a94c",
+    "good": "#b9e0a0",
+    "bad": "#ff9b80",
+    "on-bad": "#2b0f0a"
+  }
+}

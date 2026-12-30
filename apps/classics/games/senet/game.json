@@ -1,0 +1,24 @@
+{
+  "id": "senet",
+  "title": "Senet",
+  "about": "The oldest board game we know, from Egypt, 5,000 years ago. Bring your pieces through the last five houses and off.",
+  "kind": "board",
+  "tags": ["ancient", "two players", "dice"],
+  "engine": "race",
+  "skins": ["faience", "sandstone"],
+  "how": [
+    { "title": "Goal", "text": "Take all your pieces along the thirty squares and off the board before the other side does." },
+    { "title": "Your turn", "text": "Tap the four sticks to roll them. Count the flat sides that lie up: 1, 2, 3 or 4 steps. None at all counts 6. Then tap a piece with a ring, or drag it: a dot shows where it would land. 1, 4 and 6 give another roll." },
+    { "title": "The way", "text": "Follow the numbers from 1 to 30: along the first row, back along the second and along the third, as an S. The arrows on the frame show the turns. Six squares have a sign in place of a number: they are special houses. Tap one to read what it does." },
+    { "title": "Swaps", "text": "Land on a lone piece of the other side, shown by a broken ring, and the two change places. You cannot land on your own. In Simple there are no swaps: any piece on a square keeps it." },
+    { "title": "Two and three in a row", "text": "Two pieces of one side on squares next to each other are safe from swaps. Three in a row are a wall as well: the other side cannot pass it." },
+    { "title": "The last houses", "text": "Every piece must stop at the House of Beauty, square 26, by the exact roll. From there a 6 goes straight off. A 2, 3 or 4 leads to the feathers, the suns or the eye. A 1 falls into the water, and the piece goes back to the House of Rebirth, square 15, or the first free square before it." },
+    { "title": "Going off", "text": "The signs tell the roll that takes a piece off: 3 from the three feathers, 2 from the two suns, 1 from the one eye. Pieces on these houses and on the House of Beauty cannot be swapped." },
+    { "title": "No way forward", "text": "If no piece can go forward, one has to go back by the same number, and can swap there too. Pieces from the House of Beauty on stay where they are. If nothing can go back either, the turn passes. In Simple nobody goes back: the turn passes at once." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "The long game: seven pieces each, after Timothy Kendall’s reading of the old finds." },
+    { "id": "quick", "name": "Quick", "about": "Five pieces each, for a shorter game.", "options": { "pieces": 5 } },
+    { "id": "simple", "name": "Simple", "about": "Five pieces, no swaps and no going back: a good first game.", "options": { "pieces": 5, "swap": false, "back": false } }
+  ]
+}

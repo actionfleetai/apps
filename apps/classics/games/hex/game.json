@@ -1,0 +1,27 @@
+{
+  "id": "hex",
+  "title": "Hex",
+  "about": "Join your two sides of the board before the other player joins theirs.",
+  "kind": "board",
+  "tags": ["strategy", "two players", "clock"],
+  "skins": ["kiln", "honey"],
+  "how": [
+    { "title": "Goal", "text": "Two sides of the board are dark and two are light. Make an unbroken chain of your stones from one of your sides to the other." },
+    { "title": "Your turn", "text": "Tap any free cell to put a stone there. Dark goes first. Stones never move and are never taken." },
+    { "title": "Corners", "text": "A cell in a corner is on both sides that meet there. Your chain may bend and turn as it likes." },
+    { "title": "Swap", "text": "Going first helps a lot. So the second player may answer the first stone by taking it over: they play dark from then on, and the other player plays light and goes next." },
+    { "title": "No draws", "text": "Someone always wins. The only way to stop one chain is to finish the other." },
+    { "title": "Bridges", "text": "Two of your stones with two free cells between them are as good as joined: if one cell is taken, play the other." },
+    { "title": "Joining loses", "text": "In Loser Joins you want the opposite: whoever joins their two sides loses." },
+    { "title": "Y", "text": "On the triangle there are no dark or light sides. Both players want one chain that touches all three sides, in any shape." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "The board of 11 × 11, with the swap rule." },
+    { "id": "quick", "name": "Quick", "about": "A board of 7 × 7. The best one to learn on.", "options": { "size": 7 } },
+    { "id": "nine", "name": "Nine", "about": "A board of 9 × 9, for a game of ten minutes.", "options": { "size": 9 } },
+    { "id": "grand", "name": "Grand", "about": "A board of 13 × 13, with room for long plans.", "options": { "size": 13 } },
+    { "id": "blitz", "name": "Blitz 2+2", "about": "9 × 9 with two minutes each, and two seconds more for every stone.", "options": { "size": 9 }, "clock": { "base": 120000, "plus": 2000 } },
+    { "id": "loser", "name": "Loser Joins", "about": "7 × 7, turned round: whoever joins their sides loses.", "options": { "size": 7, "lose": true, "swap": false } },
+    { "id": "y", "name": "Y", "about": "A triangle. The first chain to touch all three sides wins.", "options": { "board": "triangle" } }
+  ]
+}

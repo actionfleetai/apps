@@ -1,0 +1,23 @@
+{
+  "name": "Playroom",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["button", "diamonds-7"],
+  "from": ["cards/four-colour"],
+  "parts": {
+    "button": {"file": "button.webp", "about": "The button everyone hits, from above, round, 1 × 1. The page writes the word on it, so keep its middle even", "size": [400, 400]},
+    "table": {"file": "table.webp", "about": "The table under everything. A tall screen shows its middle, a wide one all but its upper and lower edge: keep it even and calm", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#a9d2c8",
+    "ink": "#1e2d33",
+    "mark": "#1d5fc0",
+    "on-mark": "#ffffff",
+    "last": "#d99a2b",
+    "good": "#0f5e35",
+    "on-good": "#ffffff",
+    "bad": "#a11f2c",
+    "on-bad": "#ffffff",
+    "on-button": "#3a2606"
+  }
+}

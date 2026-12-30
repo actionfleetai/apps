@@ -1,0 +1,128 @@
+/* One mechanism draws a tile of any shape: the picture is cut near its middle
+   and pulled apart there, so that a wide tile keeps its corners and a round one
+   becomes a pill. All its measures are whole pixels: between them the cuts show
+   as fine lines. So they do in motion, unless the same picture lies behind. */
+.guessing {
+  width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px;
+  --across: 1; --down: 1; --gap: round(clamp(3px, 1cqh, 6px), 1px); --between: 14px; --most: 76px; --stretch: 1; --tall: 1; --letter: min(var(--w) * 0.62, var(--h) * 0.62);
+  --foot-wide: 100cqw; --keys: calc(3 * clamp(42px, 9cqh, 56px) + 14px); --foot: var(--keys); --legend: none;
+  --room: calc(100cqh - var(--foot) - 12px);
+  --wide: calc((100cqw - (var(--across) - 1) * var(--between)) / var(--across) / var(--letters) - var(--gap));
+  --high: calc((var(--room) - (var(--down) - 1) * var(--between)) / var(--down) / var(--tries) - var(--gap));
+  --h: round(down, min(var(--wide) * var(--tall), var(--high), var(--most)), 1px);
+  --w: round(down, min(var(--wide), var(--h) * var(--stretch)), 1px);
+}
+.guessing[data-boards='2'] { --across: 2; --gap: 3px; --tall: 1.35; }
+.guessing[data-boards='4'] { --across: 2; --down: 2; --gap: round(clamp(1px, 0.4cqh, 2px), 1px); --between: 10px; --stretch: 1.8; --letter: min(var(--w) * 0.6, var(--h) * 0.94); }
+/* A race that is done shows what the others played, which takes more room than the keys. */
+.guessing[data-race][data-boards='1'] { --foot: max(var(--keys), calc(var(--tries) * 17px + 64px)); }
+.boards { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(var(--across), auto); place-content: center; gap: var(--between); }
+.rows { display: grid; gap: var(--gap); align-content: start; }
+.row { display: flex; gap: var(--gap); }
+
+.guessing .tile {
+  --s: min(var(--w), var(--h)); width: var(--w); height: var(--h); aspect-ratio: auto; font-size: var(--letter); font-weight: 750; letter-spacing: -0.02em; background: none; transition: none;
+  border: 0 solid; border-image: var(--img) 48% fill / round(down, var(--s) * 0.576, 1px) / round(var(--s) * 0.1, 1px); color: var(--ink);
+}
+.tile.empty { --img: var(--empty); --ink: transparent; }
+.tile.typed { --img: var(--typed); --ink: var(--c-tile-ink); }
+.tile.right { --img: var(--right); --ink: var(--c-right-ink); }
+.tile.near { --img: var(--near); --ink: var(--c-near-ink); }
+.tile.none { --img: var(--none); --ink: var(--c-none-ink); }
+.guessing :is(.tile.typed, .tile.right) { background: var(--img) center / 120% 120%; }
+.tile:nth-child(2) { --n: 1; }
+.tile:nth-child(3) { --n: 2; }
+.tile:nth-child(4) { --n: 3; }
+.tile:nth-child(5) { --n: 4; }
+.tile:nth-child(6) { --n: 5; }
+.tile:nth-child(7) { --n: 6; }
+
+.typing .typed { animation: set 0.12s; }
+.typing .typed + .empty, .typing .empty:first-child { box-shadow: 0 0 0 2px var(--c-mark); border-radius: calc(var(--h) * 0.14); }
+.fresh .tile { animation: turned var(--turn) calc(var(--n, 0) * var(--step)) both linear; }
+.found .tile { animation: hop 0.42s calc(var(--n, 0) * 60ms); }
+.refused { animation: shake 0.36s; }
+/* With several words, one that is found asks for nothing more. */
+.guessing:not([data-boards='1']) .empty { transition: opacity 0.4s; }
+.guessing:not([data-boards='1']) [data-found] .empty { opacity: 0; }
+@keyframes set { from { scale: 1.12; } }
+@keyframes turned {
+  0% { transform: none; border-image-source: var(--typed); color: var(--c-tile-ink); }
+  49.9% { transform: perspective(420px) rotateX(-90deg); border-image-source: var(--typed); color: var(--c-tile-ink); }
+  50% { transform: perspective(420px) rotateX(90deg); border-image-source: var(--img); color: var(--ink); }
+  100% { transform: none; border-image-source: var(--img); color: var(--ink); }
+}
+@keyframes hop { 40% { translate: 0 -22%; } }
+@keyframes shake { 20%, 60% { translate: -7px; } 40%, 80% { translate: 7px; } }
+
+/* ---------- the keys ---------- */
+.foot { width: 100%; min-height: var(--foot); display: grid; justify-items: center; align-content: center; gap: 12px; }
+.legend { display: var(--legend); justify-content: center; gap: 20px; font-size: 13.5px; line-height: 18px; --h: 18px; --w: 18px; }
+.legend span { display: flex; align-items: center; gap: 7px; }
+.guessing .key.right { background: var(--c-right); color: var(--c-right-ink); border-radius: 5px; }
+.guessing .key.near { background: var(--c-near); color: var(--c-near-ink); border-radius: 28px; }
+.guessing .key.none { background: transparent; opacity: 0.55; }
+.foot[data-full] .key.long:first-child { background: var(--c-mark); color: var(--c-mark-ink); }
+/* Several words: a small mark for each, placed as the boards are. */
+.guessing[data-boards='2'] .key { --at-1: left 18% bottom 5px; --at-2: right 18% bottom 5px; }
+.guessing[data-boards='4'] .key { --at-1: left 3px top 4px; --at-2: right 3px top 4px; --at-3: left 3px bottom 4px; --at-4: right 3px bottom 4px; }
+.guessing:not([data-boards='1']) .key:not(.none) { background: var(--k1, none), var(--k2, none), var(--k3, none), var(--k4, none), var(--c-key); }
+/* Nearer to the letter's colour, so that so small a mark stands out from a dark key as well as a light one. */
+.key { --square: linear-gradient(color-mix(in srgb, var(--c-right) 72%, var(--c-key-ink)) 0 0); --round: radial-gradient(circle, color-mix(in srgb, var(--c-near) 72%, var(--c-key-ink)) 46%, transparent 54%); --dash: linear-gradient(currentColor 0 0); }
+.key.first-right { --k1: var(--square) var(--at-1) / 8px 8px no-repeat; }
+.key.first-near { --k1: var(--round) var(--at-1) / 9px 9px no-repeat; }
+.key.first-none { --k1: var(--dash) var(--at-1) / 7px 1.5px no-repeat; }
+.key.second-right { --k2: var(--square) var(--at-2) / 8px 8px no-repeat; }
+.key.second-near { --k2: var(--round) var(--at-2) / 9px 9px no-repeat; }
+.key.second-none { --k2: var(--dash) var(--at-2) / 7px 1.5px no-repeat; }
+.key.third-right { --k3: var(--square) var(--at-3) / 8px 8px no-repeat; }
+.key.third-near { --k3: var(--round) var(--at-3) / 9px 9px no-repeat; }
+.key.third-none { --k3: var(--dash) var(--at-3) / 7px 1.5px no-repeat; }
+.key.fourth-right { --k4: var(--square) var(--at-4) / 8px 8px no-repeat; }
+.key.fourth-near { --k4: var(--round) var(--at-4) / 9px 9px no-repeat; }
+.key.fourth-none { --k4: var(--dash) var(--at-4) / 7px 1.5px no-repeat; }
+
+/* ---------- after ---------- */
+.after { display: grid; gap: 12px; justify-items: center; animation: rise 0.3s; }
+.answers { display: grid; gap: 6px; justify-items: center; font-size: 15px; font-weight: 600; }
+.answers > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; --h: 40px; --w: 40px; --gap: 4px; --letter: calc(var(--h) * 0.62); }
+[data-race][data-boards='1'] .answers { grid-auto-flow: column; align-items: center; gap: 10px; }
+[data-race][data-boards='1'] .answers > div { --h: 28px; --w: 28px; }
+/* Two words to a line, on any phone. */
+.guessing:not([data-boards='1']) .answers > div { --h: clamp(24px, 5cqh, 30px); --w: min(var(--h), calc((var(--foot-wide) - 16px) / 2 / var(--letters) - 3px)); --gap: 2px; }
+/* Three others side by side, on any phone. */
+.race { display: flex; justify-content: center; gap: 14px; }
+.race figure { display: grid; gap: 4px; justify-items: center; align-content: start; font-size: 13px; font-weight: 600; }
+.race .rows { --h: 15px; --w: min(17px, calc((var(--foot-wide) - 28px) / 3 / var(--letters) - 2px)); --gap: 2px; --letter: 10.5px; }
+.race small { color: inherit; font-weight: 500; opacity: 0.8; }
+.waiting { display: grid; gap: 14px; justify-items: center; text-align: center; animation: rise 0.3s; }
+.waiting dl { display: grid; grid-template-columns: auto auto; align-items: center; gap: 9px 14px; --gap: 3px; --h: var(--w); --w: round(down, min(26px, (var(--foot-wide) - 84px) / var(--tries) - var(--gap)), 1px); }
+.waiting dt { font-size: 14.5px; font-weight: 600; text-align: right; }
+
+/* ---------- beside a name ---------- */
+.pips { display: inline-flex; align-items: center; gap: 3px; }
+.pips i { width: 9px; height: 9px; background: var(--c-right); border-radius: 1.5px; }
+.pips .none { height: 2px; background: currentColor; opacity: 0.55; }
+/* Three others on a phone: only what matters most fits beside each name. */
+.word-guess-play .others[data-count='3'] .seat { padding: 5px; gap: 5px; }
+.word-guess-play .others[data-count='3'] .extra { font-size: 12.5px; white-space: nowrap; }
+.word-guess-play .others[data-count='3'] .word + .word, .word-guess-play .others[data-count='3'] .pips + span .word { display: none; }
+.word-guess-play .others[data-count='3'] .pips { gap: 2px; }
+.word-guess-play .others[data-count='3'] .pips i:not(.none) { width: 7px; height: 7px; }
+.word-guess-play .others[data-count='3'] .pips .none { width: 7px; }
+
+@container (min-height: 500px) {
+  .guessing[data-boards='1']:not([data-race]) { --legend: flex; --foot: calc(var(--keys) + 30px); }
+}
+@container (min-width: 700px) {
+  .guessing[data-boards='4'] { --across: 4; --down: 1; --gap: 4px; --between: 22px; --stretch: 1; --letter: calc(var(--h) * 0.62); }
+  .guessing[data-boards='2'] { --gap: 6px; --between: 40px; --tall: 1; }
+  .guessing[data-boards='4'] .key { --at-1: left 12% bottom 5px; --at-2: left 38% bottom 5px; --at-3: left 63% bottom 5px; --at-4: left 88% bottom 5px; }
+}
+/* A phone on its side: the keys beside the tiles. */
+@container (max-height: 400px) and (min-width: 460px) {
+  .guessing { flex-direction: row; --room: 100cqh; --foot-wide: 50cqw; --wide: calc((44cqw - (var(--across) - 1) * var(--between)) / var(--across) / var(--letters) - var(--gap)); }
+  .foot { flex: 1 1 50%; }
+  .guessing[data-boards='1'] { --legend: flex; }
+  .legend { gap: 14px; }
+}

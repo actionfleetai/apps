@@ -1,0 +1,150 @@
+/* --card is one in the hand, --pile one in the middle. */
+.thirty { width: 100%; height: 100%; display: flex; flex-direction: column; gap: 6px; --card: min(25cqw, 17cqh, 160px); --pile: min(27cqw, 19cqh, 180px); }
+.thirty button { user-select: none; -webkit-user-select: none; }
+.news { flex: none; height: 22px; font-size: 14.5px; line-height: 22px; text-align: center; white-space: nowrap; animation: fade 0.25s; }
+.felt { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: min(8cqw, 56px); --card: var(--pile); }
+.two, .middle { display: flex; gap: min(5cqw, 34px); }
+.thirty[data-middle] { --pile: min(21cqw, 19cqh, 180px); }
+.thirty[data-middle] .felt { gap: min(5cqw, 56px); }
+.middle { gap: min(2cqw, 14px); }
+/* The number stays on top of the ring and of the cards that move up under it. */
+.thirty .stock .count { z-index: 51; }
+/* What the hint means glows: the ring alone is there without a hint too. */
+.thirty[data-hint] .pile:not(.hinted)::after { opacity: 0.25; }
+.thirty .pile.hinted, .thirty .knocker.hinted { box-shadow: none; }
+.thirty .pile.hinted::after { box-shadow: 0 0 0 4px var(--c-mark); animation: glow 0.7s infinite alternate; }
+.thirty .knocker.hinted b { box-shadow: 0 0 0 3px var(--c-table), 0 0 0 6px var(--c-mark); animation: glow 0.7s infinite alternate; }
+/* One of your cards is up: these are where it can go. */
+.middle[data-swap] .card { box-shadow: 0 0 0 3px var(--c-mark); }
+.middle > span { border-radius: calc(var(--pile) * 0.075); }
+
+.knocker { position: relative; display: grid; justify-items: center; width: min(calc(var(--pile) * 1.05), 130px); border-radius: 18px; font-size: 15px; line-height: 1.2; }
+.knocker .part { width: 100%; height: auto; transition: scale 0.14s; }
+.knocker b { width: max-content; max-width: 46cqw; padding: 3px 12px 4px; margin-top: -4px; border-radius: 12px; font-weight: 600; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.knocker[data-can] b { background: var(--c-mark); color: var(--c-on-mark); }
+.knocker:not([data-can], .struck) { opacity: 0.55; }
+.knocker[data-can]:active .part { scale: 0.93; }
+.knocker.struck .part { animation: strike 0.16s 3 alternate; }
+.knocker.struck b { background: var(--c-bad); color: var(--c-on-bad); }
+@keyframes strike { from { transform: rotate(0); } to { transform: rotate(-9deg) scale(1.08); } }
+@media (hover: hover) { .knocker[data-can]:hover .part { scale: 1.05; } }
+
+/* A tall screen has room for the gavel under the cards, nearer to the thumb. */
+@container (min-height: 490px) and (max-aspect-ratio: 1 / 1) {
+  .thirty { --pile: min(31cqw, 21cqh, 170px); }
+  .thirty[data-middle] { --pile: min(28cqw, 21cqh, 170px); }
+  .thirty .felt { flex-direction: column; gap: min(4cqh, 30px); }
+  .thirty .middle { gap: min(3cqw, 14px); }
+  .knocker { width: min(27cqw, 17cqh, 130px); }
+}
+
+/* What the hand counts now: the number to play by. */
+.worth { flex: 1; min-width: 0; display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 9px; }
+.worth b { font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; animation: grow 0.25s; }
+.worth span { font-size: 15px; white-space: nowrap; }
+.worth span i { font-size: 19px; }
+/* A pack in four colours names two more. */
+.clubs, .diamonds, .hearts, .spades { font-style: normal; margin-right: 5px; }
+.hearts { color: var(--c-red); }
+.spades { color: var(--c-black); }
+.diamonds { color: var(--c-diamonds, var(--c-red)); }
+.clubs { color: var(--c-clubs, var(--c-black)); }
+.scale { grid-column: 1 / -1; height: 5px; margin-top: 6px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, var(--c-ink) 22%, transparent); }
+.scale i { display: block; height: 100%; border-radius: 3px; background: var(--c-mark); transition: width 0.35s; }
+@keyframes grow { from { scale: 1.25; } }
+.thirty .does { width: 100%; max-width: 560px; margin: 0 auto; min-height: 50px; }
+.thirty .acts { flex: none; }
+.thirty .btn.main { background: var(--c-mark); color: var(--c-on-mark); }
+.thirty .rack { max-width: 640px; margin-inline: auto; }
+.out { margin: 0 auto 8cqh; max-width: 30ch; text-align: center; font-size: 16px; }
+
+/* They lie over each other only as far as there is no room for them. */
+.lives { display: flex; min-width: 0; }
+.lives i { flex: 0 1 1.08em; min-width: 0.4em; }
+.lives i:last-child { flex: none; width: 1.12em; }
+.lives .part { width: 1.12em; height: 1.12em; max-width: none; }
+.lives .lost { position: relative; opacity: 0.55; filter: grayscale(1); animation: lose 0.45s 0.45s backwards; }
+@keyframes lose { from { opacity: 1; filter: none; scale: 1.5; } }
+.lives .lost::after { content: ''; position: absolute; left: -8%; top: 48%; width: 120%; height: 2px; rotate: -45deg; background: currentColor; }
+.extra { min-width: 0; }
+.extra .lives { font-size: 16px; }
+.extra .lives .part { height: 1.12em; }
+/* On the face, so that nothing in the chip moves for it. */
+.extra .knocked .part { position: absolute; left: 14px; bottom: 1px; height: 26px; }
+/* Many players on a phone: four in a row. */
+@media (max-width: 899px) and (min-height: 521px) {
+  .thirty-one-play .others:is([data-count='4'], [data-count='5'], [data-count='6'], [data-count='7']) {
+    justify-content: center;
+    > * { flex: 1 0 22%; max-width: 24.2%; }
+    .seat { padding-inline: 4px; gap: 5px; }
+    .lives { font-size: 14px; }
+  }
+  .thirty-one-play .others .seat > :not(.face) { min-width: 0; }
+  .thirty-one-play .others .seat-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (max-width: 379px) {
+  .thirty-one-play .others:is([data-count='4'], [data-count='5'], [data-count='6'], [data-count='7']) .seat {
+    gap: 3px; padding-inline: 3px 1px;
+    .face { width: 22px; height: 22px; }
+    .seat-name { font-size: 11.5px; letter-spacing: -0.02em; }
+  }
+}
+/* Everyone must be seen on a phone held sideways too, also when the line under them is two lines high. */
+@media (min-width: 560px) and (max-height: 520px) {
+  .thirty-one-play .others[data-count='3'] .seat { min-height: 36px; padding-block: 1px; }
+  .thirty-one-play .others[data-count='7'] {
+    > * { min-height: 0; }
+    .seat { min-height: 0; padding-block: 1px; }
+    .face { width: 24px; height: 24px; }
+    .seat-name { font-size: 12px; line-height: 15px; }
+    .lives { font-size: 13px; }
+  }
+}
+.thirty-one-play .seat:has(.knocked) { box-shadow: inset 0 0 0 2px var(--c-bad); }
+.thirty-one-play .seat:has(.gone) { opacity: 0.5; }
+
+.outcome > h2 small { display: block; margin-top: 3px; font-size: 14.5px; font-weight: 400; }
+/* The count of a hand: lives, not points. Three cards each, so they can be larger than long hands. */
+.outcome .lives { font-size: 20px; }
+.outcome strong { font-size: 15px; font-weight: 600; }
+.outcome .whose span b { font-size: inherit; }
+.outcome[data-seats] {
+  > ol { --m: min(14cqw, 9cqh, 96px); }
+  .fan > span { flex-basis: calc(var(--m) * 0.5); }
+  li { grid-template: 'whose hands points' auto / minmax(0, 1.1fr) minmax(0, 1.4fr) auto; align-items: center; padding: min(8px, 1cqh) 12px; }
+  .whose { display: grid; font-size: 13.5px; line-height: 1.3; }
+  .points { min-width: 52px; }
+}
+/* More than four hands: two beside each other. */
+.outcome[data-seats] > ol:has(li:nth-child(5)) {
+  --m: min(14.5cqw, 11cqh, 76px);
+  grid-template-columns: 1fr 1fr; gap: 6px;
+  li { grid-template: 'whose points' auto 'hands hands' auto / minmax(0, 1fr) auto; gap: 3px 6px; padding: 5px 9px; }
+  .whose { font-size: 12.5px; }
+  .points { min-width: 0; }
+  .lives { font-size: 16px; }
+}
+/* Four rows of them. */
+.outcome[data-seats] > ol:has(li:nth-child(7)) { --m: min(14cqw, 7cqh, 64px); }
+@container (max-height: 430px) {
+  .outcome[data-seats] > ol:has(li:nth-child(5)) {
+    --m: 9cqh; gap: 4px 6px;
+    li { grid-template: 'hands whose points' auto / auto minmax(0, 1fr) auto; padding: 3px 7px; }
+    .hands { gap: 3px; }
+    .fan > span { flex: 0 0 calc(var(--m) * 0.4); }
+    .points strong { font-size: 13px; }
+    .lives { font-size: 14px; }
+    .lives i:not(:last-child) { flex-basis: 0.72em; }
+  }
+  .outcome[data-seats] > .btn { min-height: 40px; }
+}
+/* The word goes where there is no room for it: the sign says the same. */
+@container (max-width: 430px) and (max-height: 430px) {
+  .outcome[data-seats] > ol:has(li:nth-child(5)) {
+    --m: min(9cqh, 8.6cqw);
+    i + .word { position: absolute; clip-path: inset(50%); }
+    .whose span { white-space: nowrap; }
+    .hands { gap: 0; }
+    .fan + .fan { margin-left: calc(var(--m) * -0.6); }
+  }
+}

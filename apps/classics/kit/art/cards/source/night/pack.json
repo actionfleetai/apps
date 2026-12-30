@@ -1,0 +1,13 @@
+{
+  "name": "Night",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["spades-queen", "hearts-king", "diamonds-7", "back"],
+  "card": { "edge": "#5a6eac", "slot": ["#c9d4f2", "#0f1630"], "round": 14 },
+  "colors": { "paper": "#1b2547", "deep": "#0f1630", "mid": "#33467f", "steel": "#8aa0cf", "cream": "#f5e9d0", "white": "#fffaf0", "coral": "#f0785c", "wine": "#a8403f", "gold": "#dfb158", "bronze": "#9a6a3a", "umber": "#5f3f4c", "leaf": "#6fa58c", "skin": "#f6dfbf", "tan": "#d8a67d", "suit": "currentColor" },
+  "joker-black": { "coral": "#8aa0cf", "wine": "#33467f", "steel": "#f5e9d0", "mid": "#8aa0cf" },
+  "suits": { "clubs": "#f5e9d0", "diamonds": "#f58467", "hearts": "#f58467", "spades": "#f5e9d0", "red": "#f58467", "black": "#f5e9d0" },
+  "index": { "x": 37, "top": 15, "rank": 64, "gap": 6, "suit": 50 },
+  "pips": { "across": 30, "top": 46, "size": 42, "ace": 130 },
+  "court": { "x": 27, "y": 23, "notch": [71, 138], "line": "#dfb158", "width": 1.6, "fill": "#131b38" }
+}

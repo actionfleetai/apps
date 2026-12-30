@@ -1,0 +1,85 @@
+/* The tray, the buttons and the lanes are the engine's: kit/engines/dice/style.css. */
+.track .num { width: 50px; }
+.tapped { display: contents; }
+
+.turn-so-far { flex: none; width: 100%; max-width: 640px; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: clamp(60px, 16cqh, 128px); }
+.turn-so-far p { min-width: 0; flex: 1; display: grid; }
+.turn-so-far b { min-height: 1em; font-size: clamp(38px, 10cqh, 84px); line-height: 1; font-weight: 700; letter-spacing: -0.04em; }
+.turn-so-far p span { min-height: 1.45em; font-size: 15px; }
+.turn-so-far small { font-size: 14px; font-weight: 600; color: var(--c-mark); }
+.turn-so-far[data-fell] b { color: var(--c-bad); }
+/* Where dice are put aside: two rows of three, which fill as the turn goes on. */
+.aside { --size: clamp(24px, 6.4cqh, 48px); flex: none; display: grid; grid-template-columns: repeat(3, var(--size)); gap: 5px; }
+.aside i { height: var(--size); border-radius: 24%; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c-ink) 28%, transparent); }
+.aside .part { width: var(--size); height: var(--size); animation: put-aside 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+@keyframes put-aside { from { translate: -30% 220%; scale: 1.7; opacity: 0; } }
+
+/* Upright, two rows of three make larger dice than one row of six. */
+.ten-thousand-play .tray { --size: min(25cqw, 11.5cqh, 92px); padding: 14px 10px 10px; gap: 10px; }
+.ten-thousand-play .tray .dice { max-width: calc(var(--size) * var(--across, 3.6)); min-height: calc(var(--size) * 2.16); align-content: center; }
+/* Four lie two by two, not three and one. */
+.tray .dice:has(> :nth-child(4):last-child) { --across: 2.5; }
+.tray-empty { min-height: calc(var(--size) * 2.16); font-size: 17px; translate: 0 23px; }
+/* Thrown dice never lie quite straight. */
+.tray .die:nth-child(3n + 1) { rotate: -5deg; }
+.tray .die:nth-child(3n + 2) { rotate: 3deg; }
+.tray .die:nth-child(4n) { rotate: 7deg; }
+.tray .die.held { translate: 0 -6%; }
+
+/* Bank is as good a choice as Roll, and has to look it. */
+.ten-thousand-play .big:not(.first):not(:disabled) { background: var(--c-ink); color: var(--c-table); }
+
+/* Faint, but what is still missing can be read. */
+.ten-thousand-play .big small { white-space: nowrap; }
+.ten-thousand-play .big:disabled { opacity: 0.65; }
+
+/* What a throw comes to is told once the dice have landed: they tumble for 0.62 s. */
+.tray .die.dim.loose { opacity: 1; }
+.scoring { animation: told 0.18s 0.6s backwards; }
+@keyframes told { from { opacity: 0; visibility: hidden; } }
+
+.scoring { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; min-height: 40px; }
+.scoring button, .scores { display: flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 12px; border-radius: 20px; font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; background: color-mix(in srgb, var(--c-felt) 45%, var(--c-ink) 14%); color: var(--c-ink); }
+.scoring button[aria-pressed='true'] { background: var(--c-mark); color: var(--c-on-mark, var(--c-table)); }
+.faces { display: flex; gap: 2px; margin-left: -4px; }
+.faces .part { width: 21px; height: 21px; }
+.misses { color: var(--c-bad); }
+
+@container (min-width: 600px) {
+  .ten-thousand-play .tray { --size: min(12cqw, 13cqh, 84px); }
+  .ten-thousand-play .tray .dice { max-width: none; min-height: calc(var(--size) * 1.1); }
+  .tray-empty { min-height: calc(var(--size) * 1.1); }
+  .aside { grid-template-columns: repeat(6, var(--size)); }
+}
+@container (min-height: 520px) and (max-width: 599px) {
+  .ten-thousand-play .tray { --size: min(25cqw, 13.5cqh, 92px); }
+}
+/* Many players on an upright phone: their points stand by their names, and the dice have the room of the track. */
+@container (max-width: 599px) and (max-aspect-ratio: 5 / 4) { .track[data-many] { display: none; } }
+@media (min-aspect-ratio: 1) or (min-width: 640px) { .points-here { display: none; } }
+/* A desk has room for more. */
+@container (min-width: 780px) and (min-height: 600px) {
+  .track, .turn-so-far, .ten-thousand-play .tray, .dice-bar { max-width: 760px; }
+  .ten-thousand-play .tray { --size: min(12cqw, 14cqh, 104px); padding-top: 24px; }
+}
+/* A small phone upright. */
+@container (max-height: 430px) and (max-width: 599px) {
+  .track { gap: 0; }
+  .track li { min-height: 24px; }
+  .turn-so-far { min-height: 54px; }
+  .turn-so-far b { font-size: 34px; }
+  /* One row of six: larger so than two rows in the height there is. */
+  .ten-thousand-play .tray { --size: min(12.8cqw, 17cqh); padding: 14px 6px 8px; gap: 8px; }
+  .ten-thousand-play .tray .dice { max-width: none; min-height: calc(var(--size) * 1.1); }
+  .tray-empty { min-height: calc(var(--size) * 1.1); }
+  .scoring, .scoring button, .scores { min-height: 36px; }
+}
+/* A phone on its side: who has what at the left, the dice at the right. */
+@container (max-height: 420px) and (min-aspect-ratio: 5 / 4) {
+  .dice-play { display: grid; grid-template-columns: 1fr 1.1fr; grid-template-rows: 1fr 1fr; align-items: center; gap: 0 18px; }
+  .dice-play > .dice-hand { grid-area: 1 / 2 / span 2; }
+  .dice-play > .turn-so-far { grid-area: 2 / 1; }
+  .aside { grid-template-columns: repeat(3, var(--size)); }
+  .ten-thousand-play .tray { --size: min(12cqw, 16cqh, 76px); padding: 10px 8px 8px; gap: 8px; }
+  .ten-thousand-play .tray .dice { max-width: calc(var(--size) * var(--across, 3.6)); min-height: calc(var(--size) * 2.16); }
+}

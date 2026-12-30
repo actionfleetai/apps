@@ -1,0 +1,29 @@
+{
+  "name": "Felt",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["light", "dark"],
+  "from": ["dice/crimson"],
+  "parts": {
+    "board": {"file": "board.webp", "about": "The open board, 15 × 12.5 cells: points a cell wide, the bar, the trays at the right", "size": [1200, 1000]},
+    "board-tall": {"file": "board-tall.webp", "about": "The same board turned for a phone, 9.5 × 14.4 cells, the trays at the bottom", "size": [726, 1100]},
+    "light": {"file": "light.webp", "about": "A light checker, from above", "size": [160, 160]},
+    "light-edge": {"file": "light-edge.webp", "about": "A light checker on its edge in the tray", "size": [160, 64]},
+    "dark": {"file": "dark.webp", "about": "A dark checker, from above", "size": [160, 160]},
+    "dark-edge": {"file": "dark-edge.webp", "about": "A dark checker on its edge in the tray", "size": [160, 64]},
+    "cube": {"file": "cube.webp", "about": "The doubling cube without its number, which the page writes on it", "size": [144, 144]}
+  },
+  "colors": {
+    "table": "#e9e2d3",
+    "ink": "#26313a",
+    "mark": "#ffb300",
+    "last": "#6b3fa0",
+    "good": "#2f8a57",
+    "bad": "#d63a2f",
+    "light": "#fff6e4",
+    "dark": "#17445c",
+    "cube": "#6b4a8f",
+    "cube-ink": "#ffffff",
+    "number": "#5a4326"
+  }
+}

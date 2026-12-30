@@ -1,0 +1,80 @@
+/* The look of the page around a game: the Actionfleet design's own tokens, version 3.
+   Nothing of a game's skin is here. When the design changes, replace this file. */
+:root, [data-theme="graphite"] {
+  --page: #2a2b2e;
+  --side: #242528;
+  --pop: #35363a;
+  --canvas: #1d1e20;
+  --ink: #ececec;
+  --ink2: #c8c8c8;
+  --mut: #a9a9a9;
+  --ln: rgb(255 255 255 / 0.08);
+  --ln2: rgb(255 255 255 / 0.14);
+  --f1: rgb(255 255 255 / 0.05);
+  --f2: rgb(255 255 255 / 0.09);
+  --f3: rgb(255 255 255 / 0.14);
+  --go: #9ecc9e;
+  --wait: #e6a84a;
+  --run: #54cff5;
+  --you: #b79cf0;
+  --stop: #f28a7d;
+  --off: #8b9196;
+  --btn: #ececec;
+  --btni: #1c1c1c;
+  --onc: #0d1216;
+  --glass: rgb(36 37 40 / 0.94);
+  --float: 0 0 0 1px rgb(255 255 255 / 0.1), 0 16px 40px rgb(0 0 0 / 0.5);
+}
+[data-theme="light"] {
+  --page: #ffffff;
+  --side: #f3f4f5;
+  --pop: #ffffff;
+  --canvas: #eceef0;
+  --ink: #1b1c1e;
+  --ink2: #3c3f44;
+  --mut: #5c6167;
+  --ln: rgb(0 0 0 / 0.09);
+  --ln2: rgb(0 0 0 / 0.16);
+  --f1: rgb(0 0 0 / 0.04);
+  --f2: rgb(0 0 0 / 0.07);
+  --f3: rgb(0 0 0 / 0.11);
+  --go: #24713a;
+  --wait: #8d5800;
+  --run: #0b6c93;
+  --you: #6a45bf;
+  --stop: #b5382a;
+  --off: #666b71;
+  --btn: #1c1d1f;
+  --btni: #ffffff;
+  --onc: #ffffff;
+  --glass: rgb(255 255 255 / 0.95);
+  --float: 0 0 0 1px rgb(0 0 0 / 0.1), 0 16px 40px rgb(20 40 60 / 0.25);
+}
+:root {
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-14: 14px;
+  --space-20: 20px;
+  --rad: 7px;
+  --rad-touch: 10px;
+  --box: 11px;
+  --rad-sheet: 14px;
+  --rad-sheet-phone: 22px;
+  --fs: 13px;
+  --fs-touch: 14.5px;
+  --in: 13px;
+  --in-touch: 16px;
+  --ctl: 26px;
+  --ctl-touch: 44px;
+  --sidebar: 224px;
+  --talk: 324px;
+  --overlay-panel: 336px;
+  --wide-from: 900px;
+  --sheet-to: 700px;
+  --font-sans: 'af-geist', 'Helvetica Neue', system-ui, -apple-system, sans-serif;
+  --font-mono: 'af-geist-mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@font-face { font-family: 'af-geist'; src: url('fonts/geist.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'af-geist-mono'; src: url('fonts/geist-mono.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }

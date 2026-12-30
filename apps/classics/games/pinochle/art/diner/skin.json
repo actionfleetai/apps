@@ -1,0 +1,22 @@
+{
+  "name": "Diner",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["spades-queen", "diamonds-jack"],
+  "from": ["cards/four-colour"],
+  "parts": {
+    "table": {"file": "table.webp", "about": "The table under everything. A phone shows its middle from top to bottom, a wide screen from side to side", "size": [1000, 1000]},
+    "dealer": {"file": "dealer.webp", "about": "The dealer’s button, round. It lies before whoever deals while the others bid", "size": [128, 128]}
+  },
+  "colors": {
+    "table": "#bfe0d6",
+    "ink": "#12302c",
+    "mark": "#b3261e",
+    "on-mark": "#ffffff",
+    "last": "#d99a2b",
+    "good": "#0d5a35",
+    "bad": "#a3201a",
+    "clubs": "#1f8f50",
+    "diamonds": "#1f6fd6"
+  }
+}

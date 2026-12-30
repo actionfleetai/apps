@@ -1,0 +1,27 @@
+{
+  "id": "cheat",
+  "title": "Cheat",
+  "about": "Lay cards face down and say what they are, true or not. Whoever is wrong about it takes the pile.",
+  "kind": "cards",
+  "tags": ["bluff", "family", "party", "3 to 8 players"],
+  "engine": "shedding",
+  "skins": ["parlour", "carnival", "kitchen"],
+  "how": [
+    { "title": "Goal", "text": "Be the first to get rid of all your cards. The whole pack is dealt out, and some may get one card more than others. The game is also called I Doubt It." },
+    { "title": "Your turn", "text": "Play one to four cards face down on the pile, and say what they are. The first player says aces, the next one twos, then threes, and so on up to kings, and then aces again." },
+    { "title": "You may lie", "text": "The number of cards is always true, but the rank need not be. You have to play something, so without the right cards you have no choice but to bluff." },
+    { "title": "Doubting", "text": "After each play the others have a few seconds to doubt it, or to let it go. The first to doubt counts, and the cards are turned over for everyone to see." },
+    { "title": "Who takes the pile", "text": "If even one of those cards is not what was said, whoever played them takes the whole pile. If all of them are, whoever doubted takes it. Then the next player goes on with the next rank." },
+    { "title": "The last cards", "text": "When you play your last cards the others may still doubt. You have won if nobody does, or if you told the truth. So keep an honest card for the end." },
+    { "title": "What to look for", "text": "Someone says three queens and you hold two: that is a lie. With two packs there are eight cards of each rank. What was turned over, and who took it, is worth remembering." },
+    { "title": "In some variants", "text": "You may choose to say the same rank as the player before, or the next one. Some cards may lie aside, seen by nobody. A game that goes on for 100 turns each is stopped, and the fewest cards win." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Aces, twos, threes and so on. Five seconds to doubt.", "seats": 4 },
+    { "id": "next", "name": "Next or Same", "about": "Say the same rank as the player before, or the next one up.", "seats": 4, "options": { "ranks": "next" } },
+    { "id": "quick", "name": "Quick", "about": "Seven cards each, the rest unseen, and three seconds to doubt.", "seats": 4, "options": { "deal": 7, "time": 3 } },
+    { "id": "two", "name": "Two Players", "about": "Thirteen cards each. Half the pack lies aside, unseen.", "seats": 2, "options": { "deal": 13 } },
+    { "id": "big", "name": "Big Table", "about": "Two packs, eight cards of each rank, for a full table.", "seats": 7, "options": { "packs": 2 } },
+    { "id": "unhurried", "name": "No Hurry", "about": "Nothing is let go until everyone has answered. Best on one shared device.", "seats": 3, "options": { "time": 0 } }
+  ]
+}

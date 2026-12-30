@@ -1,0 +1,23 @@
+{
+  "name": "Parlour",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["knocker", "spades-ace", "life"],
+  "from": ["cards/classic", "tops/felt-wine"],
+  "parts": {
+    "knocker": {"file": "knocker.webp", "about": "What you tap to knock: a gavel across its round block, seen from above", "size": [258, 258]},
+    "life": {"file": "life.webp", "about": "One life. It is seen as small as 14 points", "size": [96, 96]}
+  },
+  "colors": {
+    "table": "#6f2735",
+    "ink": "#f8f2e4",
+    "mark": "#ffd76a",
+    "on-mark": "#33220a",
+    "last": "#e9b44c",
+    "good": "#b2e6a2",
+    "bad": "#ffab98",
+    "on-bad": "#3a0f0c",
+    "red": "#ffb3a0",
+    "black": "#f8f2e4"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Indigo",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["trump-hidden", "hearts-jack"],
+  "from": ["cards/classic"],
+  "parts": {
+    "trump-hidden": {"file": "trump-hidden.webp", "about": "The trump while it is hidden: the side of the piece that is the same for every suit, 1 × 1", "size": [180, 180]},
+    "trump-clubs": {"file": "trump-clubs.webp", "about": "The other side of the piece: clubs are trump, 1 × 1", "size": [180, 180]},
+    "trump-diamonds": {"file": "trump-diamonds.webp", "about": "The other side of the piece: diamonds are trump, 1 × 1", "size": [180, 180]},
+    "trump-hearts": {"file": "trump-hearts.webp", "about": "The other side of the piece: hearts are trump, 1 × 1", "size": [180, 180]},
+    "trump-spades": {"file": "trump-spades.webp", "about": "The other side of the piece: spades are trump, 1 × 1", "size": [180, 180]},
+    "table": {"file": "table.webp", "about": "The table from above, behind everything. A phone shows its middle from top to bottom, a wide screen from side to side: keep the middle calm", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#1d3252",
+    "ink": "#f7efdf",
+    "mark": "#ffd06a",
+    "on-mark": "#2a2310",
+    "last": "#e9b44c",
+    "good": "#a8e0a4",
+    "bad": "#ff9d88",
+    "bidders": "#ffd06a",
+    "others": "#e58a72",
+    "red": "#c8322b",
+    "black": "#23262e",
+    "clubs": "#23262e",
+    "diamonds": "#c8322b"
+  }
+}

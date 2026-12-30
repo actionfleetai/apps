@@ -1,0 +1,21 @@
+{
+  "name": "Playroom",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["war", "hearts-king"],
+  "from": ["cards/four-colour"],
+  "parts": {
+    "table": {"file": "table.webp", "about": "The table under everything, cut to the shape of the screen: keep it calm and even", "size": [1100, 1100]},
+    "war": {"file": "war.webp", "about": "Two crossed swords: a war has broken out", "size": [256, 256]},
+    "crown": {"file": "crown.webp", "about": "A crown, seen from above: it lies on the card that won", "size": [160, 128]}
+  },
+  "colors": {
+    "table": "#f0dcb6",
+    "ink": "#33261c",
+    "mark": "#1f63c4",
+    "on-mark": "#ffffff",
+    "last": "#d99a2b",
+    "good": "#1c6c3c",
+    "bad": "#b32a26"
+  }
+}

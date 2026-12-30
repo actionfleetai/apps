@@ -1,0 +1,21 @@
+{
+  "name": "Boathouse",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["build", "hearts-queen"],
+  "from": ["cards/classic"],
+  "parts": {
+    "build": {"file": "build.webp", "about": "The marker that lies on a build. The page writes the number on its face, in the colour on-build: keep that plain", "size": [160, 160]},
+    "table": {"file": "table.webp", "about": "The table from above, behind everything. A phone shows its middle from top to bottom, a wide screen from side to side: keep the middle plain", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#1f3f47",
+    "ink": "#f7f1e2",
+    "mark": "#ffd76a",
+    "on-mark": "#2a2310",
+    "last": "#8fd3e8",
+    "good": "#b9e89a",
+    "bad": "#f58a6e",
+    "on-build": "#2a1c14"
+  }
+}

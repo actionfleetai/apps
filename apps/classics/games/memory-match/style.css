@@ -1,0 +1,74 @@
+.memory-match-play { --side: 8px; }
+.memory { position: relative; width: 100%; height: 100%; container-type: size; display: grid; place-items: center; }
+/* --w is a card's width: the largest with which all of them fit. */
+.memory-cards {
+  --w: min(150px, 100cqw / (var(--cols) + (var(--cols) - 1) * var(--gap)), 100cqh / (var(--rows) * var(--high) + (var(--rows) - 1) * var(--gap)));
+  display: grid; grid-template-columns: repeat(var(--cols), var(--w)); grid-template-rows: repeat(var(--rows), calc(var(--w) * var(--high))); gap: calc(var(--w) * var(--gap));
+}
+.memory-cards[data-across] { grid-auto-flow: column; }
+.memory-card { position: relative; display: block; border-radius: calc(var(--w) * 0.12); perspective: calc(var(--w) * 5); transition: opacity 0.2s; animation: memory-deal 0.3s backwards cubic-bezier(0.2, 0.8, 0.3, 1); }
+.memory-card:not([data-can]) { cursor: default; }
+.memory-card:focus-visible { outline: 3px solid var(--c-ink); outline-offset: 2px; z-index: 1; }
+@keyframes memory-deal { from { opacity: 0; transform: translateY(12%) scale(0.9); } }
+.memory-turn { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(180deg); transition: transform var(--turn) cubic-bezier(0.4, 0.1, 0.25, 1); }
+[data-up] > .memory-turn { transform: none; }
+.memory-face, .memory-back { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.38)); }
+.memory-back { transform: rotateY(180deg); }
+.memory-face .part, .memory-mini .part { position: absolute; inset: 0; width: 100%; height: 100%; }
+.memory-face .memory-picture, .memory-mini .memory-picture { inset: 6% 3.5%; width: 93%; height: 88%; object-fit: contain; }
+.memory-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.15s; }
+.memory-card[data-state='open']::after { opacity: 1; box-shadow: 0 0 0 3px var(--c-mark); }
+.memory-card[data-state='match']::after { opacity: 1; box-shadow: 0 0 0 3px var(--c-good), 0 0 18px 4px var(--c-good); transition-delay: var(--turn); }
+.memory-card[data-state='match'] > .memory-turn { animation: memory-hop 0.42s var(--turn) ease-out; }
+/* The deal is named again: a card that lost its animation and got it back would be dealt once more. */
+.memory-card[data-state='miss'] { animation: memory-deal 0.3s backwards cubic-bezier(0.2, 0.8, 0.3, 1), memory-no 0.36s calc(var(--turn) + 60ms) ease-in-out; }
+.memory-card[data-state='gone'] { visibility: hidden; }
+@keyframes memory-hop { 40% { transform: scale(1.09); } }
+@keyframes memory-no { 25%, 75% { transform: translateX(-3%); } 50% { transform: translateX(3%); } }
+/* The two that changed places, for whoever looked away just then. */
+.memory-card[data-moved]::after { opacity: 1; border: 2.5px dashed var(--c-ink); inset: 5%; animation: memory-moved 2.1s; }
+@keyframes memory-moved { 0%, 90% { opacity: 0; } }
+@media (hover: hover) { .memory-card[data-can]:hover { filter: brightness(1.09); } .memory-card[data-can]:hover > .memory-turn { translate: 0 -2.5%; } }
+.memory-card[data-can]:active { scale: 0.97; }
+
+.memory-look { position: absolute; left: 0; right: 0; bottom: -5px; height: 4px; border-radius: 2px; background: var(--c-mark); transform-origin: left; animation: memory-look linear forwards; }
+.memory-look[data-held] { animation-play-state: paused; }
+@keyframes memory-look { to { transform: scaleX(0); } }
+
+.memory-count { display: inline-flex; align-items: center; gap: 5px 16px; }
+.memory-count .part { height: 19px; margin-right: -10px; border-radius: 2px; }
+.memory-count b { font-weight: 700; font-size: 1.1em; }
+
+.memory-found { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: min(14px, 2cqh); animation: fade 0.35s; }
+.memory-found section { min-height: 0; display: grid; gap: 4px; justify-items: center; }
+.memory-found h2 { font-size: 14px; line-height: 1.2; }
+.memory-found h2 b { margin-left: 5px; font-size: 1.2em; }
+/* Six to a line, and small enough for the lines of all players. */
+.memory-found { --w: min(104px, 14.4cqw, (100cqh - var(--names) * 30px) / var(--lines) / 1.26); }
+.memory-row { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--w) * 0.1); max-width: calc(var(--w) * 6.55); }
+.memory-mini { position: relative; width: var(--w); height: calc(var(--w) * 1.14); filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.38)); }
+/* On a phone the result comes up from below: what lies above it is smaller then, and larger once it is put away. */
+@container (max-aspect-ratio: 1) {
+  .table:has(.sheet) .memory-found { justify-content: flex-start; --w: min(104px, 14.4cqw, max(34px, (52cqh - var(--names) * 30px) / var(--lines) / 1.26)); }
+  .table:not(:has(.sheet)) .memory-found[data-few] { --w: min(104px, 22cqw, (100cqh - var(--names) * 30px) / var(--lines-few) / 1.26); }
+  .table:not(:has(.sheet)) .memory-found[data-few] .memory-row { max-width: calc(var(--w) * 4.35); }
+}
+
+/* Where it is wide, three or more players stand two by two. */
+@container (min-aspect-ratio: 1) {
+  .memory-found:not([data-few]) { --w: min(80px, 7.1cqw, (100cqh - var(--names) * 17px - 30px) / var(--lines-beside) / 1.26); display: grid; grid-template-columns: 1fr 1fr; align-content: center; align-items: start; }
+}
+
+/* Five others fit side by side on a phone without their faces: whoever is to play is never out of sight. */
+@media (max-width: 560px) {
+  .memory-match-play .others:is([data-count='4'], [data-count='5']) { gap: 3px; padding: 0 8px 4px; }
+  .memory-match-play .others:is([data-count='4'], [data-count='5']) .seat { flex: 1 1 0; padding: 5px 6px; }
+  .memory-match-play .others:is([data-count='4'], [data-count='5']) .face { display: none; }
+}
+
+/* On its side a phone is too low for a column of them: they stand two by two. */
+@media (max-height: 520px) and (min-width: 560px) {
+  .memory-match-play .others:is([data-count='3'], [data-count='4'], [data-count='5']) { display: grid; grid-template-columns: 1fr 1fr; align-content: end; gap: 4px; }
+  .memory-match-play .others:is([data-count='3'], [data-count='4'], [data-count='5']) .face { display: none; }
+  .memory-match-play .others:is([data-count='3'], [data-count='4'], [data-count='5']) .seat { min-height: 40px; padding: 3px 9px; }
+}

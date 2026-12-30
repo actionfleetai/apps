@@ -1,0 +1,28 @@
+{
+  "id": "block-fit",
+  "title": "Block Fit",
+  "about": "Fit the wooden shapes together. Full lines clear; it ends when nothing fits.",
+  "kind": "puzzle",
+  "tags": ["solo", "relaxed", "daily"],
+  "skins": ["workshop", "kiln"],
+  "how": [
+    { "title": "Goal", "text": "Place shapes for as long as you can, and score as much as you can. Nothing falls and nothing hurries you." },
+    { "title": "Place", "text": "Drag a shape onto the board. Or tap it, then tap where it goes: you see it there first, and a second tap puts it down." },
+    { "title": "Turn", "text": "Where turning is allowed, tap the round arrow, or a shape that is picked already, to turn it a quarter." },
+    { "title": "Clear", "text": "A row or a column that is full clears, whatever the shapes in it. In some variants a full 3 × 3 square does too." },
+    { "title": "New shapes", "text": "Place all three, in any order, and three more come. Or, in some variants, one at a time, with the next in sight. A shape on the board never moves again." },
+    { "title": "Points", "text": "1 for each square you place. A clear is 10, two at once 30, three at once 60. Shapes that clear one right after another are a run: 10 more for the second, 20 more for the third, and so on. A bare board after a clear is 50 more." },
+    { "title": "The end", "text": "It ends when none of the shapes on offer has room, or when the box is empty: it holds 1000, or fewer in some variants. Alone, you win by placing them all. A faded shape with a barred ring has none now, but a clear can make some." },
+    { "title": "With others", "text": "A race: the same shapes come to everyone, each on their own board. Only where new ones are sure to fit may a board without room get others. The most points win." },
+    { "title": "Keys", "text": "1, 2 and 3 pick a shape, arrows move it, Enter places it. R turns it where turning is allowed, and Escape lets go." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "8 × 8, three shapes on offer. Rows and columns clear." },
+    { "id": "squares", "name": "Squares Too", "about": "9 × 9, and its nine 3 × 3 squares clear as well.", "options": { "size": 9, "squares": true } },
+    { "id": "turning", "name": "Turning", "about": "Turn each shape before you place it. A hundred in all; alone, place them to win.", "options": { "turning": true, "fit": "any", "box": 100 } },
+    { "id": "one", "name": "One at a Time", "about": "One shape on offer, and the next in sight.", "options": { "offer": 1, "fit": "any" } },
+    { "id": "large", "name": "Large", "about": "10 × 10. More room, and longer lines to fill.", "options": { "size": 10 } },
+    { "id": "gentle", "name": "Gentle", "about": "Small shapes, and new ones always fit if you find the order.", "options": { "fit": "all", "largest": 4 } },
+    { "id": "hundred", "name": "One Hundred", "about": "A hundred shapes on 8 × 8. Alone, place them all to win. Good for a race.", "options": { "box": 100 } }
+  ]
+}

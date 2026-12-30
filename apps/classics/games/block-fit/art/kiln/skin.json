@@ -1,0 +1,38 @@
+{
+  "name": "Kiln",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["block-2", "block-3"],
+  "parts": {
+    "block-1": {"file": "block-1.webp", "about": "What one shape in five is cut from, seen from above. Blue", "size": [512, 512]},
+    "block-2": {"file": "block-2.webp", "about": "What one shape in five is cut from, seen from above. Rust", "size": [512, 512]},
+    "block-3": {"file": "block-3.webp", "about": "What one shape in five is cut from, seen from above. Green", "size": [512, 512]},
+    "block-4": {"file": "block-4.webp", "about": "What one shape in five is cut from, seen from above. Plum", "size": [512, 512]},
+    "block-5": {"file": "block-5.webp", "about": "What one shape in five is cut from, seen from above. Ochre", "size": [512, 512]},
+    "board-8": {"file": "board-8.webp", "about": "The 8 × 8 board with its rim, 0.35 of a cell wide", "size": [1000, 1000]},
+    "board-9": {"file": "board-9.webp", "about": "The 9 × 9 board with its rim, 0.35 of a cell wide", "size": [1000, 1000]},
+    "board-10": {"file": "board-10.webp", "about": "The 10 × 10 board with its rim, 0.35 of a cell wide", "size": [1000, 1000]},
+    "board-squares": {"file": "board-squares.webp", "about": "The 9 × 9 board whose nine 3 × 3 squares are seen, for when they clear too", "size": [1000, 1000]}
+  },
+  "colors": {
+    "table": "#25393d",
+    "ink": "#f1eadc",
+    "mark": "#f0b43c",
+    "on-mark": "#23190a",
+    "last": "#f0b43c",
+    "good": "#8fcf9c",
+    "bad": "#f08a72",
+    "well": "#33494d",
+    "well-on": "#43595c",
+    "light": "rgb(255 255 255 / 0.42)",
+    "dark": "rgb(20 10 20 / 0.22)",
+    "gloss": "rgb(255 255 255 / 0.36)",
+    "says": "#fffaf0",
+    "says-edge": "#1c2a2d",
+    "side-1": "#17394e",
+    "side-2": "#6f2d1c",
+    "side-3": "#3e6253",
+    "side-4": "#2f1f2c",
+    "side-5": "#8a6119"
+  }
+}

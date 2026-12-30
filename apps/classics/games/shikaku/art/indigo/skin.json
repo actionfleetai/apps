@@ -1,0 +1,32 @@
+{
+  "name": "Indigo cloth",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["fill-1", "fill-3", "fill-2", "fill-5"],
+  "parts": {
+    "fill-1": {"file": "fill-1.webp", "about": "One cell with rings stitched on dark blue, edge to edge, for a patch that fits its number. Patches side by side have different ones", "size": [150, 150]},
+    "fill-2": {"file": "fill-2.webp", "about": "One cell with crosses stitched on pale blue, edge to edge, for a patch that fits its number. Patches side by side have different ones", "size": [150, 150]},
+    "fill-3": {"file": "fill-3.webp", "about": "One cell with slanting stitches on rust red, edge to edge, for a patch that fits its number. Patches side by side have different ones", "size": [150, 150]},
+    "fill-4": {"file": "fill-4.webp", "about": "One cell with a flower stitched on mid blue, edge to edge, for a patch that fits its number. Patches side by side have different ones", "size": [150, 150]},
+    "fill-5": {"file": "fill-5.webp", "about": "One cell with a star stitched on ochre, edge to edge, for a patch that fits its number. Patches side by side have different ones", "size": [150, 150]},
+    "fill-6": {"file": "fill-6.webp", "about": "One cell with squares stitched on night blue, edge to edge, for a patch that fits its number. Patches side by side have different ones", "size": [150, 150]},
+    "fill-7": {"file": "fill-7.webp", "about": "One cell with rows of stitches on grey, edge to edge, for a patch that fits its number. Patches side by side have different ones", "size": [150, 150]},
+    "ground": {"file": "ground.webp", "about": "The bare board, three cells by three. It is repeated", "size": [420, 420]},
+    "edge": {"file": "edge.webp", "about": "Round a patch, clear in the middle, two cells by two. The outer 0.2 of a cell is its border, and its sides are stretched", "size": [240, 240]},
+    "rim": {"file": "rim.webp", "about": "Round the whole board, clear in the middle, two cells by two. The outer 0.25 of a cell is its border, and its sides are stretched", "size": [240, 240]},
+    "marker": {"file": "marker.webp", "about": "What a number is written on. The digits come from the page", "size": [128, 128]},
+    "table": {"file": "table.webp", "about": "What lies behind everything. It is cut to the shape of the screen, so keep it even", "size": [900, 900]}
+  },
+  "colors": {
+    "table": "#8fa0a8",
+    "ink": "#141b2b",
+    "mark": "#e0930f",
+    "last": "#b85a3c",
+    "good": "#1f5d49",
+    "bad": "#c22d18",
+    "digit": "#1b2438",
+    "draft": "#26375a",
+    "label": "#1b2438",
+    "label-ink": "#fbf4e4"
+  }
+}

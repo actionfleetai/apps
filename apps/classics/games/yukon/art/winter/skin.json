@@ -1,0 +1,23 @@
+{
+  "name": "Winter",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["back", "clubs-7", "diamonds-queen"],
+  "from": ["cards/four-colour"],
+  "parts": {
+    "table": {"file": "table.webp", "about": "The table under everything: plain, so that the cards stay clear", "size": [1200, 1200]},
+    "back": {"file": "back.webp", "about": "The back of every card", "size": [240, 336]},
+    "home-clubs": {"file": "home-clubs.webp", "about": "The empty foundation of clubs, a felt patch sewn on", "size": [128, 128]},
+    "home-diamonds": {"file": "home-diamonds.webp", "about": "The empty foundation of diamonds, a felt patch sewn on", "size": [128, 128]},
+    "home-hearts": {"file": "home-hearts.webp", "about": "The empty foundation of hearts, a felt patch sewn on", "size": [128, 128]},
+    "home-spades": {"file": "home-spades.webp", "about": "The empty foundation of spades, a felt patch sewn on", "size": [128, 128]}
+  },
+  "colors": {
+    "table": "#a9c6d4",
+    "ink": "#14252f",
+    "mark": "#e2560a",
+    "last": "#d98a2b",
+    "good": "#1d7a46",
+    "bad": "#b3261e"
+  }
+}

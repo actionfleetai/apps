@@ -1,0 +1,31 @@
+{
+  "name": "Sounds",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "sounds": {
+    "begin": { "file": "begin.mp3", "about": "The lid put back on a wooden box, quiet: a game of any kind begins" },
+    "place": { "file": "place.mp3", "about": "A wooden piece set down on a wooden board" },
+    "stone": { "file": "stone.mp3", "about": "A go stone snapped onto a thick wooden board: a small hard piece set down, as in go" },
+    "slide": { "file": "slide.mp3", "about": "A piece pushed across the board, and its stop: a sliding tile, or a move taken back" },
+    "capture": { "file": "capture.mp3", "about": "Wood against wood, then the piece set down where the other stood" },
+    "flip": { "file": "flip.mp3", "about": "A card turned over on cloth" },
+    "turn": { "file": "turn.mp3", "about": "A disc turned over on a wooden board, as in reversi. For a card, use flip" },
+    "card": { "file": "card.mp3", "about": "One card played onto cloth" },
+    "shuffle": { "file": "shuffle.mp3", "about": "A short riffle, the pack pushed together and squared: cards are dealt" },
+    "roll": { "file": "roll.mp3", "about": "Dice shaken in a hand, then thrown on wood" },
+    "tap": { "file": "tap.mp3", "about": "A fingertip on wood, very soft: something chosen" },
+    "good": { "file": "good.mp3", "about": "Two marimba notes, rising: right, or a point" },
+    "bad": { "file": "bad.mp3", "about": "Two muffled marimba notes, falling: wrong, but not harsh" },
+    "alert": { "file": "alert.mp3", "about": "One thumb piano note, struck twice: look here, such as check" },
+    "win": { "file": "win.mp3", "about": "A short warm marimba flourish: the game is won" },
+    "lose": { "file": "lose.mp3", "about": "Three soft marimba notes, falling: the game is lost" },
+    "even": { "file": "even.mp3", "about": "The same two marimba notes, twice: the game is drawn" },
+    "tick": { "file": "tick.mp3", "about": "One tick of a clock in a wooden case: the last seconds of a turn" },
+    "pop": { "file": "pop.mp3", "about": "A cork out of a small bottle: something small bursts or goes away, such as a bubble or a matched pair" },
+    "chime": { "file": "chime.mp3", "about": "Two small brass bars, touched together: something extra, such as a bonus or a new level" },
+    "drop": { "file": "drop.mp3", "about": "A disc falling down a plastic rack, landing after 0.23 s. Only for a rack, as in four in a row: for anything else set down, use place" },
+    "splash": { "file": "splash.mp3", "about": "Something falling into water: a shot that misses in a sea battle" },
+    "thud": { "file": "thud.mp3", "about": "Something heavy and soft landing on a table: a wall is set, a stack falls or a turn is lost" },
+    "coin": { "file": "coin.mp3", "about": "A coin dropped onto another: a bet, a payment or a prize" }
+  }
+}

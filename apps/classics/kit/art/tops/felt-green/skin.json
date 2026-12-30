@@ -1,0 +1,10 @@
+{
+  "name": "Green baize",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["table"],
+  "parts": {
+    "table": {"file": "table.webp", "about": "Green card table baize: fills the screen behind the game, lit from the top left", "size": [1600, 1600]}
+  },
+  "colors": { "table": "#256045", "ink": "#f8f2e4", "mark": "#ffd76a", "last": "#e9b44c", "good": "#a6e09a", "bad": "#ffa08f" }
+}

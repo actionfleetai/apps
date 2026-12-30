@@ -1,0 +1,29 @@
+{
+  "id": "chinese-checkers",
+  "title": "Chinese Checkers",
+  "about": "Hop your marbles right across the star, over your own and everyone else's.",
+  "kind": "board",
+  "tags": ["family", "two to six", "race"],
+  "skins": ["marbles", "enamel"],
+  "how": [
+    { "title": "Goal", "text": "Be the first to bring all your marbles from your point of the star to the point opposite. The ring round it shows which one it is." },
+    { "title": "A step", "text": "Tap a marble, then a hole next to it. That is your whole turn. If none of your marbles can move, you pass." },
+    { "title": "A hop", "text": "Or hop over a marble right next to yours, into the free hole just behind it. It may be anybody's marble. It stays where it is: nothing is taken." },
+    { "title": "Hop on", "text": "After a hop the same marble may hop again, in any direction, as long as there is one to hop over. It may not go back to a hole it was in this turn. Tap each hole in turn, or press Stop to stay where you are." },
+    { "title": "Far hops", "text": "In Super Hops the marble you hop over may also be some way off. Yours lands just as far behind it, and all the other holes on the way must be empty." },
+    { "title": "Once you are there", "text": "A marble that has reached the point opposite can move about in it, but not out of it." },
+    { "title": "No blocking", "text": "After 20 turns each, you also win when the point opposite is full and at least one of its marbles is yours. So nobody can stop you by staying at home." },
+    { "title": "Partners", "text": "Players who sit opposite win together, once both are home. When all yours are home, you move your partner's marbles." },
+    { "title": "The square board", "text": "In Halma you go from your corner to the corner opposite, and marbles step and hop diagonally too. All else is the same." },
+    { "title": "A long game", "text": "After 120 turns each, whoever has the fewest rows still to go, all marbles together, wins." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Two players, ten marbles each, on the large star." },
+    { "id": "small", "name": "Small Star", "about": "Six marbles each on a smaller star. Quick, and good to learn on.", "options": { "marbles": 6 } },
+    { "id": "super", "name": "Super Hops", "about": "Hop over a marble some way off, and land just as far behind it.", "options": { "hops": "far" } },
+    { "id": "three", "name": "Three Players", "about": "Everyone has an empty point to fill.", "seats": 3 },
+    { "id": "partners", "name": "Partners", "about": "Four players. You and the one opposite win together.", "options": { "partners": true } },
+    { "id": "six", "name": "Six Players", "about": "Every point is full, and the middle is a crowd.", "options": { "six": true } },
+    { "id": "halma", "name": "Halma", "about": "The older game: 15 marbles from corner to corner of a square board.", "options": { "board": "square", "marbles": 15 } }
+  ]
+}

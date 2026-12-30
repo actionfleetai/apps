@@ -1,0 +1,21 @@
+{
+  "name": "Toy Box",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["odd", "hearts-queen"],
+  "from": ["cards/four-colour"],
+  "parts": {
+    "odd": {"file": "odd.webp", "about": "The marker for the odd card: a round brooch with a single sock on it. It lies on a corner of the card", "size": [160, 160]},
+    "tray": {"file": "tray.webp", "about": "The tray that pairs are laid in, seen from above, lined with cloth", "size": [540, 398]},
+    "table": {"file": "table.webp", "about": "The table under everything. Words are read on it, so keep it calm. A tall screen shows its middle", "size": [1000, 1000]}
+  },
+  "colors": {
+    "table": "#bfe0d6",
+    "ink": "#1f2e33",
+    "mark": "#c22f55",
+    "on-mark": "#ffffff",
+    "last": "#d99a2b",
+    "good": "#176a3c",
+    "bad": "#b02a26"
+  }
+}

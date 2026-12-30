@@ -1,0 +1,22 @@
+{
+  "name": "Veranda",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["clubs-queen", "natural", "mixed"],
+  "from": ["cards/four-colour"],
+  "parts": {
+    "natural": {"file": "natural.webp", "about": "The mark of a natural canasta: round, with a star. 24 px and more on the screen", "size": [192, 192]},
+    "mixed": {"file": "mixed.webp", "about": "The mark of a mixed canasta: a square on its point, with two bars", "size": [192, 192]},
+    "ice": {"file": "ice.webp", "about": "It lies on a frozen pile: a flake", "size": [192, 192]},
+    "table": {"file": "table.webp", "about": "A woven cane mat: fills the screen behind the game, lit from the top left", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#d9cba9",
+    "ink": "#2b2418",
+    "mark": "#0f5f77",
+    "on-mark": "#ffffff",
+    "last": "#b8500f",
+    "good": "#1b5e36",
+    "bad": "#a3241a"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "klondike",
+  "title": "Klondike",
+  "about": "The patience everyone knows: seven columns, four suits to bring home.",
+  "kind": "solitaire",
+  "engine": "patience",
+  "tags": ["patience", "one player"],
+  "skins": ["felt", "garden", "night"],
+  "how": [
+    { "title": "Goal", "text": "Bring every card home: each suit on its own foundation, from the ace up to the king." },
+    { "title": "Columns", "text": "Build down in turns of red and black: a black six goes on a red seven. Cards that are in order move together." },
+    { "title": "Empty columns", "text": "Only a king, with all that lies on it, may go into an empty column." },
+    { "title": "Stock", "text": "Tap the stock to draw one card or three. Only the top card of the waste can be played. When the stock is empty, tap it to turn the waste over, unless you chose how often you may." },
+    { "title": "Closed cards", "text": "When nothing lies on a card that is face down, it turns up. The top card of a foundation may come back to a column if you need it." },
+    { "title": "Yukon and Double", "text": "In Yukon there is no stock, and any open card moves with all that lies on it, in order or not: only the card you take has to fit. In Double there are two packs, and two foundations for each suit." },
+    { "title": "The end", "text": "Once every card is known and the rest is certain, the last cards go home by themselves. When nothing more can come of it you are told: take some moves back, or give up." },
+    { "title": "Moving", "text": "Tap a card and it goes where it fits best, or drag it. Take back as much as you like." }
+  ],
+  "presets": [
+    { "id": "draw-one", "name": "Draw One", "about": "One card from the stock at a time, as often as you like." },
+    { "id": "draw-three", "name": "Draw Three", "about": "Three cards at a time, and only the top one can be played.", "options": { "draw": 3 } },
+    { "id": "winnable", "name": "Winnable", "about": "Draw one, and only deals that are known to have a way to win.", "options": { "winnable": true } },
+    { "id": "yukon", "name": "Yukon", "about": "No stock. Any open card moves, with all that lies on it.", "options": { "layout": "yukon" } },
+    { "id": "thoughtful", "name": "Thoughtful", "about": "Draw three, every column face up, and a way to win. Go through the stock once and you know every card.", "options": { "draw": 3, "open": true, "winnable": true } },
+    { "id": "double", "name": "Double", "about": "Two packs, nine columns, eight foundations.", "options": { "layout": "double" } }
+  ]
+}

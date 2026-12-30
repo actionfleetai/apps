@@ -1,0 +1,86 @@
+.mahjong-solitaire-play { --side: 6px; }
+.mahjong { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.mahjong .room { position: relative; flex: 1; min-height: 0; width: 100%; }
+.mahjong .round { width: 100%; height: 100%; display: grid; place-content: safe center; }
+.mahjong .round[data-near] { overflow: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.mahjong .round[data-near]::-webkit-scrollbar { display: none; }
+/* It goes on past the edge: the tiles fade out there. */
+.mahjong .round[data-near] { mask: linear-gradient(90deg, #0000, #000 18px calc(100% - 18px), #0000), linear-gradient(#0000, #000 14px calc(100% - 14px), #0000); mask-composite: intersect; }
+/* So that the edge tiles come clear of the edge of the screen. */
+.mahjong .round[data-near] .stack-of-tiles { margin: 20px; }
+.stack-of-tiles { position: relative; }
+
+/* ---------- a tile: its button is its face; the picture of the blank tile is larger, for its side and its shadow ---------- */
+.mahjong-tile { position: absolute; width: var(--u); height: calc(var(--u) * 1.36); border-radius: calc(var(--u) * 0.1); cursor: default; animation: deal 0.26s var(--late) cubic-bezier(0.3, 0.7, 0.4, 1) backwards; transition: translate 0.12s, scale 0.12s; }
+.mahjong-tile > span { display: block; width: 100%; height: 100%; }
+/* Its near sides are in the picture. The far ones, white on white, need a line to stand off from the layer below. */
+.mahjong-tile.raised > span { border-radius: inherit; box-shadow: 0 0 0 max(0.75px, calc(var(--u) * 0.016)) var(--c-shade), 0 0 calc(var(--u) * 0.11) calc(var(--u) * 0.02) var(--c-shade); }
+.mahjong-tile .part { position: absolute; pointer-events: none; }
+.mahjong-tile .blank { left: -10%; top: calc(var(--u) * -0.1); width: 140%; height: calc(var(--u) * 1.76); max-width: none; }
+.mahjong-tile .face-of { inset: 0; width: 100%; height: 100%; }
+/* Where the keyboard is: above all tiles, since a higher one may lie over half of this one. */
+.mahjong-tile:focus-visible { outline: none; }
+.stack-of-tiles .here { display: none; position: absolute; z-index: 550; width: var(--u); height: calc(var(--u) * 1.36); border-radius: calc(var(--u) * 0.1); outline: 3px dashed var(--c-mark); outline-offset: 1px; pointer-events: none; }
+.stack-of-tiles:has(.mahjong-tile:focus-visible) .here { display: block; }
+@keyframes deal { from { opacity: 0; translate: -6% -30%; } }
+
+/* What cannot be taken lies in the shade, its side as well. */
+[data-shade] .shut > span::after { content: ''; position: absolute; left: 0; top: 0; width: calc(var(--u) * 1.13); height: calc(var(--u) * 1.49); border-radius: calc(var(--u) * 0.1); background: var(--c-shade); clip-path: polygon(0 0, 88% 0, 100% 9.500%, 100% 100%, 12% 100%, 0 91%); }
+.mahjong-tile.held { translate: -5% -7%; scale: 1.07; z-index: 500 !important; }
+.mahjong-tile.hinted { z-index: 400 !important; }
+:is(.held, .hinted) > span::before { content: ''; position: absolute; z-index: 1; inset: calc(var(--u) * -0.02); border-radius: calc(var(--u) * 0.12); box-shadow: 0 0 0 max(3px, calc(var(--u) * 0.075)) var(--c-mark); }
+.hinted > span::before { animation: glow 0.8s infinite alternate; }
+.shaken { animation: held-in 0.3s; }
+@keyframes held-in { 20%, 60% { translate: -5% 0; } 40%, 80% { translate: 5% 0; } }
+@media (hover: hover) { [data-shade] .mahjong-tile[data-can]:not(.held):hover { translate: -2.5% -3.500%; cursor: pointer; } }
+
+/* A pair on its way out: up, together with a click, and gone. */
+.mahjong-tile.taken { z-index: 600; pointer-events: none; opacity: 0; animation: taken 0.62s cubic-bezier(0.4, 0, 0.3, 1); }
+@keyframes taken {
+  0% { opacity: 1; translate: 0 0; }
+  12% { opacity: 1; translate: 0 0; scale: 1.1; }
+  58% { opacity: 1; translate: var(--dx) var(--dy); scale: 1.12; }
+  72% { opacity: 1; translate: var(--dx) var(--dy); scale: 1.12; }
+  100% { opacity: 0; translate: var(--dx) calc(var(--dy) - 40%); scale: 0.9; }
+}
+
+/* All gone: the four flowers, for a job well done. */
+.cleared { --u: min(17cqw, 15cqh, 90px); position: absolute; inset: 0 0 22%; display: flex; align-items: center; justify-content: center; }
+.cleared .mahjong-tile { position: relative; }
+
+/* ---------- under the thumb ---------- */
+.mahjong .tools { flex: none; min-height: 46px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.open-pairs { font-size: 14.5px; min-width: 96px; text-align: center; }
+.mahjong .tool { white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 14px; border-radius: 14px; font-size: 14.5px; font-weight: 500; background: color-mix(in srgb, var(--c-ink) 13%, transparent); color: var(--c-ink); transition: scale 0.08s, opacity 0.15s; }
+.mahjong .tool:active { scale: 0.96; }
+.mahjong .tool:disabled { opacity: 0.45; }
+.mahjong .tool b { min-width: 22px; height: 22px; display: grid; place-items: center; border-radius: 11px; font-size: 13px; background: var(--c-ink); color: var(--c-table); }
+.mahjong .tool.call { background: var(--c-mark); color: var(--c-table); animation: call 0.9s 3 alternate; }
+@keyframes call { from { box-shadow: 0 0 0 0 var(--c-mark); } to { box-shadow: 0 0 0 5px transparent; } }
+
+/* On a small phone every bit of height counts: with it the Tall one shows whole in a race too. */
+@container (max-height: 400px) { .mahjong { gap: 4px; } }
+@container (max-width: 365px) {
+  .mahjong .tools { gap: 6px; }
+  .mahjong .tool { padding: 0 9px; gap: 5px; font-size: 13.5px; }
+  .open-pairs { min-width: 84px; font-size: 13.5px; }
+}
+/* A phone on its side: what is under the thumb stands beside the tiles, which need the height. */
+@container (min-aspect-ratio: 1.2) and (max-height: 440px) {
+  .mahjong { flex-direction: row; }
+  .mahjong .room { height: 100%; width: auto; min-width: 0; }
+  .mahjong .tools { flex-direction: column; align-items: stretch; }
+}
+/* A small phone held upright, and a high stack: the same, but narrow, for there the width is short as well. */
+.mahjong[data-beside] { flex-direction: row; gap: 4px; }
+.mahjong[data-beside] .room { height: 100%; width: auto; min-width: 0; }
+.mahjong[data-beside] .tools { flex-direction: column; align-items: stretch; width: 72px; }
+.mahjong[data-beside] .tool { flex-flow: row wrap; justify-content: center; gap: 3px 5px; padding: 8px 2px; font-size: 13px; }
+.mahjong[data-beside] .tool .icon { order: -2; }
+.mahjong[data-beside] .tool b { order: -1; }
+.mahjong[data-beside] .open-pairs { min-width: 0; font-size: 13px; line-height: 1.3; }
+
+/* ---------- beside a name ---------- */
+.extra .along { width: 54px; height: 6px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, currentColor 24%, transparent); }
+.others:is([data-count='3'], [data-count='4']) .along { width: 30px; }
+.extra .along i { display: block; height: 100%; border-radius: 3px; background: var(--c-good); transition: width 0.3s; }

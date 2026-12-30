@@ -1,0 +1,21 @@
+{
+  "name": "Sunroom",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["bell", "clubs-7", "diamonds-8"],
+  "from": ["cards/four-colour"],
+  "parts": {
+    "table": {"file": "table.webp", "about": "The table, seen from above. It fills the screen whatever its shape, so its edges are cut off", "size": [1200, 1200]},
+    "rest": {"file": "rest.webp", "about": "What a middle pile lies in: a tray, 1.24 of a card wide and 1.17 of a card high", "size": [211, 279]},
+    "bell": {"file": "bell.webp", "about": "The bell that is tapped to say you are ready", "size": [253, 253]}
+  },
+  "colors": {
+    "table": "#bcd6d0",
+    "ink": "#1f2f33",
+    "mark": "#d2410f",
+    "last": "#8a3fc0",
+    "good": "#1b6e42",
+    "bad": "#b3271f",
+    "on-bad": "#ffffff"
+  }
+}

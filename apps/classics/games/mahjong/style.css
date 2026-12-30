@@ -1,0 +1,151 @@
+.mahjong-play { --side: 5px; }
+/* --t is the width of a tile. Its picture holds a little more: SIDE and the shadow, as in art.py. */
+.mj-tile { position: relative; flex: none; display: block; width: var(--t); height: calc(var(--t) * 1.36); margin-bottom: calc(var(--t) * 0.17); }
+.mj-tile .part { position: absolute; pointer-events: none; max-width: none; }
+.mj-tile .blank { left: -6%; top: calc(var(--t) * -0.06); width: 122%; height: calc(var(--t) * 1.74); }
+.mj-tile .face-of { inset: 0; width: 100%; height: 100%; }
+
+.mj { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; gap: 5px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  --big: min(100cqw / 7.6, 9.4cqh); --mine: min(100cqw / 14.4, 5.6cqh, 44px);
+  /* What is left of the height when your hand, your groups and the two lines have theirs. */
+  --left: calc(100cqh - var(--lines) * 1.63 * var(--big) - var(--open) * 1.6 * var(--mine) - 118px); --col: calc(100cqw / 3);
+  /* Four, five or six in a row: whichever makes them largest. */
+  --small: max(min(var(--col) / 4.5, var(--left) / (var(--four) * 1.47 + var(--near) * 1.6 + 0.6)), min(var(--col) / 5.5, var(--left) / (var(--five) * 1.47 + var(--near) * 1.6 + 0.6)), min(var(--col) / 6.45, var(--left) / (var(--six) * 1.47 + var(--near) * 1.6 + 0.6))); }
+.mj[data-seats='3'] { --col: calc(100cqw / 2 - 4px); }
+
+/* ---------- the table: on a phone, each player's tiles under their name ---------- */
+.mj-table { flex: 1; min-height: 0; display: grid; grid-template: 'right far left' auto 'wall wall wall' minmax(0, 1fr) 'middle middle middle' auto 'near near near' auto / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 5px 7px; }
+.mj[data-seats='3'] .mj-table { grid-template: 'right left' auto 'wall wall' minmax(0, 1fr) 'middle middle' auto 'near near' auto / minmax(0, 1fr) minmax(0, 1fr); }
+.mj-seat { position: relative; min-width: 0; --t: var(--small); display: flex; flex-direction: column; gap: calc(var(--t) * 0.1); }
+.mj-seat.right { grid-area: right; }
+.mj-seat.far { grid-area: far; }
+.mj-seat.left { grid-area: left; }
+.mj-seat.near { grid-area: near; }
+.mj-seat > header { display: none; }
+.mj-river { display: flex; flex-wrap: wrap; align-content: start; gap: calc(var(--t) * 0.06); }
+/* The next row covers the side of the one before. */
+.mj-river .mj-tile { margin-bottom: calc(var(--t) * 0.05); }
+.mj-spot { position: absolute; left: 40%; top: 10px; width: 20px; height: 20px; }
+.mj-open { display: flex; flex-wrap: wrap; gap: calc(var(--t) * 0.1) calc(var(--t) * 0.28); }
+.mj-meld { display: inline-flex; }
+.mj-meld.kong { position: relative; }
+/* The fourth of a kong lies on the one in the middle. */
+.mj-meld .fourth { position: absolute; left: var(--t); top: calc(var(--t) * -0.24); }
+.mj-tile.newest::after { content: ''; position: absolute; inset: calc(var(--t) * -0.02) calc(var(--t) * -0.02) calc(var(--t) * -0.18); border-radius: calc(var(--t) * 0.12); box-shadow: 0 0 0 max(2px, calc(var(--t) * 0.09)) var(--c-last); }
+.near .mj-river { --t: calc(var(--small) * 1.1); justify-content: center; padding-bottom: calc(var(--t) * 0.12); min-height: calc(var(--t) * 1.59); }
+
+.mj-seat.near > header { display: block; text-align: center; font-size: 13.5px; }
+.mj-seat.near > header .mj-held { display: none; }
+.near .mj-open { justify-content: center; }
+
+.mj-middle { grid-area: middle; display: flex; justify-content: center; align-items: center; gap: 6px 16px; font-size: 13.5px; }
+/* As many whole rows as there is room for, from the top: so what can be seen of it never grows. */
+.mj-wall { grid-area: wall; container-type: size; display: grid; place-items: center; pointer-events: none; --t: min(100cqw / (var(--long) + 1.5), 28px); --long: 18; }
+.mj-wall > div { --row: calc(var(--t) * 1.86); width: calc(var(--t) * (var(--long) * 1.01 + 0.02)); height: min(100%, var(--row) * 3); height: round(down, min(100%, var(--row) * 3), var(--row)); overflow: hidden; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; }
+.mj-stack { position: relative; width: calc(var(--t) * 1.01); height: var(--row); }
+.mj-stack .part { position: absolute; max-width: none; left: -6%; top: calc(var(--t) * 0.22); width: 122%; height: calc(var(--t) * 1.74); }
+.mj-stack .part + .part { top: 0; }
+
+/* What someone just called. */
+.mj-call { position: absolute; z-index: 40; left: 50%; top: 8px; translate: -50%; padding: 5px 13px 6px; border-radius: 15px; font-size: 16px; font-weight: 700; background: var(--c-mark); color: var(--c-on-mark); box-shadow: 0 3px 10px rgb(0 0 0 / 0.35); pointer-events: none; animation: mj-call 1.5s forwards; }
+.near .mj-call { top: -30px; }
+@keyframes mj-call { 0% { opacity: 0; scale: 0.5; } 12% { opacity: 1; scale: 1.12; } 20%, 80% { opacity: 1; scale: 1; } 100% { opacity: 0; } }
+
+/* ---------- yours ---------- */
+.mine-open { --t: var(--mine); justify-content: center; }
+.mj-hand { --t: var(--big); display: flex; flex-wrap: wrap; justify-content: center; margin: 0 auto; max-width: calc(var(--t) * 7.5); gap: calc(var(--t) * 0.03); padding: calc(var(--t) * 0.1) 0; }
+.mj-hand .mj-tile { border-radius: calc(var(--t) * 0.1); transition: translate 0.12s; }
+.mj-hand .drawn { margin-left: calc(var(--t) * 0.2); }
+.mj-hand .drawn::after { content: ''; position: absolute; inset: 0 0 calc(var(--t) * -0.17); border-radius: calc(var(--t) * 0.12); box-shadow: 0 0 0 2px var(--c-last); }
+.mj-hand .lifted { translate: 0 -14%; z-index: 5; }
+.mj-hand :is(.lifted, .hinted)::after { content: ''; position: absolute; inset: 0 0 calc(var(--t) * -0.17); border-radius: calc(var(--t) * 0.12); box-shadow: 0 0 0 3px var(--c-mark); }
+.hinted::after, .mj-do.hinted { animation: glow 0.8s infinite alternate; }
+.mj-best { position: absolute; z-index: 2; right: 9%; top: 6%; width: max(8px, 17%); aspect-ratio: 1; border-radius: 50%; background: var(--c-good); box-shadow: 0 0 0 1.5px var(--c-tile-ink); }
+@media (hover: hover) { .mj-hand [data-can]:not(.lifted):hover { translate: 0 -6%; cursor: pointer; } }
+
+/* ---------- the line between the table and your hand ---------- */
+.mj-tools { position: relative; flex: none; min-height: 56px; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 0 3px; }
+.mj-advice { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 9px; font-size: 13.5px; line-height: 1.25; }
+.mj-advice b { font-weight: 600; }
+.mj-advice b::first-letter { text-transform: uppercase; }
+.mj-waits { display: inline-flex; align-items: center; gap: 7px; --t: 21px; }
+.mj-waits .kinds { display: inline-flex; gap: 2px; }
+.mj-waits > span:first-child, .mj-waits > span:last-child { white-space: nowrap; }
+.mj-tile.poor { opacity: 0.45; }
+.mj-do { --t: 20px; flex: none; min-height: 44px; display: inline-flex; align-items: center; gap: 2px; padding: 0 12px; border-radius: 13px; font-size: 14.5px; font-weight: 600; white-space: nowrap; background: color-mix(in srgb, var(--c-ink) 17%, var(--c-table)); color: var(--c-ink); transition: scale 0.08s; }
+.mj-do > span:first-child:not(:last-child) { margin-right: 5px; }
+.mj-do:active { scale: 0.96; }
+.mj-do.main { background: var(--c-mark); color: var(--c-on-mark); }
+.mj-do.quiet { background: transparent; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c-ink) 38%, transparent); font-weight: 500; font-size: 13.5px; }
+.mj-do.hinted { box-shadow: 0 0 0 3px var(--c-mark); }
+.mj-do .taken::after { content: ''; position: absolute; inset: 0 0 -17%; border-radius: 12%; box-shadow: 0 0 0 2px var(--c-last); }
+/* Many ways to claim need a second row: it grows over the table, and nothing below it moves. */
+/* Never half of a line of text above its edge. */
+.mj[data-many] .mj-middle { visibility: hidden; }
+.mj-claims { position: absolute; z-index: 45; inset: auto 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 9px 6px 3px; border-radius: 16px; background: var(--c-table); box-shadow: 0 0 0 1.5px var(--c-mark); overflow: hidden; animation: rise 0.16s; }
+.mj-time { position: absolute; left: 0; top: 0; height: 4px; background: var(--c-mark); }
+.mj-time[data-low] { background: var(--c-bad); }
+
+.mj-tip { position: absolute; z-index: 80; translate: -50% calc(-100% - 8px); padding: 7px 13px; border-radius: 12px; font-size: 15px; font-weight: 600; white-space: nowrap; background: var(--c-ink); color: var(--c-table); box-shadow: 0 3px 12px rgb(0 0 0 / 0.35); pointer-events: none; }
+.mj-tip::first-letter { text-transform: uppercase; }
+
+/* ---------- the end of a hand ---------- */
+.mj[data-ends] { justify-content: center; }
+.mj-count { display: flex; flex-direction: column; align-items: center; gap: min(14px, 1.8cqh); }
+.mj-title { font-size: 17px; font-weight: 600; }
+.mj-won { --t: min(100cqw / 15.6, 60px); display: flex; justify-content: center; gap: calc(var(--t) * 0.3); padding-top: calc(var(--t) * 0.3); }
+.mj-fans { width: min(100%, 420px); padding: 0 8px; font-size: 14.5px; }
+.mj-fans li { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; }
+.mj-fans b { font-weight: 600; }
+.mj-fans .all { margin-top: 3px; padding-top: 5px; border-top: 1.5px solid color-mix(in srgb, var(--c-ink) 35%, transparent); font-weight: 700; font-size: 16px; }
+.mj-count table { width: min(100%, 640px); border-collapse: collapse; border-radius: 13px; background: color-mix(in srgb, var(--c-ink) 9%, transparent); }
+.mj-count th { text-align: left; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.mj-count :is(th, td) { padding: min(6px, 0.8cqh) 5px; }
+.mj-count th { padding-left: 9px; }
+.mj-count td:last-child { padding-right: 11px; }
+.mj-count td.num { text-align: right; font-variant-numeric: tabular-nums; min-width: 38px; }
+.mj-count [data-won] { color: var(--c-good); }
+.mj-rest { width: 100%; }
+.mj-rest > div { --t: min(3.7cqw, 24px); display: flex; justify-content: flex-end; gap: 4px; min-height: calc(var(--t) * 1.7); align-items: center; }
+
+/* ---------- beside a name ---------- */
+.mj-wind { flex: none; width: 19px; height: 19px; display: inline-grid; place-items: center; border-radius: 6px; font-size: 12px; font-style: normal; font-weight: 700; background: color-mix(in srgb, var(--c-ink) 22%, transparent); color: var(--c-ink); }
+.mj-wind.east { background: var(--c-mark); color: var(--c-on-mark); }
+.mj-count .mj-wind { margin-right: 7px; }
+/* Who may claim a tile is nobody else's business. */
+.mahjong-play:has(.mj[data-offer]) .others .seat[data-on], .mahjong-play:has(.mj[data-ends]) .seat[data-on] { box-shadow: none; }
+
+/* ---------- room for the hand in one row ---------- */
+@container (min-aspect-ratio: 1.05) {
+  .mj { --lines: 1 !important; --big: min(100cqw / 14.9, 13cqh); --small: min(30px, max(min(var(--col) / 6.45, (var(--left) - 20px) / (var(--six) * 1.47 + var(--near) * 1.6 + 0.6)), min(var(--col) / 10.9, (var(--left) - 20px) / (var(--ten) * 1.47 + var(--near) * 1.6 + 0.6)))); }
+  /* The whole of it in one row. */
+  .mj-wall { --long: 45; }
+  .mj-hand { max-width: none; }
+  .mj-seat > header { display: block; font-size: 13px; line-height: 1.3; }
+  .mj-seat > header .mj-held { display: none; }
+}
+/* A whole table: the next player at the right, the one across, the one before at the left. */
+@container (min-width: 640px) and (min-height: 540px) {
+  .mj { --small: min(3.4cqw, (var(--left) - 70px) / (max(var(--six), 5) * 1.5 + 3.4), 36px); gap: 10px; }
+  .mj-wall { --long: 18; }
+  .mj .mj-table { grid-template: 'far far far' auto 'left wall right' minmax(0, 1fr) 'left middle right' auto 'left near right' auto / auto minmax(0, 1fr) auto; gap: 8px 22px; }
+  .mj[data-seats='3'] .mj-table { grid-template: 'left wall right' minmax(0, 1fr) 'left middle right' auto 'left near right' auto / auto minmax(0, 1fr) auto; }
+  .mj-seat:is(.left, .right) { width: calc(var(--t) * 6.4); }
+  .mj-seat:not(.near) > header { display: flex; flex-direction: column; gap: 5px; margin-bottom: 4px; font-size: 14px; }
+  .mj-seat:not(.near) > header .mj-held { display: flex; }
+  /* As many as a whole hand, in the width of six tiles. */
+  .mj-held .part { height: min(24px, calc(var(--t) * 0.7)); width: auto; }
+  .mj-held .part + .part { margin-left: calc(var(--t) * -0.07); }
+  .mj-seat.far { flex-direction: row; justify-content: center; gap: 20px; min-height: calc(var(--t) * 3.1); }
+  .mj-seat.far .mj-river { width: calc(var(--t) * 12.8); }
+  .mj-middle { font-size: 16px; }
+  .mj-tools { width: min(100%, 720px); margin: 0 auto; }
+  .mj-advice { font-size: 15px; }
+  .mj-waits { --t: 26px; }
+  .mj-title { font-size: 22px; }
+}
+/* On a phone on its side all the names have to fit beside the table. */
+@media (max-height: 520px) and (min-width: 560px) {
+  .mahjong-play .others { gap: 0; }
+  .mahjong-play .others .seat { min-height: 0; padding-block: 2px; }
+}

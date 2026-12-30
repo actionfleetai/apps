@@ -1,0 +1,25 @@
+{
+  "name": "Samovar",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["trump-hearts", "spades-ace"],
+  "from": ["cards/classic"],
+  "parts": {
+    "attacker": {"file": "attacker.webp", "about": "A sword beside the name of whoever attacks, 1 × 1. It is seen at 20 px", "size": [96, 96]},
+    "defender": {"file": "defender.webp", "about": "A shield beside the name of whoever defends, 1 × 1. It is seen at 20 px", "size": [96, 96]},
+    "trump-clubs": {"file": "trump-clubs.webp", "about": "Clubs are trumps: it lies where the stock was, once all cards are drawn", "size": [160, 160]},
+    "trump-diamonds": {"file": "trump-diamonds.webp", "about": "Diamonds are trumps: it lies where the stock was, once all cards are drawn", "size": [160, 160]},
+    "trump-hearts": {"file": "trump-hearts.webp", "about": "Hearts are trumps: it lies where the stock was, once all cards are drawn", "size": [160, 160]},
+    "trump-spades": {"file": "trump-spades.webp", "about": "Spades are trumps: it lies where the stock was, once all cards are drawn", "size": [160, 160]},
+    "table": {"file": "table.webp", "about": "The table under everything. A tall screen shows its middle, a wide one all but its upper and lower edge", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#46251c",
+    "ink": "#fbf1df",
+    "mark": "#ffd76a",
+    "on-mark": "#2a2310",
+    "last": "#e9b44c",
+    "good": "#c5efab",
+    "bad": "#ff9a80"
+  }
+}

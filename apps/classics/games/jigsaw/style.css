@@ -1,0 +1,76 @@
+.jigsaw-play { --side: 4px; }
+.jigsaw { position: relative; width: 100%; height: 100%; display: grid; justify-content: center; align-content: start; grid: 'mat' var(--high) 'tools' 44px 'heap' minmax(0, 1fr) / minmax(0, 1fr); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.jigsaw[data-side] { grid: 'mat tools' auto 'mat heap' minmax(0, 1fr) / var(--wide) var(--rail); column-gap: 12px; }
+.jigsaw[data-hand] { cursor: grabbing; }
+
+/* ---------- the table ---------- */
+.mat { grid-area: mat; position: relative; place-self: center; width: var(--wide); height: var(--high); overflow: auto; scrollbar-width: none; border-radius: 10px; touch-action: none; }
+.mat[data-near] { cursor: grab; }
+.mat[data-aim] { cursor: pointer; }
+.world { position: relative; width: calc(2544 * var(--s)); height: calc(2376 * var(--s)); overflow: clip; }
+.frame { position: absolute; left: 0; top: calc(216 * var(--s)); width: calc(2544 * var(--s)); height: calc(1944 * var(--s)); }
+.faint, .whole { position: absolute; left: calc(72 * var(--s)); top: calc(288 * var(--s)); width: calc(2400 * var(--s)); height: calc(1800 * var(--s)); object-fit: cover; }
+.faint { opacity: 0.3; }
+.whole { animation: seams 1.1s 0.7s backwards; }
+@keyframes seams { from { opacity: 0; } }
+.cuts, .marks { position: absolute; left: 0; top: 0; width: calc(2544 * var(--s)); height: calc(2376 * var(--s)); overflow: visible; pointer-events: none; }
+.cuts path { fill: none; stroke: var(--c-cut); stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
+.marks path { vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-width: 3px; stroke: var(--c-mark); fill: color-mix(in srgb, var(--c-mark) 34%, transparent); }
+.marks .goal { animation: glow 0.8s infinite alternate; }
+
+.group { position: absolute; left: 0; top: 0; }
+.one, .shade { position: absolute; left: calc(var(--x) * var(--s)); top: calc(var(--y) * var(--s)); width: calc(var(--w) * var(--s)); height: calc(var(--h) * var(--s)); }
+.jigsaw canvas { display: block; width: 100%; height: 100%; }
+.shade { opacity: 0.5; translate: 1.5px 2.5px; pointer-events: none; }
+.laid .shade { opacity: 0.34; translate: 0.5px 1px; }
+.loose .one { cursor: grab; }
+.jigsaw[data-hand] .loose .one { cursor: inherit; }
+.one:focus-visible { outline-offset: -8px; }
+.one.picked canvas, .one.hinted canvas, .bit.picked canvas, .bit.hinted canvas { filter: drop-shadow(0 0 1px var(--c-mark)) drop-shadow(0 0 2.5px var(--c-mark)) drop-shadow(0 0 3px var(--c-mark)); }
+/* It beats, and stays bright: a piece that fades looks like one that is out of play. */
+.bit.hinted canvas, .one.hinted canvas { animation: beat 0.7s ease-in-out infinite alternate; }
+@keyframes beat { to { scale: 1.09; } }
+
+/* A piece in the hand: larger, with its shadow further off. */
+.held { position: absolute; left: 0; top: 0; z-index: 650; pointer-events: none; will-change: transform; }
+.lifted, .lying { transition: transform 0.14s; }
+.lifted { scale: 1.05; animation: lift 0.13s ease-out; }
+.lifted .shade { opacity: 0.36; translate: 5px 9px; }
+@keyframes lift { from { scale: var(--from); } }
+
+.lid { grid-area: mat; place-self: center; width: var(--wide); height: var(--high); border-radius: 10px; z-index: 640; display: grid; place-items: center; background: rgb(0 0 0 / 0.45); animation: fade 0.16s; }
+.lid img { width: 94%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 5px #fbf6ea, 0 14px 34px rgb(0 0 0 / 0.5); }
+
+.tip { grid-area: mat; place-self: end center; z-index: 630; margin-bottom: 3px; padding: 4px 13px; border-radius: 14px; font-size: 14px; font-weight: 600; line-height: 1.4; white-space: nowrap; background: var(--c-ink); color: var(--c-table); pointer-events: none; animation: fade 0.16s; }
+.jigsaw[data-side] .tip { align-self: center; translate: 0 calc(var(--high) / 2 - 18px); margin: 0; }
+
+/* ---------- the tray ---------- */
+.tools { grid-area: tools; display: flex; justify-content: center; align-items: center; gap: 2px; }
+.tool.btn { min-height: 44px; min-width: 44px; padding: 0 10px; gap: 6px; font-size: 14px; }
+.tool[aria-pressed='true'] { background: var(--c-ink) !important; color: var(--c-table) !important; }
+.zoom { display: flex; }
+.jigsaw[data-side] .tools { flex-wrap: wrap; justify-content: start; padding-bottom: 6px; }
+@media (max-height: 520px) and (min-width: 560px) {
+  .tool.btn { min-height: 38px; min-width: 38px; padding: 0; }
+  .tool span { display: none; }
+}
+.heap {
+  grid-area: heap; position: relative; min-height: 0; border-radius: 12px; padding: 7px; background: color-mix(in srgb, var(--c-tray) 82%, transparent); box-shadow: inset 0 2px 7px rgb(0 0 0 / 0.28), inset 0 0 0 1px rgb(0 0 0 / 0.12);
+  display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--rows), var(--slot)); grid-auto-columns: var(--slot); align-content: center; justify-content: start; overflow-x: auto; overflow-y: hidden; overscroll-behavior: contain; scrollbar-width: none;
+}
+.jigsaw[data-side] .heap { grid-auto-flow: row; grid-template: none / repeat(var(--rows), var(--slot)); grid-auto-rows: var(--slot); align-content: start; justify-content: center; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--c-ink) 40%, transparent) transparent; }
+.bit { display: grid; place-items: center; touch-action: pan-x; cursor: grab; min-width: 0; min-height: 0; }
+.jigsaw[data-side] .bit { touch-action: pan-y; }
+.bit span { flex: none; filter: drop-shadow(1px 2px 1.5px rgb(0 0 0 / 0.4)); }
+.bit:focus-visible { outline-offset: -4px; border-radius: 12px; }
+.bit.away { opacity: 0; }
+.empty { grid-row: 1 / -1; align-self: center; padding: 0 14px; font-size: 14.5px; white-space: nowrap; }
+.jigsaw[data-side] .empty { grid-column: 1 / -1; white-space: normal; text-align: center; padding-top: 16px; }
+
+/* The picture is whole: what helped to make it is put away. */
+.jigsaw[data-done] :is(.tools, .heap) { visibility: hidden; opacity: 0; transition: opacity 0.5s 0.4s, visibility 0s 0.9s; }
+
+.along { display: inline-block; width: 64px; height: 6px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, currentColor 24%, transparent); }
+.along i { display: block; height: 100%; border-radius: 3px; background: var(--c-good); transition: width 0.4s; }
+.extra.solo { gap: 12px; }
+.extra.solo .along { width: 130px; height: 8px; }

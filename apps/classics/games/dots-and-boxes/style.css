@@ -1,0 +1,48 @@
+/* The sheet's shadow needs a little room. */
+.dots-and-boxes-play { --side: 10px; }
+.page { flex: 0 1 100cqw; min-height: 0; width: 100%; display: flex; touch-action: none; }
+.board-art { filter: drop-shadow(1px 1px 1px rgb(0 0 0 / 0.4)) drop-shadow(3px 7px 8px rgb(0 0 0 / 0.32)); }
+.left { flex: none; min-height: 1.45em; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+@container (max-height: 420px) { .left { display: none; } }
+@media (min-width: 900px) { .page { padding: 1.5cqh; } }
+
+/* All of the sheet that is nearer to this line than to any other. */
+.spot { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.spot[data-state='to']::after { display: none; }
+.spot[data-can]::before { content: ''; position: absolute; inset: 0; margin: auto; width: 84%; height: 9%; border-radius: 99px; background: var(--pencil); opacity: 0; }
+.spot.down[data-can]::before { width: 9%; height: 84%; }
+.spot[data-can]:active::before, .spot[data-can]:focus-visible::before { opacity: 0.55; }
+.spot:focus-visible { outline: 0; }
+.spot:focus-visible::after { content: ''; display: block; width: 34%; aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--pencil); background: none; box-shadow: 0 0 0 2px #fffdf4, inset 0 0 0 2px #fffdf4; }
+.spot[data-hint]::before { opacity: 0.75; box-shadow: none; animation: glow 0.7s infinite alternate; }
+@media (hover: hover) {
+  .spot[data-can]:not([data-state='picked']):hover::before { inset: 0; background: var(--pencil); opacity: 0.45; }
+}
+.pull { stroke: var(--pencil); stroke-width: 0.075; opacity: 0.5; }
+.pull.sure { opacity: 0.95; }
+
+/* A line is drawn from one dot to the other. It neither grows nor fades. */
+.piece.line { scale: 1 !important; opacity: 1 !important; }
+.piece.new > .part { animation: draw-across 0.24s ease-in-out; }
+.piece.new.down > .part { animation-name: draw-down; }
+.piece.about.across > .part { transform: scaleX(-1); }
+.piece.about.down > .part { transform: scaleY(-1); }
+@keyframes draw-across { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes draw-down { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+
+.mark.last { background: none; }
+.mark.last::before { content: ''; position: absolute; inset: 37% 4%; border-radius: 99px; background: var(--c-last); opacity: 0.62; }
+.mark.last.down::before { inset: 4% 37%; }
+
+.dots-and-boxes-play .extra b { font-size: 17px; font-weight: 650; }
+.dots-and-boxes-play .extra .part { height: 26px; }
+/* Three or four players on a small phone: every sign and number stays in sight. */
+@media (max-width: 559px) {
+  .dots-and-boxes-play .others[data-count='2'] .seat { gap: 6px; padding: 5px 7px 5px 5px; }
+  .dots-and-boxes-play .others[data-count='2'] .face { width: 28px; height: 28px; }
+  .dots-and-boxes-play .others[data-count='2'] .seat-name { flex-wrap: nowrap; gap: 6px; font-size: 13.5px; }
+}
+@media (max-height: 520px) and (min-width: 560px) {
+  .dots-and-boxes-play .others[data-count='3'] .seat { min-height: 40px; }
+  .dots-and-boxes-play .others[data-count='3'] .seat-name { display: flex; flex-wrap: nowrap; }
+}

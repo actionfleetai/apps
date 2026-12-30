@@ -1,0 +1,36 @@
+{
+  "name": "Sweet Shop",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["pawn-1", "pawn-2"],
+  "parts": {
+    "pawn-1": {"file": "pawn-1.webp", "about": "A piece of red, told by its head: a ball. Its foot is on the lower part of the picture", "size": [171, 256]},
+    "pawn-2": {"file": "pawn-2.webp", "about": "A piece of green, told by its head: a cube. Its foot is on the lower part of the picture", "size": [171, 256]},
+    "pawn-3": {"file": "pawn-3.webp", "about": "A piece of yellow, told by its head: a pointed cone. Its foot is on the lower part of the picture", "size": [171, 256]},
+    "pawn-4": {"file": "pawn-4.webp", "about": "A piece of blue, told by its head: a diamond. Its foot is on the lower part of the picture", "size": [171, 256]},
+    "board": {"file": "board.webp", "about": "The 15 × 15 board from above with a rim 0.25 cells wide: red at the bottom left, then clockwise. Stars and the signs on the start squares are drawn by the page", "size": [1100, 1100]},
+    "die-1": {"file": "die-1.webp", "about": "The die showing 1, from above", "size": [144, 144]},
+    "die-2": {"file": "die-2.webp", "about": "The die showing 2, from above", "size": [144, 144]},
+    "die-3": {"file": "die-3.webp", "about": "The die showing 3, from above", "size": [144, 144]},
+    "die-4": {"file": "die-4.webp", "about": "The die showing 4, from above", "size": [144, 144]},
+    "die-5": {"file": "die-5.webp", "about": "The die showing 5, from above", "size": [144, 144]},
+    "die-6": {"file": "die-6.webp", "about": "The die showing 6, from above", "size": [144, 144]},
+    "cowrie-0": {"file": "cowrie-0.webp", "about": "A cowrie shell showing its back: it counts nothing", "size": [144, 144]},
+    "cowrie-1": {"file": "cowrie-1.webp", "about": "A cowrie shell showing its opening: it counts", "size": [144, 144]}
+  },
+  "colors": {
+    "table": "#f9dfd6",
+    "ink": "#4a2a35",
+    "mark": "#7a3f8f",
+    "last": "#f2a03d",
+    "good": "#2f8f5f",
+    "bad": "#cf2f4a",
+    "ring": "#cdb0ff",
+    "star": "#c2587f",
+    "light": "#fffaf2",
+    "seat1": "#e2485c",
+    "seat2": "#4fae7c",
+    "seat3": "#f2b63a",
+    "seat4": "#4b8fd0"
+  }
+}

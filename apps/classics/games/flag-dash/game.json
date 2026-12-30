@@ -1,0 +1,27 @@
+{
+  "id": "flag-dash",
+  "title": "Flag Dash",
+  "about": "Sneak in, take the other side’s flag, and run it home.",
+  "kind": "board",
+  "tags": ["strategy", "two players", "clock"],
+  "skins": ["garden", "snow"],
+  "how": [
+    { "title": "Goal", "text": "Take the other side’s flag and bring it to your own back row. The first to do it wins. In longer games all go back to their places after each flag." },
+    { "title": "Your turn", "text": "Move one runner one step, any way you like. The one you moved last may not step straight back, unless it has just taken the flag." },
+    { "title": "Take the flag", "text": "Step onto the other side’s flag and your runner carries it. Nobody waits on the empty stand. Any square of your back row is home." },
+    { "title": "Tag", "text": "On your own half, step onto a rival to tag it. It goes back to its start, and your flag goes back to its stand." },
+    { "title": "On their half", "text": "Over the middle line you can be tagged, and you can tag nobody." },
+    { "title": "The box", "text": "The white line round your flag marks its box, or a rope in the snow. Keep out of your own. Step in only to tag, then go straight out again. With their flag in hand you may run through." },
+    { "title": "Turns", "text": "The turns left are under the field, with who is ahead. If nobody has won when they are up, whoever brought more flags home wins. If that is level, whoever took the flag more often." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Two runners each. The first flag wins." },
+    { "id": "three", "name": "Three Runners", "about": "One more each: tighter, with more tags.", "options": { "runners": 3 } },
+    { "id": "big", "name": "Big Field", "about": "Three runners each on 7 × 8.", "options": { "field": "big", "runners": 3 } },
+    { "id": "best", "name": "Best of Three", "about": "The first to bring home two flags wins.", "options": { "flags": 2, "limit": 240 } },
+    { "id": "hedges", "name": "Hedges", "about": "A hedge in the middle to hide behind.", "options": { "hedges": "few" } },
+    { "id": "maze", "name": "Hedge Garden", "about": "Three runners each on 7 × 8, with six hedges.", "options": { "field": "big", "runners": 3, "hedges": "many" } },
+    { "id": "sprint", "name": "Sprint", "about": "On your own half, run two squares at once.", "options": { "sprint": true } },
+    { "id": "blitz", "name": "Blitz 2+2", "about": "Two minutes each, and two seconds more for every move.", "clock": { "base": 120000, "plus": 2000 } }
+  ]
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 336">
+<defs>
+<pattern id="lattice" stroke="var(--paper)" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="translate(120 168) rotate(45)">
+<path d="M0 0H24M0 0V24" stroke-width="3" opacity=".5"/><path d="M0 5.5H24M0 18.5H24M5.5 0V24M18.5 0V24" stroke-width="1.2" opacity=".42"/><circle cx="12" cy="12" r="3.4" fill="var(--paper)" stroke="none"/>
+</pattern>
+<ellipse id="petal" rx="50" ry="15"/>
+<g id="three"><use href="#petal"/><use href="#petal" transform="rotate(15)"/></g>
+<g id="rosette"><use href="#three"/><use href="#three" transform="rotate(30)"/><use href="#three" transform="rotate(60)"/><use href="#three" transform="rotate(90)"/><use href="#three" transform="rotate(120)"/><use href="#three" transform="rotate(150)"/></g>
+<g id="fan"><circle r="42" fill="var(--blue)" stroke-width="2.2"/><circle r="37" stroke-width="5" stroke-dasharray="0 7.264" stroke-linecap="round"/><circle r="32"/><g transform="scale(.6)" stroke-width="2.4"><use href="#rosette"/></g><circle r="11" fill="var(--paper)"/></g>
+<clipPath id="field"><rect x="35" y="35" width="170" height="266"/></clipPath>
+</defs>
+<rect x="12" y="12" width="216" height="312" rx="7" fill="var(--blue)"/>
+<g fill="none" stroke="var(--paper)" stroke-width="1.1">
+<rect x="35" y="35" width="170" height="266" fill="url(#lattice)" stroke-width="2.2"/>
+<rect x="16" y="16" width="208" height="304" rx="4" stroke-width="1.3"/>
+<rect x="25.5" y="25.5" width="189" height="285" stroke-width="6" stroke-dasharray="0 9.48" stroke-linecap="round"/>
+<g clip-path="url(#field)"><g id="side"><use href="#fan" transform="translate(35 35) scale(1.1)"/><use href="#fan" transform="translate(205 35) scale(1.1)"/></g><use href="#side" transform="rotate(180 120 168)"/></g>
+<rect x="35" y="35" width="170" height="266" stroke-width="2.2"/>
+<g transform="translate(120 168)">
+<circle r="70" fill="var(--blue)" stroke-width="2.2"/><circle r="63.5" stroke-width="7" stroke-dasharray="0 11.08" stroke-linecap="round"/><circle r="57" stroke-width="2.2"/>
+<use href="#rosette" stroke-width="1.5"/>
+<circle r="17" fill="var(--blue)" stroke-width="2.2"/><path fill="var(--paper)" stroke="none" d="M0-14L3.5-3.5 14 0 3.5 3.5 0 14-3.5 3.5-14 0-3.5-3.5z"/>
+</g></g>
+</svg>

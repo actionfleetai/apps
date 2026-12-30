@@ -1,0 +1,29 @@
+{
+  "id": "bridges",
+  "title": "Bridges",
+  "about": "Join every island into one. Each says how many bridges it wants.",
+  "kind": "puzzle",
+  "tags": ["logic", "solo", "daily"],
+  "engine": "grids",
+  "skins": ["lagoon", "brass", "ink"],
+  "how": [
+    { "title": "Goal", "text": "Build bridges until every island has as many as its number says, and you could walk from any island to any other." },
+    { "title": "Build", "text": "Drag from an island towards the next one. Or tap one island, then the other. Or tap the water between them." },
+    { "title": "Two bridges", "text": "Do it again for a second bridge beside the first. A third time takes both away. More than two never join the same islands." },
+    { "title": "Straight lines", "text": "Bridges go across or up and down, never at a slant. They cannot cross each other, and they stop at the first island." },
+    { "title": "Signs", "text": "A dark plate means an island has all its bridges, a red one with corners that it has too many. A dashed ring means islands are cut off: they are full, but not joined to the rest." },
+    { "title": "Look", "text": "There is one answer, and you never need to guess. Start where there is little choice: an 8 has two bridges every way, a 6 with three ways as well." },
+    { "title": "Think ahead", "text": "Two islands with a 1 cannot be joined to each other: nothing else could reach them. The same goes for any group that would be full too soon." },
+    { "title": "Keys", "text": "Arrows go from island to island. Shift and an arrow builds that way, and Z takes one back." },
+    { "title": "With others", "text": "Race on the same puzzle, each on your own sea: first to finish wins. Or build in one sea together." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "9 × 9, medium. Count the ways, and leave no island behind." },
+    { "id": "small", "name": "Small", "about": "7 × 7, easy. Counting round each island is enough.", "options": { "size": "7x7", "level": "easy" } },
+    { "id": "tall", "name": "Tall", "about": "7 × 10, medium. Fits a phone held in one hand.", "options": { "size": "7x10" } },
+    { "id": "gentle", "name": "Gentle", "about": "9 × 9, easy. One bridge leads to the next.", "options": { "level": "easy" } },
+    { "id": "hard", "name": "Hard", "about": "9 × 9. Think one bridge ahead: where would it lead?", "options": { "level": "hard" } },
+    { "id": "large", "name": "Large", "about": "13 × 13, medium. A wide sea, for a quiet hour.", "options": { "size": "13x13" } },
+    { "id": "voyage", "name": "Long Voyage", "about": "13 × 13 and hard. Nothing is checked until all is joined.", "options": { "size": "13x13", "level": "hard", "check": false } }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Painted Clay",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["tiger", "goat"],
+  "parts": {
+    "tiger": {"file": "tiger.webp", "about": "A tiger, looking left, its face turned to you. It stands on its point seven tenths of the way down the picture", "size": [234, 256]},
+    "goat": {"file": "goat.webp", "about": "A goat, looking left. It stands like the tiger, and is lighter in colour", "size": [234, 256]},
+    "square-board": {"file": "square-board.webp", "about": "The board from above: 25 points in 5 rows, a cell apart, 0.66 cells from the edge", "size": [1040, 1040]},
+    "hill-board": {"file": "hill-board.webp", "about": "The board from above: a hill of 23 points, 0.6 cells from the edge at the top, the foot and the sides", "size": [1040, 1026]},
+    "table": {"file": "table.webp", "about": "Behind everything: a cloth, or bare clay", "size": [1100, 1100]}
+  },
+  "colors": {
+    "table": "#efd9b4",
+    "ink": "#33261c",
+    "mark": "#dd4327",
+    "rim": "#fff3d8",
+    "last": "#ffc64a",
+    "good": "#2f7a43",
+    "bad": "#8f1d2c",
+    "names": "#f4e6c8",
+    "chain": "#3b2a24"
+  }
+}

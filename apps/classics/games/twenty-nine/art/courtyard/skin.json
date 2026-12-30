@@ -1,0 +1,30 @@
+{
+  "name": "Courtyard",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["trump-hidden", "hearts-jack"],
+  "from": ["cards/four-colour"],
+  "parts": {
+    "trump-hidden": {"file": "trump-hidden.webp", "about": "The trump while it is hidden: the side of the piece that is the same for every suit, 1 × 1", "size": [180, 180]},
+    "trump-clubs": {"file": "trump-clubs.webp", "about": "The other side of the piece: clubs are trump, 1 × 1", "size": [180, 180]},
+    "trump-diamonds": {"file": "trump-diamonds.webp", "about": "The other side of the piece: diamonds are trump, 1 × 1", "size": [180, 180]},
+    "trump-hearts": {"file": "trump-hearts.webp", "about": "The other side of the piece: hearts are trump, 1 × 1", "size": [180, 180]},
+    "trump-spades": {"file": "trump-spades.webp", "about": "The other side of the piece: spades are trump, 1 × 1", "size": [180, 180]},
+    "table": {"file": "table.webp", "about": "The table from above, behind everything. A phone shows its middle from top to bottom, a wide screen from side to side: keep the middle calm", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#e6dac0",
+    "ink": "#2b2621",
+    "mark": "#a8401c",
+    "on-mark": "#ffffff",
+    "last": "#c98a1b",
+    "good": "#1b6e3f",
+    "bad": "#ad2a1c",
+    "bidders": "#1f63bf",
+    "others": "#a8401c",
+    "red": "#e0333f",
+    "black": "#23242e",
+    "clubs": "#1f9d57",
+    "diamonds": "#2473e0"
+  }
+}

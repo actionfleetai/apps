@@ -1,0 +1,29 @@
+.chess-play { --side: 4px; }
+/* The table keeps quiet under the board. The light on it, and the shadow under the board: from the top left, as on the pieces. */
+.chess-play .table-top { opacity: 0.6; }
+.chess-play::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(130% 100% at 25% 10%, rgb(255 250 235 / 0.1), transparent 50%, rgb(20 10 0 / 0.2)); }
+.chess-play .board-art { border-radius: 0.6cqw; box-shadow: 0.2cqw 0.4cqw 0.7cqw rgb(0 0 0 / 0.35), 1cqw 1.8cqw 4.5cqw rgb(0 0 0 / 0.35); }
+
+.chess-play .lines .names text { fill: var(--c-names); stroke: none; font: 600 0.2px var(--font-sans); text-anchor: middle; dominant-baseline: central; }
+.chess-play .lines .goal { stroke: var(--c-goal); stroke-width: 0.07; fill: color-mix(in srgb, var(--c-goal) 22%, transparent); }
+
+/* A thin edge of light: else the head of a dark king is lost on the dark pawn behind it. */
+.chess-play .piece.dark:not([data-picked]) > .part { filter: drop-shadow(0 0 0.7px rgb(255 240 215 / 0.75)); }
+/* A piece is picked up by its foot, and a beaten king lies down, over all that is near. */
+.chess-play .piece > .part { transform-origin: 50% 85%; }
+.chess-play .piece.fallen { z-index: 400 !important; }
+.chess-play .piece.fallen > .part { rotate: 84deg; translate: 12% -6%; transition: rotate 0.5s 0.35s cubic-bezier(0.5, 0, 0.8, 0.6), translate 0.5s 0.35s; }
+.chess-play .piece.fallen.leftward > .part { rotate: -84deg; translate: -12% -6%; }
+
+.chess-play .extra { display: contents; }
+@media (max-height: 520px) and (min-width: 560px) {
+  .chess-play .seat:has(.clock) .seat-name { gap: 1px 6px; font-size: 13px; }
+  .chess-play .seat:has(.clock) .seat-name > b { flex: 1 0 100%; }
+}
+.colour { opacity: 0.8; }
+/* Chessmen are tall: their heads look over the edge of the tray. */
+.chess-play .tray { margin-top: 2px; }
+.chess-play .tray .part { height: 27px; margin-top: -5px; }
+.given { display: flex; gap: 3px; }
+.given i { width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; box-shadow: inset 0 0 0 1.5px currentColor; font: 700 13px/1 var(--font-sans); color: color-mix(in srgb, currentColor 45%, transparent); }
+.given i[data-on] { background: var(--c-bad); color: #fff; box-shadow: none; }

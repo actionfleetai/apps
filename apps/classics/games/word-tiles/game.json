@@ -1,0 +1,29 @@
+{
+  "id": "word-tiles",
+  "title": "Word Tiles",
+  "about": "Lay words across each other on the board, and make the most of every letter.",
+  "kind": "words",
+  "tags": ["words", "letters", "family", "alone", "daily", "clock"],
+  "skins": ["linen", "bakelite"],
+  "how": [
+    { "title": "Goal", "text": "Have the most points when the letters run out. Each tile shows what its letter counts." },
+    { "title": "Lay a word", "text": "Drag letters to the board, or tap a square and then your letters. They go in one line without a gap. Press Play when the word is ready. With a keyboard, choose a square, type the word and press Enter." },
+    { "title": "Join on", "text": "The first word goes over the middle square. Every word after it joins one on the board, and all the words you make, across and down, have to be real." },
+    { "title": "Score", "text": "You get the points of every word you made or made longer. A round sign counts its letter twice or three times, a pointed sign the whole word. A sign counts once, for the letter first laid on it. Laying a full rack in one turn adds 50 points." },
+    { "title": "Blanks", "text": "A blank stands for any letter you choose. It counts nothing, and it stays that letter." },
+    { "title": "Swap or pass", "text": "In place of a word you can put letters back and draw new ones, as long as the bag still holds a full rack. Or pass." },
+    { "title": "Challenge", "text": "In the Bluff game any letters can be played. Before their own turn the next player may challenge: with a wrong word all of it is taken back and scores nothing, but if every word is right the challenger loses the turn." },
+    { "title": "The end", "text": "It ends when the bag is empty and someone has laid their last letter, who then gets the points of all letters left. Everyone else loses the points of their own. It also ends when nobody lays a word for two rounds: then all lose the points of what they have left. If two are level, whoever had more before that wins." },
+    { "title": "Alone", "text": "In Solo you play all the letters yourself and try to reach the goal. What you cannot lay counts against you. Three swaps in a row end it, and you can finish at any time." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "The large board, seven letters each." },
+    { "id": "quick", "name": "Quick", "about": "A small board and a small bag: about ten minutes.", "options": { "size": 11 } },
+    { "id": "open", "name": "Open Board", "about": "Many more bonus squares, and high scores.", "options": { "layout": "open" } },
+    { "id": "solo", "name": "Solo", "about": "Alone with all the letters, for 400 points or more.", "options": { "goal": 400 }, "seats": 1 },
+    { "id": "blitz", "name": "Blitz", "about": "Five minutes each for the whole game.", "clock": { "base": 300000, "plus": 0 } },
+    { "id": "bluff", "name": "Bluff", "about": "Play any letters you like. The next player may challenge them.", "options": { "words": "challenge" } },
+    { "id": "eight", "name": "Eight Letters", "about": "Eight on each rack, for longer words.", "options": { "rack": 8 } },
+    { "id": "pure", "name": "Pure Words", "about": "No bonus squares and no blanks.", "options": { "layout": "plain", "blanks": 0 } }
+  ]
+}

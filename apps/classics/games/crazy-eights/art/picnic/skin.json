@@ -1,0 +1,24 @@
+{
+  "name": "Picnic",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["suit-clubs", "diamonds-8"],
+  "from": ["cards/four-colour"],
+  "parts": {
+    "suit-clubs": {"file": "suit-clubs.webp", "about": "The marker for clubs: a round counter with the suit on it. It lies on a wild card, and says which suit to follow", "size": [160, 160]},
+    "suit-diamonds": {"file": "suit-diamonds.webp", "about": "The marker for diamonds: a round counter with the suit on it. It lies on a wild card, and says which suit to follow", "size": [160, 160]},
+    "suit-hearts": {"file": "suit-hearts.webp", "about": "The marker for hearts: a round counter with the suit on it. It lies on a wild card, and says which suit to follow", "size": [160, 160]},
+    "suit-spades": {"file": "suit-spades.webp", "about": "The marker for spades: a round counter with the suit on it. It lies on a wild card, and says which suit to follow", "size": [160, 160]},
+    "table": {"file": "table.webp", "about": "A checked picnic cloth: fills the screen behind the game, lit from the top left", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#eddcc0",
+    "ink": "#2c2620",
+    "mark": "#1f6fd0",
+    "on-mark": "#ffffff",
+    "last": "#d99a2b",
+    "good": "#1d7a45",
+    "bad": "#c8352f",
+    "on-bad": "#ffffff"
+  }
+}

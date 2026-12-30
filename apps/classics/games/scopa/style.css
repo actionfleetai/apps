@@ -1,0 +1,153 @@
+/* The table is a box of its own, so that its cards are as large as their number and the screen allow. */
+.scopa { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; gap: min(6px, 1cqh); }
+.head { flex: none; width: 100%; height: 40px; display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; }
+.news { grid-column: 2; font-size: 15px; line-height: 20px; text-align: center; animation: fade 0.25s; }
+.news .mini { margin: 0 2px; font-size: 14.5px; vertical-align: baseline; }
+.stock { position: relative; grid-column: 3; justify-self: end; width: 28px; height: 39px; }
+.stock .part { width: 100%; height: 100%; }
+.stock b { position: absolute; inset: auto auto -4px -13px; min-width: 21px; padding: 0 4px; border-radius: 9px; font-size: 12px; line-height: 18px; text-align: center; background: var(--c-ink); color: var(--c-table); font-variant-numeric: tabular-nums; }
+
+.cloth { position: relative; flex: 1; min-height: 0; width: 100%; container-type: size; display: grid; place-items: center; }
+.lie { grid-area: 1 / 1; --cols: var(--tall-cols); --rows: var(--tall-rows); --row: var(--tall-row); --gap: max(12px, 2.6cqmin); --card: min(168px, (100cqw - var(--gap) * (var(--cols) - 1)) / var(--cols), (100cqh - 14px - var(--gap) * (var(--rows) - 1)) / var(--rows) / 1.4); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); width: calc(var(--row) * var(--card) + (var(--row) - 1) * var(--gap) + 1px); }
+@container (min-aspect-ratio: 4 / 3) {
+  .lie { --cols: var(--wide-cols); --rows: var(--wide-rows); --row: var(--wide-row); }
+}
+@container (min-aspect-ratio: 5 / 2) {
+  .lie { --cols: var(--low-cols); --rows: var(--low-rows); --row: var(--low-cols); }
+}
+.place { position: relative; width: var(--card); aspect-ratio: 5 / 7; border-radius: calc(var(--card) * 0.075); }
+/* On the table nothing is lifted: what is taken, or can be, has a ring. */
+.lie .card.picked { translate: none; }
+.lie .card::after, .held .card::after { content: ''; position: absolute; inset: -2px; border-radius: calc(var(--card) * 0.085); pointer-events: none; }
+.lie .fresh::after { box-shadow: 0 0 0 2.5px var(--c-last); }
+.lie [data-can]::after { box-shadow: 0 0 0 2.5px var(--c-mark); }
+.lie .picked::after { box-shadow: 0 0 0 4px var(--c-mark); }
+.taking .card:not(.picked, .over) > .part { filter: brightness(0.72); transition: filter 0.2s; }
+/* As long as the capture is shown: SHOWN in view.tsx. */
+.taking .picked::after { animation: ring 1.15s; }
+@keyframes ring { from { box-shadow: 0 0 0 9px color-mix(in srgb, var(--c-mark) 0%, transparent); } 25%, to { box-shadow: 0 0 0 4px var(--c-mark); } }
+.place > .over { position: absolute; left: 7%; top: 29%; z-index: 5; }
+.place:has(.over) { z-index: 5; }
+.place:last-child > .over { left: -7%; }
+.lie .over::after { box-shadow: 0 0 0 4px var(--c-mark), 0 8px 18px 4px rgb(0 0 0 / 0.45); }
+.bare { grid-area: 1 / 1; font-size: 14.5px; opacity: 0.75; }
+
+/* On every table the ink can be seen. */
+.scopa button:focus-visible { outline: 3px solid var(--c-ink); outline-offset: 3px; }
+
+/* What a court is worth, on a pack that does not say. */
+.worth { position: absolute; right: 5%; top: 4%; min-width: 1.5em; padding: 0 0.28em; border-radius: 0.75em; font-size: max(11px, calc(var(--card) * 0.18)); line-height: 1.5; text-align: center; background: #22252b; color: #fff; font-variant-numeric: tabular-nums; }
+
+/* The brush sweeps over the empty table. */
+.swept { position: absolute; inset: 0; z-index: 80; display: grid; place-content: center; justify-items: center; pointer-events: none; animation: swept 2.3s 0.5s both; }
+.swept .part { width: min(46cqw, 46cqh, 210px); height: auto; animation: brush 0.55s 0.65s 3 alternate ease-in-out both; }
+.swept b { margin-top: -6px; padding: 2px 22px 4px; border-radius: 30px; font-size: 32px; letter-spacing: -0.02em; background: var(--c-mark); color: var(--c-on-mark); }
+@keyframes swept { 0% { opacity: 0; scale: 0.7; } 12%, 78% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 1.04; } }
+@keyframes brush { from { rotate: 16deg; translate: 22% 0; } to { rotate: -16deg; translate: -22% 0; } }
+@media (prefers-reduced-motion: reduce) { .swept .part { animation: none; } }
+
+.ways { flex: none; min-height: 50px; width: 100%; display: grid; place-items: center; }
+.scopa:has(.choose) .ways { z-index: 60; }
+.choose { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; animation: rise 0.16s; }
+.choose > span { font-size: 14.5px; margin-right: 2px; }
+.choose button { display: flex; align-items: center; height: 46px; padding: 0 9px; border-radius: 12px; background: var(--c-mark); color: var(--c-on-mark); }
+.choose button > span { display: flex; align-items: center; }
+.choose button > span > i { margin: 0 4px; font-style: normal; font-weight: 600; }
+.choose .hinted { box-shadow: 0 0 0 3px var(--c-ink); }
+.mini { display: inline-flex; align-items: center; gap: 0.17em; padding: 0.1em 0.28em 0.1em 0.33em; border-radius: 0.33em; font-size: 18px; line-height: 1.15; background: #fdf7ea; color: #22252b; }
+.mini .part { width: 0.95em; height: 0.95em; }
+
+.held { flex: none; min-height: calc(var(--card) * 1.4 + 24px); display: flex; justify-content: center; gap: calc(var(--card) * 0.12); --card: min(27cqw, 19.5cqh, 150px); }
+.slot { min-height: calc(var(--card) * 1.4 + 24px); display: grid; justify-items: center; align-content: start; }
+.held .picked::after { box-shadow: 0 0 0 4px var(--c-mark); }
+.held .card.picked { translate: 0 -2%; }
+.slot small { color: inherit; height: 22px; margin-top: 2px; padding: 0 7px; font-size: 13.5px; line-height: 20px; white-space: nowrap; opacity: 0.85; animation: fade 0.3s; }
+.slot .takes { opacity: 1; font-weight: 600; }
+.slot .sweeps { height: 20px; border-radius: 10px; background: var(--c-mark); color: var(--c-on-mark); }
+/* Nine or ten cards: two rows, or one where the screen is low. */
+.full { --card: min(17.4cqw, 13.2cqh, 118px); width: calc(var(--card) * 5.45); flex-wrap: wrap; align-content: flex-end; gap: 2px calc(var(--card) * 0.1); min-height: calc(var(--card) * 2.8 + 50px); }
+.full small { padding: 0 3px; font-size: 13px; letter-spacing: -0.02em; }
+@container (min-aspect-ratio: 7 / 5) {
+  .full { --card: min(8.9cqw, 19.5cqh, 118px); width: 100%; flex-wrap: nowrap; min-height: calc(var(--card) * 1.4 + 24px); }
+}
+
+/* The end of a hand. */
+.ended { justify-content: center; }
+.count-up { width: min(100%, 600px); display: grid; justify-items: center; gap: min(16px, 2cqh); animation: fade 0.3s; }
+.count-up table { width: 100%; table-layout: fixed; border-collapse: collapse; border-radius: 14px; background: color-mix(in srgb, var(--c-table) 78%, transparent); }
+.count-up :is(th, td) { padding: min(13px, max(1cqh, 4.6cqh - 17px)) 6px; text-align: left; font-size: 15px; font-weight: 400; }
+.count-up :is(th, td):first-child { padding-left: 14px; width: 34%; }
+.count-up thead th { font-weight: 600; overflow-wrap: anywhere; }
+.count-up :is(tbody, tfoot) tr { border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
+.count-up td > div { display: flex; justify-content: space-between; align-items: center; gap: 4px; min-height: 26px; padding-right: 6px; font-variant-numeric: tabular-nums; }
+.of-suit { margin-right: 3px; }
+.of-suit .part { display: inline-block; width: 1em; height: 1em; margin-right: 1px; vertical-align: -0.12em; }
+.count-up td small { display: block; color: inherit; opacity: 0.8; font-size: 12.5px; white-space: nowrap; }
+.point { padding: 0 8px; border-radius: 11px; font-size: 14px; line-height: 22px; background: var(--c-mark); color: var(--c-on-mark); }
+.count-up tfoot b { font-size: 18px; }
+.count-up .so-far { font-weight: 600; }
+
+/* Three sides on a phone: each has a narrow column. */
+@container (max-width: 480px) {
+  .count-up tr:has(> :nth-child(4)) {
+    > :first-child { width: 27%; padding-left: 10px; }
+    td > div { padding-right: 0; }
+    .point { padding: 0 5px; font-size: 13px; }
+    small { font-size: 11.5px; letter-spacing: -0.04em; white-space: normal; }
+    .of-suit { display: inline-block; width: 26px; }
+  }
+}
+
+/* Beside a name. */
+.scopa-play .extra { column-gap: 11px; }
+.extra .score { font-size: 15px; }
+.extra .score small { color: inherit; font-weight: 400; }
+.tell { display: flex; align-items: center; gap: 3px; }
+.extra .tell .part { height: 17px; width: auto; }
+.extra .tell .part[data-part='back'] { border-radius: 2px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-ink) 45%, transparent); }
+.tell.seven { padding: 0 5px 0 3px; margin: 0 -3px; border-radius: 9px; box-shadow: 0 0 0 1.5px var(--c-mark); }
+.pair { font-size: 12px; white-space: nowrap; opacity: 0.85; }
+/* Two or three abreast on a phone. With three, whoever has the heap beside the name needs the most room. */
+@media (max-width: 559px) {
+  .scopa-play .others:not([data-count='1']) .score small { display: none; }
+  .scopa-play .others[data-count='2'] {
+    > * { flex: 1 1 0; }
+    .seat { gap: 7px; padding: 5px 6px 5px 5px; }
+    .seat .face { width: 28px; height: 28px; }
+    .extra { column-gap: 5px; }
+  }
+  .scopa-play .others[data-count='3'] > * { flex: 1 1 auto; }
+  .scopa-play .others[data-count='3'] > :has(.tell) { flex-shrink: 0; }
+  .scopa-play .others[data-count='3'] {
+    .seat { gap: 5px; padding: 5px 5px 5px 4px; }
+    .seat .face { width: 25px; height: 25px; }
+    .extra { column-gap: 5px; }
+  }
+}
+/* On a low screen the ways to take lie over the last news, which leaves the table its height. */
+@media (max-height: 700px) {
+  .choose > span { display: none; }
+  .choose button { height: 44px; padding: 0 7px; }
+  .choose .mini { font-size: 16px; }
+  .choose button > span > i { margin: 0 3px; }
+  .ways { min-height: 0; }
+  .ways:has(.choose) { position: absolute; inset: 0 0 auto; min-height: 50px; background: var(--c-table); border-radius: 12px; }
+}
+/* Between two hands everyone may deal, so nobody's turn is marked. */
+.scopa-play:has(.ended) .seat[data-on] { box-shadow: none; }
+@media (max-height: 520px) and (min-width: 560px) {
+  .held:not(.full) { --card: min(27cqw, 23cqh); }
+  .head { height: 30px; }
+  .stock { height: 30px; width: 22px; }
+  .ways:has(.choose) { min-height: 38px; }
+  /* Larger cards that overlap: the corners still show. */
+  .full { --card: min(11cqw, 24cqh); gap: 0; }
+  .full .slot { margin-inline: calc(var(--card) * -0.065); }
+  .choose button { height: 36px; }
+  .scopa-play .score small { display: none; }
+  .scopa-play .extra { column-gap: 8px; }
+  .scopa-play .others[data-count='3'] { gap: 2px; }
+  .scopa-play .others[data-count='3'] .seat { min-height: 38px; padding-block: 3px; }
+  .count-up :is(th, td) { padding: 2px 6px; font-size: 13.5px; }
+  .count-up td > div { min-height: 20px; }
+}

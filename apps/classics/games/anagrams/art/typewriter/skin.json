@@ -1,0 +1,32 @@
+{
+  "name": "Typewriter",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["tile", "tile-given"],
+  "parts": {
+    "tile": {"file": "tile.webp", "about": "A letter: a round key, black under glass, in a steel ring", "size": [204, 204]},
+    "tile-given": {"file": "tile-given.webp", "about": "A letter that was given away: the same key in ivory", "size": [204, 204]},
+    "well": {"file": "well.webp", "about": "Where a letter goes: a hole with a brass edge", "size": [204, 204]},
+    "edge": {"file": "edge.webp", "about": "What is printed along the edge of the paper: the page keeps its corners and repeats what is between them", "size": [512, 512]},
+    "sheet": {"file": "sheet.webp", "about": "The paper with the words, plain: it is cut to the shape it needs", "size": [900, 900]},
+    "table": {"file": "table.webp", "about": "What lies behind everything, from above. It is cut to the shape of the screen, so keep it even", "size": [900, 900]}
+  },
+  "colors": {
+    "table": "#213d38",
+    "ink": "#f4ecd9",
+    "mark": "#e9b65a",
+    "mark-ink": "#1d2422",
+    "last": "#e8d3a0",
+    "good": "#9fd6a4",
+    "bad": "#f0917c",
+    "tile-ink": "#fbf4e2",
+    "given-ink": "#7a2416",
+    "paper-ink": "#272421",
+    "paper-soft": "#6b6153",
+    "paper-line": "#ab9a72",
+    "paper-good": "#2b6350",
+    "paper-bad": "#a5331f",
+    "key": "#38605a",
+    "key-ink": "#f4ecd9"
+  }
+}

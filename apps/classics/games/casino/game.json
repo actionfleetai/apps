@@ -1,0 +1,26 @@
+{
+  "id": "casino",
+  "title": "Casino",
+  "about": "Fish for cards: take them by rank or by sums, and build what you will take later.",
+  "kind": "cards",
+  "tags": ["fishing", "sums", "family", "2 to 4 players"],
+  "skins": ["boathouse", "shore", "nightwater"],
+  "how": [
+    { "title": "Goal", "text": "Win cards from the table. Most cards is 3 points and most spades 1; if two are level, nobody has them. The ten of diamonds, called big casino, is 2. The two of spades, little casino, is 1, and so is each ace." },
+    { "title": "Your turn", "text": "Play one card from your hand: take with it, build with it, or trail it. Tap the card, and the table shows what it can do: a whole line round what it takes, a broken line round what it only builds with. Tap those you want." },
+    { "title": "Take", "text": "A card can take every card of its own rank, and all sets that add up to it. An 8 takes an 8, and a 5 and a 3 with it. Aces count 1. A jack, queen or king takes one of its kind, or all three. In Royal they count 11, 12 and 13 and join in sums, and an ace is 1 or 14." },
+    { "title": "Build", "text": "Put your card on one from the table to take both later: a 2 on a 7 makes a build of 9, if you hold a 9. An 8 on an 8 is a build of two sets, if you hold a third. Anyone may take a build, but only whole and only with a card of its number." },
+    { "title": "Build on", "text": "Add another set of the same number to a build, or raise it with a card from your hand: an ace makes that 9 a 10, if you hold a 10. A build of two sets or more cannot be raised. It belongs to whoever built on it last, who must keep a card that takes it." },
+    { "title": "Trail", "text": "With nothing better to do, lay a card on the table. You may not while a build of yours lies there: take or build something first. With Sweeps on, clearing the table is a point." },
+    { "title": "New cards", "text": "When all hands are empty, everyone gets four more, until the pack is out. Whoever took last also gets what is left on the table. Then the points are counted." },
+    { "title": "Winning", "text": "Deals go on until someone has 21 points, or 11: then the most points win, and if two are level another deal decides. Or play one deal only. Four play as partners, who sit across and count together, unless you choose each alone." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Take, build and trail. Played to 21 points." },
+    { "id": "no-builds", "name": "No Builds", "about": "Only take or trail. The easiest to learn.", "options": { "build": false, "to": 11 } },
+    { "id": "royal", "name": "Royal", "about": "Jacks are 11, queens 12, kings 13, and aces 1 or 14.", "options": { "faces": "high" } },
+    { "id": "sweeps", "name": "Sweeps", "about": "Clear the table for a point each time.", "options": { "sweeps": true } },
+    { "id": "one-deal", "name": "One Deal", "about": "Once through the pack. Ten minutes at most.", "options": { "to": 0 } },
+    { "id": "partners", "name": "Partners", "about": "Four players, two against two.", "seats": 4, "options": { "four": "partners" } }
+  ]
+}

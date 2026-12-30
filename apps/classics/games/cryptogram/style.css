@@ -1,0 +1,102 @@
+/* Low keys, so that the saying is large. */
+.crypt { position: relative; --tally: clamp(46px, 13cqw, 77px); --key: clamp(38px, 8cqh, 56px); --keys: calc(3 * var(--key) + 14px); width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.cryptogram-play { --side: 8px; }
+.desk { flex: 1; min-height: 0; width: 100%; max-width: 1040px; display: grid; justify-items: center; align-items: start; }
+
+/* ---------- the sheet ---------- */
+.page { position: relative; padding: var(--edge); border: 0 solid; border-image: var(--sheet) 110 fill / clamp(34px, 9cqmin, 60px); color: var(--c-text); filter: drop-shadow(2px 5px 6px var(--c-shade)); transition: height 0.35s; }
+.text { height: var(--text); display: grid; align-content: center; justify-items: center; }
+.words { display: flex; height: var(--row); gap: calc(var(--w) * 0.6); }
+.word { display: flex; }
+.cell { position: relative; width: var(--w); height: var(--row); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.over { position: relative; width: 100%; height: calc(var(--w) * 1.02); }
+/* The line to write on, and in a skin that has them the hollow it is in. */
+.over::before { content: ''; position: absolute; inset: 0 7% 0; border-radius: 3px 3px 0 0; background: var(--c-slot); border-bottom: 1.5px solid var(--c-line); }
+/* Clear of the line below it, or an F on a line reads as an E. */
+.ink { position: absolute; inset: -10% -4% 4%; filter: drop-shadow(0 1px 0.5px var(--c-cut)); }
+.ink::before { content: ''; position: absolute; inset: 0; background: currentColor; mask: var(--stencil) center / contain no-repeat; }
+.cell small { height: calc(var(--type) * 1.15); margin-top: 2px; font: 600 var(--type) / 1.15 var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: 0; color: var(--c-code); }
+.sign { width: calc(var(--w) * 0.42); height: var(--row); display: grid; place-items: center; padding-bottom: calc(var(--type) * 1.15 + 2px); translate: 0 calc(var(--w) * 0.08); font: 700 calc(var(--w) * 0.72) / 1 Georgia, 'Times New Roman', serif; }
+
+.lit::after, .chosen::after { content: ''; position: absolute; inset: calc((var(--row) - var(--w) * 1.02 - var(--type) * 1.15 - 2px) / 2 - 1px) 0; border-radius: 5px; background: var(--c-lit); z-index: -1; }
+.page { isolation: isolate; }
+.chosen::after { background: color-mix(in srgb, var(--c-lit) 55%, transparent); box-shadow: 0 0 0 2.5px var(--c-chosen); }
+.chosen small, .lit small { color: var(--c-text); font-weight: 700; }
+.cell:focus-visible { outline: none; }
+.cell:focus-visible::after { box-shadow: 0 0 0 3.5px var(--c-chosen); }
+.gift { color: var(--c-gift); }
+.gift .over::before { bottom: -2px; border-bottom-style: double; border-bottom-width: 4px; }
+.slip { color: var(--c-slip); }
+.slip .over::after { content: ''; position: absolute; left: -2%; right: -2%; top: 42%; height: max(2px, 7%); border-radius: 2px; background: var(--c-slip); box-shadow: 0 0 0 1.5px var(--c-under); rotate: -36deg; animation: struck 0.22s; }
+.ghost { color: var(--c-chosen); }
+.ghost .ink { animation: breathe 0.8s infinite alternate ease-in-out; }
+.missed .ink { opacity: 0.42; }
+@media (hover: hover) { .cell:not(.chosen):hover:enabled .over::before { background: var(--c-lit); } }
+
+.fresh .ink { animation: write 0.28s ease-out; }
+.whole .over::before { animation: glint 0.7s; }
+[data-solved] .ink { animation: hop 0.5s calc(var(--n) * 7ms) ease-out; }
+@keyframes write { from { clip-path: inset(-10% 100% -10% -10%); } to { clip-path: inset(-10%); } }
+@keyframes struck { from { scale: 0 1; } }
+@keyframes breathe { to { opacity: 0.35; } }
+@keyframes glint { 30% { background: var(--c-lit); border-color: var(--c-chosen); } }
+@keyframes hop { 35% { translate: 0 -24%; } }
+
+/* ---------- when it is read ---------- */
+.by { position: absolute; left: var(--edge); bottom: var(--edge); max-width: 74%; padding-left: 6px; line-height: 1.2; font-family: Georgia, 'Times New Roman', serif; font-size: 15.5px; animation: sign 0.6s 0.35s both; }
+.by b { display: block; font-weight: 700; }
+.by i { display: block; font-size: 0.86em; }
+@keyframes sign { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -10% 0 0); } }
+.seal { flex: none; width: clamp(56px, 15cqmin, 76px); position: absolute; right: calc(var(--edge) * 0.6); bottom: calc(var(--edge) - 22px); animation: stamp 0.3s var(--seal-at) both cubic-bezier(0.5, 0, 0.9, 0.5); }
+@keyframes stamp { from { opacity: 0; scale: 1.9; rotate: 14deg; } 40% { opacity: 1; } }
+
+/* ---------- how often ---------- */
+.counts { flex: none; width: min(100%, 560px); font-size: 11px; line-height: 1.15; text-align: center; animation: rise 0.2s; }
+.counts ol { display: flex; justify-content: center; }
+.counts li { flex: 1 1 0; max-width: 28px; display: flex; flex-direction: column; align-items: center; justify-content: end; padding: 2px 0; border-radius: 5px; font-variant-numeric: tabular-nums; }
+.counts li > i { width: 62%; height: calc(18px * var(--times) / var(--most)); min-height: 2px; margin: 1px 0 2px; border-radius: 2px 2px 0 0; background: var(--c-last); }
+.counts li b { font-size: 12px; font-weight: 700; }
+.counts li em { font-style: normal; font-weight: 600; text-transform: uppercase; color: var(--c-mark); }
+.counts .on { background: color-mix(in srgb, var(--c-ink) 20%, transparent); }
+.counts p { margin-top: 3px; font-size: 12px; }
+.counts p b { text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* ---------- the keys ---------- */
+.foot { position: relative; flex: none; width: min(100%, 545px); min-height: var(--keys); display: grid; justify-items: center; align-content: center; }
+/* The sheet unfolds into this. */
+.desk[data-signed] ~ .foot { min-height: calc(var(--keys) - var(--signed)); }
+/* Counting is a key too: left of the lowest row. */
+.crypt .keyboard > div:last-child { margin-left: calc(var(--tally) + 5px); justify-content: start; }
+.crypt .key { border: 0 solid; border-image: var(--key-face) 40 fill / 13px / 2px; height: var(--key); background: none; color: var(--c-key-ink); font-size: 18px; }
+.crypt .tally { position: absolute; left: 0; bottom: 0; width: var(--tally); max-width: none; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11.5px; line-height: 1.1; text-transform: none; }
+.tally .icon { width: 17px; height: 17px; stroke-width: 2.6; }
+.crypt .tally[aria-pressed='true'] { color: var(--c-chosen); filter: drop-shadow(0 0 5px var(--c-mark)); }
+.crypt .key.used { color: color-mix(in srgb, var(--c-key-ink) 60%, transparent); font-weight: 500; text-decoration: underline 2px; text-underline-offset: 4px; }
+.crypt .key:disabled { opacity: 0.38; text-decoration: none; }
+.crypt .key.hinted { translate: 0 -5px; filter: drop-shadow(0 0 0 var(--c-mark)) drop-shadow(0 0 6px var(--c-mark)); }
+
+.alphabet { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 12px 0; width: min(100%, 560px); text-align: center; animation: rise 0.3s; }
+.alphabet dt { font-size: 17px; font-weight: 700; line-height: 1.2; text-transform: uppercase; }
+.alphabet dd { margin: 0; font-size: 13px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.alphabet .none { opacity: 0.45; }
+
+/* ---------- beside a name ---------- */
+.extra .along { width: 54px; height: 6px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, currentColor 24%, transparent); }
+.extra .along i { display: block; height: 100%; border-radius: 3px; background: var(--c-good); transition: width 0.3s; }
+/* Three others on a phone: the numbers alone, so that all are in sight. */
+.cryptogram-play .others[data-count='3'] .along { display: none; }
+.cryptogram-play .extra.solo { display: none; }
+
+/* A phone on its side. */
+@container (max-height: 400px) and (min-width: 460px) {
+  .crypt { --key: 34px; --keys: 110px; gap: 6px; }
+  .crypt .keyboard { gap: 4px; }
+  .alphabet { gap: 4px 0; }
+  .alphabet dt { font-size: 15px; }
+}
+/* No room for both: the counts lie over the keys, all but the one that brings the keys back. */
+@container (max-height: 440px) {
+  .counts { position: absolute; bottom: 0; height: var(--keys); display: flex; flex-direction: column; justify-content: space-between; }
+  .counts p { height: var(--key); margin: 0 0 0 calc(var(--tally) + 10px); display: grid; align-content: center; }
+  .counts ~ .foot .keyboard { visibility: hidden; }
+}

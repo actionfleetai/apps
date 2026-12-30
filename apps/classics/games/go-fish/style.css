@@ -1,0 +1,100 @@
+/* The pond and the talk at the top, the players below them, near the thumb, and the hand at the bottom. */
+.fish { --card: min(20cqw, 16cqh, 128px); gap: min(8px, 1.2cqh); }
+/* The pond takes the room there is, whatever the players' books leave of it. */
+.scene { container: scene / size; flex: 1; min-height: 0; width: 100%; max-width: 860px; }
+.shore { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; gap: min(3cqw, 40px); }
+.pond { --wide: min(50cqw, 130cqh, 440px); position: relative; flex: none; width: var(--wide); aspect-ratio: 5.8 / 4.4; --card: calc(var(--wide) * 0.15); }
+.pond > .part { position: absolute; inset: 0; width: 100%; height: 100%; }
+.afloat { position: absolute; translate: -50% -50%; }
+.pond .count { inset: auto 8% 6% auto; }
+.ripple { position: absolute; left: 50%; top: 49%; width: 34%; aspect-ratio: 1.3; translate: -50% -50%; border-radius: 50%; border: 3px solid #fff; opacity: 0; animation: ripple 1s 0.1s ease-out; }
+@keyframes ripple { from { scale: 0.2; opacity: 0.9; } to { scale: 1.7; opacity: 0; } }
+
+/* Said aloud: the question from the left, the answer from the right. */
+.talk { flex: 1; min-width: 0; max-width: 330px; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; line-height: 1.3; }
+.said { position: relative; max-width: 94%; padding: 6px 11px 7px; border-radius: 14px; background: var(--c-paper); color: var(--c-paper-ink); box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-ink) 16%, transparent); animation: said 0.25s backwards; }
+.said b { font-size: 12.5px; font-weight: 600; }
+.said > span:not(.handed) { font-size: 12.5px; }
+.said q { display: block; quotes: none; font-weight: 600; font-size: 16px; }
+.asks { align-self: flex-start; border-bottom-left-radius: 3px; }
+.answers { align-self: flex-end; border-bottom-right-radius: 3px; animation-delay: 0.45s; }
+.answers.yes { box-shadow: 0 0 0 2.5px var(--c-last); }
+.handed { display: flex; gap: 3px; margin-top: 5px; --card: min(10cqw, 14cqh, 58px); }
+.came { display: flex; align-items: center; gap: 7px; padding: 0 4px; --card: min(10cqw, 14cqh, 58px); animation: fade 0.3s 0.7s backwards; }
+@keyframes said { from { translate: 0 8px; opacity: 0; } }
+
+.players { flex: none; width: 100%; max-width: 860px; display: flex; justify-content: center; gap: 6px; }
+.player { position: relative; flex: 1 1 0; min-width: 0; max-width: 240px; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 5px 4px 7px; border-radius: 14px; cursor: default; background: color-mix(in srgb, var(--c-ink) 9%, transparent); transition: background 0.15s; --back: min(9.5cqw, 6.8cqh, 50px); --step: 0.29; }
+.fish[data-seats='4'] .player { --step: 0.19; }
+.fish:is([data-seats='5'], [data-seats='6']) .player { --back: min(7cqw, 6.4cqh, 50px); --step: 0.13; padding-inline: 2px; }
+/* Whose turn it is, once the answer has been read. */
+.player[data-on] .who { border-radius: 9px; background: var(--c-ink); color: var(--c-table); transition: background 0.15s 1s, color 0.15s 1s; }
+.player[data-can] { cursor: pointer; background: color-mix(in srgb, var(--c-mark) 26%, transparent); box-shadow: inset 0 0 0 2.5px var(--c-mark); }
+.player.hinted { animation: glow 0.7s infinite alternate; }
+.who { max-width: 100%; padding: 0 8px; font-size: 13.5px; font-weight: 600; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Their cards, as a fan seen from the back. */
+.held { position: relative; display: flex; justify-content: center; align-items: end; width: 100%; height: calc(var(--back) * 1.4 + 3px); }
+.held .part { width: var(--back); height: calc(var(--back) * 1.4); margin: 0 calc(var(--back) * (var(--step) - 1) / 2); transform-origin: 50% 160%; rotate: calc((var(--k) - (var(--n) - 1) / 2) * var(--step) * 17deg); filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.35)); }
+.held em { position: absolute; bottom: -2px; min-width: 22px; padding: 0 6px; border-radius: 10px; font-size: 13px; font-style: normal; font-weight: 600; line-height: 19px; text-align: center; font-variant-numeric: tabular-nums; background: var(--c-ink); color: var(--c-table); }
+.books { min-height: 21px; display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 3px 5px; }
+.books i { min-width: 17px; height: 20px; padding: 0 3px; border-radius: 3px; font-size: 13px; font-style: normal; font-weight: 700; line-height: 20px; text-align: center; background: var(--c-paper); color: var(--c-paper-ink); box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-paper-ink) 30%, transparent), 2.5px 2.5px 0 color-mix(in srgb, var(--c-paper) 72%, #808080); }
+.yours .books:empty { display: none; }
+.books [data-fresh] { animation: book 0.5s 0.5s backwards; }
+@keyframes book { from { scale: 2.6; opacity: 0; } }
+/* What everyone knows they hold. */
+.holds { min-height: 19px; font-size: 12px; line-height: 19px; }
+.holds i { display: inline-block; min-width: 17px; margin-left: 2px; padding: 0 3px; border-radius: 5px; font-style: normal; font-weight: 600; line-height: 17px; box-shadow: inset 0 0 0 1px currentColor; }
+
+.line { flex: none; min-height: 34px; display: grid; place-items: center; font-size: 14.5px; }
+.line[data-exact] { min-height: 50px; }
+.yours { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 3px 9px; }
+.kinds { display: flex; align-items: center; gap: 6px; }
+/* The corner of each card, where its rank and its suit are. */
+.kinds button { position: relative; width: 50px; height: 50px; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 2px rgb(0 0 0 / 0.4); }
+.kinds .part { position: absolute; left: -1px; top: -1px; width: 86px; height: auto; }
+.kinds [aria-checked='true'] { box-shadow: 0 0 0 3px var(--c-mark); }
+.fish .hand { flex: none; padding-top: calc(var(--card) * 0.17); }
+.fish .empty { min-height: calc(var(--card) * 1.2); display: grid; place-items: center; }
+.tally { white-space: nowrap; }
+
+@container (min-width: 700px) {
+  .talk { font-size: 16.5px; gap: 9px; }
+  .said q { font-size: 20px; }
+  .said b, .said > span:not(.handed) { font-size: 14px; }
+  .who { font-size: 15px; }
+  .players { gap: 12px; }
+}
+@media (max-height: 520px) and (min-width: 560px) {
+  .fish { --card: min(12cqw, 25cqh, 80px); }
+}
+/* Many players on a phone: narrower names and books, so that "Player 2" and three books fit side by side. */
+@container (max-width: 500px) {
+  .fish:is([data-seats='5'], [data-seats='6']) :is(.who, .books i) { padding: 0 3px; font-size: 12px; }
+  .fish:is([data-seats='5'], [data-seats='6']) .player .books { gap: 3px; }
+  .fish:is([data-seats='5'], [data-seats='6']) .player .books i { min-width: 15px; }
+}
+/* Little room for the talk: the cards stand beside the words, one over the other. */
+@container scene (max-width: 500px) or (max-height: 170px) {
+  .answers:has(.handed) { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 8px; }
+  .handed { grid-area: 1 / 2 / 3; margin: 0; gap: 0; }
+  .handed .card + .card { margin-left: calc(var(--card) * -0.55); }
+}
+/* A tall phone: the pond across it, and under it the question and the answer side by side. */
+@container scene (max-width: 500px) and (min-height: 260px) {
+  .shore { flex-direction: column; gap: 8px; }
+  .scene .pond { --wide: min(76cqw, calc((100cqh - 126px) * 1.318)); }
+  .talk { flex: none; width: 100%; max-width: none; height: 118px; flex-flow: row wrap; justify-content: space-between; align-content: flex-start; }
+  .said { max-width: 57%; }
+  .answers { margin-left: auto; align-self: flex-start; }
+  .handed { --card: 36px; }
+  .came { width: 100%; justify-content: center; text-align: center; --card: 24px; }
+  .came:first-child { margin-top: 8px; font-size: 16px; }
+}
+/* A short screen: the talk has only the height of the pond, so each says it in one line. */
+@container scene (max-height: 170px) {
+  .talk { gap: 4px; font-size: 13px; line-height: 1.2; }
+  .said { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; padding: 4px 9px 5px; }
+  .said q { font-size: 14px; }
+  .handed, .came { --card: 25px; }
+  .pond { --wide: min(47cqw, 130cqh); }
+}

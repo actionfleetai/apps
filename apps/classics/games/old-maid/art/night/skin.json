@@ -1,0 +1,21 @@
+{
+  "name": "Night",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["odd", "spades-queen"],
+  "from": ["cards/night"],
+  "parts": {
+    "odd": {"file": "odd.webp", "about": "The marker for the odd card: a round brooch with a single sock on it. It lies on a corner of the card", "size": [160, 160]},
+    "tray": {"file": "tray.webp", "about": "The tray that pairs are laid in, seen from above, lined with cloth", "size": [540, 398]},
+    "table": {"file": "table.webp", "about": "The table under everything. Words are read on it, so keep it calm. A tall screen shows its middle", "size": [1000, 1000]}
+  },
+  "colors": {
+    "table": "#1d4a4c",
+    "ink": "#f7ecd4",
+    "mark": "#f2c96c",
+    "on-mark": "#241a08",
+    "last": "#d9a64a",
+    "good": "#b9e0a8",
+    "bad": "#ff9d85"
+  }
+}

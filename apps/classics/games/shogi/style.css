@@ -1,0 +1,43 @@
+.shogi-play { --side: 4px; }
+
+/* The board and the trays are pieces that nobody moves: under the marks, whatever is on them. */
+.shogi-play .board { isolation: isolate; }
+.shogi-play .piece.ground { z-index: -1 !important; }
+.shogi-play .piece.ground > .part { object-fit: fill; }
+.shogi-play .room { flex: 1 1 0; min-height: 0; max-height: calc(100cqw * var(--most)); width: 100%; display: flex; }
+
+.shogi-play .lines text { stroke: none; text-anchor: middle; dominant-baseline: central; font: 600 0.2px var(--font-sans); }
+.shogi-play .names text { fill: var(--c-names); }
+.shogi-play .counts rect { fill: var(--c-ink); stroke: var(--c-table); stroke-width: 0.03; }
+.shogi-play .counts text { fill: var(--c-table); font: 700 0.31px var(--font-sans); }
+.shogi-play .counts .empty { fill: var(--c-stand); font-weight: 500; opacity: 0.85; }
+
+/* A piece covers most of its cell, so the red goes to the edges. */
+.shogi-play .mark.check { background: color-mix(in srgb, var(--c-bad) 78%, transparent); }
+/* A king in check is often the piece in hand: its red must show through. */
+.shogi-play .spot[data-state='picked']::before { background: color-mix(in srgb, var(--c-mark) 40%, transparent); }
+.shogi-play .spot[data-state='picked']:focus-visible::before { background: none; }
+.shogi-play .spot[data-state='take']::after { border-radius: 14%; }
+
+/* A ring round the cell alone would hide behind the piece. */
+
+/* Promote or keep: the picture alone would not say which is which. */
+.shogi-play .asked { height: auto; padding: 5px 9px 7px; gap: 3px; }
+.shogi-play .asked::after { content: attr(aria-label); font-size: 13px; line-height: 1; }
+.shogi-play .white .asked .part { rotate: 180deg; }
+
+.shogi-play .tell { flex: none; min-height: 30px; display: grid; place-items: center; font-size: 14.5px; line-height: 1.2; text-align: center; }
+/* Where the room is short the board needs it all: the name of a piece goes
+   under the tray at the left, or on the far tray while that is empty. */
+@container (max-height: 470px) {
+  .shogi-play .tell:not([data-claim]) { position: absolute; --u: min(100cqh / var(--rows), 100cqw / var(--cols)); }
+  .shogi-play .tell:not([data-claim]) > :not(p) { display: none; }
+  .shogi-play .tell.beside:not([data-claim]) { left: calc(50cqw - (var(--half) + 2.3) * var(--u)); width: calc(2.3 * var(--u)); bottom: 6px; font-size: 13px; }
+  .shogi-play .tell.beside b { display: block; }
+  .shogi-play .tell:not(.beside, [data-claim]) { inset: 0 0 auto; height: calc(1.14 * var(--u)); font-size: 13px; color: var(--c-stand); pointer-events: none; }
+  .shogi-play .tell:not(.beside, [data-claim], [data-free]) { display: none; }
+}
+
+.shogi-play .colour { display: flex; align-items: center; gap: 5px; opacity: 0.88; }
+.shogi-play .colour svg { width: 13px; height: 15px; fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.shogi-play .colour .open { fill: none; }

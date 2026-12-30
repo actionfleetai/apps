@@ -1,0 +1,78 @@
+/* The rows of the others at the top, small; your own between the pile and your hand. */
+.palace { --row: min(15.5cqw, 10cqh, 88px); --card: min(20cqw, 13.5cqh, 116px); gap: 4px; }
+.rows-others { flex: none; width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px min(3cqw, 30px); --row: min(9.6cqw, 7cqh, 64px); }
+.palace:is([data-seats='2'], [data-seats='3']) .rows-others { --row: min(14cqw, 9cqh, 76px); }
+.palace:is([data-seats='5'], [data-seats='6']) .rows-others { --row: min(8.4cqw, 5.4cqh, 56px); }
+.palace:is([data-seats='5'], [data-seats='6']) { --row: min(12cqw, 7.4cqh, 74px); }
+/* A big hand takes room from the rows, so that the pile keeps its own. */
+@container (max-width: 700px) {
+  .palace[data-many] { --card: min(17cqw, 12cqh, 116px); --row: min(12cqw, 7.6cqh, 80px); }
+  .palace[data-many] .rows-others { --row: min(9.6cqw, 6.2cqh, 60px); }
+  .palace[data-many]:is([data-seats='5'], [data-seats='6']) { --row: min(10cqw, 6cqh, 66px); }
+  .palace[data-many]:is([data-seats='5'], [data-seats='6']) .rows-others { --row: min(7.6cqw, 4.6cqh, 50px); }
+}
+/* The last ones are tapped where they lie, and there is no hand then. */
+.shed.palace[data-blind] { --row: min(19cqw, 13cqh, 110px); }
+.rows-of { flex: none; display: grid; justify-items: center; --card: var(--row); }
+.rows-of .who { max-width: 100%; height: 17px; font-size: 12.5px; line-height: 17px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rows-of[data-on] .who { font-weight: 700; color: var(--c-mark); }
+.rows-of[data-out] .who { opacity: 0.65; }
+.row { display: flex; gap: 3px; justify-content: center; min-width: calc(var(--row) * var(--n) + 3px * (var(--n) - 1)); min-height: calc(var(--row) * 1.62); }
+.row > div { position: relative; width: var(--row); padding-top: calc(var(--row) * 0.22); }
+/* The one on top lies a little higher, so that the one beneath is seen. */
+.row .card + .card { position: absolute; left: 0; top: 0; }
+.row .card[data-can] { box-shadow: 0 0 0 2.5px var(--c-mark); }
+
+/* What is left to draw, the pile, and the bowl it burns in, as big as the hand leaves room for. Cards fly over what is around. */
+.palace .middle { flex: 1; min-height: 0; container-type: size; z-index: 1; width: min(100%, 620px); display: grid; grid-template-columns: 1fr minmax(0, 1.9fr) 1fr; align-items: center; justify-items: center; }
+.palace .middle > * { grid-row: 1; --pile: min(25cqw, (100cqh - 28px) / 1.85, 140px); }
+.palace .stock { grid-column: 1; position: relative; width: calc(var(--pile) * 0.76); height: calc(var(--pile) * 1.064); --card: calc(var(--pile) * 0.76); }
+.palace .shed-pile { grid-column: 2; height: 100%; gap: 3px; }
+.palace .shed-note { white-space: nowrap; }
+/* Turned over, looked at, and gone with the pile. */
+.missed { position: absolute; inset: 0; z-index: 3; pointer-events: none; animation: missed 2s both; }
+.missed .part { width: 100%; filter: drop-shadow(0 3px 5px rgb(0 0 0 / 0.45)); }
+@keyframes missed { 0% { transform: rotateY(90deg) scale(1.1); } 12%, 75% { transform: none; opacity: 1; } 100% { transform: translateY(14%) scale(0.9); opacity: 0; } }
+.palace .heap { margin-top: calc(var(--pile) * 0.3); }
+.bowl { grid-column: 3; position: relative; display: grid; justify-items: center; }
+.bowl .part { width: calc(var(--pile) * 0.86); }
+.bowl span { font-size: 12.5px; white-space: nowrap; }
+.flare { position: absolute; left: 50%; width: calc(var(--pile) * 1.7); margin-left: calc(var(--pile) * -0.85); top: calc(var(--pile) * -0.4); aspect-ratio: 1; border-radius: 50%; pointer-events: none; opacity: 0; background: radial-gradient(circle, #ffd98a 0, #ff8a2b 26%, rgb(255 90 20 / 0.45) 45%, transparent 68%); animation: flare 1.1s 0.25s ease-out; }
+@keyframes flare { 0% { opacity: 0; scale: 0.4; } 22% { opacity: 0.95; scale: 1; } 45% { opacity: 0.6; scale: 0.86; } 60% { opacity: 0.75; scale: 0.96; } 100% { opacity: 0; scale: 0.7; } }
+
+/* What the special cards do: a mark on each of them, over its suit, which counts for nothing here; and a line that says it. */
+.signs { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 1px 12px; padding: 0; list-style: none; font-size: 12.5px; line-height: 18px; }
+.signs li { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+.signs .part { width: 17px; }
+.palace[data-does~='reset'] .card:has(> [data-part$='-2']) { --mark: var(--mark-reset); }
+.palace[data-does~='pass'] .card:has(> [data-part$='-3']) { --mark: var(--mark-pass); }
+.palace[data-does~='under'] .card:has(> [data-part$='-7']) { --mark: var(--mark-under); }
+.palace[data-does~='glass'] .card:has(> [data-part$='-8']) { --mark: var(--mark-glass); }
+.palace[data-does~='burn'] .card:has(> [data-part$='-10']) { --mark: var(--mark-burn); }
+.palace .card::after { content: ''; position: absolute; left: 1.5%; top: 23%; width: 33%; aspect-ratio: 1; background: var(--mark, none) center / contain no-repeat; pointer-events: none; }
+.palace .card.dim::after { filter: brightness(0.75); }
+
+/* A small phone: everything a little closer. */
+@container (max-height: 460px) {
+  .palace { --row: min(14cqw, 8.4cqh); gap: 0; }
+  .rows-others { --row: min(9.6cqw, 6.4cqh); }
+  .palace:is([data-seats='5'], [data-seats='6']) { --row: 6.6cqh; --card: 12cqh; }
+  .palace:is([data-seats='5'], [data-seats='6']) .rows-others { --row: min(7.6cqw, 4.7cqh); }
+  .palace .heap { margin-top: calc(var(--pile) * 0.24); }
+  .palace .heap-empty { font-size: 12px; line-height: 1.15; }
+  .palace .hand { padding-top: calc(var(--card) * 0.16); }
+  .bowl span { font-size: 12px; line-height: 14px; }
+}
+/* On its side: the pile and your own rows beside each other. */
+@media (max-height: 520px) and (min-width: 560px) {
+  .palace { --row: 13.5cqh; --card: min(11cqw, 19cqh); display: grid; grid: 'others others' auto 'middle rows' minmax(0, 1fr) 'signs signs' auto 'hand hand' auto / minmax(0, 1.7fr) minmax(0, 1fr); justify-items: center; align-items: center; }
+  .palace:is([data-seats='5'], [data-seats='6']) { --row: 13cqh; }
+  .rows-others, .palace:is([data-seats='5'], [data-seats='6']) .rows-others { grid-area: others; --row: min(10.5cqh, 5.4cqw); flex-wrap: nowrap; }
+  .palace[data-many], .palace[data-many]:is([data-seats='5'], [data-seats='6']) { --row: 12cqh; }
+  .palace[data-many] .rows-others, .palace[data-many]:is([data-seats='5'], [data-seats='6']) .rows-others { --row: min(9cqh, 5.4cqw); }
+  .shed.palace[data-blind] { --row: min(12cqw, 17cqh); }
+  .palace .middle { grid-area: middle; height: 100%; }
+  .palace > .rows-of { grid-area: rows; }
+  .signs { grid-area: signs; }
+  .palace .shed-hand { grid-area: hand; }
+}

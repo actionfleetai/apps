@@ -1,0 +1,26 @@
+{
+  "id": "euchre",
+  "title": "Euchre",
+  "about": "Five cards each. Make a suit trump, and take three tricks with your partner. The jacks are the best cards.",
+  "kind": "cards",
+  "tags": ["tricks", "partners", "4 players"],
+  "engine": "tricks",
+  "skins": ["oak", "tavern"],
+  "how": [
+    { "title": "Goal", "text": "You and your partner, who sits across from you, need ten points, or as many as you chose. A side scores by taking three tricks or more of the five in a hand." },
+    { "title": "Order it up", "text": "Everyone gets five cards, and one more is turned up. In turn, pass or order it up: then its suit is trump, and the dealer takes the card and puts another one away. The round button with a star shows who deals." },
+    { "title": "The second round", "text": "If all four pass, the card is turned down. In turn, pass or make another suit trump. If everyone passes again, new cards are dealt. After five such deals in a row, the dealer must choose." },
+    { "title": "The two bowers", "text": "The jack of trumps is the best card, the right bower. The other jack of the same colour is next, the left bower. It counts as a trump, not as the suit on it: with hearts as trump, the jack of diamonds is a heart. It has a ring and the sign of trumps on it. After the bowers come ace, king, queen, 10 and down." },
+    { "title": "Tricks", "text": "Left of the dealer leads. Play a card of the suit that was led, if you have one; if not, play any card. The highest trump takes the trick, or else the highest card of the suit that was led; aces are high. The winner leads next." },
+    { "title": "Points", "text": "The side that made trump scores 1 point for three or four tricks, and 2 for all five, a march. If it takes fewer than three it is euchred, and the other side scores 2." },
+    { "title": "Going alone", "text": "With a very strong hand, make trump and play without your partner, who puts their cards down. Take all five tricks alone for 4 points. Three or four are still 1, and being euchred still gives the others 2." },
+    { "title": "The variants", "text": "Stick the dealer: the dealer may not pass in the second round. Best bower: a joker is a trump too, and beats every other card. If it is turned up, the dealer says which suit it stands for before looking at their cards." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Nines and up, to 10 points.", "seats": 4 },
+    { "id": "stick", "name": "Stick the Dealer", "about": "When everyone passes twice, the dealer must make trump.", "seats": 4, "options": { "stick": true } },
+    { "id": "quick", "name": "Quick to 5", "about": "The same game, to 5 points.", "seats": 4, "options": { "target": 5 } },
+    { "id": "best-bower", "name": "Best Bower", "about": "A joker joins the pack and beats every card. To 11 points.", "seats": 4, "options": { "joker": true, "target": 11 } },
+    { "id": "long-pack", "name": "32 Cards", "about": "Sevens and eights too, so more cards stay out of play.", "seats": 4, "options": { "pack": 32 } }
+  ]
+}

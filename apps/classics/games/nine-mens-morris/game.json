@@ -1,0 +1,29 @@
+{
+  "id": "nine-mens-morris",
+  "title": "Nine Men’s Morris",
+  "about": "Three in a row make a mill, and every mill takes a man.",
+  "kind": "board",
+  "tags": ["strategy", "two players", "clock"],
+  "skins": ["oak", "slate", "beach"],
+  "how": [
+    { "title": "Goal", "text": "Take the other side’s men until only two are left, or leave them no man that can move." },
+    { "title": "First, put your men down", "text": "Light goes first. Take turns to tap a free point and put a man there, until all are on the board." },
+    { "title": "Then slide them", "text": "Tap one of your men, then the next point along a line. Or drag him there. There is no jumping." },
+    { "title": "Mills", "text": "Three of your men in a row on one line are a mill. Each time you close one, take a man of theirs off the board. He never comes back. Two mills at once still take only one man, unless you play one for each mill." },
+    { "title": "Safe in a mill", "text": "You may not take a man who stands in a mill, unless all of theirs do." },
+    { "title": "Open and close", "text": "Slide a man out of a mill and back again, and you have closed it anew. Between two mills, one man can close one with every move." },
+    { "title": "Flying", "text": "With only three men left you may move a man to any free point, not just the next one. Six Men and No Flying are played without this." },
+    { "title": "Draws", "text": "Nobody wins if the same position comes three times, after 50 moves each without a mill, if the board fills up, or if both agree." },
+    { "title": "Three men", "text": "On the smallest board nothing is taken. The first to get three in a row wins. Once your three are down they fly: move any of them to any free point." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Nine Men", "about": "The classic, with flying at the end." },
+    { "id": "six", "name": "Six Men", "about": "Two squares, six men and no flying. A shorter fight.", "options": { "men": 6, "fly": false } },
+    { "id": "three", "name": "Three Men", "about": "Put down three men, then move them to any free point. The first three in a row wins.", "options": { "men": 3, "diagonals": true } },
+    { "id": "twelve", "name": "Twelve Men", "about": "Lines across the corners, and a crowded board.", "options": { "men": 12, "diagonals": true } },
+    { "id": "ten", "name": "Ten Men", "about": "Put a man down or slide one, as you like, from the first turn.", "options": { "men": 10, "early": true } },
+    { "id": "grounded", "name": "No Flying", "about": "Nine men who only ever slide, to the last.", "options": { "fly": false } },
+    { "id": "double", "name": "Double Mills", "about": "Close two mills with one man, and take two.", "options": { "each": true } },
+    { "id": "blitz", "name": "Blitz 3+2", "about": "Nine men, three minutes each, and two seconds more for every move.", "clock": { "base": 180000, "plus": 2000 } }
+  ]
+}

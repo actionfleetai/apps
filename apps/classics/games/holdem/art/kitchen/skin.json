@@ -1,0 +1,28 @@
+{
+  "name": "Kitchen Table",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["chip-25", "diamonds-ace", "chip-100"],
+  "from": ["cards/four-colour"],
+  "parts": {
+    "chip-5": {"file": "chip-5.webp", "about": "The counter worth 5 points, seen from above and a little from the front, so that it can be stacked: each lies 11 % higher than the one below", "size": [112, 112]},
+    "chip-25": {"file": "chip-25.webp", "about": "The counter worth 25 points, seen from above and a little from the front, so that it can be stacked: each lies 11 % higher than the one below", "size": [112, 112]},
+    "chip-100": {"file": "chip-100.webp", "about": "The counter worth 100 points, seen from above and a little from the front, so that it can be stacked: each lies 11 % higher than the one below", "size": [112, 112]},
+    "chip-500": {"file": "chip-500.webp", "about": "The counter worth 500 points, seen from above and a little from the front, so that it can be stacked: each lies 11 % higher than the one below", "size": [112, 112]},
+    "chip-2500": {"file": "chip-2500.webp", "about": "The counter worth 2500 points, seen from above and a little from the front, so that it can be stacked: each lies 11 % higher than the one below", "size": [112, 112]},
+    "button": {"file": "button.webp", "about": "The button: it lies before whoever deals this hand", "size": [112, 112]},
+    "cloth": {"file": "cloth.webp", "about": "The playing cloth. The outer third on each side is its edge and keeps its shape; the middle is stretched to fit", "size": [840, 840]},
+    "table": {"file": "table.webp", "about": "The table under the cloth, behind everything", "size": [900, 900]}
+  },
+  "colors": {
+    "table": "#e8cfa4",
+    "ink": "#33241a",
+    "mark": "#b8431f",
+    "on-mark": "#ffffff",
+    "last": "#d99a2b",
+    "good": "#1c6b3c",
+    "bad": "#b3301f",
+    "plate": "#fbf3e2",
+    "cloth-ink": "#2f2a2a"
+  }
+}

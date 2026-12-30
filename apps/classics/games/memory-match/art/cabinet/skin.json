@@ -1,0 +1,43 @@
+{
+  "name": "Cabinet",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["picture-1", "picture-6"],
+  "parts": {
+    "picture-1": {"file": "picture-1.webp", "about": "A blue teapot", "size": [222, 222]},
+    "picture-2": {"file": "picture-2.webp", "about": "A brass key", "size": [222, 222]},
+    "picture-3": {"file": "picture-3.webp", "about": "A pink scallop shell", "size": [222, 222]},
+    "picture-4": {"file": "picture-4.webp", "about": "An acorn", "size": [222, 222]},
+    "picture-5": {"file": "picture-5.webp", "about": "A red sailing boat", "size": [222, 222]},
+    "picture-6": {"file": "picture-6.webp", "about": "A red mushroom with white spots", "size": [222, 222]},
+    "picture-7": {"file": "picture-7.webp", "about": "A golden bell", "size": [222, 222]},
+    "picture-8": {"file": "picture-8.webp", "about": "A candle", "size": [222, 222]},
+    "picture-9": {"file": "picture-9.webp", "about": "A purple spinning top", "size": [222, 222]},
+    "picture-10": {"file": "picture-10.webp", "about": "A green pear", "size": [222, 222]},
+    "picture-11": {"file": "picture-11.webp", "about": "Two cherries", "size": [222, 222]},
+    "picture-12": {"file": "picture-12.webp", "about": "An orange button", "size": [222, 222]},
+    "picture-13": {"file": "picture-13.webp", "about": "A spool of thread", "size": [222, 222]},
+    "picture-14": {"file": "picture-14.webp", "about": "A hot-air balloon", "size": [222, 222]},
+    "picture-15": {"file": "picture-15.webp", "about": "A cactus in a pot", "size": [222, 222]},
+    "picture-16": {"file": "picture-16.webp", "about": "A purple umbrella", "size": [222, 222]},
+    "picture-17": {"file": "picture-17.webp", "about": "A lighthouse", "size": [222, 222]},
+    "picture-18": {"file": "picture-18.webp", "about": "An anchor", "size": [222, 222]},
+    "picture-19": {"file": "picture-19.webp", "about": "A blue drum", "size": [222, 222]},
+    "picture-20": {"file": "picture-20.webp", "about": "An autumn leaf", "size": [222, 222]},
+    "picture-21": {"file": "picture-21.webp", "about": "A watering can", "size": [222, 222]},
+    "picture-22": {"file": "picture-22.webp", "about": "A green engine", "size": [222, 222]},
+    "picture-23": {"file": "picture-23.webp", "about": "A yellow birdhouse", "size": [222, 222]},
+    "picture-24": {"file": "picture-24.webp", "about": "A starfish", "size": [222, 222]},
+    "front": {"file": "front.webp", "about": "The side with the picture, without it: the pictures are laid on it", "size": [260, 296]},
+    "back": {"file": "back.webp", "about": "The back of every card: green cloth with a golden star", "size": [260, 296]},
+    "table": {"file": "table.webp", "about": "Behind everything, cut to the shape of the screen", "size": [1000, 1000]}
+  },
+  "colors": {
+    "table": "#2d1f18",
+    "ink": "#f8eedb",
+    "mark": "#ffce5c",
+    "last": "#e9b44c",
+    "good": "#a6e08c",
+    "bad": "#f0907c"
+  }
+}

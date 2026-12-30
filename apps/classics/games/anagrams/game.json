@@ -1,0 +1,28 @@
+{
+  "id": "anagrams",
+  "title": "Anagrams",
+  "about": "One handful of letters, and all the words that hide in it.",
+  "kind": "words",
+  "tags": ["words", "letters", "daily", "alone", "race"],
+  "skins": ["typewriter", "stamps"],
+  "how": [
+    { "title": "Goal", "text": "Make words from the letters you have. There is a place on the paper for every common word they make, the short ones first. At least one word uses every letter." },
+    { "title": "Make a word", "text": "Tap the letters in order, or type them, then press Enter. Each letter can be used once in a word. Words have three letters or more, and with eight letters four or more. Shuffle puts the letters in another order: that often helps. On a keyboard, the space bar shuffles and Escape clears the word." },
+    { "title": "Points", "text": "A word gives a point for each letter. A word with all the letters gives twice that. A rarer word has no place on the paper, but if it is in the word list it is a bonus, for half the points." },
+    { "title": "A letter", "text": "If you are stuck, take a letter. It goes to a word you have not found, and that word is worth one point less, or two if it uses all the letters." },
+    { "title": "Winning", "text": "Alone, reach the small flag on the bar before the time is up: it stands at two fifths of the points. After that, every word more is for your best score. Without a clock, press Finish when you have had enough." },
+    { "title": "Untangle", "text": "Ten jumbled words, one at a time. Each uses all of its letters. Place the last one and the word is checked. Pass puts a word off until later. You get a point for each letter you placed yourself." },
+    { "title": "Race", "text": "Everyone has the same letters, and sees only how many words and points the others have. Most points win, and if two are level, whoever got there first. It ends with the time, when all have pressed Finish, or once nobody can do better. In a race to untangle without a clock, the others get one more minute once someone has done all ten." },
+    { "title": "Together", "text": "Everyone finds words for one paper. You win or lose as one. To finish before the time, everyone has to press Finish." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic 7", "about": "Seven letters, two minutes, every word you can find." },
+    { "id": "six", "name": "Six Letters", "about": "Fewer letters, shorter words, two minutes.", "options": { "letters": 6 } },
+    { "id": "sprint", "name": "Sprint", "about": "Six letters and one minute.", "options": { "letters": 6, "time": 60 } },
+    { "id": "untangle", "name": "Untangle Ten", "about": "Ten jumbled words of six letters, one after another. No clock.", "options": { "mode": "untangle", "letters": 6, "time": 0 } },
+    { "id": "long", "name": "Long Ones", "about": "Eight letters, and only words of four or more. No clock.", "options": { "letters": 8, "time": 0 } },
+    { "id": "calm", "name": "No Clock", "about": "Seven letters and all the time you like.", "options": { "time": 0 } },
+    { "id": "first", "name": "First Five", "about": "Five letters and no clock: a gentle one to begin with.", "options": { "letters": 5, "time": 0 } },
+    { "id": "rush", "name": "Ten in Two", "about": "Untangle ten words of five letters in two minutes.", "options": { "mode": "untangle", "letters": 5, "time": 120 } }
+  ]
+}

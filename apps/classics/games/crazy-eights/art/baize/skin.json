@@ -1,0 +1,23 @@
+{
+  "name": "Green Baize",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["suit-hearts", "spades-8"],
+  "from": ["cards/classic", "tops/felt-green"],
+  "parts": {
+    "suit-clubs": {"file": "suit-clubs.webp", "about": "The marker for clubs: a round counter with the suit on it. It lies on a wild card, and says which suit to follow", "size": [160, 160]},
+    "suit-diamonds": {"file": "suit-diamonds.webp", "about": "The marker for diamonds: a round counter with the suit on it. It lies on a wild card, and says which suit to follow", "size": [160, 160]},
+    "suit-hearts": {"file": "suit-hearts.webp", "about": "The marker for hearts: a round counter with the suit on it. It lies on a wild card, and says which suit to follow", "size": [160, 160]},
+    "suit-spades": {"file": "suit-spades.webp", "about": "The marker for spades: a round counter with the suit on it. It lies on a wild card, and says which suit to follow", "size": [160, 160]}
+  },
+  "colors": {
+    "table": "#256045",
+    "ink": "#f6f1e3",
+    "mark": "#ffd76a",
+    "on-mark": "#2a2310",
+    "last": "#e9b44c",
+    "good": "#b5e59a",
+    "bad": "#f0705a",
+    "on-bad": "#2a0f0a"
+  }
+}

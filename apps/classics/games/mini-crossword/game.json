@@ -1,0 +1,26 @@
+{
+  "id": "mini-crossword",
+  "title": "Mini Crossword",
+  "about": "A crossword for a coffee break. Read the clue, and write the word.",
+  "kind": "words",
+  "tags": ["words", "clues", "solo", "daily", "together"],
+  "skins": ["pencil", "sampler"],
+  "how": [
+    { "title": "Goal", "text": "Fill every white square with a letter, so that each word fits its clue. Every letter is part of a word across and of a word down." },
+    { "title": "Write", "text": "The clue is above the keys. Type the word, and the pencil goes on to the next empty square by itself, then to the next clue." },
+    { "title": "Get about", "text": "Tap a square to go there. Tap it again, or tap the clue, to turn from across to down. The arrows beside the clue go to the clue before and the next, and Clues shows them all." },
+    { "title": "Mistakes", "text": "Check strikes out what is wrong, and what is right stays for good. In some variants mistakes are struck out at once, and in others you hear only, once the grid is full, whether all of it is right." },
+    { "title": "Stuck?", "text": "The words that cross give you letters. ___ in a clue is the word itself, left out. Letter, where a variant has it, fills in the chosen square for you, with a mark in its corner." },
+    { "title": "Race", "text": "Everyone has the same crossword, on a grid of their own. The first to finish wins, and you see how far the others are. Letter is not there in a race." },
+    { "title": "Together", "text": "All write on one grid, each with a colour of their own. A dot shows where the others are." },
+    { "title": "Keys", "text": "Letters write, Backspace rubs out, arrows move. Space turns from across to down, and Enter goes to the next clue." }
+  ],
+  "presets": [
+    { "id": "mini", "name": "Mini", "about": "5 × 5. Check it whenever you like." },
+    { "id": "midi", "name": "Midi", "about": "7 × 7, with words of up to seven letters.", "options": { "size": 7 } },
+    { "id": "quick", "name": "Quick", "about": "5 × 5 with plain clues, a few letters to start, and mistakes shown at once.", "options": { "clues": "easy", "check": "show", "start": true } },
+    { "id": "no-checks", "name": "No Checks", "about": "5 × 5. You hear only whether the full grid is right.", "options": { "check": "none", "help": false } },
+    { "id": "twisted", "name": "Twisted", "about": "5 × 5, and most clues have a twist: read them twice.", "options": { "clues": "hard" } },
+    { "id": "six", "name": "Six by Six", "about": "6 × 6, with mistakes shown at once.", "options": { "size": 6, "check": "show" } }
+  ]
+}

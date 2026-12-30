@@ -1,0 +1,63 @@
+.shikaku-play { --side: 6px; }
+.shikaku { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+
+/* ---------- the bare board ---------- */
+.shikaku .board::before { --u: calc(100cqw / var(--across)); content: ''; position: absolute; inset: calc(var(--u) * 0.1); background: var(--ground) calc(var(--u) * 0.1) calc(var(--u) * 0.1) / calc(var(--u) * 3); }
+.shikaku .board::after { --u: calc(100cqw / var(--across)); content: ''; position: absolute; inset: 0; border: calc(var(--u) * 0.2) solid transparent; border-image: var(--rim) 12.5% stretch; filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.35)); pointer-events: none; }
+/* No higher than the board needs, so that what is under it stays near. */
+.shikaku .board-fit { flex: 0 1 calc((100cqw + 4px) * (var(--rows) + 0.4) / (var(--cols) + 0.4)); }
+
+/* ---------- patches ---------- */
+.shikaku .laid .piece-text { width: 100%; height: 100%; z-index: 0; }
+/* What grows or is sewn in a patch ends under its border. */
+.fills { position: absolute; inset: 0; clip-path: inset(calc(var(--u) * 0.05)); }
+.patch { position: relative; display: block; width: 100%; height: 100%; }
+.fills, .patch.draft { display: grid; grid-template: repeat(var(--down), 1fr) / repeat(var(--across), 1fr); }
+.patch::before { content: ''; position: absolute; inset: calc(var(--u) * 0.035); border-radius: calc(var(--u) * 0.06); box-shadow: 0 calc(var(--u) * 0.03) calc(var(--u) * 0.08) rgb(0 0 0 / 0.5); }
+.patch::after { content: ''; position: absolute; inset: 0; border: calc(var(--u) * 0.2) solid transparent; border-image: var(--edge) 10% stretch; }
+.fills > span { position: relative; clip-path: inset(calc(var(--u) * 0.03)); margin: calc(var(--u) * -0.03); animation: fill 0.26s calc(var(--late) * 40ms) backwards cubic-bezier(0.3, 1.5, 0.6, 1); }
+.patch .part { width: 100%; height: 100%; }
+@keyframes fill { from { opacity: 0; scale: 0.6; } }
+.done .fills > span { animation: done 0.55s calc((var(--x) + var(--y) + var(--late)) * 55ms) ease-in-out; }
+@keyframes done { 40% { filter: brightness(1.22) saturate(1.2); } }
+
+.patch.draft::before { border: max(2px, calc(var(--u) * 0.055)) dashed var(--c-draft); background: rgb(255 255 255 / 0.34); box-shadow: none; }
+.patch.draft::after { content: none; }
+.draft b { place-self: center; min-width: 1.6em; padding: 0.22em 0.3em; border-radius: 0.35em; text-align: center; font-size: clamp(13px, calc(var(--u) * 0.36), 30px); line-height: 1; background: var(--c-label); color: var(--c-label-ink); opacity: 0.92; }
+
+.shikaku .number .part { filter: none; }
+.shikaku .number .piece-text { font-size: calc(var(--u) * 0.46); font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--c-digit); translate: -2% -3%; }
+
+/* ---------- drawn over them, in cells ---------- */
+.drawn rect, .drawn circle { stroke-width: 0.09; }
+/* A dark edge, so that they are seen on pale ground too. */
+.drawn .now, .drawn .corner, .drawn .hinted, .drawn .look { filter: drop-shadow(0 0 0.025px rgb(0 0 0 / 0.8)) drop-shadow(0 0 0.045px rgb(0 0 0 / 0.65)); }
+.drawn .now { stroke: var(--c-mark); stroke-width: 0.08; }
+.drawn .now.fits { stroke-width: 0.15; }
+/* Under the numbers, so that they stay clear. */
+.shikaku .inside { fill: color-mix(in srgb, var(--c-mark) 42%, transparent); stroke: none; }
+.drawn .corner { stroke: var(--c-mark); stroke-width: 0.12; }
+.drawn .hinted { stroke: var(--c-mark); stroke-width: 0.13; stroke-dasharray: 0.24 0.17; animation: here 0.8s infinite alternate ease-in-out; }
+.drawn .look { stroke: var(--c-mark); }
+.drawn .theirs { stroke: var(--c-mark); stroke-dasharray: 0.12 0.12; }
+@keyframes here { to { opacity: 0.65; } }
+.drawn .wrong rect { stroke: var(--c-bad); stroke-width: 0.11; }
+.drawn .wrong circle { stroke: #fff; stroke-width: 0.04; fill: var(--c-bad); }
+.drawn .wrong path { stroke: #fff; stroke-width: 0.07; }
+.drawn .size rect { stroke: none; fill: var(--c-label); filter: drop-shadow(0 0.03px 0.05px rgb(0 0 0 / 0.5)); }
+.drawn .size text { stroke: none; fill: var(--c-label-ink); font-family: var(--font-sans); font-weight: 700; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.drawn .size path { stroke: var(--c-label-ink); stroke-width: 0.1; }
+
+/* The keyboard's place, seen on pale cloth and on dark patches alike. */
+.shikaku .spot:focus-visible { outline: 3px solid var(--c-label); outline-offset: -3px; box-shadow: inset 0 0 0 5px var(--c-label-ink); z-index: 600; }
+
+/* ---------- under the board ---------- */
+.below { flex: none; width: clamp(min(100%, 330px), calc((100cqh - 54px) * (var(--cols) + 0.4) / (var(--rows) + 0.4)), 100%); min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 8px; }
+.below .so-far { font-size: 16px; font-variant-numeric: tabular-nums; }
+.below .btn { background: color-mix(in srgb, currentColor 16%, transparent); color: inherit; }
+.below .btn:hover:not(:disabled) { background: color-mix(in srgb, currentColor 26%, transparent); }
+
+/* ---------- beside a name ---------- */
+.extra { white-space: nowrap; }
+.extra .along { width: 54px; height: 6px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, currentColor 24%, transparent); }
+.extra .along i { display: block; height: 100%; border-radius: 3px; background: var(--c-good); transition: width 0.3s; }

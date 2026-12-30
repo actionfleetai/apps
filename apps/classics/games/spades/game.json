@@ -1,0 +1,27 @@
+{
+  "id": "spades",
+  "title": "Spades",
+  "about": "Say how many tricks you will take, then take them. Spades beat everything.",
+  "kind": "cards",
+  "tags": ["tricks", "partners", "2 to 4 players"],
+  "engine": "tricks",
+  "skins": ["blanket", "porch"],
+  "how": [
+    { "title": "Goal", "text": "Take as many tricks as you and your partner bid. Your partner sits across from you. The first side to 500 points wins, or to 250 in a short game. If both get there in one hand, the higher score wins." },
+    { "title": "Bid", "text": "Look at your cards and say how many tricks you will take. High cards and spades take tricks. The bids of partners are added up." },
+    { "title": "Tricks", "text": "Everyone plays one card of the suit that was led, if they have one. The highest card of that suit takes the trick, and leads the next. Aces are high." },
+    { "title": "Spades are trump", "text": "Without a card of the suit that was led you may play any card. A spade beats every other suit. Nobody may lead a spade until one has been played, unless spades are all they have." },
+    { "title": "Points", "text": "Made: ten points for each trick you bid. Not made: you lose ten for each. Each trick more than you bid is one point and one bag, and every ten bags cost 100 points." },
+    { "title": "Nil", "text": "A bid of no tricks. Take none and your side scores 100 points; take one and it loses 100. Your partner’s own bid still counts, but the tricks you take do not help it: they are only bags." },
+    { "title": "Blind nil", "text": "In some variants a player 100 points or more behind may bid nil before they look at their cards, for 200 points either way. Not when two play." },
+    { "title": "Two players", "text": "Without partners two can play. You make your hands first: look at a card and keep it, or put it away and take the next one unseen, until both have 13." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic 500", "about": "Partners, nil and bags, to 500 points.", "seats": 4 },
+    { "id": "short", "name": "Short 250", "about": "The same game, to 250 points.", "seats": 4, "options": { "target": 250 } },
+    { "id": "alone", "name": "Alone", "about": "Everyone for themselves. Two, three or four players.", "seats": 3, "options": { "partners": false, "target": 250 } },
+    { "id": "no-bags", "name": "No Bags", "about": "Extra tricks cost nothing.", "seats": 4, "options": { "bags": false } },
+    { "id": "blind", "name": "Blind Nil", "about": "Far behind, you may bid nil before you look at your cards.", "seats": 4, "options": { "nil": "blind" } },
+    { "id": "one-hand", "name": "One Hand", "about": "One deal, and the most points win.", "seats": 4, "options": { "target": 0 } }
+  ]
+}

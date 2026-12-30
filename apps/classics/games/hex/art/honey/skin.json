@@ -1,0 +1,28 @@
+{
+  "name": "Honeycomb",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["dark", "light"],
+  "parts": {
+    "dark": {"file": "dark.webp", "about": "The dark stone, seen from above: it has another sign than the other side’s, not only another colour", "size": [192, 192]},
+    "light": {"file": "light.webp", "about": "The light stone, seen from above: it has another sign than the other side’s, not only another colour", "size": [192, 192]},
+    "hex-7": {"file": "hex-7.webp", "about": "The rhombus of 7 × 7 cells, on its long side. Each cell is a six-sided tile 1 wide; the frame ends 0.96 from the middle of the outer cells", "size": [976, 641]},
+    "y-7": {"file": "y-7.webp", "about": "The triangle with 7 cells to a side. Each cell is a six-sided tile 1 wide; the frame ends 0.96 from the middle of the outer cells", "size": [744, 644]},
+    "hex-9": {"file": "hex-9.webp", "about": "The rhombus of 9 × 9 cells, on its long side. Each cell is a six-sided tile 1 wide; the frame ends 0.96 from the middle of the outer cells", "size": [1107, 708]},
+    "y-9": {"file": "y-9.webp", "about": "The triangle with 9 cells to a side. Each cell is a six-sided tile 1 wide; the frame ends 0.96 from the middle of the outer cells", "size": [821, 711]},
+    "hex-11": {"file": "hex-11.webp", "about": "The rhombus of 11 × 11 cells, on its long side. Each cell is a six-sided tile 1 wide; the frame ends 0.96 from the middle of the outer cells", "size": [1179, 741]},
+    "y-11": {"file": "y-11.webp", "about": "The triangle with 11 cells to a side. Each cell is a six-sided tile 1 wide; the frame ends 0.96 from the middle of the outer cells", "size": [858, 743]},
+    "hex-13": {"file": "hex-13.webp", "about": "The rhombus of 13 × 13 cells, on its long side. Each cell is a six-sided tile 1 wide; the frame ends 0.96 from the middle of the outer cells", "size": [1200, 745]},
+    "y-13": {"file": "y-13.webp", "about": "The triangle with 13 cells to a side. Each cell is a six-sided tile 1 wide; the frame ends 0.96 from the middle of the outer cells", "size": [998, 864]}
+  },
+  "colors": {
+    "table": "#f8e6bd",
+    "ink": "#3d2a1c",
+    "mark": "#a8430f",
+    "last": "#a5cf6e",
+    "good": "#d23c1e",
+    "bad": "#b8321d",
+    "dark": "#2f2019",
+    "light": "#fffaf0"
+  }
+}

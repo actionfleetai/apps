@@ -1,0 +1,9 @@
+/* Seven cards beside each other need the whole width of a phone. */
+.pyramid-play { --side: 4px; }
+/* The board is as large as its room, so shares of the one are shares of the other. */
+.pyramid-left, .pyramid-taken { position: absolute; pointer-events: none; }
+.pyramid-left { display: grid; place-items: end center; padding-bottom: 5px; z-index: 650; }
+.pyramid-left b { min-width: 30px; padding: 0 7px; border-radius: 99px; text-align: center; font-size: 13px; line-height: 20px; font-variant-numeric: tabular-nums; background: var(--c-count); color: var(--c-on-count); }
+/* Empty places are sunk into the stone a little. */
+.pyramid-play .slot > .part[data-part='slot'], .pyramid-taken { background: color-mix(in srgb, var(--c-hollow) 22%, transparent); border-radius: 7%; }
+.pyramid-play .slot > .slot-mark { width: 74%; opacity: 0.9; }

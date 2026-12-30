@@ -1,0 +1,28 @@
+{
+  "id": "go-game",
+  "title": "Go",
+  "about": "Two colours of stones, one empty board: surround more of it than the other side.",
+  "kind": "board",
+  "tags": ["strategy", "two players", "clock"],
+  "skins": ["kaya", "jade", "porcelain"],
+  "how": [
+    { "title": "Goal", "text": "Hold more of the board than the other side. Your stones count, and so do the empty points they surround. If the game counts by territory, only surrounded points and prisoners do." },
+    { "title": "Your turn", "text": "Black goes first. Tap a point where two lines cross to put a stone there. Stones never move. On a big board on a phone, tap once to aim and once more to play." },
+    { "title": "Capturing", "text": "The empty points next to a stone are its liberties. Stones of one colour that touch along the lines share theirs. Take away the last liberty, and all of them come off the board." },
+    { "title": "What is not allowed", "text": "You may not put a stone where it would have no liberty, unless it takes something. And you may not take back at once a single stone that has just taken one of yours. That is ko: play somewhere else first. If the whole board comes back a third time, nobody wins." },
+    { "title": "Living", "text": "A group with two separate empty points inside it can never be taken. These are its eyes. Do not fill them." },
+    { "title": "Passing", "text": "When nothing is left to gain, pass. After two passes in a row the board is counted." },
+    { "title": "Counting", "text": "Stones that could not escape are dead: they turn pale, and the points under them are marked for the other side. Tap a group to change that. When both sides agree, the count stands. If you do not agree, play on. White gets some points for going second: the komi. If Black began with handicap stones and stones count, White also gets a point for each of them but one." },
+    { "title": "Capture games", "text": "In First Capture, whoever takes a stone first wins at once: the best way to start. In Five Captured, it takes five. If both sides pass, the board is counted." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "9 × 9 Classic", "about": "The whole game on a small board, in ten minutes." },
+    { "id": "first", "name": "First Capture", "about": "Take one stone and you win. Start here if you are new.", "options": { "goal": 1, "komi": 0, "warn": true } },
+    { "id": "five", "name": "Five Captured", "about": "The first to take five stones wins.", "options": { "goal": 5, "komi": 0, "warn": true } },
+    { "id": "medium", "name": "13 × 13", "about": "Room for corners and a middle. Half an hour.", "options": { "size": 13 } },
+    { "id": "full", "name": "19 × 19", "about": "The full board, as masters play it.", "options": { "size": 19 } },
+    { "id": "handicap", "name": "Handicap", "about": "Black begins with four stones on 13 × 13.", "options": { "size": 13, "handicap": 4, "komi": 1 } },
+    { "id": "blitz", "name": "Blitz 3+2", "about": "9 × 9 with three minutes each, and two seconds more for every move.", "clock": { "base": 180000, "plus": 2000 } },
+    { "id": "territory", "name": "Territory", "about": "Only surrounded points and prisoners count.", "options": { "scoring": "territory", "komi": 13 } }
+  ]
+}

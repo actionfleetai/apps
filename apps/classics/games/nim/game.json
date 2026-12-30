@@ -1,0 +1,25 @@
+{
+  "id": "nim",
+  "title": "Nim",
+  "about": "Take as many as you like from one heap. Everything turns on the last one.",
+  "kind": "board",
+  "tags": ["quick", "two players", "thinking"],
+  "skins": ["river", "macarons", "wood"],
+  "how": [
+    { "title": "Goal", "text": "Take the last one and you win. In some games the last one loses instead: the bold line at the top always says which." },
+    { "title": "Your turn", "text": "Take one or more from a single heap. You may take the whole heap. You cannot pass." },
+    { "title": "Choosing", "text": "Tap a stone to choose it and all above it. Or slide a finger over the stones until the number is right. Then press Take, or tap the same stone again." },
+    { "title": "At most", "text": "In Twenty-One there is one heap, and you take one, two or three each turn. They go row by row from the top, each row from the left: tap the third to take three." },
+    { "title": "Both heaps", "text": "In Wythoff you may also take the same number from both heaps at once: choose in one heap, then press From both." },
+    { "title": "Pins", "text": "In Kayles, knock down one pin, or two that stand side by side with no gap between them. Tap a pin, then the one beside it if you want both." },
+    { "title": "A first trick", "text": "In Classic, leave two heaps of the same size, then copy in one what the other side does in the other. The last one will be yours." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Heaps of 3, 4 and 5. The last one wins." },
+    { "id": "marienbad", "name": "Marienbad", "about": "Heaps of 1, 3, 5 and 7. The last one loses.", "options": { "heaps": "1-3-5-7", "lose": true } },
+    { "id": "twenty-one", "name": "Twenty-One", "about": "One heap of 21. Take 1, 2 or 3 each turn.", "options": { "heaps": "21", "most": 3 } },
+    { "id": "wythoff", "name": "Wythoff", "about": "Two heaps. Take from one, or the same from both.", "options": { "heaps": "5-8", "from": "both" } },
+    { "id": "kayles", "name": "Kayles", "about": "A row of 13 pins, one of them down. Knock over one, or two side by side.", "options": { "heaps": "1-11", "from": "row" } },
+    { "id": "surprise", "name": "Surprise", "about": "Three or four heaps, different every time.", "options": { "heaps": "chance" } }
+  ]
+}

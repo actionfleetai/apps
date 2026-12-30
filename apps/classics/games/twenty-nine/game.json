@@ -1,0 +1,29 @@
+{
+  "id": "twenty-nine",
+  "title": "Twenty-Nine",
+  "about": "Bid on four cards, hide the trump, and take the points you promised. Jacks and nines are highest.",
+  "kind": "cards",
+  "tags": ["tricks", "partners", "bidding", "4 players"],
+  "engine": "tricks",
+  "skins": ["indigo", "courtyard"],
+  "how": [
+    { "title": "Goal", "text": "You and your partner, who sits across from you, play against the other two. First to 6 game points wins. A side that falls to −6 has lost." },
+    { "title": "The cards", "text": "Sevens and up, in an order of their own: jack, nine, ace, ten, king, queen, eight, seven. A jack counts 3 points, a nine 2, an ace 1 and a ten 1. The last trick counts 1 more, so there are 29. The row under your cards shows it all." },
+    { "title": "Bid", "text": "Everyone gets four cards. In turn, say how many points your side will take, 16 or more, or pass. It goes round until nobody bids higher. If everyone else passes, the dealer has to bid 16." },
+    { "title": "Hide the trump", "text": "Whoever bid most chooses the trump and tells nobody, not even their partner. Then everyone gets four more cards." },
+    { "title": "Tricks", "text": "Left of the dealer leads. Play a card of the suit that was led, if you have one. The highest card of that suit takes the trick, and its winner leads the next. While the trump is hidden it beats nothing." },
+    { "title": "Ask for the trump", "text": "If you cannot follow, you may throw any card, or ask for the trump. Then everyone sees it, and you play one if you have any. From this trick on the highest trump takes the trick, even one that was thrown before you asked." },
+    { "title": "The royal pair", "text": "The king and queen of trump in one hand are worth 4. Once your side has taken a trick with the trump shown, you can show them on your turn. The bidding side then needs 4 points fewer, though never under 16. If the other side shows them, it needs 4 more." },
+    { "title": "Game points", "text": "If the bidding side takes the points it needs, it wins 1 game point. If not, it loses 1. The other side’s game points stay as they are. If nobody asked for the trump in all eight tricks, the hand does not count." },
+    { "title": "Doubles", "text": "Only where doubling is on. Once the trump is hidden, either of the other side may double the hand to 2 game points. Then either of the bidding side may double again, to 4. You decide on your first four cards." },
+    { "title": "A single hand", "text": "Only where it is on. With all eight cards in hand, you may say that you take every trick alone. There is no trump, your partner lays their cards aside, and you lead. All eight tricks win 3 game points. One lost trick ends the hand and loses 3." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "29 points, the royal pair, and 6 game points to win.", "seats": 4 },
+    { "id": "twenty-eight", "name": "Twenty-Eight", "about": "Only the cards count: nothing for the last trick, and no royal pair.", "seats": 4, "options": { "last": false, "pair": false } },
+    { "id": "no-pairs", "name": "No Pairs", "about": "The king and queen of trump are cards like any others.", "seats": 4, "options": { "pair": false } },
+    { "id": "doubles", "name": "Doubles", "about": "Double a bid you do not believe, for 2 game points. Doubled again it is 4.", "seats": 4, "options": { "double": true } },
+    { "id": "single-hand", "name": "Single Hand", "about": "Take all eight tricks without your partner and without a trump, for 3 game points.", "seats": 4, "options": { "alone": true } },
+    { "id": "quick", "name": "Quick", "about": "The same game, to 3 game points.", "seats": 4, "options": { "target": 3 } }
+  ]
+}

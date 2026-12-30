@@ -1,0 +1,28 @@
+{
+  "id": "kings-in-the-corner",
+  "title": "Kings in the Corner",
+  "about": "Build down in red and black on piles that everyone shares, and be first to run out of cards.",
+  "kind": "cards",
+  "engine": "melds",
+  "tags": ["easy", "family", "2 to 6 players"],
+  "skins": ["baize", "garden", "lantern"],
+  "how": [
+    { "title": "Goal", "text": "Be the first to play your last card. Everyone starts with seven cards. The rest are the stock, with four cards turned up round it." },
+    { "title": "Your turn", "text": "You draw one card. Then play as many cards as you can, one after the other, and end your turn when you like. You never have to play." },
+    { "title": "Building down", "text": "A card goes on a pile if it is one lower than the top card and of the other colour: a black 7 on a red 8. Nothing goes on an ace." },
+    { "title": "Kings", "text": "A king goes to one of the four empty corners and starts a new pile there. Red and black queens follow, and so on down." },
+    { "title": "Whole piles", "text": "A pile may move onto another when its first card fits the other's top card. That leaves an empty place beside the stock, and any card from your hand but a king may fill it: the way to get rid of a card that fits nowhere." },
+    { "title": "The stock runs out", "text": "Play goes on without drawing. When everyone in turn plays nothing, the hand is over and the fewest points win." },
+    { "title": "Points", "text": "Cards left in your hand count against you: 10 for a king, 1 for any other. When playing to 25 or 50, hands are dealt until someone has that many. Then the fewest points win; if two share them, another hand is dealt." },
+    { "title": "Alone", "text": "In Solo you play all 52 cards. When your hand is empty you draw again. End a turn with too many cards in your hand, and the game is lost." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Seven cards each. The first to play them all wins.", "seats": 2 },
+    { "id": "quick", "name": "Quick", "about": "Five cards each, and it is soon over.", "options": { "cards": 5 } },
+    { "id": "to-25", "name": "To 25", "about": "Cards left count against you. At 25 points the fewest win.", "seats": 3, "options": { "to": 25 } },
+    { "id": "big", "name": "Big Table", "about": "Six players, five cards each. The piles change with every turn.", "seats": 6, "options": { "cards": 5 } },
+    { "id": "open", "name": "Open Corners", "about": "Any card may open a corner, so there is more room for all.", "options": { "corners": "any" } },
+    { "id": "last", "name": "Draw Last", "about": "You draw at the end of your turn, and plan with what you have.", "options": { "draw": "end" } },
+    { "id": "solo", "name": "Solo", "about": "Alone, play the whole pack, and never keep more than twelve cards.", "seats": 1, "options": { "solo": 12 } }
+  ]
+}

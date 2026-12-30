@@ -1,0 +1,45 @@
+/* The heart in the middle of the trick: whole, and then in two. */
+.hearts-play .heart { width: calc(var(--pile) * 0.58); height: auto; }
+.hearts-play .heart.broken { animation: heart-breaks 0.45s cubic-bezier(0.3, 1.6, 0.6, 1); }
+@keyframes heart-breaks { from { scale: 1.35; } }
+.way { width: calc(var(--pile) * 0.62); fill: none; stroke: var(--c-mark); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+/* Beside the names. */
+.hearts-play .took .part { width: 19px; height: 19px; }
+/* This hand is beside the heart. All the points so far have a place of their own, at the end of the name. */
+.hearts-play .others .seat-name { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 6px; }
+.hearts-play .others .extra { display: contents; }
+.hearts-play .others .took { grid-area: 2 / 1 / 3 / 3; }
+.hearts-play .others .seat-name > small { grid-area: 2 / 2; }
+.hearts-play .total { font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.hearts-play .mine .extra { flex: 1; }
+.hearts-play .mine .total { margin-left: auto; }
+.fresh { padding: 6px 11px; border-radius: 12px; font-size: 13px; white-space: nowrap; background: color-mix(in srgb, var(--c-table) 90%, transparent); }
+/* Until three are chosen the button is an empty frame, with words that can be read. */
+.hearts-play .choosing .btn:disabled { opacity: 1; color: inherit; background: color-mix(in srgb, var(--c-table) 80%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 32%, transparent); }
+/* The button to pass with takes height from the table: five or six backs, each under its name, are smaller then. */
+.tricks:has(.way, [data-fly^='given-']) .round:is([data-seats='5'], [data-seats='6']) { --pile: min(16cqw, 9.5cqh, 104px); }
+/* Two or three players in a row of a phone: room for the points, both counters and the total. */
+@media (max-width: 899px) {
+  .hearts-play .others .seat { gap: 6px; padding-inline: 4px; }
+  .hearts-play .others .took { gap: 2px; }
+  .hearts-play .others .took .part { width: 16px; height: 16px; }
+  .hearts-play .others [data-part='queen'] + [data-part='jack'] { margin-left: -7px; }
+}
+/* Words lie on a sheet of their own, clear of the rose and the moons on the table. */
+.hearts-play .score-sheet table { background: color-mix(in srgb, var(--c-table) 90%, var(--c-ink)); }
+.hearts-play .felt-key { background: color-mix(in srgb, var(--c-table) 90%, transparent); }
+/* Seven columns, with six players. */
+.hearts-play .pad :is(th, td) { padding-inline: 5px; }
+@media (max-width: 380px) { .hearts-play .pad { font-size: 14px; } }
+/* Four in two rows of two. */
+@media (max-width: 899px) and (min-height: 521px) { .hearts-play .others[data-count='4'] > * { flex-basis: 45%; } }
+/* The empty places show on leather and on wood. */
+.hearts-play .place:not([data-on]) .lies { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 27%, transparent); }
+/* No line shows under a card that lies askew, and the ring round the best one is clear of the name. */
+.hearts-play .place .lies:has(> .card) { box-shadow: none; }
+.hearts-play .who { margin-bottom: 5px; }
+/* Three leave the middle free between the two at the top; lower down is your own card. */
+.hearts-play .round[data-seats='3'] .middle { translate: 0 calc(var(--pile) * -0.65); }
+/* What lies over the table hides it. */
+.hearts-play .over { background: var(--c-table); }
+.hearts-play .score-note { text-wrap: balance; }

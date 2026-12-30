@@ -1,0 +1,30 @@
+{
+  "id": "yacht",
+  "title": "Yacht",
+  "about": "Five dice, three rolls and a sheet to fill.",
+  "kind": "dice",
+  "engine": "dice",
+  "tags": ["dice", "solo", "family"],
+  "skins": ["parlour", "harbour", "midnight"],
+  "how": [
+    { "title": "Goal", "text": "Fill every box of your sheet. The most points win, and equal points share it." },
+    { "title": "Roll", "text": "You have three rolls a turn, or four if you chose so. Tap the dice you want to keep, then roll the others again. Kept dice may be rolled again later." },
+    { "title": "Fill a box", "text": "After any roll, tap a box to write your points there. The number in pencil is what it would bring now. Each box is filled once." },
+    { "title": "Nothing fits", "text": "You have to fill a box every turn, even for no points. Tap it twice to give it up." },
+    { "title": "Every sheet", "text": "Ones to sixes bring the sum of the dice with that number. Choice, or Chance, is the sum of any dice. Pairs and a full house are always of different numbers." },
+    { "title": "Yacht", "text": "A full house is three alike and two alike: the sum. Four of a kind: the sum of those four. Straights, 1 to 5 or 2 to 6: 30 each. Five alike: 50. There is no bonus." },
+    { "title": "Yatzy", "text": "Pairs, three alike and four alike: the sum of those dice only. Straight 1 to 5: 15. Straight 2 to 6: 20. Full house: the sum. Five alike: 50. With 63 or more in ones to sixes you get 50 more." },
+    { "title": "American", "text": "Three alike and four alike: the sum of all five dice. Full house: 25. Four in a row: 30. Five in a row: 40. Five alike: 50. With 63 or more in ones to sixes you get 35 more." },
+    { "title": "Stars, in American", "text": "Once five alike brought you 50, each further five alike is a star: 100 more. It goes in the box of its number. If that is filled, it goes in any lower box, and a full house or a straight then pays in full. The same boxes are open, without a star, if you gave up five alike for 0." },
+    { "title": "Six dice", "text": "As Yatzy, with more boxes: three pairs, five alike, a villa (three alike twice) and a tower (four alike and two alike), each for the sum. One to six is 21, and six alike are 100. With 84 or more in ones to sixes you get 100 more." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Twelve boxes. The Yacht, five alike, brings 50." },
+    { "id": "yatzy", "name": "Yatzy", "about": "With pairs, and 50 more for 63 in ones to sixes.", "options": { "rules": "yatzy" } },
+    { "id": "american", "name": "American", "about": "A bonus of 35, and stars worth 100 for more fives of a kind.", "options": { "rules": "american" } },
+    { "id": "forced", "name": "Forced Order", "about": "The boxes of Yacht, filled from top to bottom.", "options": { "order": "down" } },
+    { "id": "quick", "name": "Quick", "about": "Only ones to sixes, with the bonus.", "options": { "rules": "yatzy", "sheet": "upper" } },
+    { "id": "six", "name": "Six Dice", "about": "Twenty boxes, with towers and villas.", "options": { "rules": "yatzy", "dice": 6 } },
+    { "id": "four", "name": "Four Rolls", "about": "Yatzy with one more roll each turn.", "options": { "rules": "yatzy", "rolls": 4 } }
+  ]
+}

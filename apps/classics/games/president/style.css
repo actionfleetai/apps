@@ -1,0 +1,71 @@
+/* The pile is as large as the space between the places and the hand allows. */
+.president .shed-pile { container-type: size; gap: 12px; }
+.president .heap { --pile: min(34cqw, (100cqh - 34px) / 1.8, 170px); }
+/* A pile that is done with fades as one: its cards do not show through each other. */
+.president .shed-pile[data-closed] .laid { opacity: 1; }
+.president .shed-pile[data-closed] .heap { opacity: 0.5; transition: opacity 0.4s 0.4s; }
+/* What sends a move is in the skin's colour, so that it stands out on a dark table and on a light one. */
+.president .btn.main { background: var(--c-mark); color: var(--c-on-mark); }
+/* Cards are dealt from the middle. */
+.president .dealer { position: absolute; left: 50%; top: 35%; width: 40px; height: 56px; margin-left: -20px; }
+
+/* The places of the round. A place still open is faint. */
+.places { flex: none; width: min(100%, 620px); display: flex; justify-content: center; }
+.places li { flex: 0 1 108px; min-width: 0; display: grid; justify-items: center; align-content: start; gap: 2px; font-size: 12px; line-height: 1.15; text-align: center; }
+.places .badge { width: 34px; height: 34px; }
+.places li:not([data-won]) .badge { opacity: 0.7; }
+.places li > :last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+/* Seven in a row on a phone: each as wide as its word, so that none takes two lines. */
+@media (max-width: 420px) {
+  .places:has(li:nth-child(7)) { justify-content: space-between; }
+  .places:has(li:nth-child(7)) li { flex: 0 1 auto; min-width: 28px; font-size: 10.5px; white-space: nowrap; }
+}
+.places [data-won] .badge { animation: won 0.5s; }
+@keyframes won { 40% { scale: 1.5; } }
+.course { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 3px 10px; font-size: 13px; line-height: 20px; }
+.course .turned { padding: 0 9px; border-radius: 10px; font-weight: 600; background: var(--c-mark); color: var(--c-on-mark); }
+
+/* Cards handed over. */
+.swaps { flex: 1; min-height: 0; width: 100%; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: min(18px, 2cqh) 14px; font-size: 15px; text-align: center; }
+.swaps li { display: grid; justify-items: center; align-content: end; gap: 8px; }
+.swaps li:not(:has(.swapped)) { flex: 1 0 100%; }
+/* What went each way, side by side. */
+.swaps li:has(~ li .swapped), .swaps li:has(.swapped) ~ li:has(.swapped) { max-width: 47%; }
+.swapped { display: flex; gap: 8px; }
+.swapped .part { height: min(16cqh, 120px); filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.35)); }
+
+/* What the others still held when someone gave up. */
+.held { flex: 1; min-height: 0; width: 100%; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 8px 14px; font-size: 13px; --card: min(11cqw, 8cqh, 74px); }
+.held li { flex: 0 1 min(100%, 420px); min-width: 0; text-align: center; }
+.held:has(li:nth-child(4)) li { flex-basis: calc(50% - 7px); }
+
+.extra .rank { display: flex; }
+.extra .rank .badge { height: 20px; }
+.placed { display: flex; align-items: center; gap: 8px; }
+.placed .badge { width: 28px; height: 28px; }
+.president .shed-count > p { text-align: center; line-height: 1.5; }
+.points { white-space: nowrap; }
+.points::before { content: '· '; }
+.points b { font-weight: 600; }
+.points i { font-style: normal; }
+/* A chip of a phone has room for the cards left and the points, or for the place that was won. */
+@media (max-width: 899px) {
+  .others .extra { gap: 4px; }
+  .others .points { font-size: 12px; }
+  .others .points i { font-size: 0; }
+  .others .points i::before { content: 'pt'; font-size: 12px; }
+  .extra .rank:not([data-now]) { display: none; }
+  .others .seat { gap: 5px !important; padding-right: 3px !important; }
+  .others .shed-did { left: 1px; padding: 0 4px; font-size: 10.5px; line-height: 14px; }
+}
+@media (max-height: 680px) and (max-width: 559px) {
+  .places .badge { width: 28px; height: 28px; }
+  .places li { font-size: 11px; }
+  .swaps { font-size: 13.5px; }
+}
+/* On its side the places stand in a column beside the pile. */
+@media (max-height: 520px) and (min-width: 560px) {
+  .places { position: absolute; left: 0; top: 0; width: auto; flex-direction: column; gap: 2px; }
+  .places li { flex: none; grid-auto-flow: column; justify-content: start; align-items: center; align-content: center; gap: 6px; }
+  .places .badge { width: 24px; height: 24px; }
+}

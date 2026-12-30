@@ -1,0 +1,33 @@
+{
+  "name": "Linen and walnut",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["tile", "word-3"],
+  "parts": {
+    "board-15": {"file": "board-15.webp", "about": "The board of 15 × 15 squares, with a rim 0.4 of a square wide", "size": [1200, 1200]},
+    "board-11": {"file": "board-11.webp", "about": "The board of 11 × 11 squares, with a rim 0.4 of a square wide", "size": [960, 960]},
+    "tile": {"file": "tile.webp", "about": "A blank tile: the page writes the letter on it", "size": [144, 144]},
+    "tile-2": {"file": "tile-2.webp", "about": "Another, so that no two side by side look the same", "size": [144, 144]},
+    "tile-3": {"file": "tile-3.webp", "about": "Another, so that no two side by side look the same", "size": [144, 144]},
+    "letter-2": {"file": "letter-2.webp", "about": "Under a square whose letter counts twice: round", "size": [128, 128]},
+    "letter-3": {"file": "letter-3.webp", "about": "Under a square whose letter counts three times: round", "size": [128, 128]},
+    "word-2": {"file": "word-2.webp", "about": "Under a square whose word counts twice: pointed", "size": [128, 128]},
+    "word-3": {"file": "word-3.webp", "about": "Under a square whose word counts three times: pointed", "size": [128, 128]},
+    "middle": {"file": "middle.webp", "about": "Under the middle square, which the first word goes over", "size": [128, 128]},
+    "rack": {"file": "rack.webp", "about": "What your letters stand on, from above: 8.5 × 1.2 tiles, stretched a little to fit", "size": [1044, 168]},
+    "table": {"file": "table.webp", "about": "What lies behind everything, from above. It is cut to the shape of the screen, so keep it even", "size": [900, 900]}
+  },
+  "colors": {
+    "table": "#a9b596",
+    "ink": "#1f2a1c",
+    "mark": "#f0b83c",
+    "mark-ink": "#2a1c04",
+    "last": "#d9663f",
+    "good": "#1d5a35",
+    "bad": "#8d2b20",
+    "letter": "#fbefd6",
+    "blank": "#ffc56b",
+    "key": "#f3ecdb",
+    "key-ink": "#2a2a1e"
+  }
+}

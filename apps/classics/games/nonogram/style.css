@@ -1,0 +1,82 @@
+/* Colours of a skin, besides the kit's: board (behind the numbers), number, cell,
+   line, band (the row and column in hand), key and key-ink (the buttons). */
+.nonogram-play { --side: 5px; }
+.nonogram { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.nonogram-frame { flex: 1 1 0; min-height: 0; width: 100%; display: grid; place-items: center; }
+
+/* The numbers and the cells lie in one field. Where it is too big for the screen
+   it scrolls, and the numbers stay in sight. */
+.nonogram-field { position: relative; display: grid; grid-template: var(--top) auto / var(--left) auto; border-radius: 12px; background: var(--c-board); box-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 26px rgb(0 0 0 / 0.26); scrollbar-width: none; }
+.nonogram-field.part-of { overflow: auto; overscroll-behavior: contain; }
+.nonogram-field::-webkit-scrollbar { display: none; }
+.field-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.corner, .over-columns, .beside-rows { z-index: 2; }
+.part-of :is(.corner, .over-columns, .beside-rows) { background: var(--c-board); }
+.part-of .field-art { display: none; }
+.corner { position: sticky; left: 0; top: 0; z-index: 3; display: grid; place-items: center; border-radius: 12px 0 0; }
+.corner svg { aspect-ratio: 1; border-radius: 3px; overflow: hidden; background: var(--c-cell); touch-action: none; }
+.corner path { fill: var(--c-number); }
+.corner rect { fill: none; stroke: var(--c-mark); stroke-width: 3px; vector-effect: non-scaling-stroke; }
+.over-columns { position: sticky; top: 0; display: flex; border-radius: 0 12px 0 0; }
+.beside-rows { position: sticky; left: 0; border-radius: 0 0 0 12px; }
+.runs { display: flex; font: 650 var(--text) / 1.14 var(--font-sans); font-variant-numeric: tabular-nums; color: var(--c-number); transition: background 0.12s; }
+.over-columns .runs { width: var(--cell); height: var(--top); padding-bottom: 4px; flex-direction: column; justify-content: flex-end; align-items: center; border-radius: 7px 7px 0 0; }
+.beside-rows .runs { height: var(--cell); padding-right: 5px; gap: 0.42em; justify-content: flex-end; align-items: center; border-radius: 7px 0 0 7px; }
+.runs b { font-weight: inherit; transition: opacity 0.25s; }
+.runs .done { opacity: 0.34; }
+.runs.lit { background: var(--c-band); }
+.runs.bad { color: var(--c-bad); background: color-mix(in srgb, var(--c-bad) 15%, transparent); }
+.runs.bad b { text-decoration: underline 1.5px; text-underline-offset: 1.5px; }
+
+.nonogram-cells { position: relative; display: flex; z-index: 1; background: var(--c-cell); }
+.nonogram-cells .lines { stroke-linecap: butt; }
+.nonogram-cells .under { stroke: var(--c-line); }
+.nonogram-cells .thin { stroke-width: 1px; vector-effect: non-scaling-stroke; opacity: 0.55; }
+.nonogram-cells .thick { stroke: var(--c-line); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.nonogram-cells .band { fill: var(--c-band); stroke: none; }
+.nonogram-cells .spot > .part { width: 100%; height: 100%; animation: set 0.13s ease-out; }
+.nonogram-cells .spot > .tidied { opacity: 0.55; }
+@keyframes set { from { scale: 0.6; opacity: 0.3; } }
+.nonogram-cells .slipped > .part { animation: shake 0.34s; }
+.nonogram-cells .spot[data-can]:hover::before { display: none; }
+.fresh { fill: var(--c-good); stroke: none; opacity: 0; animation: fresh 0.6s ease-out; }
+@keyframes fresh { 25% { opacity: 0.5; } }
+.theirs, .hinted, .slip { stroke-width: 0.09; }
+.slip { stroke: var(--c-bad); }
+.theirs { stroke: var(--c-last); }
+.hinted { stroke: var(--c-mark); stroke-width: 0.13; fill: var(--c-key); animation: glow 0.8s infinite alternate; }
+.hinted.wrong { fill: none; }
+.count circle { fill: var(--c-key-ink); stroke: var(--c-key); stroke-width: 0.06; }
+.count text { fill: var(--c-key); stroke: none; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+
+/* Under the thumb: what a stroke does. */
+.nonogram .pad { flex: none; width: min(100%, 430px); flex-wrap: nowrap; gap: 8px; }
+.nonogram .pad .tool { flex: 0 0 66px; height: auto; }
+.pens { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 16px; background: color-mix(in srgb, var(--c-ink) 13%, transparent); }
+.nonogram .pens button { height: clamp(44px, 7cqh, 58px); display: flex; align-items: center; justify-content: center; gap: 9px; font-size: 16px; font-weight: 600; background: none; box-shadow: none; color: var(--c-ink); }
+.nonogram .pens [aria-checked='true'] { background: var(--c-key); color: var(--c-key-ink); box-shadow: 0 1px 3px rgb(0 0 0 / 0.35); }
+.pens .part { width: 28px; height: 28px; border-radius: 5px; background: var(--c-board); }
+
+.hearts { display: inline-flex; gap: 4px; }
+.hearts svg { width: 21px; height: 21px; fill: var(--c-heart); stroke: var(--c-heart); stroke-width: 1.8; transition: 0.3s; }
+.hearts .gone { fill: none; opacity: 0.5; scale: 0.88; }
+
+/* Solved: the colours come in from the top left corner, and the picture has its name. */
+.colour { position: relative; width: 100%; height: 100%; animation: colour 0.42s calc(var(--late) * 42ms) backwards; }
+.colour .part { display: block; width: 100%; height: 100%; }
+@keyframes colour { from { opacity: 0; transform: rotateY(90deg) scale(0.8); } }
+.shown .thin, .shown .thick { opacity: 0; transition: opacity 0.5s 0.8s; }
+.shown .nonogram-cells { grid-area: 2 / 2; }
+.shown .pad { visibility: hidden; }
+.nonogram-name { position: absolute; inset: 0 0 auto; z-index: 4; height: var(--top); display: grid; place-items: center; color: var(--c-number); font-size: 29px; font-weight: 650; letter-spacing: -0.02em; animation: name 0.5s 0.6s backwards; }
+@keyframes name { from { opacity: 0; translate: 0 8px; } }
+
+/* A wide screen, or a phone on its side: the pens beside the board. */
+@container (min-aspect-ratio: 1.1) {
+  .nonogram { flex-direction: row; justify-content: center; gap: min(30px, 3cqw); }
+  .nonogram-frame { width: auto; height: 100%; }
+  .nonogram .pad { width: clamp(112px, 15cqw, 150px); flex-direction: column; }
+  .nonogram .pad .tool { flex: none; height: min(64px, 17cqh); }
+  .pens { flex: none; grid-template-columns: 1fr; }
+  .nonogram .pens button { height: min(84px, 22cqh); }
+}

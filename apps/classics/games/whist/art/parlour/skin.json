@@ -1,0 +1,20 @@
+{
+  "name": "Parlour",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["point", "hearts-queen"],
+  "from": ["cards/classic"],
+  "parts": {
+    "point": {"file": "point.webp", "about": "A counter for one point: a fish, 1.56 × 0.8. A side has as many as it has points", "size": [156, 84]},
+    "table": {"file": "table.webp", "about": "The table from above, behind everything. A phone shows its middle from top to bottom, a wide screen from side to side: keep the middle plain", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#39452a",
+    "ink": "#f7f1e1",
+    "mark": "#ffd76a",
+    "on-mark": "#2a2310",
+    "last": "#e9b44c",
+    "good": "#bfe79c",
+    "bad": "#f58a6e"
+  }
+}

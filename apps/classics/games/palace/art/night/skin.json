@@ -1,0 +1,25 @@
+{
+  "name": "Night",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["mark-reset", "spades-2"],
+  "from": ["cards/night"],
+  "parts": {
+    "table": {"file": "table.webp", "about": "The table under everything, from above. A tall screen shows its middle, a wide one all but its upper and lower edge", "size": [1200, 1200]},
+    "mark-reset": {"file": "mark-reset.webp", "about": "Lies on a card that does something special: any card may follow", "size": [96, 96]},
+    "mark-pass": {"file": "mark-pass.webp", "about": "Lies on a card that does something special: the next player plays another or takes the pile", "size": [96, 96]},
+    "mark-under": {"file": "mark-under.webp", "about": "Lies on a card that does something special: the next card is as low or lower", "size": [96, 96]},
+    "mark-glass": {"file": "mark-glass.webp", "about": "Lies on a card that does something special: the card under it still counts", "size": [96, 96]},
+    "mark-burn": {"file": "mark-burn.webp", "about": "Lies on a card that does something special: the pile burns", "size": [96, 96]},
+    "bowl": {"file": "bowl.webp", "about": "Where a pile goes that burns: a bowl of embers", "size": [192, 192]}
+  },
+  "colors": {
+    "table": "#1f2a44",
+    "ink": "#eef0fa",
+    "mark": "#f0c66b",
+    "on-mark": "#2b1c0c",
+    "last": "#d9a64a",
+    "good": "#a9dfb5",
+    "bad": "#f5938a"
+  }
+}

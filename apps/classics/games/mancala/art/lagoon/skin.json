@@ -1,0 +1,31 @@
+{
+  "name": "Lagoon",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["seed-1", "seed-4"],
+  "parts": {
+    "seed-1": {"file": "seed-1.webp", "about": "A seed, one of 8 that are mixed at random, seen from above", "size": [96, 96]},
+    "seed-2": {"file": "seed-2.webp", "about": "A seed, one of 8 that are mixed at random, seen from above", "size": [96, 96]},
+    "seed-3": {"file": "seed-3.webp", "about": "A seed, one of 8 that are mixed at random, seen from above", "size": [96, 96]},
+    "seed-4": {"file": "seed-4.webp", "about": "A seed, one of 8 that are mixed at random, seen from above", "size": [96, 96]},
+    "seed-5": {"file": "seed-5.webp", "about": "A seed, one of 8 that are mixed at random, seen from above", "size": [96, 96]},
+    "seed-6": {"file": "seed-6.webp", "about": "A seed, one of 8 that are mixed at random, seen from above", "size": [96, 96]},
+    "seed-7": {"file": "seed-7.webp", "about": "A seed, one of 8 that are mixed at random, seen from above", "size": [96, 96]},
+    "seed-8": {"file": "seed-8.webp", "about": "A seed, one of 8 that are mixed at random, seen from above", "size": [96, 96]},
+    "table": {"file": "table.webp", "about": "Behind everything: a plain cloth", "size": [640, 640]},
+    "board-4": {"file": "board-4.webp", "about": "The board with 4 pits a side, lying: a store at each end, the right one a little up and the left one a little down. Its corners are clear. It is turned over its corner to stand on a tall screen", "size": [1100, 690]},
+    "board-6": {"file": "board-6.webp", "about": "The board with 6 pits a side, lying: a store at each end, the right one a little up and the left one a little down. Its corners are clear. It is turned over its corner to stand on a tall screen", "size": [1100, 531]},
+    "board-7": {"file": "board-7.webp", "about": "The board with 7 pits a side, lying: a store at each end, the right one a little up and the left one a little down. Its corners are clear. It is turned over its corner to stand on a tall screen", "size": [1100, 476]},
+    "board-9": {"file": "board-9.webp", "about": "The board with 9 pits a side, lying: a store at each end, the right one a little up and the left one a little down. Its corners are clear. It is turned over its corner to stand on a tall screen", "size": [1100, 395]}
+  },
+  "colors": {
+    "table": "#e9d9bd",
+    "ink": "#2a3a40",
+    "mark": "#d8482c",
+    "last": "#e39a21",
+    "good": "#2f7d5b",
+    "bad": "#b5301d",
+    "count": "#21484f",
+    "count-edge": "#ffffff"
+  }
+}

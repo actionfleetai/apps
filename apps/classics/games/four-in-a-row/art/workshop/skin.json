@@ -1,0 +1,25 @@
+{
+  "name": "Workshop",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["light", "dark"],
+  "parts": {
+    "rack-6x5": {"file": "rack-6x5.webp", "about": "The rack of 6 × 5 holes, from the front, over the discs: 0.5 of a cell at each side, 0.3 above, 0.75 below, holes 0.8 wide and open", "size": [900, 778]},
+    "rack-7x6": {"file": "rack-7x6.webp", "about": "The rack of 7 × 6 holes, from the front, over the discs: 0.5 of a cell at each side, 0.3 above, 0.75 below, holes 0.8 wide and open", "size": [900, 793]},
+    "rack-8x7": {"file": "rack-8x7.webp", "about": "The rack of 8 × 7 holes, from the front, over the discs: 0.5 of a cell at each side, 0.3 above, 0.75 below, holes 0.8 wide and open", "size": [900, 805]},
+    "rack-9x7": {"file": "rack-9x7.webp", "about": "The rack of 9 × 7 holes, from the front, over the discs: 0.5 of a cell at each side, 0.3 above, 0.75 below, holes 0.8 wide and open", "size": [900, 725]},
+    "light": {"file": "light.webp", "about": "The disc of whoever begins: rings turned into it", "size": [192, 192]},
+    "dark": {"file": "dark.webp", "about": "The disc of the other side: a star let into it", "size": [192, 192]},
+    "block": {"file": "block.webp", "about": "A block that belongs to nobody", "size": [192, 192]},
+    "shelf": {"file": "shelf.webp", "about": "The shelf the rack stands on, from the front: made as wide as the rack needs", "size": [1070, 70]}
+  },
+  "colors": {
+    "table": "#26302d",
+    "ink": "#f3ebdc",
+    "hole": "#121a18",
+    "mark": "#ffd68a",
+    "last": "#ffffff",
+    "good": "#b9f27c",
+    "bad": "#ef8a7a"
+  }
+}

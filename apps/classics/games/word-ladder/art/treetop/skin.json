@@ -1,0 +1,30 @@
+{
+  "name": "Treetop",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["tile", "tile-end", "tile-new"],
+  "parts": {
+    "tile": {"file": "tile.webp", "about": "A letter of a word on the ladder. A blank tile, 1 in a picture of 1.2: the page writes on it", "size": [192, 192]},
+    "tile-end": {"file": "tile-end.webp", "about": "A letter of the first word and of the last. A blank tile, 1 in a picture of 1.2: the page writes on it", "size": [192, 192]},
+    "tile-new": {"file": "tile-new.webp", "about": "The letter that a step changed. A blank tile, 1 in a picture of 1.2: the page writes on it", "size": [192, 192]},
+    "rung": {"file": "rung.webp", "about": "A rung, tied to its rails at both ends. The page pulls it wider between them", "size": [672, 96]},
+    "rail": {"file": "rail.webp", "about": "One side of the ladder, as high as the ladder", "size": [63, 810]},
+    "crown": {"file": "crown.webp", "about": "What the ladder leads up to, behind its top", "size": [840, 288]},
+    "foot": {"file": "foot.webp", "about": "What the ladder stands on, before its foot", "size": [840, 228]},
+    "table": {"file": "table.webp", "about": "What lies behind everything. It is cut to the shape of the screen, so keep it even", "size": [1000, 1000]}
+  },
+  "colors": {
+    "table": "#c5d5c0",
+    "ink": "#20342a",
+    "mark": "#b3420f",
+    "mark-ink": "#ffffff",
+    "last": "#e08a2c",
+    "good": "#1f5c3a",
+    "bad": "#9c2b1c",
+    "tile-ink": "#33210f",
+    "end-ink": "#fbfaf0",
+    "new-ink": "#2b1704",
+    "key": "#f7faf3",
+    "key-ink": "#20342a"
+  }
+}

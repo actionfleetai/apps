@@ -1,0 +1,97 @@
+.flood-play { --side: 5px; }
+.flood { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(8px, 2.4cqh, 18px); }
+/* The board is as high as it is wide, and the colours follow right under it. */
+.flood .board-fit { flex: 0 1 100cqw; }
+.flood .board-art { filter: drop-shadow(0 4px 7px rgb(0 0 0 / 0.35)); }
+
+/* ---------- tiles ---------- */
+.flood .spot > * { grid-area: 1 / 1; }
+.flood .bit { width: 100%; height: 100%; }
+/* A hair wider than its place, so that no seam shows between two of them. */
+.flood .bit.wet { width: 103%; height: 103%; margin: -1.5%; }
+.flood .bit.wet[style] { animation: wash 0.26s cubic-bezier(0.2, 0.7, 0.3, 1) backwards; }
+.flood .bit.caught[style] { animation: catch 0.38s cubic-bezier(0.2, 0.7, 0.3, 1) backwards; }
+@keyframes wash { from { opacity: 0; scale: 0.6; } }
+@keyframes catch { from { opacity: 0; scale: 0.3; } 60% { opacity: 1; scale: 1.2; } }
+.flood .spot.tried::after { content: ''; position: absolute; inset: -2%; border-radius: 26%; border: calc(var(--u) * 0.12) solid var(--c-mark); box-shadow: 0 0 0 1.5px rgb(0 0 0 / 0.55), inset 0 0 0 1.5px rgb(0 0 0 / 0.55); }
+.flood .spot.tried { z-index: 1; animation: nod 0.55s infinite alternate ease-in-out; }
+@keyframes nod { to { scale: 1.14; } }
+
+/* ---------- the line round an area ---------- */
+.flood .edge path { stroke: var(--c-edge); stroke-width: 0.11; }
+.flood .edge .under-edge { stroke: var(--c-edge-under); stroke-width: 0.24; }
+.flood .edge.theirs path { stroke: var(--c-edge-under); }
+.flood .edge.theirs .under-edge { stroke: var(--c-edge); }
+.flood .edge circle { fill: var(--c-edge); stroke: var(--c-edge-under); stroke-width: 0.06; }
+.flood .edge .eye { fill: var(--c-edge-under); stroke: none; }
+.flood .edge.theirs circle { fill: var(--c-edge-under); stroke: var(--c-edge); }
+.flood .edge.theirs .eye { fill: var(--c-edge); stroke: none; }
+/* The old line goes as the wave runs over it, and the new one comes as it arrives. */
+.flood .edge .gone { opacity: 0; }
+.flood .moving .gone { animation: leave 0.4s; }
+.flood .moving .new { animation: fade 0.3s 0.3s backwards; }
+@keyframes leave { from, 40% { opacity: 1; } }
+.flood .lines.over { overflow: hidden; }
+.flood .shine { stroke: none; opacity: 0; animation: shine 0.9s 0.75s ease-in-out; }
+@keyframes shine { from { opacity: 1; } to { opacity: 1; transform: translateX(var(--far)); } }
+
+/* ---------- moves left, or who is ahead ---------- */
+.under-board { flex: none; width: 100%; max-width: 560px; padding: 0 6px; display: grid; gap: clamp(6px, 1.8cqh, 14px); }
+.pips { display: flex; justify-content: center; gap: 3px; }
+.pips i { flex: 0 1 15px; height: 8px; border-radius: 4px; background: var(--c-ink); transition: background 0.3s, opacity 0.3s; }
+.pips i.spent { opacity: 0.24; }
+.pips[data-few] i:not(.spent) { background: var(--c-bad); }
+.balance { position: relative; display: flex; justify-content: space-between; height: 14px; border-radius: 7px; overflow: hidden; background: color-mix(in srgb, var(--c-ink) 22%, transparent); }
+.balance i { height: 100%; transition: width 0.5s 0.2s; }
+.balance::after { content: ''; position: absolute; left: calc(50% - 1.5px); top: 0; bottom: 0; width: 3px; background: var(--c-ink); box-shadow: 0 0 0 1px var(--c-table); }
+
+/* ---------- colours to choose ---------- */
+.palette { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 84px)); justify-content: center; gap: 4px; touch-action: manipulation; }
+.colour[data-can] { cursor: pointer; }
+.colour { position: relative; min-width: 0; display: grid; justify-items: center; padding: 4px 2px 5px; border-radius: 14px; color: var(--c-ink); background: color-mix(in srgb, var(--c-ink) 12%, transparent); transition: scale 0.08s, opacity 0.2s, background 0.12s; }
+.colour .part { width: 100%; max-width: 76px; aspect-ratio: 1; }
+.colour small { height: 18px; font-size: 14px; line-height: 18px; font-weight: 600; color: inherit; font-variant-numeric: tabular-nums; }
+.colour[data-can]:active { scale: 0.94; }
+.colour:not([data-can]) { background: transparent; }
+.colour:not([data-can]) .part { opacity: 0.42; }
+.colour[data-taken] small { font-size: 12px; }
+/* The page's own ring is hard to see on a dark table. */
+.flood-play :focus-visible:not(.sheet, .sheet *) { outline-color: var(--c-mark); }
+.colour[data-hint]::after { content: ''; position: absolute; inset: 0; border-radius: 14px; box-shadow: 0 0 0 3px var(--c-mark); animation: glow 0.8s infinite alternate; }
+@media (hover: hover) { .colour[data-can]:hover { background: color-mix(in srgb, var(--c-ink) 26%, transparent); } }
+
+/* Not much height left: the number beside its tile takes none. */
+@container (min-aspect-ratio: 0.82) and (max-aspect-ratio: 1.15) {
+  .flood .board-fit { flex: 1 1 0; }
+  .colour { padding: 2px 2px 3px; }
+  .colour .part { max-width: 52px; }
+}
+@container (min-aspect-ratio: 0.82) and (max-aspect-ratio: 1.15) and (max-height: 420px) {
+  .flood { gap: 6px; }
+  .under-board { gap: 4px; }
+  .colour { padding-bottom: 0; }
+  .colour .part { max-width: 44px; }
+}
+/* A wide screen, or a phone on its side: the colours beside the board. */
+@container (min-aspect-ratio: 1.15) {
+  .flood { flex-direction: row; gap: min(34px, 3cqw); }
+  .flood .board-fit { flex: 0 1 100cqh; height: 100%; }
+  .under-board { width: clamp(150px, 24cqw, 236px); padding: 0; gap: 20px; }
+  .palette { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .colour .part { max-width: min(96px, 14cqh); }
+  /* Ten to a row, so that they can be counted at a glance. */
+  .pips { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; }
+}
+@container (min-aspect-ratio: 1.15) and (max-height: 420px) {
+  .under-board { gap: 8px; width: clamp(190px, 38cqw, 260px); }
+  .palette { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .colour { padding: 2px 2px 0; }
+}
+
+/* ---------- beside a name ---------- */
+.flood-play .extra .part { height: 26px; width: 26px; }
+.flood-play .tally { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; white-space: nowrap; }
+.flood-play .tally b { font-size: 21px; line-height: 1; }
+.flood-play .tally i { font-style: normal; font-size: 14px; }
+.flood-play .along { width: 54px; height: 6px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, currentColor 24%, transparent); }
+.flood-play .along i { display: block; height: 100%; border-radius: 3px; background: var(--c-good); transition: width 0.4s; }

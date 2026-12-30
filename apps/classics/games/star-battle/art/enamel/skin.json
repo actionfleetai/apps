@@ -1,0 +1,37 @@
+{
+  "name": "Brass and enamel",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["star", "cross"],
+  "parts": {
+    "table": {"file": "table.webp", "about": "What lies behind everything, from above. It is cut to the shape of the screen, so keep it even", "size": [900, 900]},
+    "board": {"file": "board.webp", "about": "What the grounds lie on: only its edge shows, 2 in a hundred of its width on each side", "size": [900, 900]},
+    "ground-1": {"file": "ground-1.webp", "about": "What the cells of a region are laid with, one of ten: 3 × 3 cells, and its right and lower ends go on at its left and upper", "size": [336, 336]},
+    "ground-2": {"file": "ground-2.webp", "about": "What the cells of a region are laid with, one of ten: 3 × 3 cells, and its right and lower ends go on at its left and upper", "size": [336, 336]},
+    "ground-3": {"file": "ground-3.webp", "about": "What the cells of a region are laid with, one of ten: 3 × 3 cells, and its right and lower ends go on at its left and upper", "size": [336, 336]},
+    "ground-4": {"file": "ground-4.webp", "about": "What the cells of a region are laid with, one of ten: 3 × 3 cells, and its right and lower ends go on at its left and upper", "size": [336, 336]},
+    "ground-5": {"file": "ground-5.webp", "about": "What the cells of a region are laid with, one of ten: 3 × 3 cells, and its right and lower ends go on at its left and upper", "size": [336, 336]},
+    "ground-6": {"file": "ground-6.webp", "about": "What the cells of a region are laid with, one of ten: 3 × 3 cells, and its right and lower ends go on at its left and upper", "size": [336, 336]},
+    "ground-7": {"file": "ground-7.webp", "about": "What the cells of a region are laid with, one of ten: 3 × 3 cells, and its right and lower ends go on at its left and upper", "size": [336, 336]},
+    "ground-8": {"file": "ground-8.webp", "about": "What the cells of a region are laid with, one of ten: 3 × 3 cells, and its right and lower ends go on at its left and upper", "size": [336, 336]},
+    "ground-9": {"file": "ground-9.webp", "about": "What the cells of a region are laid with, one of ten: 3 × 3 cells, and its right and lower ends go on at its left and upper", "size": [336, 336]},
+    "ground-10": {"file": "ground-10.webp", "about": "What the cells of a region are laid with, one of ten: 3 × 3 cells, and its right and lower ends go on at its left and upper", "size": [336, 336]},
+    "wall-across": {"file": "wall-across.webp", "about": "A wall between regions, 3 cells long, across. It lies along the middle of the picture and goes on without a seam", "size": [336, 45]},
+    "wall-down": {"file": "wall-down.webp", "about": "The same, down", "size": [45, 336]},
+    "post": {"file": "post.webp", "about": "Stands where walls meet or turn", "size": [72, 72]},
+    "star": {"file": "star.webp", "about": "A star: what the player puts down", "size": [192, 192]},
+    "cross": {"file": "cross.webp", "about": "A cross: no star goes here", "size": [128, 128]}
+  },
+  "colors": {
+    "table": "#272d34",
+    "ink": "#f3ecdd",
+    "mark": "#ffd36b",
+    "last": "#ffd36b",
+    "good": "#8fd6a8",
+    "bad": "#ff7a63",
+    "line": "#00000000",
+    "line-light": "#00000000",
+    "key": "#3b434c",
+    "key-ink": "#f3ecdd"
+  }
+}

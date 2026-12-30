@@ -1,0 +1,33 @@
+.tafl-play { --side: 4px; }
+
+.tafl-play .names text { fill: var(--c-names); stroke: none; font: 600 0.21px var(--font-sans); text-anchor: middle; dominant-baseline: central; }
+
+/* The king's own squares belong to the board: they lie over its picture, and under every mark. */
+.tafl-play .board { isolation: isolate; }
+.tafl-play .board-art { z-index: -2; }
+.tafl-play .spot > .part, .tafl-play .gate { grid-area: 1 / 1; z-index: -1; width: 100%; height: 100%; }
+.tafl-play .gate { opacity: 0.75; }
+.tafl-play .gate > .part { width: 100%; height: 100%; }
+/* Lifted by the keyboard's ring, a square of the board would cover the piece on it. */
+.tafl-play .spot:focus-visible { z-index: auto; }
+.tafl-play .spot::after { grid-area: 1 / 1; }
+
+.tafl-play .mark.last { box-shadow: inset 0 0 0 calc(var(--u) * 0.05) var(--c-last); }
+.tafl-play .mark.struck::before, .tafl-play .mark.struck::after { content: ''; position: absolute; inset: 47% 26%; border-radius: 1em; background: var(--c-bad); opacity: 0.85; rotate: 45deg; }
+.tafl-play .mark.struck::after { rotate: -45deg; }
+.tafl-play .mark.way { background: color-mix(in srgb, var(--c-good) 45%, transparent); box-shadow: inset 0 0 0 calc(var(--u) * 0.08) var(--c-good); animation: glow 0.9s infinite alternate; }
+/* His picture hides the middle of his square. */
+.tafl-play .mark.check { scale: 1.25; background: radial-gradient(circle, var(--c-bad) 45%, transparent 72%); }
+.tafl-play .spot[data-state='picked']::before { background: color-mix(in srgb, var(--c-mark) 25%, transparent); box-shadow: inset 0 0 0 calc(var(--u) * 0.06) var(--c-mark); }
+
+.tafl-play .piece > .part { transform-origin: 50% 85%; }
+.tafl-play .piece.fallen { z-index: 400 !important; }
+.tafl-play .piece.fallen > .part { rotate: 84deg; translate: 12% -6%; transition: rotate 0.5s 0.35s cubic-bezier(0.5, 0, 0.8, 0.6), translate 0.5s 0.35s; }
+
+.men { display: flex; align-items: center; gap: 6px; }
+.men .part { height: 26px; width: auto; margin: -4px 0; }
+.men b { font-variant-numeric: tabular-nums; }
+.men small { font-weight: 400; opacity: 0.75; }
+
+/* On the great board the names of squares are long: two moves each fit across a phone. */
+.tafl-play .lately li:nth-last-child(n + 5) { display: none; }

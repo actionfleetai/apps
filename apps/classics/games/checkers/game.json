@@ -1,0 +1,30 @@
+{
+  "id": "checkers",
+  "title": "Checkers",
+  "about": "Jump, crown and corner: the game of draughts, and the ways it is played around the world.",
+  "kind": "board",
+  "tags": ["strategy", "two players", "clock"],
+  "skins": ["cherry", "enamel", "seaglass"],
+  "how": [
+    { "title": "Goal", "text": "Take every enemy piece, or leave the other side without a move. In Give-away it is the other way round." },
+    { "title": "Moving", "text": "Only the dark squares are used. Tap a man, then the square ahead of it, one step diagonally. You can also drag it there. Light goes first in the International, Russian, Brazilian and Canadian games, Dark in the others." },
+    { "title": "Jumping", "text": "If an enemy piece stands next to yours and the square behind it is free, jump over it and take it. If you can jump, you must, except in Friendly. If several pieces can jump, each has a ring. If only one can, it is picked up for you." },
+    { "title": "Chains", "text": "If the same piece can jump again, it goes on in the same turn. Tap once for each jump. Where men jump forwards only, a man that reaches the far row stops there, even if it could jump on." },
+    { "title": "Kings", "text": "A man that ends its move on the far row becomes a king, with a crown. Kings go forwards and backwards. A flying king goes as far as the way is clear, and jumps from afar. It may choose where to land behind the piece, but if it can jump on from one of those squares, it must land on such a square." },
+    { "title": "Draws", "text": "Nobody wins if the same position comes three times, if both agree, or if both sides make many moves without a jump or a man moving (15 to 40 each, as the options say). In some games a lone king also draws by holding out." },
+    { "title": "Around the world", "text": "In many countries men may jump backwards and kings fly. In some, you must choose the way that takes the most pieces. Pieces taken in a chain are then lifted off at its end, and none may be jumped twice." },
+    { "title": "Numbers", "text": "The dark squares are numbered. 11-15 is a move from 11 to 15, and 22x15 is a jump." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "American", "about": "The classic on 8 × 8, also called English draughts. Kings go one step." },
+    { "id": "international", "name": "International", "about": "10 × 10, with flying kings. You must take the most pieces.", "options": { "size": 10, "flying": true, "back": true, "take": "most", "crown": "man", "first": "light", "quiet": 25, "few": true } },
+    { "id": "russian", "name": "Russian", "about": "Kings fly, men jump backwards, and a man crowned while jumping goes on as a king.", "options": { "flying": true, "back": true, "crown": "king", "first": "light", "quiet": 15 } },
+    { "id": "brazilian", "name": "Brazilian", "about": "The international rules on the small board.", "options": { "flying": true, "back": true, "take": "most", "crown": "man", "first": "light", "quiet": 20, "few": true } },
+    { "id": "canadian", "name": "Canadian", "about": "The international rules on 12 × 12, with thirty men each.", "options": { "size": 12, "flying": true, "back": true, "take": "most", "crown": "man", "first": "light", "quiet": 25, "few": true } },
+    { "id": "pool", "name": "Pool", "about": "Kings fly and men jump backwards. Take whichever way you like.", "options": { "flying": true, "back": true, "crown": "man" } },
+    { "id": "giveaway", "name": "Give-away", "about": "Lose all your pieces to win. You must jump when you can.", "options": { "lose": true } },
+    { "id": "quick", "name": "Quick", "about": "Six men each on 6 × 6. A game for a short break.", "options": { "size": 6, "quiet": 15 } },
+    { "id": "friendly", "name": "Friendly", "about": "Jump only if you like. Good for a first game.", "options": { "take": "free" } },
+    { "id": "blitz", "name": "Blitz 3+2", "about": "American rules, three minutes each, and two seconds more for every move.", "clock": { "base": 180000, "plus": 2000 } }
+  ]
+}

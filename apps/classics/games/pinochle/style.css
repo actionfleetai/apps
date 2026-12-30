@@ -1,0 +1,98 @@
+/* The signs have the colours of the cards. */
+.suit-sign.clubs path { fill: var(--c-clubs); }
+.suit-sign.diamonds path { fill: var(--c-diamonds); }
+
+/* Before play: what was said, and what you can say. */
+.bidding, .handing, .laying { flex: 1; min-height: 0; width: min(100%, 520px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: min(14px, 2.2cqh); }
+.bid-so-far { font-size: 16px; font-weight: 600; text-align: center; }
+.bid-so-far .suit-sign { display: inline-block; vertical-align: -6px; }
+.by-trump { display: grid; justify-items: center; gap: 5px; font-size: 13.5px; }
+.by-trump ul { display: flex; gap: 6px; }
+.by-trump li { min-width: 64px; height: 38px; padding: 0 10px 0 6px; display: flex; align-items: center; justify-content: space-between; gap: 6px; border-radius: 11px; font-size: 18px; font-variant-numeric: tabular-nums; background: color-mix(in srgb, var(--c-ink) 9%, transparent); }
+.stepper { display: flex; align-items: center; gap: 8px; }
+.stepper .bid-key { min-width: 48px; min-height: 48px; font-size: 21px; font-weight: 600; }
+.stepper .bid-key:disabled { opacity: 0.35; }
+.stepper output { min-width: 84px; text-align: center; font-size: 42px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.shown-keys { display: flex; justify-content: center; gap: 10px; }
+.shown-keys .btn { min-width: 108px; }
+.btn.hinted { box-shadow: 0 0 0 3px var(--c-mark); }
+.table .shown-keys .btn:not(.main), .laying .btn { color: inherit; background: color-mix(in srgb, var(--c-ink) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 22%, transparent); }
+.lies > .puck { position: absolute; width: 62%; bottom: 6%; }
+.said { z-index: 1; }
+.said[data-pass] { font-size: calc(var(--pile) * 0.26); font-weight: 600; }
+.lies:has(.said) > .puck { width: 40%; bottom: 3%; }
+.widow { display: flex; gap: 5px; }
+.widow .card { width: calc(var(--pile) * 0.56); }
+.middle .widow .card + .card { margin-left: calc(var(--pile) * -0.26); }
+.named-widow { display: grid; justify-items: center; gap: 7px; font-size: 14px; }
+.named-widow .card { width: calc(var(--pile) * 0.9); }
+.advice { max-width: 40ch; text-align: center; font-size: 14.5px; }
+
+/* Melds: cards close together, a name and a number. */
+.melds { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px 12px; }
+.meld { --meld: min(11cqw, 7.2cqh, 54px); display: inline-grid; justify-items: start; gap: 2px; }
+.fan { display: flex; }
+.fan > .part { width: var(--meld); aspect-ratio: 5 / 7; filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.35)); }
+.fan > .part + .part { margin-left: calc(var(--meld) * -0.58); }
+.meld-name { font-size: 12.5px; line-height: 1.2; white-space: nowrap; }
+.meld-name b { font-weight: 700; }
+.no-meld { font-size: 13px; }
+
+.shown { flex: 1; min-height: 0; width: 100%; max-width: 860px; display: flex; flex-direction: column; justify-content: center; gap: min(12px, 1.6cqh); }
+.shown-sides { min-height: 0; overflow-y: auto; scrollbar-width: thin; display: grid; gap: 8px; }
+.shown section { display: grid; align-content: start; gap: 5px; padding: 6px 10px 7px; border-radius: 14px; background: color-mix(in srgb, var(--c-table) 62%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 16%, transparent); }
+.shown h3 { display: flex; justify-content: space-between; align-items: baseline; font-size: 14.5px; font-weight: 600; }
+.shown h3 b { font-size: 21px; line-height: 1; font-variant-numeric: tabular-nums; }
+.shown-seat { display: flex; gap: 10px; align-items: center; animation: fade 0.5s; }
+.shown .melds { justify-content: flex-start; }
+.shown .meld { --meld: min(8.8cqw, 6.2cqh, 54px); }
+/* The melds need the room more than the hand they come from. */
+.tricks:has(.shown) { --card: min(14.5cqw, 12cqh, 104px); }
+.whose { flex: none; width: 44px; font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
+.needs { text-align: center; font-size: 14.5px; font-weight: 600; }
+@container (min-width: 620px) {
+  .shown-sides { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+}
+
+/* How the bid stands. */
+.tally { display: grid; justify-items: center; gap: 1px; font-size: 13px; line-height: 1.25; text-align: center; font-variant-numeric: tabular-nums; }
+.tally b { font-size: 17px; }
+.tally [data-made] b { color: var(--c-good); }
+
+.score-sheet s { opacity: 0.75; }
+
+/* Two players: the stock, and the two cards played, in a row. */
+.two .tricks { --pile: min(25cqw, 17cqh, 136px); }
+.two { width: 100%; height: 100%; display: flex; flex-direction: column; }
+.two-table { flex: 1; min-height: 0; }
+.across { flex: none; height: calc(var(--meld) * 1.4 + 6px); display: grid; place-items: center; --meld: min(11.5cqw, 8.5cqh, 66px); }
+.two .round { max-width: calc(var(--pile) * 4.4); }
+.two .middle { inset: 0 auto 0 0; }
+.two .place { top: calc(50% + var(--y) * var(--pile) * 0.16); left: calc(100% - var(--pile) * 1.22 + var(--y) * var(--pile) * 0.56); }
+.stock { position: relative; display: flex; align-items: center; --card: calc(var(--pile) * 0.92); }
+.stock > .card { margin-right: calc(var(--card) * -0.5); rotate: -4deg; }
+.stock .count { z-index: 1; }
+.laying-keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.meld-key { min-height: 48px; padding: 7px 10px 6px; border-radius: 13px; background: color-mix(in srgb, var(--c-ink) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 22%, transparent); }
+.meld-key:hover { background: color-mix(in srgb, var(--c-ink) 22%, transparent); }
+.meld-key.hinted { box-shadow: 0 0 0 3px var(--c-mark); }
+/* Three across a phone: room for a meld of three figures. */
+@media (max-width: 480px) {
+  .others[data-count='3'] { gap: 3px; }
+  .others[data-count='3'] > * { flex: 1 1 auto; }
+  .others[data-count='3'] .seat { padding-right: 6px; gap: 5px; }
+  .others[data-count='3'] .extra { gap: 5px; }
+  .others[data-count='3'] .partner { padding: 0 4px; font-size: 11.5px; }
+}
+@media (max-width: 899px) and (min-height: 521px) { .others[data-count='2'] .total i { display: inline; } }
+@container (max-height: 470px) {
+  .tricks:has(.shown:not([data-quits])) > .hand { display: none; }
+  .tally { font-size: 11.5px; line-height: 1.15; translate: 0 3px; }
+  .tally b { font-size: 14px; }
+  /* Between the two seats across, where your own cards do not come. */
+  [data-seats='3'] > .middle { translate: 0 calc(var(--pile) * -0.42); }
+  /* The bid stands at your name, and trump in the corner. */
+  .handing { padding-top: 32px; }
+  .handing > .bid-so-far, .handing > .advice { display: none; }
+  .handing .meld { --meld: min(9cqw, 6.6cqh, 54px); }
+}

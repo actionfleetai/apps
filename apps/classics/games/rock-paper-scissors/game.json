@@ -1,0 +1,26 @@
+{
+  "id": "rock-paper-scissors",
+  "title": "Rock Paper Scissors",
+  "about": "Choose in secret, show at once, and find the pattern in the other hand.",
+  "kind": "board",
+  "tags": ["quick", "party", "bluff"],
+  "skins": ["carved", "cutouts"],
+  "how": [
+    { "title": "Goal", "text": "Beat the other hand to win a point. Be the first to have as many as the game asks for." },
+    { "title": "Choose", "text": "Tap a throw. Nobody sees it until everyone has chosen, then all hands open on the count of three." },
+    { "title": "Three throws", "text": "Rock blunts scissors. Scissors cut paper. Paper wraps rock. Two alike: nobody wins, throw again." },
+    { "title": "Five throws", "text": "Well beats rock and scissors, which fall in. Leaf beats well, where it floats, and paper, which it outgrows. Rock and scissors beat leaf. Paper covers well." },
+    { "title": "Three or more", "text": "Everyone plays everyone: a point for each hand yours beats, so one throw can bring several. If the lead is level at the goal, play on until one is ahead." },
+    { "title": "Last one standing", "text": "If your hand is beaten and beats nobody, you are out. The last one in wins a point, and then everyone is back in." },
+    { "title": "Shot clock", "text": "Once someone has chosen, the others must be quick. It starts again with each choice. A hand that is late loses to every throw." },
+    { "title": "The end", "text": "Should it go on for 400 throws, whoever leads then has won. If all are level, it is a draw." }
+  ],
+  "presets": [
+    { "id": "best-of-three", "name": "Best of Three", "about": "The classic, and soon over: be the first to two points." },
+    { "id": "first-to-five", "name": "First to Five", "about": "Long enough to find the other hand's habits.", "options": { "goal": 5 } },
+    { "id": "five-throws", "name": "Five Throws", "about": "With well and leaf: each throw beats two and loses to two.", "options": { "throws": 5, "goal": 3 } },
+    { "id": "party", "name": "Party", "about": "Six hands at once, a point for each one you beat. First to ten.", "options": { "goal": 10 }, "seats": 6 },
+    { "id": "last-one-standing", "name": "Last One Standing", "about": "Beaten hands drop out until one is left.", "options": { "many": "stand", "goal": 1 }, "seats": 5 },
+    { "id": "sudden-death", "name": "Sudden Death", "about": "The first to be ahead wins, and the clock is ticking.", "options": { "goal": 1, "shot": 10 } }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "freecell",
+  "title": "FreeCell",
+  "about": "Every card in sight, four free cells, and hardly a deal that cannot be won.",
+  "kind": "solitaire",
+  "engine": "patience",
+  "tags": ["patience", "one player", "think ahead"],
+  "skins": ["linen", "study", "night"],
+  "how": [
+    { "title": "Goal", "text": "Bring every card home: each suit on its own foundation, from the ace up to the king." },
+    { "title": "Columns", "text": "Build down in turns of red and black: a black six goes on a red seven. Any card may go into an empty column. Some variants build in one suit, the six of clubs only on the seven of clubs, or let only kings into an empty column." },
+    { "title": "Free cells", "text": "Each free cell holds one card. Put one aside there, and play it when it fits." },
+    { "title": "Runs", "text": "Cards in order move together, as many as the free cells and empty columns would let through one by one: five with four cells free, and twice as many for each other column that is empty and open to any card. The line under the cards says how many." },
+    { "title": "Moving", "text": "Tap a card and it goes where it fits best, or drag it. Cards that nothing needs any more go home by themselves." },
+    { "title": "The end", "text": "You win when all 52 cards are home. When nothing more can come of it you are told: take some moves back, or give up. In a race the first to finish wins, or whoever has the most cards home if nobody does." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Eight columns and four free cells." },
+    { "id": "three-cells", "name": "Three Cells", "about": "One free cell fewer. Every deal here can still be won.", "options": { "cells": 3, "winnable": true } },
+    { "id": "two-cells", "name": "Two Cells", "about": "For those who find four too many. There is a way to win, and it is hard to find.", "options": { "cells": 2, "winnable": true } },
+    { "id": "bakers-game", "name": "Baker’s Game", "about": "Build down in one suit: older, and much harder. Any card may go into an empty column.", "options": { "build": "suit", "winnable": true } },
+    { "id": "eight-off", "name": "Eight Off", "about": "Eight free cells, four of them full. In one suit, kings only into empty columns.", "options": { "cells": 8, "filled": true, "build": "suit", "empty": "king" } },
+    { "id": "sea-towers", "name": "Sea Towers", "about": "Ten short columns in one suit, kings only into empty ones, and four free cells, two of them full.", "options": { "columns": 10, "filled": true, "build": "suit", "empty": "king", "winnable": true } },
+    { "id": "easy", "name": "Easy", "about": "The kings begin at the bottom of their columns, in nobody’s way.", "options": { "low": true } }
+  ]
+}

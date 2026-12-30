@@ -1,0 +1,24 @@
+{
+  "name": "Sandstone",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["spades-6", "hearts-7", "diamonds-king"],
+  "from": ["cards/classic"],
+  "parts": {
+    "table": {"file": "table.webp", "about": "The table under everything. It fills the screen: a phone shows the middle half of its width, a wide screen the middle of its height", "size": [1200, 1200]},
+    "cell": {"file": "cell.webp", "about": "The sign on a spare cell while it is empty: a pyramid and the sun", "size": [160, 160]}
+  },
+  "colors": {
+    "table": "#cda678",
+    "ink": "#2a1a0e",
+    "mark": "#0f5f73",
+    "on-mark": "#ffffff",
+    "last": "#8a5a24",
+    "hollow": "#4a2c12",
+    "count": "#2a1a0e",
+    "on-count": "#fbf1de",
+    "good": "#1d5a35",
+    "bad": "#8f231b",
+    "on-bad": "#ffffff"
+  }
+}

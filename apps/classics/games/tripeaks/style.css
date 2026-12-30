@@ -1,0 +1,41 @@
+/* Ten cards beside each other need the whole width of a phone. */
+.tripeaks-play { --side: 4px; }
+
+/* Dark cards on a dark table have an edge that catches the light. */
+.tripeaks-play .patience .piece.lies > .part { box-shadow: 0 0 0 1px var(--c-edge), 0 1px 3px rgb(0 0 0 / 0.4); }
+
+/* A back says by itself that the card is not free yet: dimmed, all the peaks would be grey. */
+.tripeaks-play .patience .piece.covered > .part { filter: brightness(0.84); }
+.tripeaks-play .patience .piece.covered > .part[data-part='back'] { filter: brightness(0.93); }
+
+/* A hint has a light round it: on a back of its own colour it would not be seen. */
+.tripeaks-play .patience .hint, .tripeaks-play .patience .goes { fill: none; filter: drop-shadow(0 0 0.03px var(--c-on-mark)) drop-shadow(0 0 0.03px var(--c-on-mark)) drop-shadow(0 0 0.05px var(--c-on-mark)); }
+.tripeaks-play .patience .hint { stroke-width: 0.1; animation: peaks-hint 0.6s infinite alternate ease-in-out; }
+
+/* The button to finish lies where the stock was. */
+.tripeaks-play .patience:has(.give-up) .slot { visibility: hidden; }
+
+/* The two sides of the stock and the waste, as high as a card. */
+.peaks-around { position: absolute; inset: 0; pointer-events: none; }
+.peaks-side { position: absolute; top: var(--top); height: var(--high); display: flex; flex-direction: column; justify-content: center; line-height: 1.15; white-space: nowrap; font-size: 13px; }
+.peaks-side.left { text-align: right; }
+.peaks-side b { font-size: 25px; line-height: 1; font-weight: 650; font-variant-numeric: tabular-nums; }
+.peaks-side.right b { position: relative; align-self: start; transform-origin: 0 50%; animation: peaks-up 0.3s; }
+.peaks-side[data-warm] b { color: var(--c-streak); }
+.peaks-side .next { font-weight: 600; }
+.peaks-gain { position: absolute; left: 100%; top: 50%; margin-left: 9px; translate: 0 -50%; padding: 3px 9px; border-radius: 99px; background: var(--c-mark); color: var(--c-on-mark); font-size: 18px; font-style: normal; font-weight: 700; animation: peaks-gain 1.1s 0.2s both; }
+.peaks-gain[data-peak] { font-size: 21px; background: var(--c-good); color: var(--c-on-good); }
+/* The peaks run into one another, and grow with the streak. */
+.peaks-ridge { position: absolute; left: 0; right: 0; display: flex; justify-content: center; align-items: end; height: 34px; }
+.peaks-ridge i { flex: 0 1 21px; height: calc(12px + var(--n) * 2px); margin: 0 -3px; background: var(--c-streak); clip-path: polygon(50% 0, 100% 100%, 0 100%); transform-origin: 50% 100%; animation: peaks-rise 0.35s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.peaks-ridge i:nth-child(even) { opacity: 0.62; }
+@keyframes peaks-rise { from { scale: 1 0; } }
+@keyframes peaks-hint { to { opacity: 0.7; stroke-width: 0.06; } }
+@keyframes peaks-up { from { scale: 1.6; } }
+@keyframes peaks-gain { 0% { opacity: 0; scale: 0.6; } 18% { opacity: 1; scale: 1.1; } 30% { scale: 1; } 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-60%); } }
+@container (min-width: 700px) and (min-height: 500px) {
+  .peaks-side { font-size: 16px; }
+  .peaks-side b { font-size: 38px; }
+  .peaks-gain { font-size: 26px; }
+  .peaks-gain[data-peak] { font-size: 34px; }
+}

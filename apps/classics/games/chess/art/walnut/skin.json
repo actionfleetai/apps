@@ -1,0 +1,34 @@
+{
+  "name": "Walnut",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["white-king", "black-knight"],
+  "parts": {
+    "white-king": {"file": "white-king.webp", "about": "The white king: a cross on top. Its foot is on the lower part of the picture; nothing else is in it", "size": [192, 250]},
+    "white-queen": {"file": "white-queen.webp", "about": "The white queen: a crown of points. Its foot is on the lower part of the picture; nothing else is in it", "size": [192, 250]},
+    "white-rook": {"file": "white-rook.webp", "about": "The white rook: a tower. Its foot is on the lower part of the picture; nothing else is in it", "size": [192, 250]},
+    "white-bishop": {"file": "white-bishop.webp", "about": "The white bishop: a mitre with a cut. Its foot is on the lower part of the picture; nothing else is in it", "size": [192, 250]},
+    "white-knight": {"file": "white-knight.webp", "about": "The white knight: a horse's head, looking left. Its foot is on the lower part of the picture; nothing else is in it", "size": [192, 250]},
+    "white-pawn": {"file": "white-pawn.webp", "about": "The white pawn: a ball on a small foot. Its foot is on the lower part of the picture; nothing else is in it", "size": [192, 250]},
+    "black-king": {"file": "black-king.webp", "about": "The black king: a cross on top. Its foot is on the lower part of the picture; nothing else is in it", "size": [192, 250]},
+    "black-queen": {"file": "black-queen.webp", "about": "The black queen: a crown of points. Its foot is on the lower part of the picture; nothing else is in it", "size": [192, 250]},
+    "black-rook": {"file": "black-rook.webp", "about": "The black rook: a tower. Its foot is on the lower part of the picture; nothing else is in it", "size": [192, 250]},
+    "black-bishop": {"file": "black-bishop.webp", "about": "The black bishop: a mitre with a cut. Its foot is on the lower part of the picture; nothing else is in it", "size": [192, 250]},
+    "black-knight": {"file": "black-knight.webp", "about": "The black knight: a horse's head, looking left. Its foot is on the lower part of the picture; nothing else is in it", "size": [192, 250]},
+    "black-pawn": {"file": "black-pawn.webp", "about": "The black pawn: a ball on a small foot. Its foot is on the lower part of the picture; nothing else is in it", "size": [192, 250]},
+    "board": {"file": "board.webp", "about": "The 8 × 8 board from above, with a frame 0.32 squares wide", "size": [1100, 1100]},
+    "board-6": {"file": "board-6.webp", "about": "The 6 × 6 board from above, with a frame 0.32 squares wide", "size": [780, 780]},
+    "board-5": {"file": "board-5.webp", "about": "The 5 × 5 board from above, with a frame 0.32 squares wide", "size": [780, 780]},
+    "table": {"file": "table.webp", "about": "The table under everything, from above. A phone shows its middle from top to bottom, a wide screen from side to side", "size": [900, 900]}
+  },
+  "colors": {
+    "table": "#284537",
+    "ink": "#f5efe2",
+    "mark": "#ffd873",
+    "last": "#f0b53c",
+    "good": "#9bd48a",
+    "bad": "#e0523f",
+    "names": "#e9d3ad",
+    "goal": "#8fe0d2"
+  }
+}

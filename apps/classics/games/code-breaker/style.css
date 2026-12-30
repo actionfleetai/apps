@@ -1,0 +1,111 @@
+/* A row of the board is a number, the holes and the marks. Everything is
+   measured by --cell, a hole and the rim round it: as wide or as high as fits. */
+.breaking {
+  --frame: 14px; --num: 22px; --gap: 10px; --cols: 6; --rows: 1; --tabs: 0px; --legend: 26px; --most: 46px;
+  --check: 78px;
+  --wider: min(72px, (100cqw - var(--check) - 14px) / var(--cols)); --high: max(44px, min(52px, var(--wider), 8.5cqh)); --pick: min(var(--wider), var(--high));
+  --maker: calc(var(--rows) * var(--high) + 8px);
+  --room: calc(100cqh - 6px); --wide: 100cqw; --mid: 100cqw;
+  --cell: min(var(--most), (var(--room) - var(--maker) - var(--gap) - var(--tabs) - var(--legend) - 2 * var(--frame)) / var(--lines), (var(--wide) - 2 * var(--frame) - var(--num) - 8px) / (var(--holes) * 1.82));
+  width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--gap); padding-bottom: calc(100cqh - var(--room));
+}
+/* More kinds go in two rows, big enough for a thumb. */
+.breaking:is([data-picks='7'], [data-picks='8']) { --cols: 4; --rows: 2; }
+.breaking:is([data-picks='9'], [data-picks='10']) { --cols: 5; --rows: 2; }
+.breaking[data-duel] { --tabs: 40px; }
+
+.breaking .hole, .breaking .peg, .breaking .pick { position: relative; display: grid; place-items: center; }
+.breaking .hole > *, .breaking .pick > *, .breaking .peg > * { grid-area: 1 / 1; width: 100%; height: 100%; }
+.breaking .digit { display: grid; place-items: center; color: var(--c-number-ink); font-size: calc(var(--it) * 0.54); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+
+/* ---------- the board ---------- */
+.side { display: grid; justify-items: center; }
+.board-box { width: calc(var(--wide) - 2px); max-width: calc(var(--cell) * var(--holes) * 1.95 + var(--num) + 2 * var(--frame)); border: 0 solid; border-radius: 9px; color: var(--c-board-ink); box-shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 10px 24px rgb(0 0 0 / 0.28); padding: var(--frame); border-image: var(--board) 80 fill / calc(var(--frame) + 4px); }
+.try { --it: var(--cell); position: relative; display: grid; grid-template-columns: var(--num) repeat(var(--holes), 1fr) minmax(0, calc(var(--holes) * var(--cell) * 0.64)); align-items: center; justify-items: center; height: var(--cell); padding: 0 2px; }
+.try > .hole { width: var(--cell); height: var(--cell); }
+.try .row-n { font-size: clamp(10px, var(--cell) * 0.36, 15px); font-weight: 600; font-variant-numeric: tabular-nums; opacity: 0.85; }
+.tries .try:not([data-new], [data-next]) > .hole:only-child { opacity: 0.5; }
+.try[data-next]::before { content: ''; position: absolute; inset: 1px 0; border-radius: calc(var(--cell) * 0.5); box-shadow: inset 0 0 0 2px var(--c-mark); background: color-mix(in srgb, var(--c-mark) 14%, transparent); }
+.try[data-found]::before { content: ''; position: absolute; inset: 1px 0; border-radius: calc(var(--cell) * 0.5); background: color-mix(in srgb, var(--c-good) 38%, transparent); }
+.marks { position: relative; display: flex; width: 100%; padding-left: calc(var(--cell) * 0.24); }
+.marks i { width: calc(var(--cell) * 0.6); height: calc(var(--cell) * 0.6); flex: 0 1 auto; display: grid; place-items: center; }
+.marks i:empty::before { content: ''; width: 24%; height: 24%; border-radius: 50%; background: currentColor; opacity: 0.35; }
+.marks .part { width: 100%; height: 100%; }
+
+.try[data-new] .marks i .part { animation: pop 0.3s calc(var(--land) + var(--n) * var(--step)) backwards cubic-bezier(0.3, 1.6, 0.5, 1); }
+.peg.off { opacity: 0; pointer-events: none; animation: lift 0.5s calc(var(--land) + 700ms + var(--n) * var(--step)) both ease-in; }
+.try[data-new][data-found]::before { animation: come 0.4s calc(var(--land) + 550ms) backwards; }
+/* The lid is round and a star is not: what lies under it comes only as the lid goes. */
+.peg.under { animation: come 0.12s calc(var(--land) + 700ms + var(--n) * var(--step)) backwards; }
+@keyframes pop { from { scale: 0; opacity: 0; } }
+@keyframes come { from { opacity: 0; } }
+@keyframes lift { from { opacity: 1; } to { translate: 0 -70%; rotate: 25deg; opacity: 0; } }
+
+.legend { display: flex; align-items: center; height: var(--legend); padding-top: 8px; font-size: 13px; opacity: 0.9; }
+.legend .part { width: 16px; height: 16px; margin: 0 5px 0 0; }
+.legend .part:nth-of-type(2) { margin-left: 16px; }
+/* Low and full of rows: the marks are told apart in the rules too. */
+@container (max-height: 470px) and (max-aspect-ratio: 1 / 1) { .breaking { --legend: 0px; --frame: 11px; --gap: 8px; }
+  .breaking { --check: 66px; }
+  .breaking[data-picks='7'] { --cols: 7; --rows: 1; }
+  .breaking[data-picks='8'] { --cols: 8; --rows: 1; }
+  .legend { display: none; }
+}
+
+/* ---------- whose board ---------- */
+.tabs { display: flex; gap: 4px; height: 34px; margin: 0 0 6px; padding: 2px; border-radius: 17px; background: color-mix(in srgb, var(--c-ink) 14%, transparent); }
+.tabs button { padding: 0 16px; border-radius: 15px; font-size: 14px; font-weight: 600; }
+.tabs [aria-selected='true'] { background: var(--c-ink); color: var(--c-table); }
+.side.theirs { display: none; }
+
+/* ---------- the next guess ---------- */
+/* A thumb may miss by a little: the button fills its column, up to the next
+   one, and reaches over the rows above and below, which cannot be tapped. */
+.breaking button.hole { height: max(var(--cell), 46px); margin-block: min(0px, (var(--cell) - 46px) / 2); padding: 0; border-radius: 10px; }
+.try > button.hole { width: 100%; }
+.breaking button.hole > * { width: var(--cell); height: var(--cell); }
+.try[data-next] { z-index: 1; }
+.hole[data-at]::after { content: ''; grid-area: 1 / 1; width: var(--cell); height: var(--cell); pointer-events: none; box-shadow: 0 0 0 2.5px var(--c-mark), inset 0 0 calc(var(--cell) * 0.3) color-mix(in srgb, var(--c-mark) 55%, transparent); border-radius: 50%; }
+.maker { flex: none; width: 100%; min-height: var(--maker); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+/* A code for the other player lies on a small board of its own. */
+.next { --cell: min(64px, (var(--mid) - 70px) / var(--holes) - 6px); display: grid; justify-items: center; gap: 12px; margin-bottom: 8px; padding: 26px 30px 30px; color: var(--c-board-ink); border: 0 solid; border-radius: 9px; border-image: var(--board) 80 fill / calc(var(--frame) + 4px); box-shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 10px 24px rgb(0 0 0 / 0.28); }
+.next p { font-size: 16px; font-weight: 600; }
+.slots { --it: var(--cell); display: flex; gap: 6px; }
+.slots .hole { width: var(--cell); height: var(--cell); }
+.choose { display: flex; align-items: stretch; justify-content: center; gap: 6px; }
+.breaking .send { width: var(--check); min-width: 0; height: auto; min-height: 48px; padding: 0; border-radius: 16px; background: var(--c-mark); color: var(--c-mark-ink); }
+.breaking .send:hover:not(:disabled) { background: color-mix(in srgb, var(--c-mark) 88%, var(--c-ink)); }
+.breaking .send:disabled { background: color-mix(in srgb, var(--c-ink) 16%, transparent); color: inherit; opacity: 0.6; }
+.pegs { display: grid; grid-template-columns: repeat(var(--cols), auto); padding: 4px; border-radius: 16px; background: var(--c-tray); }
+.pick { border-radius: 12px; --it: calc(var(--pick) - 2px); width: var(--wider); height: var(--high); transition: scale 0.1s, opacity 0.15s; }
+.breaking .pick > .peg { width: var(--it); height: var(--it); }
+.pick:active:not(:disabled) { scale: 0.9; }
+.pick[aria-disabled='true'] { opacity: 0.28; }
+[data-off] .pick:disabled { opacity: 0.45; }
+@media (hover: hover) { .pick:hover:not(:disabled) { scale: 1.08; } }
+
+/* ---------- beside a name ---------- */
+.extra .marks { --cell: 28px; padding: 0; gap: 1px; width: auto; }
+.extra .marks .part { width: 13px; height: 13px; }
+.code-breaker-play .others[data-count='3'] .of { display: none; }
+.code-breaker-play .others[data-count='3'] .marks { --cell: 22px; }
+.code-breaker-play .extra.solo:empty { display: none; }
+
+/* Wide: the pegs beside the board. In a duel, between the two boards. */
+@container (min-aspect-ratio: 1 / 1) {
+  .breaking { --most: 56px; --beside: clamp(210px, 32cqw, 300px); --mid: var(--beside); --wide: calc(100cqw - var(--beside) - 32px); --pick: min(84px, (var(--beside) - 8px) / var(--cols), (100cqh - 76px) / var(--rows)); --wider: var(--pick); --high: max(44px, var(--pick)); --room: 100cqh; --maker: 0px; --gap: 0px; flex-direction: row; gap: clamp(16px, 4cqw, 48px); }
+  .breaking[data-picks='6'] { --cols: 3; --rows: 2; }
+  .breaking[data-picks='9'] { --cols: 3; --rows: 3; }
+  .maker { width: var(--beside); }
+  /* A code to set: the holes, and beside them the pegs. */
+  .maker[data-setting] { width: 100%; display: grid; grid-template-columns: auto auto; place-content: center; place-items: center; gap: 6px 32px; }
+  .maker[data-setting] .next { --mid: calc(100cqw - var(--beside) - 40px); margin: 0; }
+  .maker[data-setting] .choose { grid-area: 1 / 2 / 3; }
+  .choose { flex-direction: column; gap: 10px; }
+  .breaking .send { width: 100%; font-size: 17px; }
+}
+@container (min-aspect-ratio: 1 / 1) and (min-width: 820px) {
+  .breaking[data-duel] { --beside: 206px; --wide: calc((100cqw - var(--beside) - 32px) / 2); --tabs: 0px; gap: 16px; }
+  .breaking[data-duel] .tabs { display: none; }
+  .breaking[data-duel] .side.theirs { display: grid; }
+}

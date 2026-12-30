@@ -1,0 +1,25 @@
+{
+  "name": "Oak Table",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["trump-hearts", "hearts-jack"],
+  "from": ["cards/classic"],
+  "parts": {
+    "table": {"file": "table.webp", "about": "The table under everything. It fills the screen, and only its middle is seen on a phone", "size": [1000, 1000]},
+    "trump-clubs": {"file": "trump-clubs.webp", "about": "The block for clubs, square, seen from above. It lies in the middle of the table when clubs are trump, and is what you tap to choose them", "size": [192, 192]},
+    "trump-diamonds": {"file": "trump-diamonds.webp", "about": "The block for diamonds, square, seen from above. It lies in the middle of the table when diamonds are trump, and is what you tap to choose them", "size": [192, 192]},
+    "trump-hearts": {"file": "trump-hearts.webp", "about": "The block for hearts, square, seen from above. It lies in the middle of the table when hearts are trump, and is what you tap to choose them", "size": [192, 192]},
+    "trump-spades": {"file": "trump-spades.webp", "about": "The block for spades, square, seen from above. It lies in the middle of the table when spades are trump, and is what you tap to choose them", "size": [192, 192]},
+    "dealer": {"file": "dealer.webp", "about": "The dealer’s button, round. It lies beside the name of whoever dealt", "size": [128, 128]}
+  },
+  "colors": {
+    "table": "#c79f68",
+    "ink": "#26190d",
+    "mark": "#143f78",
+    "on-mark": "#ffffff",
+    "last": "#e9b44c",
+    "good": "#0c5a34",
+    "bad": "#96231d",
+    "on-bad": "#ffffff"
+  }
+}

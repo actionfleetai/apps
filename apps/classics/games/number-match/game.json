@@ -1,0 +1,25 @@
+{
+  "id": "number-match",
+  "title": "Number Match",
+  "about": "Take Ten: strike out twins and tens until the sheet is empty.",
+  "kind": "puzzle",
+  "tags": ["numbers", "solo", "daily"],
+  "skins": ["paper", "blocks", "night"],
+  "how": [
+    { "title": "Goal", "text": "Strike out every digit on the sheet, two at a time." },
+    { "title": "What goes together", "text": "Two equal digits, such as 7 and 7, or two that make ten, such as 7 and 3. Tap one, then the other." },
+    { "title": "Side by side", "text": "They must be next to each other, across or down. With Diagonals adds the slants, though a slant never goes round the side. Struck digits do not count: any number of them may lie between the two." },
+    { "title": "The line runs on", "text": "Read the sheet like a book. The last digit of a row is next to the first digit of the row below. A row that is all struck out folds away, except in With Diagonals." },
+    { "title": "Write again", "text": "No pair in sight? Write again copies the digits that are left, in order, after the last one. That makes new pairs, but it makes the sheet longer too, and fifty rows are the most. When no pair is left, you can also stop." },
+    { "title": "Score", "text": "Each digit left counts a hundred, and each time you write again counts one. The lowest score is best. Every sheet can be cleared with three writings. In the puzzle of the day, a move cannot be taken back." },
+    { "title": "With others", "text": "Race: the same digits, each on a sheet of your own, and the lowest score wins; of equals, whoever cleared it first. It ends as soon as nobody can do better. Or clear one sheet together." },
+    { "title": "Keys", "text": "Arrows move, Enter chooses, W writes again." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "The numbers 1 to 19, digit by digit. Write again as often as you like." },
+    { "id": "random", "name": "Random", "about": "Four rows of digits, new each time.", "options": { "start": "random" } },
+    { "id": "diagonals", "name": "With Diagonals", "about": "Pairs count from corner to corner, too. More to see, less to write.", "options": { "start": "random", "diagonals": true } },
+    { "id": "three", "name": "Three Refills", "about": "Write again three times and no more. It can be done.", "options": { "start": "random", "writes": 3 } },
+    { "id": "quick", "name": "Quick", "about": "A narrow sheet of 20 digits, for a short break.", "options": { "start": "random", "size": 5, "writes": 5 } }
+  ]
+}

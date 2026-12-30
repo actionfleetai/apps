@@ -1,0 +1,25 @@
+{
+  "name": "Frost",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["trump-clubs", "hearts-queen"],
+  "from": ["cards/night"],
+  "parts": {
+    "attacker": {"file": "attacker.webp", "about": "A sword beside the name of whoever attacks, 1 × 1. It is seen at 20 px", "size": [96, 96]},
+    "defender": {"file": "defender.webp", "about": "A shield beside the name of whoever defends, 1 × 1. It is seen at 20 px", "size": [96, 96]},
+    "trump-clubs": {"file": "trump-clubs.webp", "about": "Clubs are trumps: it lies where the stock was, once all cards are drawn", "size": [160, 160]},
+    "trump-diamonds": {"file": "trump-diamonds.webp", "about": "Diamonds are trumps: it lies where the stock was, once all cards are drawn", "size": [160, 160]},
+    "trump-hearts": {"file": "trump-hearts.webp", "about": "Hearts are trumps: it lies where the stock was, once all cards are drawn", "size": [160, 160]},
+    "trump-spades": {"file": "trump-spades.webp", "about": "Spades are trumps: it lies where the stock was, once all cards are drawn", "size": [160, 160]},
+    "table": {"file": "table.webp", "about": "The table under everything. A tall screen shows its middle, a wide one all but its upper and lower edge", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#22384d",
+    "ink": "#eef4fa",
+    "mark": "#f0c66b",
+    "on-mark": "#2b1c0c",
+    "last": "#d9a64a",
+    "good": "#a9e3c0",
+    "bad": "#ffa595"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "dominoes",
+  "title": "Dominoes",
+  "about": "Match the ends of the line, count the pips, and be first to lay your last tile.",
+  "kind": "board",
+  "tags": ["easy", "family", "2 to 4 players"],
+  "skins": ["ivory", "ebony", "sherbet"],
+  "how": [
+    { "title": "Goal", "text": "Be the first to lay your last tile." },
+    { "title": "Your turn", "text": "Lay a tile at an open end of the line, with halves of the same number touching. Tap a tile. If it fits in more than one place, tap the place you want, or drag the tile there." },
+    { "title": "The start", "text": "Whoever holds the highest double starts the first hand with it. If nobody has a double, the tile with the most pips starts. After that, whoever won the last hand starts with any tile." },
+    { "title": "Nothing fits", "text": "Tap the tiles lying face down and draw until one fits. In Block nobody draws, and in the others the tiles can run out: then you miss your turn." },
+    { "title": "Stuck", "text": "When nobody can go on, the hand ends and the fewest pips win. If the fewest are shared, nobody wins it, and the player after the one who started goes first in the next." },
+    { "title": "Points", "text": "The winner of a hand scores the pips left in the others’ hands. After a stuck hand, their own pips are taken off first. Played to 100, new hands are dealt until someone has 100 at the end of one. The most points win, and a tie means another hand." },
+    { "title": "All Fives", "text": "Add up the open ends after your tile. A multiple of five scores that many points: a five and a double five make 15. The first double takes tiles on all four sides, once both its long sides are taken. The points for a hand are rounded to the nearest five." },
+    { "title": "Partners", "text": "You and the player opposite share one score. When one of you goes out, both win the hand, and score only the pips of the other two. In a stuck hand each pair adds up its pips, and the fewest win the difference." }
+  ],
+  "presets": [
+    { "id": "draw", "name": "Draw", "about": "The classic. Draw until a tile fits. First to 100.", "options": { "points": 100 } },
+    { "id": "block", "name": "Block", "about": "No drawing. If nothing fits, you miss your turn. First to 100.", "options": { "draw": "none", "points": 100 } },
+    { "id": "fives", "name": "All Fives", "about": "Score when the ends add up to a multiple of five. First to 150.", "options": { "fives": true, "cross": true, "points": 150 } },
+    { "id": "partners", "name": "Partners", "about": "Two against two, with every tile dealt. First to 100.", "seats": 4, "options": { "draw": "none", "partners": true, "points": 100 } },
+    { "id": "nine", "name": "Double Nine", "about": "55 tiles and a long, long line. First to 150.", "seats": 3, "options": { "set": 9, "points": 150 } },
+    { "id": "hand", "name": "One Hand", "about": "Draw, but only once: the first to go out wins.", "options": {} }
+  ]
+}

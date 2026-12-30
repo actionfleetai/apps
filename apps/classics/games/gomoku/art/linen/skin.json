@@ -1,0 +1,20 @@
+{
+  "name": "Buttons on Linen",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["dark", "light"],
+  "parts": {
+    "dark": {"file": "dark.webp", "about": "The dark stone from above, 0.88 of the picture wide", "size": [192, 192]},
+    "light": {"file": "light.webp", "about": "The light stone from above, 0.88 of the picture wide", "size": [192, 192]},
+    "board": {"file": "board.webp", "about": "The ground, for boards of any size: the page draws the lines, and leaves 0.9 of a cell free around them", "size": [1040, 1040]}
+  },
+  "colors": {
+    "table": "#2f4a4a",
+    "ink": "#f3ecdd",
+    "line": "#6b5a44",
+    "mark": "#d9572f",
+    "last": "#d9572f",
+    "good": "#d9572f",
+    "bad": "#b3301c"
+  }
+}

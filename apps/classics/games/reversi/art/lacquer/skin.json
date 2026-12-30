@@ -1,0 +1,27 @@
+{
+  "name": "Lacquer",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["dark", "light"],
+  "parts": {
+    "dark": {"file": "dark.webp", "about": "The dark side of a disc, seen from above: a ring cut in", "size": [192, 192]},
+    "light": {"file": "light.webp", "about": "The light side of a disc, seen from above: petals cut in", "size": [192, 192]},
+    "block": {"file": "block.webp", "about": "Covers a square where nobody can play", "size": [192, 192]},
+    "board-6": {"file": "board-6.webp", "about": "The 6 × 6 board, with a frame 0.4 of a square wide", "size": [1100, 1100]},
+    "board-8": {"file": "board-8.webp", "about": "The 8 × 8 board, with a frame 0.4 of a square wide", "size": [1100, 1100]},
+    "board-10": {"file": "board-10.webp", "about": "The 10 × 10 board, with a frame 0.4 of a square wide", "size": [1100, 1100]}
+  },
+  "colors": {
+    "table": "#211a17",
+    "ink": "#f6ecdc",
+    "names": "#e3cda6",
+    "mark": "#ffcf70",
+    "last": "#e8b65a",
+    "good": "#9bd48f",
+    "bad": "#f08a78",
+    "on-dark": "#ffe2a8",
+    "on-light": "#8c2417",
+    "side-dark": "#8c2015",
+    "side-light": "#d6c8a8"
+  }
+}

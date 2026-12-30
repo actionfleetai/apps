@@ -1,0 +1,23 @@
+{
+  "name": "Midnight",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["knocker", "hearts-ace", "life"],
+  "from": ["cards/night", "tops/night"],
+  "parts": {
+    "knocker": {"file": "knocker.webp", "about": "What you tap to knock: a gavel across its round block, seen from above", "size": [258, 258]},
+    "life": {"file": "life.webp", "about": "One life. It is seen as small as 14 points", "size": [96, 96]}
+  },
+  "colors": {
+    "table": "#13192c",
+    "ink": "#f8f2e4",
+    "mark": "#8fd3e8",
+    "on-mark": "#0c2430",
+    "last": "#d9a64a",
+    "good": "#a6e09a",
+    "bad": "#ff9f8c",
+    "on-bad": "#3a0f0c",
+    "red": "#ff9f82",
+    "black": "#f8f2e4"
+  }
+}

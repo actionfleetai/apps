@@ -1,0 +1,27 @@
+{
+  "id": "gomoku",
+  "title": "Five in a Row",
+  "about": "Gomoku and its family: put down stones, and be the first with five in a line.",
+  "kind": "board",
+  "tags": ["strategy", "two players", "clock"],
+  "skins": ["linen", "night"],
+  "how": [
+    { "title": "Goal", "text": "Be the first to get five of your stones next to each other in a line: across, down or diagonally." },
+    { "title": "Your turn", "text": "Dark goes first. Tap a free point, where two lines cross, to put a stone on it. Stones never move. On a small screen the first tap only aims: slide to move the aim, and tap again to put the stone down." },
+    { "title": "Threats", "text": "Four in a line with a free end must be stopped at once. Three in a line with both ends free must be stopped soon: next turn it is a four with two ends. Make two threats with one stone, and only one can be stopped." },
+    { "title": "Standard and Renju", "text": "Standard: six together do not win. Renju: dark starts in the middle and may not make two open threes, two fours or a line of six with one stone, unless it also makes five. Those points have a cross. Light may do all of that." },
+    { "title": "Swap opening", "text": "One player lays two dark stones and one light. The other then takes a colour, or lays one more of each and lets the first player choose. Light plays next." },
+    { "title": "Six in a Row", "text": "Dark begins with one stone. From then on everyone puts down two stones a turn, and six in a line win." },
+    { "title": "Captures", "text": "Two stones of the other colour, no more and no less, between two of yours are taken off. Five pairs win, and so does five in a line. You may safely move in between two enemy stones. The Far opening goes with it: dark starts in the middle, and its second stone goes at least three points away." },
+    { "title": "Draws", "text": "Nobody wins when no line can be made any more, when the board is full, or when both agree." }
+  ],
+  "presets": [
+    { "id": "freestyle", "name": "Freestyle", "about": "Five or more in a line win. The oldest way to play." },
+    { "id": "standard", "name": "Standard", "about": "Exactly five in a line win. Six are too many.", "options": { "exact": true } },
+    { "id": "renju", "name": "Renju", "about": "Limits for dark make up for going first.", "options": { "limits": true } },
+    { "id": "swap", "name": "Swap Opening", "about": "One lays the first stones, the other picks a colour. As in tournaments.", "options": { "exact": true, "opening": "swap2" } },
+    { "id": "six", "name": "Six in a Row", "about": "Two stones a turn on a big board, and six to win.", "options": { "size": 19, "six": true } },
+    { "id": "captures", "name": "Captures", "about": "Shut in pairs to take them. Five in a line or five pairs win.", "options": { "size": 19, "captures": true, "opening": "far" } },
+    { "id": "blitz", "name": "Blitz 2+1", "about": "Two minutes each, and a second more for every stone.", "options": { "size": 13 }, "clock": { "base": 120000, "plus": 1000 } }
+  ]
+}

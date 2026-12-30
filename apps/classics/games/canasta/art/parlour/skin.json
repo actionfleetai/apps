@@ -1,0 +1,21 @@
+{
+  "name": "Parlour",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["hearts-king", "natural", "mixed"],
+  "from": ["cards/classic", "tops/felt-wine"],
+  "parts": {
+    "natural": {"file": "natural.webp", "about": "The mark of a natural canasta: round, with a star. 24 px and more on the screen", "size": [192, 192]},
+    "mixed": {"file": "mixed.webp", "about": "The mark of a mixed canasta: a square on its point, with two bars", "size": [192, 192]},
+    "ice": {"file": "ice.webp", "about": "It lies on a frozen pile: a flake", "size": [192, 192]}
+  },
+  "colors": {
+    "table": "#6f2735",
+    "ink": "#f8f2e4",
+    "mark": "#ffd76a",
+    "on-mark": "#2a2310",
+    "last": "#e9b44c",
+    "good": "#b5e59a",
+    "bad": "#ffa08f"
+  }
+}

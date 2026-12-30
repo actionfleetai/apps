@@ -1,0 +1,20 @@
+{
+  "name": "Parlour",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["odd", "spades-queen"],
+  "from": ["cards/classic", "tops/felt-wine"],
+  "parts": {
+    "odd": {"file": "odd.webp", "about": "The marker for the odd card: a round brooch with a single sock on it. It lies on a corner of the card", "size": [160, 160]},
+    "tray": {"file": "tray.webp", "about": "The tray that pairs are laid in, seen from above, lined with cloth", "size": [540, 398]}
+  },
+  "colors": {
+    "table": "#6f2735",
+    "ink": "#fbf0dd",
+    "mark": "#ffd27a",
+    "on-mark": "#2c1a0c",
+    "last": "#e9b44c",
+    "good": "#c5e6a0",
+    "bad": "#ffa48c"
+  }
+}

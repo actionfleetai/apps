@@ -1,0 +1,27 @@
+{
+  "id": "palace",
+  "title": "Palace",
+  "about": "Play as high as the pile or higher, or take it all. The last player left with cards loses.",
+  "kind": "cards",
+  "tags": ["shedding", "easy", "2 to 6 players"],
+  "engine": "shedding",
+  "skins": ["velvet", "night", "courtyard"],
+  "how": [
+    { "title": "Goal", "text": "Get rid of all your cards: those in your hand, then those that lie face up, then those face down. The last player left with cards loses. Everyone else has won." },
+    { "title": "Before play", "text": "You have three cards face down, three face up on them, and three in your hand. Choose which three of the six you can see lie face up. You play those near the end, so good cards belong there." },
+    { "title": "Your turn", "text": "Play a card as high as the top one, or higher. Ace is high. You may play several of the same rank at once. Then draw until you have three cards in your hand, as long as there are cards to draw. Whoever holds the lowest card that does nothing special in their hand begins; of equal ones clubs are lowest, then diamonds, hearts and spades." },
+    { "title": "Take the pile", "text": "If you cannot play, or do not want to, take the whole pile into your hand. Then it is the next player's turn, with nothing to beat." },
+    { "title": "The last cards", "text": "When your hand is empty and there is nothing to draw, play from your face-up cards. When those are gone, turn over one that lies face down. If it does not go, take it and the pile. Whenever you have cards in your hand, play those first." },
+    { "title": "Special cards", "text": "A two goes on anything, and anything goes on it. A ten goes on anything and burns the pile: those cards leave the game, and you play again. Four of a rank on top of each other burn the pile too, whoever played them." },
+    { "title": "In some variants", "text": "Threes pass it on: a three goes on anything, and the next player plays a three too, or takes the pile. Sevens under: after a seven, play a seven or lower. Glass eights: an eight goes on anything, and what lies under it still has to be beaten. Cards that go on anything also go on a seven." },
+    { "title": "Many cards", "text": "When one pack does not leave enough to draw, two are used. A game that goes on for very long is stopped, and whoever has the most cards loses." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Twos start again, tens burn the pile.", "seats": 3 },
+    { "id": "plain", "name": "Plain", "about": "As high or higher, or take the pile. Only four alike burn.", "seats": 3, "options": { "two": false, "ten": false } },
+    { "id": "sevens", "name": "Sevens Under", "about": "After a seven, play a seven or lower.", "seats": 3, "options": { "seven": true } },
+    { "id": "glass", "name": "Glass Eights", "about": "You see through an eight to the card under it.", "seats": 3, "options": { "eight": true } },
+    { "id": "everything", "name": "Everything", "about": "Twos, threes, sevens, eights and tens all do something.", "seats": 4, "options": { "three": true, "seven": true, "eight": true } },
+    { "id": "two", "name": "Two Players", "about": "Rows of four, for two.", "seats": 2, "options": { "rows": 4 } }
+  ]
+}

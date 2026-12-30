@@ -1,0 +1,28 @@
+{
+  "id": "word-search",
+  "title": "Word Search",
+  "about": "Find the listed words among the letters, and mark each one with a stroke.",
+  "kind": "words",
+  "tags": ["words", "letters", "daily", "alone", "race"],
+  "skins": ["paper", "blocks", "chalk"],
+  "how": [
+    { "title": "Goal", "text": "Every word on the list is hidden in the grid, in a straight line. Find them all." },
+    { "title": "Mark", "text": "Sweep from one end of a word to the other. Or tap its first letter, then its last. It does not matter at which end you begin." },
+    { "title": "Directions", "text": "Words run across and down. In most variants they slant too, and in All Ways they also run backwards. Two words may share a letter." },
+    { "title": "Mystery list", "text": "The list shows only how long each word is, and perhaps its first letter. The name at the top tells you what the words are about." },
+    { "title": "A saying", "text": "In this variant no letter is wasted. Once every word is found, the letters left over spell a saying, row by row." },
+    { "title": "Race", "text": "Everyone has the same grid, each on their own. The first to find every word wins. You see how many the others have found." },
+    { "title": "Claim", "text": "Everyone looks at one grid. Each word belongs to whoever marks it first, in their colour. The most words win; if several have the most, they share it." },
+    { "title": "Together", "text": "With this way to play you all fill one list on one grid. Nobody wins alone: it is done when every word is found." },
+    { "title": "Keys", "text": "Arrows move from letter to letter. Press Enter on the first letter of a word, then on its last." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Twelve words, across, down and slanting." },
+    { "id": "little", "name": "Little Ones", "about": "Six short animals, across and down.", "options": { "size": 8, "directions": "straight", "words": 6, "category": "animals" } },
+    { "id": "large", "name": "Large", "about": "Eighteen words in a 12 × 14 grid.", "options": { "size": 14, "words": 18 } },
+    { "id": "all-ways", "name": "All Ways", "about": "Backwards too: eight directions.", "options": { "directions": "all" } },
+    { "id": "mystery", "name": "Mystery List", "about": "You get the first letters. The words you must find yourself.", "options": { "words": 10, "list": "first" } },
+    { "id": "saying", "name": "A Saying", "about": "The letters left over spell a saying.", "options": { "words": 15, "saying": true } },
+    { "id": "claim", "name": "Claim", "about": "One grid for everyone. Each word belongs to who finds it first.", "options": { "words": 15, "way": "claim" }, "seats": 2 }
+  ]
+}

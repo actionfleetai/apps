@@ -1,0 +1,21 @@
+{
+  "id": "tic-tac-toe",
+  "title": "Tic-Tac-Toe",
+  "about": "Three in a row, and the clever games that grew out of it.",
+  "kind": "board",
+  "tags": ["quick", "two players"],
+  "skins": ["chalk", "pebbles"],
+  "how": [
+    { "title": "Goal", "text": "Get three of your marks in a row: across, down or corner to corner." },
+    { "title": "Your turn", "text": "Tap a free square to put your mark in it. Crosses go first." },
+    { "title": "Nine boards", "text": "Win small boards to claim their square on the big one. The square you play in sends the other side to that board." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Three in a row on 3 × 3." },
+    { "id": "nine", "name": "Nine Boards", "about": "A board in every square. Win three boards in a row.", "options": { "nested": true } },
+    { "id": "fading", "name": "Fading", "about": "Only your three newest marks stay.", "options": { "fade": true } },
+    { "id": "four", "name": "Four by Four", "about": "Four in a row on 4 × 4.", "options": { "size": 4, "line": 4 } },
+    { "id": "avoid", "name": "Avoid", "about": "Whoever makes a line loses.", "options": { "lose": true } },
+    { "id": "either", "name": "Either Mark", "about": "Play a cross or a nought. Finish any line to win.", "options": { "marks": "any" } }
+  ]
+}

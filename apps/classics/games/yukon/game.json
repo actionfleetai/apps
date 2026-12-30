@@ -1,0 +1,29 @@
+{
+  "id": "yukon",
+  "title": "Yukon",
+  "about": "A patience without a stock: any open card moves, and brings along all that lies on it.",
+  "kind": "solitaire",
+  "engine": "patience",
+  "tags": ["patience", "one player", "cards"],
+  "skins": ["cabin", "winter", "aurora"],
+  "how": [
+    { "title": "Goal", "text": "Bring all 52 cards home: each suit on its own foundation, from the ace up to the king. Every card home is a point." },
+    { "title": "Columns", "text": "Lay a card on the next one up in the other colour: a black six goes on a red seven, if nothing lies on the seven." },
+    { "title": "Any open card", "text": "You may take any card that is face up, with all that lies on it. The cards on it need not be in order." },
+    { "title": "Face down", "text": "Take everything off a card that is face down, and it turns up. Free the long columns early." },
+    { "title": "Empty columns", "text": "Only a king, with all that lies on it, may go into an empty column." },
+    { "title": "Moving", "text": "Tap a card and it goes where it fits best, or drag it. The top card of a foundation may come back to a column. Take back as much as you like, and ask for a hint when you are stuck." },
+    { "title": "The end", "text": "Once nothing is hidden and the rest is certain, the last cards go home by themselves. When nothing more can come of it you are told: take some moves back, or give up." },
+    { "title": "Relatives", "text": "Russian builds down in one suit, Alaska up or down in one suit. Australian builds down in one suit too, with four open cards in each column and a stock that you go through once, card by card." },
+    { "title": "Scorpion", "text": "Build down in one suit. A whole suit from king to ace in one column goes home by itself, and single cards never do. Tap the stock when you want its three cards: one goes on each of the first three columns." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Down in red and black, kings to empty columns, no stock." },
+    { "id": "russian", "name": "Russian", "about": "Down in one suit: every card has only one place to go. Hard to win.", "options": { "build": "suit" } },
+    { "id": "australian", "name": "Australian", "about": "In one suit with every column open, and a stock you go through once.", "options": { "layout": "stock", "build": "suit" } },
+    { "id": "alaska", "name": "Alaska", "about": "In one suit, up or down: a six goes on a seven or on a five.", "options": { "build": "suit", "both": true } },
+    { "id": "winnable", "name": "Winnable", "about": "The classic game, and only deals that are known to have a way to win.", "options": { "winnable": true } },
+    { "id": "open", "name": "Open", "about": "Nothing is face down, and there is always a way to win: think it through.", "options": { "open": true, "winnable": true } },
+    { "id": "scorpion", "name": "Scorpion", "about": "Build each suit from king to ace in the columns. Three cards wait for when you need them.", "options": { "layout": "scorpion", "build": "suit" } }
+  ]
+}

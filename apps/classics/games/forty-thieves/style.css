@@ -1,0 +1,6 @@
+/* Ten columns need the whole width of a phone. */
+.forty-thieves-play { --side: 4px; }
+.forty-thieves-play .extra { flex-wrap: wrap; column-gap: 14px; }
+.forty-thieves-play .stock-left { opacity: 0.8; }
+/* Half clear, as the kit has them, brass and glaze are lost on a patterned table. */
+.forty-thieves-play .patience .slot > .slot-mark { opacity: 0.85; }

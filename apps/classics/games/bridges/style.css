@@ -1,0 +1,75 @@
+/* Colours of a skin, besides the kit's own: number, number-full and
+   number-over (type on the three plates), dot (where nothing is) and way (where
+   the chosen island can build). */
+.bridges-play { --side: 4px; }
+.bridges { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.sea { flex: 1 1 0; min-height: 0; width: 100%; display: flex; }
+.bridges .spot { border-radius: 50%; }
+.bridges .spot:focus-visible { border-radius: 50%; outline-offset: -1px; }
+@media (hover: hover) { .bridges .spot[data-can]:hover::before { border-radius: 50%; inset: 6%; } }
+
+/* The ground changes softly; the plate turns over. */
+.ground > .turned { animation: settle 0.45s; }
+@keyframes settle { from { opacity: 0.2; scale: 0.94; } }
+.plate .piece-text { font-size: calc(var(--u) * 0.46); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--c-number); translate: -3% -3%; }
+.plate.full .piece-text { color: var(--c-number-full); }
+.plate.over .piece-text { color: var(--c-number-over); }
+.plate.over > * { animation: shake 0.32s; }
+@keyframes shake { 20%, 60% { translate: -8% 0; } 40%, 80% { translate: 8% 0; } }
+.bridge .piece-text, .bridge i { position: absolute; inset: 0; }
+.bridge i { background-repeat: repeat; }
+.bridge .across { background-size: var(--u) 100%; }
+.bridge .down { background-size: 100% var(--u); }
+.missed { opacity: 0.4; }
+/* Always under the islands: the board lifts what moves, and what goes away, over them. */
+.bridge { z-index: 1 !important; }
+.ground { z-index: 2 !important; }
+.plate { z-index: 3 !important; }
+/* Laid from one shore to the other. */
+.bridge .across { animation: across 0.3s ease-out; }
+.bridge .down { animation: down 0.3s ease-out; }
+@keyframes across { from { clip-path: inset(0 100% 0 0); } }
+@keyframes down { from { clip-path: inset(0 0 100% 0); } }
+
+/* Lines are in cells, and a little thicker where the cells are small. */
+.sea .lines { --pen: calc(0.055px * var(--long)); }
+.dots circle { fill: var(--c-dot); stroke: none; }
+.way { stroke: var(--c-way); stroke-width: calc(var(--pen) * 1.4); stroke-dasharray: 0.02 0.22; }
+.signs circle { stroke-width: var(--pen); }
+.signs .chosen { stroke: var(--c-mark); stroke-width: calc(var(--pen) * 1.5); }
+.signs .next { stroke: var(--c-mark); }
+.signs .aim, .signs .hinted { stroke: var(--c-mark); stroke-width: calc(var(--pen) * 2.2); }
+.signs .aim { opacity: 0.85; }
+.signs .hinted, .signs .by { animation: here 0.8s infinite alternate ease-in-out; }
+@keyframes here { to { opacity: 0.4; } }
+.signs .barred { stroke: var(--c-bad); stroke-dasharray: 0.1 0.2; }
+.signs .by { stroke: var(--c-mark); stroke-width: calc(var(--pen) * 1.5); }
+.signs .theirs { stroke: var(--c-last); stroke-dasharray: 0.02 0.2; animation: theirs 2.4s forwards; }
+@keyframes theirs { 70% { opacity: 1; } to { opacity: 0; } }
+.signs .apart { stroke: var(--c-bad); stroke-dasharray: 0.16 0.14; }
+.signs .strike { stroke: var(--c-bad); stroke-width: calc(var(--pen) * 2); }
+.signs .no { stroke: var(--c-ink); stroke-width: calc(var(--pen) * 1.4); }
+.signs .finished { stroke: var(--c-good); fill: none; opacity: 0; transform-box: fill-box; transform-origin: center; animation: finished 0.9s calc(var(--late) * 55ms) ease-out; }
+@keyframes finished { 20% { opacity: 1; } to { opacity: 0; transform: scale(1.7); } }
+
+.bridges .pad { width: min(100% - 16px, 400px); }
+/* A wide screen, or a phone on its side: the buttons beside the sea. */
+@container (min-aspect-ratio: 1.1) {
+  .bridges { flex-direction: row; gap: min(28px, 3cqw); }
+  .sea { flex: 0 1 100cqh; height: 100%; }
+  .bridges.tall .sea { flex-basis: 72cqh; }
+  .bridges .pad { width: 92px; flex-direction: column; }
+  .bridges .pad .tool { flex: none; width: 100%; height: min(64px, 24cqh); }
+}
+
+/* Three others in a row on a phone: the numbers say it without the bar. */
+@media (max-width: 559px) {
+  .bridges-play .others[data-count='3'] .along { display: none; }
+}
+/* And on a phone on its side, one below the other. */
+@media (max-height: 520px) and (min-width: 560px) {
+  .bridges-play .others[data-count='3'] { gap: 4px; }
+  .bridges-play .others[data-count='3'] .seat { min-height: 0; padding: 1px 9px 1px 4px; border-radius: 10px; }
+  .bridges-play .others[data-count='3'] .seat .face { width: 22px; height: 22px; }
+  .bridges-play .others[data-count='3'] .seat-name { display: flex; flex-wrap: nowrap; }
+}

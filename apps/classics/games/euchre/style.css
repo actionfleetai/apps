@@ -1,0 +1,99 @@
+.euchre { display: contents; }
+/* The block between the cards says what is trump: the line at the top has little room. */
+.euchre .trump-is { display: none; }
+
+/* A jack or a joker that counts as a trump has the sign of that suit on it. */
+.euchre .card[data-trump]::after { content: var(--sign); position: absolute; z-index: 2; top: 4%; right: 17%; width: 1.35em; height: 1.35em; display: grid; place-items: center; border-radius: 50%; font-size: calc(var(--card) * 0.24); line-height: 1; background: var(--c-mark); color: var(--c-on-mark); }
+.euchre .lies .card[data-trump]::after { right: 6%; }
+.euchre[data-trump-suit='clubs'] { --sign: '♣\FE0E'; }
+.euchre[data-trump-suit='diamonds'] { --sign: '♦\FE0E'; }
+.euchre[data-trump-suit='hearts'] { --sign: '♥\FE0E'; }
+.euchre[data-trump-suit='spades'] { --sign: '♠\FE0E'; }
+
+/* Before play: what was said, the card in the middle, and what you can say. */
+.making { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; }
+.euchre .lies:has(.ranks) { box-shadow: none; }
+.making .bid-pad { flex: none; align-self: center; width: auto; max-width: 100%; gap: 10px; padding-bottom: 6px; }
+.making .bid-pad > p { max-width: 25em; line-height: 1.35; text-wrap: balance; }
+.making .bid-key { min-height: 48px; padding-inline: 16px; }
+/* To make trump stands out: to pass is the plain one. */
+.making .bid-key:not([data-place='Bid Pass']) { background: var(--c-ink); color: var(--c-table); box-shadow: none; }
+.making .bid-key.hinted { box-shadow: 0 0 0 2px var(--c-table), 0 0 0 5px var(--c-mark); }
+
+/* The others with their cards held up, round the one that is turned up. */
+.holding { flex: 1; min-height: 0; margin: auto; width: 100%; max-width: calc(var(--pile) * 4.4); display: grid; grid-template: '. top .' auto 'left card right' auto '. mine .' 34px / 1fr auto 1fr; place-content: center stretch; place-items: center; gap: min(14px, 2cqh) 10px; }
+.holds { grid-area: top; position: relative; display: grid; justify-items: center; }
+.holds[data-at='1'] { grid-area: left; }
+.holds[data-at='3'] { grid-area: right; }
+.holds[data-at='0'] { grid-area: mine; }
+.holds[data-on] .who { color: var(--c-mark); font-weight: 700; }
+.holds .who { height: 20px; }
+.holds .puck { position: absolute; right: -8px; bottom: -8px; width: calc(var(--pile) * 0.36); }
+.holds .said { grid-area: 2 / 1; align-self: center; z-index: 2; padding: 5px 12px; border-radius: 12px; font-size: 15px; background: var(--c-ink); color: var(--c-table); }
+.holds[data-at='0'] .said { grid-area: 1 / 1; }
+.turned { grid-area: card; position: relative; width: var(--pile); aspect-ratio: 5 / 7; }
+.turned > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fan { grid-area: 2 / 1; position: relative; width: calc(var(--pile) * 0.56); margin: calc(var(--pile) * 0.05) calc(var(--pile) * 0.28); aspect-ratio: 5 / 7; }
+.fan .part { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 130%; rotate: calc(var(--n) * 11deg); filter: drop-shadow(0 1px 1px #0005); }
+
+/* The four blocks. The one you think of is larger. */
+.suits { display: flex; justify-content: center; gap: 12px; }
+.suit-key { width: clamp(46px, var(--pile) * 0.72, 64px); aspect-ratio: 1; border-radius: 22%; transition: scale 0.14s, box-shadow 0.14s; }
+.suit-key .part { width: 100%; height: 100%; }
+.suit-key:disabled { opacity: 0.28; }
+.suit-key[aria-pressed='true'] { scale: 1.08; box-shadow: 0 0 0 3px var(--c-mark); }
+
+/* While the dealer puts a card away. */
+.chosen { flex: 1; min-height: 0; display: grid; justify-items: center; align-content: center; gap: min(12px, 2cqh); text-align: center; }
+.chosen > .part { width: calc(var(--pile) * 0.95); animation: laid 0.35s backwards; }
+.chosen > p { font-size: 17px; font-weight: 600; }
+.chosen .ranks { position: static; }
+
+/* During play: what is trump lies between the cards, and beside it who made it. */
+.made { display: grid; justify-items: center; gap: 2px; text-align: center; }
+.made .part { width: calc(var(--pile) * 0.62); height: auto; animation: laid 0.35s backwards; }
+.made p { max-width: calc(var(--pile) * 1.6); font-size: 12.5px; line-height: 16px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.made b { font-weight: 700; }
+/* A phone that is small, or on its side, has less height: the words go beside. */
+@container (max-height: 480px) {
+  .made { grid-auto-flow: column; align-items: center; gap: 6px; text-align: left; }
+  .made .part { width: calc(var(--pile) * 0.5); }
+  .made p { max-width: calc(var(--pile) * 1.1); font-size: 11.5px; line-height: 13.5px; }
+}
+@container (max-height: 480px) {
+  /* The order of trumps needs the room of the empty places beside it. */
+  .lying:has(.ranks) .place:not([data-on]) .lies:not(:has(.card)) { box-shadow: none; }
+  .holding { grid-template: 'left top card right' auto '. mine mine .' auto / auto auto auto auto; place-content: center space-evenly; max-width: 460px; }
+}
+/* On its side the blocks and what you can say share a line. */
+@container (max-height: 380px) and (min-width: 500px) {
+  .making .bid-pad { flex-flow: row wrap; justify-content: center; gap: 6px 14px; }
+  .making .bid-pad > p { width: 100%; max-width: none; font-size: 15px; }
+  .making .bid-key { min-height: 44px; }
+  /* The blocks stay where they are when there is more to say. */
+  .suits + .bid-keys:not(:empty) { min-width: 318px; justify-content: start; }
+  .suits { gap: 8px; }
+  .suit-key { width: 46px; }
+  .chosen > .part { width: calc(var(--pile) * 0.7); }
+}
+@keyframes laid { from { scale: 1.7; opacity: 0; } }
+.race { padding-inline: 4px; font-size: 13.5px; white-space: nowrap; }
+.race b { font-variant-numeric: tabular-nums; }
+
+/* Which trump beats which, where your first card will lie. */
+.ranks { position: absolute; width: max-content; display: grid; justify-items: center; gap: 4px; font-size: 12.5px; font-weight: 500; }
+.ranks ol { display: flex; gap: 3px; }
+.ranks li { min-width: 23px; height: 25px; padding: 0 5px; display: flex; align-items: center; justify-content: center; gap: 2px; border-radius: 6px; font-size: 13px; font-weight: 600; background: color-mix(in srgb, var(--c-ink) 13%, transparent); }
+.ranks .suit-sign { width: 17px; height: 17px; }
+
+.score-note small { display: block; margin-top: 3px; font-size: 13.5px; font-weight: 400; color: inherit; }
+
+/* Where the names stand under each other, a line is enough for each. */
+@media (min-width: 560px) {
+  .others[data-count='3'] .seat-name:has(.partner) { display: flex; flex-wrap: nowrap; }
+}
+
+/* The dealer's button lies at the edge of the face, where it takes no room from the name. */
+.seat .deals { position: absolute; left: 22px; bottom: 3px; width: 20px; height: 20px; }
+.others .seat .deals { left: 15px; width: 18px; height: 18px; }
+.euchre :focus-visible { outline-color: var(--c-mark); }

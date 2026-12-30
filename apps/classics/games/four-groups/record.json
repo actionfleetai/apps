@@ -1,0 +1,11 @@
+{
+  "presets": {
+    "classic": {"options":{"size":4,"level":"fair","mistakes":4,"away":true,"way":"race"},"seed":2033,"seats":2,"moves":"a8bea87300c935cdcd41","end":{"winners":[],"reason":"Nobody found every group","scores":[4,4]}},
+    "small": {"options":{"size":3,"level":"fair","mistakes":4,"away":true,"way":"race"},"seed":2026,"seats":2,"moves":"39c17efa6384419197288d","end":{"winners":[1],"reason":"Fewest mistakes","scores":[4,1]}},
+    "kind": {"options":{"size":4,"level":"gentle","mistakes":0,"away":true,"way":"race"},"seed":2027,"seats":2,"moves":"c4272381fbdf151d57ff44db46d1a653ab50174d1c4becf30f9bdd84eb4a7f3295609a11037aad3fb79f72ff53c9c74f8a0ab3c697b82917b3277b8ddf30e3af6892b7fef775475b0e39e211cfcff8a79f05c722b13b333ad42d9cb6cf5557aadc4303e3fe0811222dc5cc55514bcd6e9117d454c00d6f181c2cb2479580aa52181fbff1d7f899612a8826f057b658e10105c3eda50276a8ad92d82f5839fd5cd7d261f05eddaf295efaa6fdd0dd60ed62ae22825ba1187a46e52467fb9c840d55368f36c059232718a8f2c1a6c80e2deb5d24155fc1abd2ade003bd9f4f70c5e9a54f7810224e0e9ba17ccf11be3244","end":null},
+    "hard": {"options":{"size":4,"level":"tricky","mistakes":4,"away":true,"way":"race"},"seed":2033,"seats":2,"moves":"67b5704e4dc3a1f55115","end":{"winners":[],"reason":"Nobody found every group","scores":[4,4]}},
+    "strict": {"options":{"size":4,"level":"fair","mistakes":4,"away":false,"way":"race"},"seed":2033,"seats":2,"moves":"db0f24784468a20319da","end":{"winners":[],"reason":"Nobody found every group","scores":[4,4]}},
+    "easy": {"options":{"size":4,"level":"gentle","mistakes":6,"away":true,"way":"race"},"seed":2028,"seats":2,"moves":"a9072b27a01d144e0ef4c3598d2f65","end":{"winners":[],"reason":"Nobody found every group","scores":[6,6]}}
+  },
+  "day": {"edition":1,"puzzle":"dedb1607e9768f2b"}
+}

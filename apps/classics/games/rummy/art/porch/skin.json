@@ -1,0 +1,20 @@
+{
+  "name": "Porch",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["spades-queen", "clubs-7"],
+  "from": ["cards/four-colour"],
+  "parts": {
+    "table": {"file": "table.webp", "about": "Painted garden boards that run away from you: fills the screen behind the game, lit from the top left", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#cbd8cf",
+    "ink": "#2b2620",
+    "mark": "#1a63b8",
+    "on-mark": "#ffffff",
+    "last": "#c46a12",
+    "good": "#1c6b3e",
+    "bad": "#b3261e",
+    "pick": "#1a63b8"
+  }
+}

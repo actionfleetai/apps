@@ -1,0 +1,22 @@
+{
+  "name": "Club",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["hearts-queen", "spades-7"],
+  "from": ["cards/classic"],
+  "parts": {
+    "pad": {"file": "pad.webp", "about": "The score pad beside the piles, from above, with a shadow round it. The page writes on it, between its two lines and in color pad-ink: keep it plain", "size": [204, 256]},
+    "table": {"file": "table.webp", "about": "The table from above, behind everything. A phone shows its middle from top to bottom, a wide screen from side to side", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#1f4c51",
+    "ink": "#f8f2e4",
+    "mark": "#ffd76a",
+    "on-mark": "#2a1a10",
+    "last": "#e9b44c",
+    "good": "#b2e6a2",
+    "bad": "#ffa994",
+    "pad-ink": "#2a2a33",
+    "meld": "#58b877"
+  }
+}

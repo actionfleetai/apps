@@ -1,0 +1,31 @@
+{
+  "name": "Sherbet",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["tile", "pip-5"],
+  "parts": {
+    "tile": {"file": "tile.webp", "about": "A blank tile, upright; the page adds the pips. A margin of 0.15 of a half all round is for its shadow", "size": [208, 368]},
+    "tile-wide": {"file": "tile-wide.webp", "about": "The same tile lying on its side, in the same light. A margin of 0.15 of a half all round is for its shadow", "size": [368, 208]},
+    "back": {"file": "back.webp", "about": "A tile face down. A margin of 0.15 of a half all round is for its shadow", "size": [104, 184]},
+    "pip": {"file": "pip.webp", "about": "One pip, edge to edge. A skin can also have pip-1 to pip-9, for pips of the halves with that number", "size": [64, 64]},
+    "pip-1": {"file": "pip-1.webp", "about": "A pip on the halves with 1", "size": [64, 64]},
+    "pip-2": {"file": "pip-2.webp", "about": "A pip on the halves with 2", "size": [64, 64]},
+    "pip-3": {"file": "pip-3.webp", "about": "A pip on the halves with 3", "size": [64, 64]},
+    "pip-4": {"file": "pip-4.webp", "about": "A pip on the halves with 4", "size": [64, 64]},
+    "pip-5": {"file": "pip-5.webp", "about": "A pip on the halves with 5", "size": [64, 64]},
+    "pip-6": {"file": "pip-6.webp", "about": "A pip on the halves with 6", "size": [64, 64]},
+    "pip-7": {"file": "pip-7.webp", "about": "A pip on the halves with 7", "size": [64, 64]},
+    "pip-8": {"file": "pip-8.webp", "about": "A pip on the halves with 8", "size": [64, 64]},
+    "pip-9": {"file": "pip-9.webp", "about": "A pip on the halves with 9", "size": [64, 64]},
+    "table": {"file": "table.webp", "about": "The table under everything, cut to the shape of the screen", "size": [1100, 1100]}
+  },
+  "colors": {
+    "table": "#bfe0d8",
+    "ink": "#24383c",
+    "mark": "#d3446a",
+    "on-mark": "#ffffff",
+    "last": "#ef8a3a",
+    "good": "#1d6b48",
+    "bad": "#b8322c"
+  }
+}

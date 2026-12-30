@@ -1,0 +1,116 @@
+.fishing { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; gap: min(8px, 1cqh); --card: min(21.5cqw, 15.5cqh, 128px); }
+
+/* Cards lie round the pack. --table-card is the width of one. */
+.on-table { position: relative; flex: 1; min-height: 0; width: 100%; --card: var(--table-card); }
+.middle, .pile-at, .taker { position: absolute; width: var(--card); aspect-ratio: 5 / 7; translate: -50% -50%; }
+.middle { left: 50%; top: 50%; }
+.middle .pile { box-shadow: none; }
+.middle .pile:has(.pile-empty) { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 30%, transparent); }
+.middle .pile-empty { font-size: clamp(11px, calc(var(--card) * 0.17), 16px); line-height: 1.2; opacity: 0.85; }
+.cards { position: absolute; inset: 0; --card: calc(var(--table-card) * var(--small)); }
+.cards > span { position: absolute; left: calc((var(--table-card) - var(--card)) / 2); top: calc((var(--table-card) - var(--card)) * 0.7); }
+
+.pile-at { border-radius: calc(var(--card) * 0.075); transition: scale 0.14s; }
+.pile-at[data-can] { cursor: pointer; }
+.pile-at .part { transition: box-shadow 0.14s; }
+.pile-at .card { transition: none; }
+/* What a card takes has a whole line round it, what it only builds on a broken one. */
+.pile-at.take .card, .pile-at.picked .card, .pile-at.last .card, .pile-at.won .card { border-radius: calc(var(--card) * 0.09); }
+.pile-at.take .card { box-shadow: 0 0 0 3px var(--c-mark); }
+.pile-at.build .card { outline: 2.5px dashed var(--c-mark); outline-offset: 1px; border-radius: calc(var(--card) * 0.09); }
+.pile-at.picked { scale: 1.06; z-index: 2; }
+.pile-at.picked .card { box-shadow: 0 0 0 4px var(--c-mark), 0 10px 16px 4px rgb(0 0 0 / 0.35); }
+.pile-at.picked::after { content: '✓'; position: absolute; left: 50%; top: -11px; z-index: 5; width: 24px; height: 24px; margin-left: -12px; display: grid; place-items: center; border-radius: 50%; font-size: 14px; font-weight: 700; background: var(--c-mark); color: var(--c-on-mark); }
+.pile-at.last .cards > span:last-child .card { box-shadow: 0 0 0 3px var(--c-last); }
+.pile-at.won .card { box-shadow: 0 0 0 3px var(--c-good); }
+/* It lasts as long as they stay, so that whoever waits for all to be still waits for this. */
+.pile-at.won .by { display: none; }
+.pile-at.won .cards { animation: held 1.2s; }
+@keyframes held { 0%, 25% { scale: 1; } 45%, 100% { scale: 1.03; } }
+.taker { z-index: 6; margin: calc(var(--table-card) * 0.17) 0 0 calc(var(--table-card) * 0.3); }
+.taker .card { border-radius: calc(var(--card) * 0.09); box-shadow: 0 0 0 3px var(--c-good), 0 8px 14px rgb(0 0 0 / 0.35); }
+
+/* The marker of a build, with what it counts. */
+.value { position: absolute; right: -20%; bottom: 3%; z-index: 4; width: 52%; aspect-ratio: 1; display: grid; place-items: center; }
+.value > * { grid-area: 1 / 1; }
+.value .part { width: 100%; height: 100%; }
+.value b { font-size: calc(var(--table-card) * 0.25); line-height: 1; font-weight: 700; color: var(--c-on-build); font-variant-numeric: tabular-nums; }
+.by { position: absolute; left: 50%; bottom: -11px; z-index: 5; translate: -50% 0; width: max-content; max-width: 175%; padding: 0 6px; border-radius: 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; line-height: 17px; font-weight: 500; background: var(--c-table); color: var(--c-ink); }
+
+.panel { flex: none; min-height: 46px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.panel p { font-size: 14.5px; line-height: 1.25; text-align: center; }
+.panel .news { padding: 5px 14px; border-radius: 15px; font-weight: 500; background: color-mix(in srgb, var(--c-table) 62%, transparent); animation: fade 0.25s; }
+.panel .why { box-shadow: inset 0 0 0 1.5px var(--c-bad); }
+.panel .news:empty { visibility: hidden; }
+.panel .btn { min-height: 44px; padding: 0 14px; white-space: nowrap; background: color-mix(in srgb, var(--c-table) 78%, var(--c-ink)); color: var(--c-ink); }
+.panel .btn.main { background: var(--c-mark); color: var(--c-on-mark); }
+.panel .btn:hover:not(:disabled) { filter: brightness(1.08); }
+
+/* It keeps its room while it is empty, so that the table does not jump. */
+.own { flex: none; width: 100%; height: calc(var(--card) * 1.6); display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; }
+
+/* The end of a deal. */
+.ended { justify-content: center; }
+.count-up { width: min(100%, 560px); display: grid; justify-items: center; gap: min(18px, 2.4cqh); }
+.count-up table { width: 100%; border-collapse: separate; border-spacing: 0; padding: 6px 8px; border-radius: 16px; background: color-mix(in srgb, var(--c-table) 74%, transparent); font-size: clamp(14px, 2.6cqh, 17px); }
+.count-up :is(th, td) { padding: clamp(4px, 1cqh, 10px) 8px; font-weight: 500; }
+.count-up th[scope='row'] { text-align: left; white-space: nowrap; }
+.count-up thead th { font-weight: 600; vertical-align: bottom; line-height: 1.2; }
+.count-up thead th:first-child { text-align: left; }
+.count-up thead span { display: block; max-width: 24cqw; overflow: hidden; text-overflow: ellipsis; margin: 0 auto; }
+.count-up td { text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.count-up td span { display: inline-block; min-width: 1.4em; opacity: 0.9; }
+.count-up td b { font-weight: 700; }
+.count-up td span + b { margin-left: 6px; }
+@container (max-width: 420px) {
+  .count-up :is(th, td) { padding-inline: 4px; }
+  .count-up td span + b { margin-left: 2px; }
+}
+.count-up tbody b { color: var(--c-good); }
+.count-up th i { margin-left: 7px; padding: 1px 5px; border-radius: 5px; font-style: normal; font-weight: 600; background: #fbf7ec; color: #1d1c20; }
+.count-up th i.red { color: #c0282b; }
+.count-up tfoot tr:first-child > * { border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
+.count-up tfoot [data-best] { color: var(--c-good); }
+.count-up .all { font-size: 1.12em; }
+.count-up .btn, .count-up .btn.main:hover:not(:disabled) { background: var(--c-mark); color: var(--c-on-mark); }
+
+.extra .got { display: flex; align-items: center; gap: 4px; font-weight: 600; }
+.extra .got .part { height: 17px; border-radius: 2px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-ink) 50%, transparent); }
+.extra .got i { font-style: normal; font-size: 16px; line-height: 1; }
+.extra .points { white-space: nowrap; }
+.prizes { display: flex; gap: 4px; }
+.prizes b { padding: 0 5px; border-radius: 6px; font-size: 12px; line-height: 17px; font-weight: 600; white-space: nowrap; background: color-mix(in srgb, var(--c-ink) 18%, transparent); }
+/* With three others in a row there is room for the numbers alone. */
+@media (max-width: 899px) {
+  .others:is([data-count='2'], [data-count='3']) .prizes { display: none; }
+  .casino-play .others:not([data-count='1']) {
+    .seat-name { display: block; font-size: 13px; }
+    > * { flex: 1 1 0; }
+    .seat { padding: 5px 6px; gap: 6px; }
+    .seat .face { width: 24px; height: 24px; }
+    .extra { font-size: 12.5px; column-gap: 6px; white-space: nowrap; }
+    .got { gap: 3px; }
+    .got .part { height: 15px; }
+    .points { position: absolute; top: 5px; right: 7px; font-weight: 600; }
+    .points > span { display: none; }
+  }
+}
+/* On its side a phone has no height to spare: the hand goes beside the table. */
+@media (max-height: 520px) and (min-width: 560px) {
+  .casino-play .prizes { display: none; }
+  /* The others stand one below another here, each with the whole width. */
+  .casino-play .others:not([data-count='1']) .points { position: static; }
+  .casino-play .others:not([data-count='1']) .points > span { display: inline; }
+  .casino-play .others[data-count='3'] {
+    gap: 3px;
+    .seat { min-height: 36px; padding-block: 2px; }
+  }
+  .fishing:not(.ended) { display: grid; grid: minmax(0, 1fr) auto auto minmax(0, 1fr) / minmax(0, 1.5fr) minmax(0, 1fr); --card: min(10.6cqw, 28cqh); }
+  .fishing .on-table { grid-area: 1 / 1 / 5 / 2; height: 100%; }
+  .fishing .panel { grid-area: 2 / 2; flex-wrap: wrap; min-height: 96px; }
+  .fishing .own { grid-area: 3 / 2; padding-right: 10px; }
+}
+.casino-play:has(.ended, .resting) .seat[data-on] { box-shadow: none; }
+/* Who won the deal is told with its count. */
+.casino-play:has(.resting) .status { visibility: hidden; }
+.casino-play:has(.resting) .after, .casino-play:not(:has(.resting)) .before { display: none; }

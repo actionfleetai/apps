@@ -1,0 +1,21 @@
+{
+  "name": "Night",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["hearts-queen", "spades-7"],
+  "from": ["cards/night", "tops/night"],
+  "parts": {
+    "pad": {"file": "pad.webp", "about": "The score pad beside the piles, from above, with a shadow round it. The page writes on it, between its two lines and in color pad-ink: keep it plain", "size": [204, 256]}
+  },
+  "colors": {
+    "table": "#13192c",
+    "ink": "#f8f2e4",
+    "mark": "#f0c66b",
+    "on-mark": "#2b1c0c",
+    "last": "#d9a64a",
+    "good": "#a9dfb5",
+    "bad": "#f7a08f",
+    "pad-ink": "#f3dfae",
+    "meld": "#7fcf9a"
+  }
+}

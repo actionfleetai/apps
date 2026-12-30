@@ -1,0 +1,126 @@
+/* The points of the hand as they stand: a line of its own under the bar. */
+.pitch-play .felt-bar { flex-wrap: wrap; }
+.standing { order: 9; flex: 1 0 100%; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 5px; margin: 0; padding: 0; list-style: none; }
+.standing li { min-width: 0; display: grid; gap: 1px; padding: 5px 7px; border-radius: 12px; background: color-mix(in srgb, var(--c-table) 72%, transparent); }
+.standing li[data-has] { box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent); }
+.standing li[data-mine] { box-shadow: inset 0 0 0 2px var(--c-good); }
+.standing li:not([data-has]) .part { opacity: 0.55; }
+.point-name { display: flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+.point-name .part { flex: none; width: 22px; height: 22px; }
+.point-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 12.5px; line-height: 1.3; white-space: nowrap; animation: fade 0.3s; }
+.point-text b { font-weight: 700; font-variant-numeric: tabular-nums; }
+/* As high as the line it gives way to once there is trump. */
+.prizes { min-height: 36px; display: flex; align-items: center; font-size: 14.5px; font-weight: 600; }
+.standing[data-prizes] li:not([data-has]) .part { opacity: 1; }
+.standing[data-prizes]:not([data-many]) .point-text { white-space: normal; line-height: 1.2; }
+.standing[data-prizes][data-many] .point-text { letter-spacing: -0.02em; }
+@media (max-width: 379px) { .standing[data-prizes][data-many] .point-text { font-size: 11.5px; letter-spacing: -0.045em; } }
+.pitch-play .felt-bar { margin-bottom: 4px; }
+/* The frame of a card that is trump stays under the card beside it. */
+.pitch-play .hand .card { isolation: isolate; }
+.standing[data-many] { gap: 3px; }
+.standing[data-many] li { justify-items: center; padding: 4px 2px; }
+.standing[data-many] .point-text { max-width: 100%; font-size: 12px; }
+
+/* The end of a hand: each point with the cards that won it. */
+.pitch-play .score-note { width: 100%; }
+.told { width: min(100%, 720px); margin: 0 auto; display: grid; gap: min(12px, 1.8cqh); }
+.told > p { font-size: 17px; text-wrap: balance; }
+.points { --pile: min(15cqw, 11cqh, 84px); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 5px; margin: 0; padding: 0; list-style: none; }
+.points li { min-width: 0; display: grid; grid-template-rows: auto auto 1fr; justify-items: center; gap: 5px; padding: 7px 3px; border-radius: 14px; background: color-mix(in srgb, var(--c-table) 72%, transparent); }
+.point-cards { display: flex; align-items: center; justify-content: center; min-height: calc(var(--pile) * 1.4); }
+.point-cards > .part { width: calc(var(--pile) * 0.7); height: auto; opacity: 0.5; }
+.point-cards:is([data-count='2'], [data-count='3']) .card { width: calc(var(--pile) * 0.8); }
+.point-cards .card + .card { margin-left: calc(var(--pile) * -0.48); }
+.point-why { min-width: 0; max-width: 100%; display: grid; align-content: start; justify-items: center; text-align: center; }
+.point-why > b { max-width: 100%; font-size: 14.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.point-why > small { color: inherit; font-size: 12px; line-height: 1.2; font-weight: 400; text-wrap: balance; }
+
+/* More than four do not go side by side on a phone: two rows, with the words beside each card. */
+.points[data-many] { --pile: min(8cqw, 6.6cqh, 60px); grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.points[data-many] li { grid-template: auto 1fr / auto minmax(0, 1fr); justify-items: start; gap: 3px 4px; padding: 5px 4px; }
+.points[data-many] .point-name { grid-column: 1 / -1; font-size: 12.5px; }
+.points[data-many] .point-name .part { width: 19px; height: 19px; }
+.points[data-many] .card { width: var(--pile); }
+/* Only the best card: there is no room for a fan. */
+.points[data-many] .card + .card { display: none; }
+.points[data-many] .point-why { justify-items: start; text-align: left; }
+.points[data-many] .point-why > b { font-size: 12.5px; letter-spacing: -0.02em; }
+.points[data-many] .point-why > small { font-size: 11.5px; line-height: 1.1; }
+.won { display: inline-flex; gap: 2px; vertical-align: middle; }
+.won .part { width: 22px; height: 22px; }
+
+/* Five or more sit in two rows: the cards are larger, and none lies on a neighbour's name. */
+.pitch-play .round:is([data-seats='5'], [data-seats='6'], [data-seats='7']) { --pile: min(21cqw, 27cqh - 52px, 104px); max-width: calc(var(--pile) * 5.6); max-height: calc(var(--pile) * 2.8 + 64px); }
+.round:is([data-seats='5'], [data-seats='6'], [data-seats='7']) .place {
+  left: calc(50% + (var(--x) * 1.22 - 0.2 * clamp(-1, var(--x) * 99, 1)) * (50% - var(--pile) / 2));
+  top: calc(50% + clamp(-1, var(--y) * 99, 1) * (50% - var(--pile) * 0.7 - 9px));
+}
+.pitch-play:has(.others:is([data-count='5'], [data-count='6'])) .score-sheet { gap: 7px; }
+.pitch-play:has(.others:is([data-count='5'], [data-count='6'])) .score-sheet :is(th, td) { padding-block: 3px; }
+
+/* A phone on its side: the points and the sheet share the little height there is. */
+@container (max-height: 430px) {
+  .pitch-play .score-sheet { gap: 6px; }
+  .pitch-play .score-sheet :is(th, td) { padding-block: 3px; }
+  .points:not([data-many]) { --pile: 36px; }
+  .told { gap: 4px; }
+  .points li { gap: 2px; padding-block: 4px; }
+  .pitch-play .won .part { width: 18px; height: 18px; }
+  .pitch-play:has(.others:is([data-count='5'], [data-count='6'])) .score-sheet { gap: 4px; }
+  .pitch-play:has(.others:is([data-count='5'], [data-count='6'])) .score-sheet table { font-size: 13.5px; line-height: 1.3; }
+  .pitch-play:has(.others:is([data-count='5'], [data-count='6'])) .score-sheet :is(th, td) { padding-block: 0; }
+  .pitch-play:has(.others:is([data-count='5'], [data-count='6'])) .points { --pile: 26px; }
+  .pitch-play:has(.others:is([data-count='5'], [data-count='6'])) .points:not([data-many]) li { gap: 0; padding-block: 2px; }
+  .pitch-play:has(.others:is([data-count='5'], [data-count='6'])) .told { gap: 0; }
+  .pitch-play:has(.others:is([data-count='5'], [data-count='6'])) .told > p { font-size: 15.5px; line-height: 1.2; }
+  .pitch-play:has(.others:is([data-count='5'], [data-count='6'])) .score-sheet .btn { min-height: 38px; }
+  .pitch-play:has(.others:is([data-count='5'], [data-count='6'])) .points[data-many] li { gap: 1px 5px; padding-block: 2px; }
+  /* The line of points takes some of the height that the cards had. */
+  .pitch-play .round:is([data-seats='2'], [data-seats='3'], [data-seats='4']) { --pile: min(21cqw, 13cqh, 120px); }
+  .pitch-play .round[data-seats='2'] .place { left: calc(50% - var(--pile) * 0.7); }
+  .pitch-play .round[data-seats='2'] .place:has(.who) { left: calc(50% + var(--pile) * 0.7); }
+}
+/* The page's own blue is hard to see on red boards. */
+.pitch-play .play :focus-visible { outline: 3px solid var(--c-mark); }
+.pitch-play .hand .card:focus-visible { z-index: 2; }
+/* What to press next, in the colours of the table. */
+.pitch-play .score-sheet .btn.main { background: var(--c-ink); color: var(--c-table); }
+/* Nothing of the table shows through the words. */
+.pitch-play .over { background: var(--c-table); }
+
+@container (max-height: 430px) and (max-width: 420px) {
+  /* The cards and the names tell it. */
+  .pitch-play:has(.others:is([data-count='5'], [data-count='6'])) .points[data-many] .point-why > small { display: none; }
+  .pitch-play:has(.others:is([data-count='5'], [data-count='6'])) .points[data-many] { --pile: 24px; gap: 3px; }
+}
+
+/* Seven bids and a pass in one row of a small phone. */
+.pitch-play .bid-keys:has(> :nth-child(7)) { gap: 5px; }
+.pitch-play .bid-keys:has(> :nth-child(7)) .bid-key { min-width: 40px; }
+.pitch-play .bid-keys:has(> :nth-child(7)) .bid-key.wide { padding-inline: 8px; }
+.said[data-pass] { font-size: calc(var(--pile) * 0.3); }
+.bid-so-far { font-size: 14.5px; text-align: center; text-wrap: balance; }
+
+/* Beside the names. */
+.total small { font-size: inherit; }
+.bid-said { font-size: 12.5px; white-space: nowrap; }
+.bid-said[data-maker] { font-weight: 700; }
+.extra .dealer { height: 18px; margin-block: -1px; }
+@media (max-width: 899px) { .others .total small { display: none; } }
+@media (max-width: 559px), (max-height: 520px) {
+  /* The dealer's sign beside the name, where there is room for it. */
+  .others:not([data-count='1']) .extra .dealer { position: absolute; top: 7px; right: 5px; height: 16px; }
+  .others:not([data-count='1']) .seat-name:has(.dealer) > b { display: block; padding-right: 16px; }
+}
+@media (max-width: 559px) {
+  .others > :has(.partner) { flex-grow: 1.5; }
+}
+/* Who your partner is stands there before the bids, and across from you all the time. */
+@media (max-width: 379px) { .extra:has(.bid-said) .partner { display: none; } }
+
+/* The sign of the trump suit in the colours of the skin's own pack. */
+.pitch-play .suit-sign.clubs path { fill: var(--c-clubs); }
+.pitch-play .suit-sign.diamonds path { fill: var(--c-diamonds); }
+.pitch-play .suit-sign.hearts path { fill: var(--c-hearts); }
+.pitch-play .suit-sign.spades path { fill: var(--c-spades); }

@@ -1,0 +1,27 @@
+{
+  "id": "war",
+  "title": "War",
+  "about": "Turn up a card. The highest takes them all, and a tie means war.",
+  "kind": "cards",
+  "tags": ["quick", "family", "2 to 4 players"],
+  "skins": ["campaign", "playroom", "frost"],
+  "how": [
+    { "title": "Goal", "text": "Win the other players' cards. The pack is dealt out evenly, face down, and cards that do not go round are put aside. Most variants stop after 26 battles, and then the most cards win; in the others you fight on until one player has them all, or until battle 250." },
+    { "title": "A battle", "text": "Everyone turns up a card at the same time. The highest takes them all and puts them under their pile. Suits do not matter. From high to low: ace, king, queen, jack, ten, and so on down to two." },
+    { "title": "War", "text": "When the highest cards are the same, those players go to war. Each lays three cards face down and turns up one more. The highest of the new cards takes everything on the table. Another tie is another war, on top of the first." },
+    { "title": "Short of cards", "text": "If you run short in a war, your last card is the one that fights, and it stays in the war for as long as it takes. If nobody in the war has a card left, everyone takes back their own." },
+    { "title": "Three in hand", "text": "In this variant you hold three cards and choose which one to play, against a card you cannot see yet. Throw a low card away on a small battle, and keep a high one for a war. A new card comes from your pile each time. In a war the cards laid face down come from your pile too, and you choose the one that fights." },
+    { "title": "Out of cards", "text": "A player with no cards left is out, and the others play on. Whoever is left with every card wins." },
+    { "title": "Level at the end", "text": "If the leaders have the same number of cards after the last battle, they fight on until one is ahead, for ten battles at most. If they are level even then, it is a draw between them." },
+    { "title": "To the end", "text": "The stakes rise: after every 40 battles each player adds one more card, face down, to every battle. Most games are over in about a hundred. A few would go on for ever, so after battle 250 the most cards win." },
+    { "title": "Other rules", "text": "In your own variant you can make aces low, add two jokers that beat everything, let the stakes rise or stay as they are, lay one or five cards down in a war, take out the low cards, or let the cards turn by themselves." }
+  ],
+  "presets": [
+    { "id": "quick", "name": "Quick 26", "about": "26 battles, then the most cards win." },
+    { "id": "end", "name": "To the End", "about": "Until one player has every card, or for 250 battles at most. The stakes rise, the cards turn by themselves, and a war waits for your tap.", "options": { "battles": 0, "rising": true, "turning": "fast" } },
+    { "id": "three", "name": "Three in Hand", "about": "Hold three cards and choose which one to send.", "options": { "hand": true } },
+    { "id": "big", "name": "Big Wars", "about": "Sevens to aces and two jokers, five cards down in each war, until one player has them all, or for 250 battles at most.", "options": { "battles": 0, "down": 5, "jokers": true, "pack": "short" } },
+    { "id": "four", "name": "Four Players", "about": "Four turn up at once, and the highest takes all four. 26 battles.", "seats": 4 },
+    { "id": "hands", "name": "Four Hands", "about": "Three in hand for four players: guess what the other three will send.", "seats": 4, "options": { "hand": true } }
+  ]
+}

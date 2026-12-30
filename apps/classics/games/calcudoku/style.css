@@ -1,0 +1,41 @@
+.calcudoku-play { --side: 6px; }
+.cage-table { width: 100%; height: 100%; display: flex; flex-direction: column; gap: 6px; }
+.cage-room { flex: 1; min-height: 0; container-type: size; }
+/* What the chosen cage can be: its place is kept, so that the board stays where it is. */
+.ways { flex: none; min-height: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 14px; font-size: 15px; line-height: 24px; font-variant-numeric: tabular-nums; color: var(--c-ink); }
+.ways b { font-size: 16px; font-weight: 700; }
+.ways .sets { display: inline-flex; gap: 6px; }
+/* Each way is a tag of its own, so that 2 and 5 are not read as 25. */
+.ways .set { padding: 0 6px; border-radius: 7px; line-height: 21px; word-spacing: -0.04em; background: color-mix(in srgb, var(--c-ink) 14%, transparent); }
+.ways i { font-style: normal; font-weight: 700; color: var(--c-mark); }
+.ways .out { opacity: 0.55; text-decoration: line-through; }
+@media (min-width: 1000px) and (min-height: 600px) { .ways, .ways b { font-size: 19px; } .ways { min-height: 30px; line-height: 30px; } .ways .set { line-height: 27px; } }
+
+/* Cages are cut from the four sheets of the skin, `cage-1` to `cage-4`, and laid on its board. Lines are in cells. */
+.number-table .cell { background: none; box-shadow: none; }
+.cages { stroke: none; }
+.cages .cut { filter: drop-shadow(0.012px 0.022px 0.018px var(--c-shade)); }
+.cages .rim { stroke: var(--c-rim); stroke-width: 0.018; }
+.cages .fold { stroke: var(--c-line); stroke-width: 0.012; }
+.cages .seam { stroke: var(--c-thread); stroke-width: 0.022; stroke-dasharray: 0.075 0.05; }
+.cages text { fill: var(--c-digit); stroke: none; font-family: var(--font-sans); font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; dominant-baseline: hanging; }
+.cages .done { opacity: 0.5; }
+/* The row and the column of the chosen cell, lit under the digits and not over them. */
+.cages .beside { fill: var(--c-near); }
+.tint.near { display: none; }
+.around { stroke: var(--c-chosen); stroke-width: 0.045; }
+/* The outline of the cage says it: no dashes round each of its cells. */
+.plain .lit .by { display: none; }
+/* The result has the top of a cell; digits and notes keep below it. */
+.number-table .own { translate: 5% 10%; scale: 0.92; }
+/* Smaller and lighter than a result, which they stand right under. */
+.number-table .notes { align-self: end; height: 59%; margin-bottom: 5%; font-weight: 500; font-size: max(10.5px, calc(var(--u) * 0.225)); }
+/* A long result needs more of a small cell. */
+.of-7 .own, .of-8 .own { translate: 8% 14%; scale: 0.9; }
+/* Two rows of notes, so that none is under the result. */
+.of-7 .notes, .of-8 .notes { font-size: max(9.6px, calc(var(--u) * 0.24)); height: 62%; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 92%; }
+.of-7 .notes i, .of-8 .notes i { width: auto; height: 0.88em; padding: 0 0.12em; }
+/* On a small phone every pixel between the parts is one for the cells. */
+.of-7, .of-8 { gap: 1px; }
+.of-7 .number-table, .of-8 .number-table { gap: 6px; }
+@container (max-aspect-ratio: 1.1) { .cage-room .board-fit { align-items: start; } }

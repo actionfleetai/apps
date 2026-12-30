@@ -1,0 +1,112 @@
+/* --card is a card in the hand, --laid one on the table. The board has the whole width of a phone. */
+.cribbage-play { --side: 6px; }
+.cribbage { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; gap: min(8px, 1.2cqh); --card: min(22cqw, 15cqh, 122px); --laid: min(19cqw, 12.4cqh, 100px); }
+
+/* The board, and the pegs that stand in it. --unit is from one hole to the next. */
+.pegboard { position: relative; z-index: 1; flex: none; width: min(100%, 40cqh * var(--ratio), 820px); aspect-ratio: var(--ratio); container-type: inline-size; }
+.pegboard > .wood { width: 100%; height: 100%; filter: drop-shadow(0 3px 5px rgb(0 0 0 / 0.42)); }
+.pegboard > span { position: absolute; width: calc(var(--unit) * 1.5); aspect-ratio: 1 / 1.3; margin: calc(var(--unit) * -1.455) 0 0 calc(var(--unit) * -0.75); pointer-events: none; }
+.pegboard > span > .part { width: 100%; height: 100%; }
+
+.cloth { flex: 1; min-height: 0; width: 100%; max-width: 820px; display: flex; flex-direction: column; justify-content: center; gap: min(10px, 1.4cqh); --card: var(--laid); }
+.news { min-height: 20px; font-size: 14.5px; line-height: 20px; text-align: center; text-wrap: balance; animation: fade 0.25s; }
+.spread-out { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; gap: min(14px, 2.6cqw); padding: 0 min(12px, 2.4cqw); }
+.spread-out figure { margin: 0; display: grid; justify-items: center; gap: 7px; }
+.spread-out figcaption { max-width: calc(var(--laid) * 1.25); font-size: 12.5px; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
+.deck .turned { animation: turn-up 0.45s 0.25s backwards; }
+@keyframes turn-up { from { transform: rotateY(90deg) scale(1.08); } }
+.right { display: grid; justify-items: center; gap: min(8px, 1cqh); }
+.crib-pile .pile > .card { inset: 0; }
+.crib-pile .pile > .pile-empty { inset: 0; }
+
+/* The count on the way to 31. */
+.sum { display: grid; justify-items: center; line-height: 1; font-variant-numeric: tabular-nums; }
+.sum b { font-size: min(34px, 5.6cqh); font-weight: 700; animation: bump 0.25s; }
+.sum span { margin-top: 2px; font-size: 12px; }
+@keyframes bump { from { scale: 1.35; } }
+
+.choice-of { align-self: center; display: grid; justify-items: center; gap: min(12px, 1.6cqh); font-size: 15.5px; text-align: center; }
+.choice-of b { display: block; font-size: 18px; }
+.cribbage .btn.main, .cribbage .btn.main:hover:not(:disabled) { background: var(--c-mark); color: var(--c-on-mark); }
+
+/* Played cards: what is over lies behind, smaller; what counts now is in front. Yours lie a little nearer to you. */
+.table-cards { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: end; min-height: calc(var(--laid) * 1.65); }
+.past, .now { width: 100%; display: flex; justify-content: center; }
+.past { --card: calc(var(--laid) * 0.6); }
+.past + .now { margin-top: calc(var(--laid) * -0.38); }
+.now { padding-top: calc(var(--laid) * 0.1); }
+:is(.past, .now) > span { flex: 0 1 calc(var(--card) * 0.62); min-width: 0; }
+:is(.past, .now) > span:last-child { flex: none; }
+.now > span { translate: 0 calc(var(--laid) * -0.09); }
+.now > .near { translate: 0 calc(var(--laid) * 0.09); }
+
+.cribbage > .rack { flex: none; max-width: 820px; }
+/* Raised means picked, so a card under the mouse is only brighter. */
+.cribbage .rack .card[data-can]:not(.picked):hover { translate: none; filter: brightness(1.06); }
+
+/* The count of a hand. */
+.show { flex: 1; min-height: 0; width: 100%; max-width: 640px; display: flex; flex-direction: column; justify-content: center; gap: min(12px, 1.5cqh); --card: min(16.4cqw, 14.5cqh, 104px); }
+.show > header { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 30px; }
+.show h2 { font-size: 18px; font-weight: 600; }
+.show output { min-width: 34px; padding: 2px 9px; border-radius: 15px; font-size: 19px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; background: var(--c-mark); color: var(--c-on-mark); animation: bump 0.25s; }
+.five { display: flex; justify-content: center; gap: calc(var(--card) * 0.1); padding-top: calc(var(--card) * 0.1); }
+.five i { width: calc(var(--card) * 0.12); }
+.five .lit { translate: 0 -7%; box-shadow: 0 0 0 3px var(--c-mark); }
+.combos { flex: 0 1 auto; min-height: calc(5 * min(30px, 4.7cqh)); display: grid; grid-auto-rows: min(30px, 4.7cqh); align-content: start; justify-content: center; grid-template-columns: min(100%, 340px); }
+.combos[data-many] { grid-template: repeat(5, min(30px, 4.7cqh)) / 1fr 1fr; grid-auto-flow: column; column-gap: 12px; }
+.combos .none { display: grid; place-items: center; font-size: 15px; }
+.combos button { width: 100%; height: 100%; display: flex; align-items: center; gap: 7px; padding: 0 8px; border-radius: 8px; font-size: 14px; white-space: nowrap; animation: fade 0.2s; }
+.combos button[data-lit] { background: color-mix(in srgb, var(--c-mark) 26%, transparent); }
+.combos small { flex: 1; text-align: left; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 13px; color: inherit; opacity: 0.85; }
+.combos button > span { min-width: 58px; text-align: left; }
+.combos b { font-variant-numeric: tabular-nums; }
+.combos i { min-width: 24px; text-align: right; font-style: normal; font-size: 13px; font-variant-numeric: tabular-nums; opacity: 0.8; }
+.missed { text-align: center; font-size: 14.5px; font-weight: 600; color: var(--c-bad); }
+.show > footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.show > footer .btn { flex: 0 1 auto; min-width: 104px; min-height: 46px; padding: 0 14px; }
+.sums { flex: none; display: flex; gap: 4px; }
+.sums button { min-width: 40px; max-width: 84px; padding: 3px 7px; display: grid; justify-items: center; border-radius: 9px; font-size: 12px; line-height: 1.25; background: color-mix(in srgb, var(--c-ink) 10%, transparent); }
+.sums button[aria-pressed='true'] { box-shadow: inset 0 0 0 2px var(--c-mark); }
+.sums span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sums b { font-size: 16px; font-variant-numeric: tabular-nums; }
+.pad { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
+.pad button { height: min(44px, 6.8cqh); border-radius: 8px; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; background: color-mix(in srgb, var(--c-ink) 14%, transparent); }
+.pad button:disabled { opacity: 0.3; }
+.pad button[aria-pressed='true'] { background: var(--c-mark); color: var(--c-on-mark); }
+
+/* Without a heading: what is asked stands beside the button. */
+.show:has(.pad) { gap: min(12px, 1.8cqh); }
+
+/* A short phone: while the hands are counted, the board makes room. */
+@container (max-height: 450px) and (max-aspect-ratio: 5 / 4) {
+  .pegboard { width: min(100%, 35cqh * var(--ratio)); }
+  [data-phase='show'] > .pegboard { width: min(100%, 29cqh * var(--ratio)); }
+  .show > header { min-height: 26px; }
+  .spread-out figcaption { display: none; }
+}
+
+/* Beside the names. */
+.extra .score { display: flex; align-items: center; gap: 2px; font-size: 16px; font-weight: 700; }
+.extra .score .part { height: 24px; margin-top: -4px; }
+.won { font-weight: 700; color: var(--c-good); animation: bump 0.3s; }
+.deals, .go { padding: 0 7px; border-radius: 8px; font-size: 12px; line-height: 17px; box-shadow: inset 0 0 0 1px currentColor; }
+.go { font-weight: 700; color: var(--c-on-mark); background: var(--c-mark); box-shadow: none; }
+/* While the hands are counted anyone may go on, so nobody's turn is marked. */
+.cribbage-play:has(.show):not(:has(.pad)) .seat[data-on] { box-shadow: none; }
+
+@container (min-height: 600px) and (min-aspect-ratio: 1 / 1) {
+  .pegboard { width: min(100%, 43cqh * var(--ratio), 820px); }
+}
+/* A phone on its side: the board to the left of the table. */
+@container (max-height: 430px) and (min-aspect-ratio: 5 / 4) {
+  .cribbage { display: grid; grid: 'board cloth' minmax(0, 1fr) 'rack rack' auto / 44% minmax(0, 1fr); align-items: center; gap: 4px 12px; --card: min(13cqw, 25cqh); --laid: min(9cqw, 20cqh); }
+  .pegboard { width: 100%; }
+  .cribbage > .rack { grid-area: rack; }
+  .show { grid-row: 1 / 3; grid-column: 2; --card: min(8.6cqw, 18cqh); gap: 6px; }
+  .show .sums button { padding: 2px 5px; min-width: 38px; }
+  .show > footer .btn { min-height: 40px; padding: 0 10px; font-size: 14px; }
+  .combos { grid-auto-rows: 6.6cqh; min-height: 33cqh; }
+  .combos[data-many] { grid-template-rows: repeat(5, 6.6cqh); }
+  .combos button { font-size: 12.5px; gap: 5px; }
+  .pad button { height: 10cqh; }
+}

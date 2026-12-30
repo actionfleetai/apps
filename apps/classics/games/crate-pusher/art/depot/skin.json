@@ -1,0 +1,31 @@
+{
+  "name": "Depot",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["worker-down", "crate", "crate-home"],
+  "parts": {
+    "crate": {"file": "crate.webp", "about": "A wooden crate", "size": [240, 232]},
+    "crate-home": {"file": "crate-home.webp", "about": "A crate on its mark: a lamp is lit inside, and a star on its lid", "size": [240, 232]},
+    "worker-right": {"file": "worker-right.webp", "about": "The worker in a small fork truck, facing right", "size": [240, 232]},
+    "worker-down": {"file": "worker-down.webp", "about": "The worker in a small fork truck, facing down", "size": [240, 232]},
+    "worker-left": {"file": "worker-left.webp", "about": "The worker in a small fork truck, facing left", "size": [240, 232]},
+    "worker-up": {"file": "worker-up.webp", "about": "The worker in a small fork truck, facing up", "size": [240, 232]},
+    "wall-1": {"file": "wall-1.webp", "about": "A painted block of wall: one of two, for cells that nothing can enter", "size": [240, 232]},
+    "wall-2": {"file": "wall-2.webp", "about": "A painted block of wall: one of two, for cells that nothing can enter", "size": [240, 232]},
+    "mark": {"file": "mark.webp", "about": "Yellow paint on the floor where a crate belongs", "size": [240, 232]},
+    "floor": {"file": "floor.webp", "about": "Four cells of the floor by four, 1 wide and 0.85 high each. It is laid again and again", "size": [640, 544]},
+    "table": {"file": "table.webp", "about": "What lies behind everything, from above. It is cut to the shape of the screen, so keep it even", "size": [900, 900]}
+  },
+  "colors": {
+    "table": "#22333b",
+    "ink": "#f3efe4",
+    "mark": "#ffd34d",
+    "last": "#5f8f93",
+    "good": "#9bdc8f",
+    "bad": "#ff8f6b",
+    "glow": "#ffc83a",
+    "plan-floor": "#c9c6ba",
+    "plan-wall": "#2f6b70",
+    "plan-crate": "#c47a35"
+  }
+}

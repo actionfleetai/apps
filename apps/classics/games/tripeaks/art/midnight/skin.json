@@ -1,0 +1,23 @@
+{
+  "name": "Felt dusk",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["back", "hearts-king", "spades-queen"],
+  "from": ["cards/night"],
+  "parts": {
+    "back": {"file": "back.webp", "about": "The back of every card: three peaks and what a lake shows of them. Fills it to the edge, with the corners of a card", "size": [240, 336]},
+    "table": {"file": "table.webp", "about": "The table: ridges behind one another, calm, as cards lie on it. A phone shows the middle half of its width, a wide screen the middle of its height", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#554b7e",
+    "ink": "#f6efe2",
+    "mark": "#ffcf70",
+    "on-mark": "#2a2036",
+    "last": "#b79ad8",
+    "streak": "#ffcf70",
+    "edge": "#d9d2f080",
+    "good": "#9fe0b4",
+    "on-good": "#16302a",
+    "bad": "#ff9d8c"
+  }
+}

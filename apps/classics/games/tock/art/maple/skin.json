@@ -1,0 +1,34 @@
+{
+  "name": "Maple",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["marble-0", "marble-1", "marble-2", "marble-3"],
+  "from": ["cards/classic"],
+  "parts": {
+    "marble-0": {"file": "marble-0.webp", "about": "A marble of player 1, seen from above. Its pattern tells it apart as well as its colour", "size": [128, 128]},
+    "nest-0": {"file": "nest-0.webp", "about": "A hollow of player 1: at home, in the yard, and round the start", "size": [112, 112]},
+    "marble-1": {"file": "marble-1.webp", "about": "A marble of player 2, seen from above. Its pattern tells it apart as well as its colour", "size": [128, 128]},
+    "nest-1": {"file": "nest-1.webp", "about": "A hollow of player 2: at home, in the yard, and round the start", "size": [112, 112]},
+    "marble-2": {"file": "marble-2.webp", "about": "A marble of player 3, seen from above. Its pattern tells it apart as well as its colour", "size": [128, 128]},
+    "nest-2": {"file": "nest-2.webp", "about": "A hollow of player 3: at home, in the yard, and round the start", "size": [112, 112]},
+    "marble-3": {"file": "marble-3.webp", "about": "A marble of player 4, seen from above. Its pattern tells it apart as well as its colour", "size": [128, 128]},
+    "nest-3": {"file": "nest-3.webp", "about": "A hollow of player 4: at home, in the yard, and round the start", "size": [112, 112]},
+    "marble-4": {"file": "marble-4.webp", "about": "A marble of player 5, seen from above. Its pattern tells it apart as well as its colour", "size": [128, 128]},
+    "nest-4": {"file": "nest-4.webp", "about": "A hollow of player 5: at home, in the yard, and round the start", "size": [112, 112]},
+    "marble-5": {"file": "marble-5.webp", "about": "A marble of player 6, seen from above. Its pattern tells it apart as well as its colour", "size": [128, 128]},
+    "nest-5": {"file": "nest-5.webp", "about": "A hollow of player 6: at home, in the yard, and round the start", "size": [112, 112]},
+    "board-4": {"file": "board-4.webp", "about": "The round board for up to four, 18 hollows wide", "size": [1000, 1000]},
+    "board-6": {"file": "board-6.webp", "about": "The round board for five or six, 20.2 hollows wide", "size": [1000, 1000]}
+  },
+  "colors": {
+    "table": "#22333b",
+    "ink": "#f4ecdd",
+    "mark": "#ffe07a",
+    "on-mark": "#2b2412",
+    "last": "#5a2f1a",
+    "lit": "#ffffff",
+    "lit-edge": "#3a1d0c",
+    "good": "#a5dc9a",
+    "bad": "#f39a82"
+  }
+}

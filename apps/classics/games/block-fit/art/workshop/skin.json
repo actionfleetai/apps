@@ -1,0 +1,38 @@
+{
+  "name": "Workshop",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["block-1", "block-3"],
+  "parts": {
+    "block-1": {"file": "block-1.webp", "about": "What one shape in five is cut from, seen from above, with the grain across. Pale", "size": [512, 512]},
+    "block-2": {"file": "block-2.webp", "about": "What one shape in five is cut from, seen from above, with the grain across. Red", "size": [512, 512]},
+    "block-3": {"file": "block-3.webp", "about": "What one shape in five is cut from, seen from above, with the grain across. Blue", "size": [512, 512]},
+    "block-4": {"file": "block-4.webp", "about": "What one shape in five is cut from, seen from above, with the grain across. Yellow", "size": [512, 512]},
+    "block-5": {"file": "block-5.webp", "about": "What one shape in five is cut from, seen from above, with the grain across. Green", "size": [512, 512]},
+    "board-8": {"file": "board-8.webp", "about": "The 8 × 8 board with its rim, 0.35 of a cell wide", "size": [1000, 1000]},
+    "board-9": {"file": "board-9.webp", "about": "The 9 × 9 board with its rim, 0.35 of a cell wide", "size": [1000, 1000]},
+    "board-10": {"file": "board-10.webp", "about": "The 10 × 10 board with its rim, 0.35 of a cell wide", "size": [1000, 1000]},
+    "board-squares": {"file": "board-squares.webp", "about": "The 9 × 9 board whose nine 3 × 3 squares are seen, for when they clear too", "size": [1000, 1000]}
+  },
+  "colors": {
+    "table": "#e6ddcc",
+    "ink": "#2d2721",
+    "mark": "#e8752a",
+    "on-mark": "#1f150d",
+    "last": "#e8752a",
+    "good": "#3f7d4f",
+    "bad": "#b23b2b",
+    "well": "#d6cab4",
+    "well-on": "#efe8da",
+    "light": "rgb(255 250 235 / 0.3)",
+    "dark": "rgb(40 20 5 / 0.2)",
+    "gloss": "rgb(255 250 235 / 0.14)",
+    "says": "#fff8ea",
+    "says-edge": "#33261a",
+    "side-1": "#a98a5f",
+    "side-2": "#74391f",
+    "side-3": "#3b5a6b",
+    "side-4": "#8c611b",
+    "side-5": "#66754f"
+  }
+}

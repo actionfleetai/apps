@@ -1,0 +1,47 @@
+{
+  "name": "Meadow",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["pig-1", "pig-2"],
+  "parts": {
+    "pig-1": {"file": "pig-1.webp", "about": "The pig of seat 1, running to the right: one colour", "size": [246, 192]},
+    "pig-2": {"file": "pig-2.webp", "about": "The pig of seat 2, running to the right: a light belt", "size": [246, 192]},
+    "pig-3": {"file": "pig-3.webp", "about": "The pig of seat 3, running to the right: dark spots", "size": [246, 192]},
+    "pig-4": {"file": "pig-4.webp", "about": "The pig of seat 4, running to the right: lines along it", "size": [246, 192]},
+    "pig-5": {"file": "pig-5.webp", "about": "The pig of seat 5, running to the right: small dots", "size": [246, 192]},
+    "pig-6": {"file": "pig-6.webp", "about": "The pig of seat 6, running to the right: a star", "size": [246, 192]},
+    "pig-7": {"file": "pig-7.webp", "about": "The pig of seat 7, running to the right: stripes across", "size": [246, 192]},
+    "pig-8": {"file": "pig-8.webp", "about": "The pig of seat 8, running to the right: two halves", "size": [246, 192]},
+    "die-1": {"file": "die-1.webp", "about": "A die that shows 1: the one is a snout", "size": [192, 192]},
+    "die-2": {"file": "die-2.webp", "about": "A die that shows 2", "size": [192, 192]},
+    "die-3": {"file": "die-3.webp", "about": "A die that shows 3", "size": [192, 192]},
+    "die-4": {"file": "die-4.webp", "about": "A die that shows 4", "size": [192, 192]},
+    "die-5": {"file": "die-5.webp", "about": "A die that shows 5", "size": [192, 192]},
+    "die-6": {"file": "die-6.webp", "about": "A die that shows 6", "size": [192, 192]},
+    "goal": {"file": "goal.webp", "about": "What waits at the end of each lane", "size": [144, 144]},
+    "lane": {"file": "lane.webp", "about": "A lane: its rim is 26 pixels all round, and what is inside is stretched to fit", "size": [600, 112]},
+    "dish": {"file": "dish.webp", "about": "Where the dice are rolled: its rim is 32 pixels all round, and what is inside is stretched to fit", "size": [720, 360]},
+    "table": {"file": "table.webp", "about": "The table under everything: it fills the screen and is cut to fit", "size": [1000, 1000]}
+  },
+  "colors": {
+    "table": "#26392a",
+    "ink": "#f8f1e1",
+    "mark": "#f6b3a8",
+    "on-mark": "#3a1c1a",
+    "last": "#e9b44c",
+    "good": "#c3e59a",
+    "bad": "#ff9f8b",
+    "line": "#f8f1e166",
+    "lane-ink": "#31411f",
+    "dish-ink": "#f8f1e1"
+  },
+  "sounds": {
+    "rise-1": {"file": "rise-1.mp3", "about": "A safe roll, step 1 of 6: higher as there is more to lose"},
+    "rise-2": {"file": "rise-2.mp3", "about": "A safe roll, step 2 of 6: higher as there is more to lose"},
+    "rise-3": {"file": "rise-3.mp3", "about": "A safe roll, step 3 of 6: higher as there is more to lose"},
+    "rise-4": {"file": "rise-4.mp3", "about": "A safe roll, step 4 of 6: higher as there is more to lose"},
+    "rise-5": {"file": "rise-5.mp3", "about": "A safe roll, step 5 of 6: higher as there is more to lose"},
+    "rise-6": {"file": "rise-6.mp3", "about": "A safe roll, step 6 of 6: higher as there is more to lose"},
+    "oink": {"file": "oink.mp3", "about": "A one was rolled: two short grunts"}
+  }
+}

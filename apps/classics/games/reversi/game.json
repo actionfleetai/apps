@@ -1,0 +1,28 @@
+{
+  "id": "reversi",
+  "title": "Reversi",
+  "about": "Trap a line of discs between two of yours, and they all turn over.",
+  "kind": "board",
+  "tags": ["strategy", "two players"],
+  "skins": ["lacquer", "seaside"],
+  "how": [
+    { "title": "Goal", "text": "Have the most discs of your colour showing when nobody can play any more." },
+    { "title": "Your turn", "text": "Put a disc on an empty square so that a straight line of the other side’s discs is caught between it and another disc of yours. Lines run across, down and corner to corner. Dark goes first." },
+    { "title": "Turning over", "text": "Every line you catch turns over to your colour, in all directions at once. You always turn all of them." },
+    { "title": "Where you can play", "text": "The squares you may use are marked. A number, where it is shown, says how many discs would turn. If you turn none, you cannot play there." },
+    { "title": "No place to play", "text": "Then you pass, and the other side goes on. You may not pass if you can play." },
+    { "title": "The end", "text": "It is over when neither side can play, most often because the board is full. Count the discs. The same number is a draw." },
+    { "title": "A good habit", "text": "A disc in a corner can never be turned. Try to get there, and be careful with the squares beside an empty corner." },
+    { "title": "Other ways to play", "text": "In Least Wins, the fewest discs win, so corners are bad. In Old Opening, you take turns to fill the four middle squares first, and nothing turns until they are full. Nobody plays on a blocked square, and no line goes across it." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "8 × 8, and the most discs win." },
+    { "id": "quick", "name": "Quick 6 × 6", "about": "A small board, over in a few minutes.", "options": { "size": 6 } },
+    { "id": "grand", "name": "Grand 10 × 10", "about": "A hundred squares, and longer lines to turn.", "options": { "size": 10 } },
+    { "id": "least", "name": "Least Wins", "about": "Whoever has the fewest discs at the end wins.", "options": { "goal": "least" } },
+    { "id": "old", "name": "Old Opening", "about": "Place the first four discs yourselves, as in the 1880s.", "options": { "opening": "free", "counts": false } },
+    { "id": "blitz", "name": "Blitz", "about": "Two minutes each, and one second more for every move.", "options": { "counts": false }, "clock": { "base": 120000, "plus": 1000 } },
+    { "id": "corners", "name": "No Corners", "about": "The four corners are blocked.", "options": { "blocked": "corners" } },
+    { "id": "gap", "name": "Lost Square", "about": "One square is blocked, another in every game.", "options": { "blocked": "one" } }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Sea glass",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["middle", "stone-1", "stone-2"],
+  "from": ["tops/slate"],
+  "parts": {
+    "middle": {"file": "middle.webp", "about": "What the middle letter lies on. The page writes the letter over it, so keep it plain", "size": [192, 192]},
+    "stone-1": {"file": "stone-1.webp", "about": "What one of the other letters lies on", "size": [192, 192]},
+    "stone-2": {"file": "stone-2.webp", "about": "What one of the other letters lies on", "size": [192, 192]},
+    "stone-3": {"file": "stone-3.webp", "about": "What one of the other letters lies on", "size": [192, 192]},
+    "stone-4": {"file": "stone-4.webp", "about": "What one of the other letters lies on", "size": [192, 192]},
+    "stone-5": {"file": "stone-5.webp", "about": "What one of the other letters lies on", "size": [192, 192]},
+    "stone-6": {"file": "stone-6.webp", "about": "What one of the other letters lies on", "size": [192, 192]},
+    "plate": {"file": "plate.webp", "about": "The plate that they lie on, from above, with its shadow", "size": [900, 900]}
+  },
+  "colors": {
+    "table": "#434950",
+    "ink": "#eef3f1",
+    "mark": "#a3e4e6",
+    "mark-ink": "#10262e",
+    "last": "#6a7f8c",
+    "good": "#9fe0b4",
+    "bad": "#ffa693",
+    "letter": "#12333a",
+    "middle-ink": "#ffffff",
+    "key": "#53636f",
+    "key-ink": "#eef3f1"
+  }
+}

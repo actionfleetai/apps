@@ -1,0 +1,27 @@
+{
+  "name": "Porch",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["ghost", "tile"],
+  "parts": {
+    "tile": {"file": "tile.webp", "about": "A blank letter tile: the page writes the letter on it. 0.92 of the picture, with its shadow", "size": [193, 193]},
+    "slot": {"file": "slot.webp", "about": "Where the next letter goes, as large as a tile", "size": [193, 193]},
+    "ghost": {"file": "ghost.webp", "about": "The ghost, calm: it looks on while letters are added, and stands beside players who are out", "size": [307, 358]},
+    "ghost-boo": {"file": "ghost-boo.webp", "about": "The same ghost with its mouth open: a round is over", "size": [307, 358]},
+    "table": {"file": "table.webp", "about": "What everything lies on, from above. It is cut to the shape of the screen, so keep it even", "size": [1400, 1400]}
+  },
+  "colors": {
+    "table": "#b7cfce",
+    "ink": "#1f2f36",
+    "mark": "#1d6a70",
+    "mark-ink": "#ffffff",
+    "last": "#1d6a70",
+    "good": "#17694b",
+    "bad": "#a32a1b",
+    "tile-ink": "#fffaf0",
+    "key": "#f8fbfa",
+    "key-ink": "#1f2f36",
+    "stamp": "#b84a18",
+    "stamp-ink": "#fffaf0"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "pitch",
+  "title": "Pitch",
+  "about": "Bid for four points: high, low, the jack and game. Your first card makes trump.",
+  "kind": "cards",
+  "tags": ["tricks", "bidding", "2 to 7 players"],
+  "engine": "tricks",
+  "skins": ["farmhouse", "quilt"],
+  "how": [
+    { "title": "Goal", "text": "Be the first to get 11 points, or as many as you chose. Everyone gets six cards, and each hand has up to four points to win: high, low, the jack and game." },
+    { "title": "Bid", "text": "In turn, say how many of the four you will make: two, three or four, and more than the bid before you. Or pass. Everyone has one say. If all pass, new cards are dealt." },
+    { "title": "Make trump", "text": "The highest bidder leads the first card, and its suit is trump for this hand." },
+    { "title": "Tricks", "text": "Follow the suit that was led, or play a trump, even if you could follow. With neither, play any card. The highest trump takes the trick, or else the highest card of the suit that was led. Aces are high. Whoever takes it leads the next." },
+    { "title": "High and low", "text": "Whoever played the highest trump has a point, and so has whoever played the lowest. It is only the cards in play that count: most of the pack is not dealt." },
+    { "title": "Jack", "text": "Whoever takes the jack of trumps has a point. If it was not dealt, nobody does." },
+    { "title": "Game", "text": "Add up the cards you took: a ten is 10, an ace 4, a king 3, a queen 2 and a jack 1. The most has a point; if two have as many, nobody does." },
+    { "title": "Set", "text": "If the bidder makes less than they bid, they score nothing and lose what they bid. Everyone else scores the points they won." },
+    { "title": "The end", "text": "If more than one gets there in the same hand, the bidder wins. Between the others, points count in this order: high, low, jack, game. The sixtieth hand is the last in any case: then the dealer cannot pass if all others do, and the most points win, and a tie is shared." },
+    { "title": "The variants", "text": "Partners sit across from each other, and their points and cards count together. Stick the dealer: the dealer must bid if all others pass. A joker is the lowest trump, but never low, and cannot be the card that makes trump. The off jack is the other jack of trump’s colour, a trump just under the jack. Each joker and the off jack are a point for whoever takes them, and you may bid that many more." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic to 11", "about": "Everyone for themselves, to 11 points.", "seats": 4 },
+    { "id": "quick", "name": "Quick 7", "about": "The same game, to 7 points.", "seats": 4, "options": { "target": 7 } },
+    { "id": "partners", "name": "Partners", "about": "Two against two. Partners sit across and score together.", "seats": 4, "options": { "partners": true } },
+    { "id": "jokers", "name": "With Jokers", "about": "Two jokers are the lowest trumps, and a point each for whoever takes them.", "seats": 4, "options": { "jokers": 2 } },
+    { "id": "stick", "name": "Stick the Dealer", "about": "When everyone else passes, the dealer has to bid.", "seats": 4, "options": { "stick": true } },
+    { "id": "seven-points", "name": "Seven Points", "about": "Partners, with both jokers and the off jack. Seven points a hand, to 21.", "seats": 4, "options": { "partners": true, "jokers": 2, "off": true, "target": 21 } },
+    { "id": "duel", "name": "Two Players", "about": "Head to head, to 11. Most of the pack stays out.", "seats": 2 }
+  ]
+}

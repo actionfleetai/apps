@@ -1,0 +1,25 @@
+{
+  "name": "Dacha",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["trump-diamonds", "clubs-king"],
+  "from": ["cards/four-colour"],
+  "parts": {
+    "attacker": {"file": "attacker.webp", "about": "A sword beside the name of whoever attacks, 1 × 1. It is seen at 20 px", "size": [96, 96]},
+    "defender": {"file": "defender.webp", "about": "A shield beside the name of whoever defends, 1 × 1. It is seen at 20 px", "size": [96, 96]},
+    "trump-clubs": {"file": "trump-clubs.webp", "about": "Clubs are trumps: it lies where the stock was, once all cards are drawn", "size": [160, 160]},
+    "trump-diamonds": {"file": "trump-diamonds.webp", "about": "Diamonds are trumps: it lies where the stock was, once all cards are drawn", "size": [160, 160]},
+    "trump-hearts": {"file": "trump-hearts.webp", "about": "Hearts are trumps: it lies where the stock was, once all cards are drawn", "size": [160, 160]},
+    "trump-spades": {"file": "trump-spades.webp", "about": "Spades are trumps: it lies where the stock was, once all cards are drawn", "size": [160, 160]},
+    "table": {"file": "table.webp", "about": "The table under everything. A tall screen shows its middle, a wide one all but its upper and lower edge", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#e6d9bd",
+    "ink": "#2c2a22",
+    "mark": "#1d63c4",
+    "on-mark": "#ffffff",
+    "last": "#d99a2b",
+    "good": "#17693c",
+    "bad": "#b3261e"
+  }
+}

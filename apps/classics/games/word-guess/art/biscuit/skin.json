@@ -1,0 +1,31 @@
+{
+  "name": "Biscuits",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["tile-right", "tile-near"],
+  "parts": {
+    "tile-empty": {"file": "tile-empty.webp", "about": "Where a letter will go: a shallow place in the table", "size": [192, 192]},
+    "tile-typed": {"file": "tile-typed.webp", "about": "A letter that is typed and not yet sent", "size": [192, 192]},
+    "tile-right": {"file": "tile-right.webp", "about": "A letter in its place: a square tile", "size": [192, 192]},
+    "tile-near": {"file": "tile-near.webp", "about": "A letter that is elsewhere in the word: a round tile, told by its shape", "size": [192, 192]},
+    "tile-none": {"file": "tile-none.webp", "about": "A letter that is not in the word: flat, plain and easy to look past", "size": [192, 192]},
+    "table": {"file": "table.webp", "about": "What lies behind everything, from above. It is cut to the shape of the screen, so keep it even", "size": [900, 900]}
+  },
+  "colors": {
+    "table": "#9bb3b4",
+    "ink": "#27333c",
+    "mark": "#5648a8",
+    "mark-ink": "#ffffff",
+    "last": "#7f9ea1",
+    "good": "#0f5742",
+    "bad": "#8c1f3f",
+    "tile-ink": "#3a2a4a",
+    "right": "#5648a8",
+    "right-ink": "#fffaf0",
+    "near": "#c93a62",
+    "near-ink": "#fffaf0",
+    "none-ink": "#4f2e0e",
+    "key": "#f6fafa",
+    "key-ink": "#27333c"
+  }
+}

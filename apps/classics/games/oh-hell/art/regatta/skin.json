@@ -1,0 +1,27 @@
+{
+  "name": "Regatta",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["taken", "hearts-queen"],
+  "from": ["cards/four-colour"],
+  "parts": {
+    "taken": {"file": "taken.webp", "about": "A trick taken, one of those you bid: something solid, 1 × 1. It is seen at 16 to 24 px", "size": [96, 96]},
+    "to-take": {"file": "to-take.webp", "about": "A trick you bid and do not have yet: a ring, 1 × 1", "size": [96, 96]},
+    "missed": {"file": "missed.webp", "about": "A trick too many, and a hand where you missed your bid: a cross, 1 × 1", "size": [96, 96]},
+    "table": {"file": "table.webp", "about": "The table under everything. A tall screen shows its middle, a wide one all but its upper and lower edge", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#dfe6e2",
+    "ink": "#20313d",
+    "water": "#5aa5c8",
+    "mark": "#c2410c",
+    "on-mark": "#ffffff",
+    "last": "#d99a2b",
+    "good": "#17693c",
+    "bad": "#b3261e",
+    "panel": "#f8faf7",
+    "key": "#ffffff",
+    "clubs": "#1f9d57",
+    "diamonds": "#2374e1"
+  }
+}

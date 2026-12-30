@@ -1,0 +1,164 @@
+/* On a tall screen the board is on top and your letters are under it, near the
+   thumb. On a wide one the board has the whole height and the rest is beside it. */
+.crossing {
+  position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; gap: clamp(3px, 1.1cqh, 9px); touch-action: manipulation;
+  --column: min(100cqw, 560px); --tile: min(var(--column) / (var(--rack) + 1), 10.5cqh, 58px);
+}
+/* A square is never under 17 px: on the smallest screens the rim is cut off instead. */
+.field { isolation: isolate; flex: 1 1 0; min-height: 0; width: 100%; container-type: size; display: flex; overflow: auto; scrollbar-width: none; overscroll-behavior: contain; border-radius: 10px; }
+.whole { flex: none; margin: auto; width: calc(var(--fit) * var(--near, 1)); height: calc(var(--fit) * var(--near, 1)); display: grid; --fit: max(min(100cqw, 100cqh), 269px); }
+[data-size='11'] .whole { --fit: min(100cqw, 100cqh); }
+/* What the rim lacks above and below, it lacks at the sides too. */
+@container (max-height: 268px) { .field:not([data-near]) .whole { clip-path: inset(calc((var(--fit) - 100cqh) / 2) round 6px); } }
+.whole .board { width: 100%; }
+.whole .board, .whole .spot { touch-action: pan-x pan-y; }
+.whole .spot.own { touch-action: none; }
+
+/* ---------- letters ---------- */
+
+.loose, .piece.on { color: var(--c-letter); text-transform: uppercase; }
+.loose { position: relative; flex: none; width: var(--size, var(--tile)); height: var(--size, var(--tile)); touch-action: none; }
+.loose .part { position: absolute; inset: -9%; width: 118%; height: 118%; max-width: none; transition: translate 0.12s, filter 0.12s; }
+.loose b, .loose small { position: absolute; line-height: 1; pointer-events: none; transition: translate 0.12s; }
+.loose b { inset: 0; display: grid; place-items: center; font-size: calc(var(--size, var(--tile)) * 0.56); font-weight: 700; }
+.loose small { top: 12%; right: 11%; color: inherit; font-size: max(9.5px, calc(var(--size, var(--tile)) * 0.22)); font-weight: 650; }
+@media (hover: hover) { .loose:not(.ghost):hover .part { filter: brightness(1.08); } }
+/* Two figures need the room beside a letter that reaches far to the right. */
+.crossing small[data-long] { right: 5%; letter-spacing: -0.07em; }
+.crossing :has(> small[data-long]) b { translate: -5% 0; }
+.loose:focus-visible { outline: 3px solid var(--c-mark); outline-offset: 1px; border-radius: 16%; }
+.loose[data-picked] > * { translate: 0 -16%; }
+.loose[data-picked] .part { filter: drop-shadow(0 0 0 var(--c-mark)) drop-shadow(0 0 2px var(--c-mark)) drop-shadow(0 0 3px var(--c-mark)); }
+.loose[data-held] { opacity: 0.25; }
+.ghost { position: absolute; left: 0; top: 0; z-index: 30; margin: calc(var(--size) / -2); --size: max(var(--tile), 46px); pointer-events: none; translate: -200px 0; }
+.ghost .part { filter: drop-shadow(0 9px 7px rgb(0 0 0 / 0.4)); }
+
+.piece.on > .part { width: 118%; height: 118%; margin: -9%; max-width: none; }
+.piece.on .piece-text { position: relative; width: 100%; height: 100%; display: grid; place-items: center; font-size: max(9.5px, calc(var(--u) * 0.6)); font-weight: 720; }
+.piece.on b { font-weight: inherit; }
+.piece.on small { display: none; position: absolute; top: 11%; right: 10%; color: inherit; font-size: max(9.5px, calc(var(--u) * 0.23)); font-weight: 650; line-height: 1; }
+/* The points are written where they can be read: from squares of 34 px. */
+@container (min-width: 537px) { .piece.on small { display: block; } }
+[data-size='11'] .piece.on small { display: none; }
+@container (min-width: 401px) { [data-size='11'] .piece.on small { display: block; } }
+.on.blank, .loose.blank { color: var(--c-blank); }
+.piece.last::after { content: ''; grid-area: 1 / 1; place-self: stretch; margin: 3%; border-radius: 16%; box-shadow: 0 0 0 max(1.5px, calc(var(--u) * 0.055)) var(--c-last); z-index: 1; }
+.piece.draft::after { content: ''; grid-area: 1 / 1; place-self: stretch; margin: 3%; border-radius: 16%; box-shadow: 0 0 0 max(1.5px, calc(var(--u) * 0.06)) var(--c-mark), 0 3px 7px rgb(0 0 0 / 0.4); z-index: 1; }
+.piece.refused { animation: no 0.3s; }
+.piece.refused::after { box-shadow: 0 0 0 max(2px, calc(var(--u) * 0.07)) var(--c-bad); }
+@keyframes no { 25% { translate: -6% 0; } 75% { translate: 6% 0; } }
+
+.piece.sum { z-index: 700 !important; place-items: center; }
+.sum .piece-text { min-width: 1.6em; padding: 0.22em 0.42em; border-radius: 1em; text-align: center; font-size: max(13px, calc(var(--u) * 0.36)); font-weight: 750; font-variant-numeric: tabular-nums; background: var(--c-mark); color: var(--c-mark-ink); box-shadow: 0 1px 4px rgb(0 0 0 / 0.45); }
+.sum.told { animation: gone 0.5s 2.6s both; }
+@keyframes gone { to { opacity: 0; } }
+.sum.told .piece-text { background: var(--c-last); color: #10201d; }
+
+/* ---------- squares ---------- */
+
+.spot > .part { grid-area: 1 / 1; width: 100%; height: 100%; }
+.spot.next::after { content: ''; position: absolute; inset: 14%; background: var(--c-mark); clip-path: polygon(8% 34%, 52% 34%, 52% 10%, 96% 50%, 52% 90%, 52% 66%, 8% 66%); filter: none; }
+.crossing .whole .spot.next.next::before { content: ''; position: absolute; inset: 2%; border-radius: 14%; background: color-mix(in srgb, #10151a 72%, transparent); box-shadow: 0 0 0 max(1.5px, calc(var(--u) * 0.06)) var(--c-mark); }
+.spot.next.down::after { rotate: 90deg; }
+.spot[data-over]::before { content: ''; position: absolute; inset: 0; border-radius: 14%; background: color-mix(in srgb, var(--c-mark) 55%, transparent); box-shadow: 0 0 0 2px var(--c-mark); }
+
+/* ---------- under the board ---------- */
+
+.line { width: min(100%, var(--column)); min-height: 34px; display: flex; align-items: center; gap: 6px; padding: 0 4px 0 8px; }
+.line p { flex: 1; min-width: 0; margin: 0; font-size: 14px; line-height: 1.2; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.line p[data-wrong] { color: var(--c-bad); }
+.mini { display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 11px; border-radius: 10px; background: var(--c-key); color: var(--c-key-ink); font-size: 14px; font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mini svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hold { position: relative; width: calc(var(--tile) * (var(--rack) + 0.55) + 14px); height: calc(var(--tile) * 1.16); }
+.hold .ledge { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.hold > div { position: relative; height: 100%; display: flex; gap: 2px; align-items: center; justify-content: center; }
+.hold .loose { padding: 0; }
+.keys { width: min(100%, var(--column)); display: flex; gap: 8px; padding: 0 4px; }
+.keys .btn { flex: 1 1 0; min-height: clamp(42px, 8cqh, 50px); padding: 0 6px; background: var(--c-key); color: var(--c-key-ink); border-radius: 12px; font-size: 15px; font-weight: 600; white-space: nowrap; }
+.keys .btn:nth-child(2) { flex-grow: 1.35; }
+.keys .btn.main { flex-grow: 1.35; background: var(--c-mark); color: var(--c-mark-ink); font-weight: 700; }
+/* On a touch screen the hover stays after the tap, and looks like a key that does not work. */
+@media (hover: none) { .keys .btn:hover:not(:disabled) { background: var(--c-key); } .keys .btn.main:hover:not(:disabled) { background: var(--c-mark); } }
+@media (hover: hover) {
+.keys .btn:hover:not(:disabled) { background: color-mix(in srgb, var(--c-key) 86%, var(--c-key-ink)); }
+.keys .btn.main:hover:not(:disabled) { background: color-mix(in srgb, var(--c-mark) 88%, white); }
+}
+
+/* ---------- lists ---------- */
+
+.unseen { display: grid; gap: 8px; }
+.unseen header, .over header { display: flex; align-items: center; justify-content: space-between; font-size: 15px; }
+.unseen ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 4px; }
+.unseen li { display: flex; align-items: baseline; justify-content: center; gap: 5px; padding: 4px 0; border-radius: 8px; font-size: 14px; background: color-mix(in srgb, var(--c-key-ink) 9%, transparent); font-variant-numeric: tabular-nums; }
+.unseen li.wide { grid-column: span 2; }
+.unseen li b { font-size: 15px; }
+.unseen li[data-none] { background: none; opacity: 0.75; }
+.unseen p { margin: 0; font-size: 14px; }
+.beside { display: none; }
+.over { position: absolute; z-index: 20; inset: auto 6px calc(var(--tile) * 1.16 + 112px); max-width: 420px; margin: 0 auto; padding: 10px 14px 14px; border-radius: 16px; background: var(--c-key); color: var(--c-key-ink); box-shadow: 0 10px 34px rgb(0 0 0 / 0.45); }
+.over .btn.quiet { min-height: 36px; width: 36px; }
+.alphabet { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 4px; }
+.alphabet button { height: 42px; border-radius: 9px; font-size: 18px; font-weight: 650; background: color-mix(in srgb, var(--c-key-ink) 12%, transparent); }
+.alphabet button:hover { background: color-mix(in srgb, var(--c-key-ink) 24%, transparent); }
+
+.ending { width: min(100%, var(--column)); margin: 0; padding: 0 8px 4px; list-style: none; display: grid; gap: 2px; font-size: 14px; }
+.ending li { display: flex; align-items: center; gap: 8px; min-height: 27px; }
+.ending li > b { flex: none; width: max(24%, 60px); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ending .rest { flex: 1; min-width: 0; display: flex; gap: 2px; }
+.ending .num { font-weight: 700; font-variant-numeric: tabular-nums; }
+.small-tile { position: relative; display: grid; place-items: center; flex: 0 1 25px; min-width: 0; aspect-ratio: 1; font-style: normal; color: var(--c-letter); }
+.small-tile > * { grid-area: 1 / 1; }
+.small-tile .part { position: absolute; inset: -9%; width: 118%; height: 118%; max-width: none; }
+.small-tile b { font-size: 14px; z-index: 1; }
+
+.points { font-size: 1.1em; font-variant-numeric: tabular-nums; }
+.left { margin-left: 6px; }
+
+/* ---------- a small phone ---------- */
+
+@container (max-aspect-ratio: 8 / 7) and (max-height: 430px) {
+  .crossing { gap: 2px; --tile: min(var(--column) / (var(--rack) + 1), 36px); }
+  .line { min-height: 32px; }
+  .line p { font-size: 13px; }
+  .mini { height: 30px; }
+  .hold { height: calc(var(--tile) * 1.1); }
+  .keys .btn { min-height: 38px; }
+  .over { inset: 0 6px auto; }
+}
+
+/* ---------- a wide screen ---------- */
+
+@container (min-aspect-ratio: 8 / 7) {
+  .crossing { display: grid; --column: clamp(286px, 100cqw - 100cqh - 20px, 420px); grid-template: 'field line' auto 'field hold' auto 'field keys' auto 'field beside' 1fr / min(100cqh, 100cqw - 306px) var(--column); justify-content: center; align-content: stretch; column-gap: 20px; row-gap: 12px; }
+  .field { grid-area: field; height: 100%; }
+  .line { grid-area: line; min-height: 44px; }
+  .line p { font-size: 15px; }
+  .hold { grid-area: hold; }
+  .keys { grid-area: keys; }
+  .ending { grid-area: hold; align-self: start; }
+  .crossing > .over { inset: auto 0 6px auto; width: var(--column); margin: 0; }
+}
+@container (min-aspect-ratio: 8 / 7) and (min-height: 480px) {
+  .beside { display: block; grid-area: beside; align-self: start; margin-top: 8px; padding: 14px; border-radius: 14px; background: var(--c-key); color: var(--c-key-ink); }
+  .bag { cursor: default; pointer-events: none; }
+}
+/* With height to spare, your letters lie under the board here too, and both are larger. */
+@container (min-aspect-ratio: 8 / 7) and (min-height: 620px) {
+  .crossing { --board: min(100cqh - 146px, 100cqw - 262px); --column: 240px; --tile: 58px; grid-template: 'field line' auto 'field beside' minmax(0, 1fr) 'hold .' auto 'keys .' auto / var(--board) var(--column); align-content: center; }
+  .field { height: var(--board); }
+  .hold, .keys { justify-self: center; }
+  .keys { width: 440px; }
+  .beside { margin-top: 0; }
+  .beside p { font-size: 13px; }
+  .line { padding: 0 0 0 4px; }
+  .ending { width: 440px; justify-self: center; }
+}
+@container (min-aspect-ratio: 8 / 7) and (max-height: 479px) {
+  .crossing { --column: clamp(236px, 100cqw - 100cqh - 14px, 340px); grid-template: 'field .' 1fr 'field line' auto 'field hold' auto 'field keys' auto 'field .' 1fr / min(100cqh, 100cqw - 250px) var(--column); column-gap: 14px; }
+  .keys { gap: 5px; padding: 0; }
+  .keys .btn { font-size: 13.5px; }
+  .keys svg { display: none; }
+  .line { flex-wrap: wrap; }
+  .line p { flex-basis: 130px; }
+  .ending .small-tile b { font-size: 12px; }
+}

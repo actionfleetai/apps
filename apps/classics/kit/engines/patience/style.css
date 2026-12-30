@@ -1,0 +1,21 @@
+/* The table of every patience. A skin has the deck, its `slot`, and if it likes
+   pictures for the empty places: home-clubs, home-diamonds, home-hearts,
+   home-spades, home (for whole runs), cell, column. */
+.patience { position: relative; flex: 1; align-self: stretch; width: 100%; min-height: 0; display: flex; }
+/* From a pile face down, or to it, a card turns over on its way. */
+.patience .piece > .part { animation: turn-over 0.3s; border-radius: calc(var(--u) * 0.07); }
+.patience .piece.lies > .part { box-shadow: 0 1px 2px rgb(0 0 0 / 0.38); }
+.patience .piece.covered > .part { filter: brightness(0.7); }
+.patience .piece.picked > .part { translate: 0 -5%; box-shadow: 0 6px 9px rgb(0 0 0 / 0.42); }
+.patience .piece[data-held] > .part { scale: 1.05; filter: none; box-shadow: 0 8px 14px rgb(0 0 0 / 0.4); }
+/* Under the cards the kit's own marks would not be seen: these are drawn over them. */
+.patience .spot::before, .patience .spot::after { display: none; }
+.patience .goes, .patience .hint { stroke-width: 0.06; fill: color-mix(in srgb, var(--c-mark) 16%, transparent); }
+.patience .hint { stroke-width: 0.08; animation: glow 0.7s infinite alternate; }
+.patience .slot { position: absolute; inset: 0; display: grid; place-items: center; }
+.patience .slot > * { grid-area: 1 / 1; }
+.patience .slot > .part { width: 100%; height: 100%; }
+.patience .slot > .slot-mark { width: 62%; height: auto; opacity: 0.6; }
+.patience .slot i { font-style: normal; font-weight: 600; font-size: calc(var(--u) * 0.5); color: var(--c-ink); opacity: 0.42; }
+.patience .slot b { font-weight: 400; font-size: calc(var(--u) * 0.62); }
+.patience .give-up { position: absolute; bottom: 4px; left: 50%; translate: -50% 0; z-index: 700; box-shadow: var(--float); }

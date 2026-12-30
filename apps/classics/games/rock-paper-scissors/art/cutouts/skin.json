@@ -1,0 +1,25 @@
+{
+  "name": "Paper Cut-outs",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["paper", "scissors"],
+  "parts": {
+    "rock": {"file": "rock.webp", "about": "Rock: a fist", "size": [400, 500]},
+    "paper": {"file": "paper.webp", "about": "Paper: an open hand", "size": [400, 500]},
+    "scissors": {"file": "scissors.webp", "about": "Scissors: two fingers apart", "size": [400, 500]},
+    "well": {"file": "well.webp", "about": "Well: finger and thumb round a hole", "size": [400, 500]},
+    "leaf": {"file": "leaf.webp", "about": "Leaf: a hand closed to a point", "size": [400, 500]},
+    "closed": {"file": "closed.webp", "about": "A hand that has not been shown yet. It must not look like any of the throws", "size": [400, 500]},
+    "table": {"file": "table.webp", "about": "Behind everything", "size": [1000, 1000]}
+  },
+  "colors": {
+    "table": "#ecc9a6",
+    "ink": "#2c3350",
+    "mark": "#2a5fa3",
+    "last": "#a9713a",
+    "good": "#2f7a3c",
+    "bad": "#b8371f",
+    "press": "#d8a878",
+    "up": "#ffffff"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Velvet",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["mark-burn", "hearts-10"],
+  "from": ["cards/classic"],
+  "parts": {
+    "table": {"file": "table.webp", "about": "The table under everything, from above. A tall screen shows its middle, a wide one all but its upper and lower edge", "size": [1200, 1200]},
+    "mark-reset": {"file": "mark-reset.webp", "about": "Lies on a card that does something special: any card may follow", "size": [96, 96]},
+    "mark-pass": {"file": "mark-pass.webp", "about": "Lies on a card that does something special: the next player plays another or takes the pile", "size": [96, 96]},
+    "mark-under": {"file": "mark-under.webp", "about": "Lies on a card that does something special: the next card is as low or lower", "size": [96, 96]},
+    "mark-glass": {"file": "mark-glass.webp", "about": "Lies on a card that does something special: the card under it still counts", "size": [96, 96]},
+    "mark-burn": {"file": "mark-burn.webp", "about": "Lies on a card that does something special: the pile burns", "size": [96, 96]},
+    "bowl": {"file": "bowl.webp", "about": "Where a pile goes that burns: a bowl of embers", "size": [192, 192]}
+  },
+  "colors": {
+    "table": "#4d1726",
+    "ink": "#fbf1e2",
+    "mark": "#ffd36a",
+    "on-mark": "#33160f",
+    "last": "#e9b44c",
+    "good": "#c4e59a",
+    "bad": "#ff9d86"
+  }
+}

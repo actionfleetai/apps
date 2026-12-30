@@ -1,0 +1,41 @@
+.bump-home-play { --side: 4px; }
+
+/* The die is below the ring, under the thumb, or beside it where there is more width than height. */
+.bump { flex: 1 1 0; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 6px; }
+.bump > .race { flex: 0 1 calc(100cqw * 9.29 / 8.84); }
+.bump-tray { --c: var(--c-seat1); flex: none; position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 5px 12px; border-radius: 22px; background: color-mix(in srgb, var(--c) 26%, var(--c-table)); box-shadow: inset 0 0 0 2px var(--c); transition: background 0.1s, box-shadow 0.1s; }
+.bump-tray.corner-2 { --c: var(--c-seat2); }
+.bump-tray.corner-3 { --c: var(--c-seat3); }
+.bump-tray.corner-4 { --c: var(--c-seat4); }
+.bump-tray > .part { height: min(12cqh, 84px); width: auto; }
+.bump-tray .dice { --die: min(20cqw, 12cqh, 82px); }
+@container (min-aspect-ratio: 11 / 10) {
+  .bump { flex-direction: row; justify-content: center; gap: 14px; }
+  .bump > .race { flex: 0 1 100cqh; align-self: stretch; }
+  .bump-tray { flex-direction: column; padding: 14px 10px; gap: 4px; }
+  .bump-tray > .part { height: min(20cqh, 110px); }
+  .bump-tray .dice { --die: min(16cqh, 92px); }
+}
+
+.bump .bump-arrow { stroke: var(--c-arrow); stroke-width: 0.105; }
+/* The yards are at the very edge: what can be tapped there must not reach over it. */
+.bump .spot[data-can] { width: calc(var(--w) * var(--u) * 1.1); height: calc(var(--h) * var(--u) * 1.1); margin: calc(var(--u) * -0.05); }
+/* The rings are drawn on the board, under the pieces' feet, each with a pale or dark edge that shows on every colour. */
+.bump .spot:is([data-state='take'], [data-state='to']):not([data-ghost])::after, .bump .spot[data-state='picked']::before { display: none; }
+.bump-ring circle { transform-box: fill-box; transform-origin: center; stroke: var(--c-edge); stroke-width: 0.19; animation: bump-ready 0.7s infinite alternate ease-in-out; }
+.bump-ring circle + circle { stroke: var(--c-mark); stroke-width: 0.11; }
+.bump-ring.ready circle:first-child { fill: color-mix(in srgb, var(--c-mark) 32%, transparent); }
+.bump-ring.hinted circle:first-child { fill: var(--c-mark); }
+.bump-ring:not(.ready) circle { animation: none; }
+.bump-ring.hit circle + circle { stroke: var(--c-bad); stroke-dasharray: 0.21 0.13; stroke-linecap: butt; }
+.bump-ring.end circle + circle { fill: var(--c-mark); }
+.race[data-unseen] .bump-ring { opacity: 0; }
+@keyframes bump-ready { from { transform: scale(0.95); } to { transform: scale(1.09); } }
+.bump .spot:is([data-hint], .aim)::before { display: none; }
+.bump .spot:focus-visible { border-radius: 50%; }
+@media (hover: hover) { .bump .spot[data-can]:hover::before { display: block; border-radius: 50%; } }
+/* On a phone on its side the names of all four are there to see. */
+@media (max-height: 520px) and (min-width: 560px) {
+  .bump-home-play .others { gap: 0; }
+  .bump-home-play .others .seat { min-height: 38px; padding-block: 1px; }
+}

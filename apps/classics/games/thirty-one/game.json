@@ -1,0 +1,27 @@
+{
+  "id": "thirty-one",
+  "title": "Thirty-One",
+  "about": "Three cards, one suit, as near to 31 as you can. Knock in time: the lowest hand loses a life.",
+  "kind": "cards",
+  "engine": "melds",
+  "tags": ["easy", "family", "2 to 8 players"],
+  "skins": ["parlour", "midnight", "kitchen"],
+  "how": [
+    { "title": "Goal", "text": "Do not have the lowest hand. Whoever does loses a life, and with no lives left you are out. With a last chance you play on without a life, and are out when you lose again. The last player still in wins." },
+    { "title": "Your hand", "text": "You hold three cards. Only one suit counts, the one that adds up to most. An ace is 11, a king, queen, jack or ten is 10, and the rest are their number. The most is 31: an ace and two cards that count 10." },
+    { "title": "Your turn", "text": "Draw the top card of the stock, or take the top discard. Then discard one of your four cards: tap it, then tap it again or press the button. A card taken from the discards cannot go straight back." },
+    { "title": "Knock", "text": "If you think you are not the lowest, tap the gavel instead of drawing. Everyone else has one more turn, and then all hands are shown. If nobody has knocked after forty turns each, they are shown too." },
+    { "title": "The lowest hand", "text": "The lowest loses a life. If it is whoever knocked, that costs two, unless the variant says one. Several who tie for lowest all lose one, but a tie saves whoever knocked. Without a knock, a tie of everyone costs nothing. After 200 hands the most lives win." },
+    { "title": "Thirty-one", "text": "A hand of 31 ends it at once, even in the deal, and everyone without one loses a life." },
+    { "title": "Three of a kind", "text": "In some variants three cards of one rank count 30½, whatever they are: more than any hand but 31." },
+    { "title": "Swap with the table", "text": "In this variant there is no draw. Three open cards lie in the middle: swap one of yours for one of them, or all three, or pass, or knock. When everyone passes in turn, three new cards are laid out, and once there are none left the hands are shown." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Three lives each. Knock with the lowest hand, and you lose two.", "seats": 4 },
+    { "id": "quick", "name": "Quick", "about": "One life each: every hand sends somebody out.", "seats": 3, "options": { "lives": 1 } },
+    { "id": "trio", "name": "Three of a Kind", "about": "Three of one rank count 30½.", "seats": 4, "options": { "trio": true } },
+    { "id": "swap", "name": "Swap with the Table", "about": "Three open cards to swap with, a short pack, and three of a kind counts 30½.", "seats": 4, "options": { "middle": true, "trio": true, "double": false, "pack": "short" } },
+    { "id": "big", "name": "Big Table", "about": "Eight players with two lives each.", "seats": 8, "options": { "lives": 2 } },
+    { "id": "chance", "name": "Last Chance", "about": "Lose your last life and you play on, until you lose once more.", "seats": 5, "options": { "chance": true } }
+  ]
+}

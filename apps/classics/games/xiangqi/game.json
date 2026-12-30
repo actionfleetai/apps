@@ -1,0 +1,32 @@
+{
+  "id": "xiangqi",
+  "title": "Xiangqi",
+  "about": "Chinese chess: two armies, a river between them, and a general who never leaves the palace.",
+  "kind": "board",
+  "tags": ["strategy", "two players", "clock"],
+  "skins": ["boxwood", "pictures", "jade"],
+  "licenses": [
+    { "file": "art/boxwood/OFL.txt", "license": "OFL-1.1", "from": "The signs on the pieces and the board, in every skin that has them, are drawn from LXGW WenKai TC, by the LXGW WenKai Project Authors, https://github.com/lxgw/LxgwWenkaiTC" }
+  ],
+  "how": [
+    { "title": "Goal", "text": "Attack the enemy general so that no move can save him. Your own you may never leave open to attack: a check must be answered at once. A player who has no move left loses too, even without a check." },
+    { "title": "Moving", "text": "Pieces stand where lines cross. Tap a piece to see where it may go, then tap a point, or drag the piece there. Tap any other piece to read what it is. Land on an enemy piece to take it. Red goes first, unless that was given to Black." },
+    { "title": "The signs", "text": "Red's sign, then Black's: general 帥 將, adviser 仕 士, elephant 相 象, horse 傌 馬, rook 俥 車, cannon 炮 砲, soldier 兵 卒. If you would rather have figures, choose Pictures under Look and sound." },
+    { "title": "In the palace", "text": "The general goes one step along a line, an adviser one step slantwise. Neither ever leaves the palace, the square with the cross. The two generals may never face each other down an open column." },
+    { "title": "Rook and cannon", "text": "The rook goes straight, as far as the way is clear. The cannon moves like it, but to take it must jump over exactly one piece, of either side." },
+    { "title": "Horse and elephant", "text": "The horse goes one step along a line and then one slantwise outwards. The elephant goes exactly two steps slantwise and never crosses the river. Neither can jump: a piece on the first step blocks the way, and a small cross shows it." },
+    { "title": "Soldiers", "text": "A soldier goes one step forward, and takes the same way. Once over the river it may also step sideways. It never goes back." },
+    { "title": "Repeating", "text": "When the same position comes a third time, a player who gave check with every move in between loses. If neither did, or both, it is a draw." },
+    { "title": "Draws", "text": "Nobody wins after 60 moves each without a capture, when neither side has anything left that can cross the river, or when both agree. Running out of time loses, but it is a draw if the other side has nothing left that can cross the river." },
+    { "title": "Reading the moves", "text": "Each side counts the columns from its own right. C2=5: the cannon of column 2 goes across to column 5. H8+7: the horse of column 8 goes forward to column 7. R9-1: the rook of column 9 goes back by one. K is the general, A an adviser, E an elephant, P a soldier. Of two in one column, + is the front one." }
+  ],
+  "presets": [
+    { "id": "standard", "name": "Standard", "about": "The game as it is played in parks and tea houses. No clock." },
+    { "id": "rapid", "name": "Rapid 10+5", "about": "Ten minutes each, and five seconds more for every move.", "clock": { "base": 600000, "plus": 5000 } },
+    { "id": "blitz", "name": "Blitz 3+2", "about": "Three minutes each, and two seconds more for every move.", "clock": { "base": 180000, "plus": 2000 } },
+    { "id": "move", "name": "First Move Given", "about": "Black begins. The smallest gift to a player who is not quite as strong.", "options": { "first": "black" } },
+    { "id": "horse", "name": "A Horse Given", "about": "Red, the stronger player, begins without the left horse.", "options": { "handicap": "horse" } },
+    { "id": "rook", "name": "A Rook Given", "about": "Red, much the stronger player, begins without the left rook.", "options": { "handicap": "rook" } },
+    { "id": "horses", "name": "Both Horses Given", "about": "Red begins without either horse: a lesson for a new player.", "options": { "handicap": "horses" } }
+  ]
+}

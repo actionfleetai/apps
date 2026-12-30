@@ -1,0 +1,50 @@
+/* The box takes the width it has, and no more than its height allows. */
+.shut-the-box-play { --side: 5px; }
+.shut-box { --rim: clamp(13px, 3.4cqw, 30px); --u: min(calc((100cqw - 2 * var(--rim)) / var(--n)), 12cqh, 84px); flex: none; display: grid; gap: clamp(5px, 1.4cqh, 12px); width: calc(var(--n) * var(--u) + 2 * var(--rim)); margin: 0 auto; }
+.facts { display: flex; flex-wrap: wrap; align-items: baseline; align-content: end; min-height: 27px; justify-content: center; gap: 2px clamp(8px, 4cqw, 22px); margin: 0; white-space: nowrap; }
+.facts div { display: flex; align-items: baseline; gap: 7px; }
+.facts dt { font-size: 14px; opacity: 0.85; }
+.facts dd { margin: 0; font-size: 21px; line-height: 1.2; font-weight: 700; }
+.facts dd[data-long] { font-size: 14px; }
+
+/* One picture, cut into corners, sides and felt. */
+.box { border: var(--rim) solid var(--c-wood); border-image-slice: 150 fill; border-image-width: calc(var(--rim) * 2.4); border-radius: 6px; box-shadow: 0 3px 5px rgb(0 0 0 / 0.28), 0 14px 26px rgb(0 0 0 / 0.32); color: var(--c-cloth-ink); }
+.flaps { position: relative; display: flex; height: calc(var(--u) * 3.5); perspective: calc(var(--u) * 13); background: var(--c-bed) center / 100% 100%; box-shadow: inset 0 6px 10px -4px rgb(0 0 0 / 0.55), inset 6px 0 8px -5px rgb(0 0 0 / 0.45), 0 2px 3px rgb(0 0 0 / 0.45); }
+.box .tray { --size: min(24cqw, 17cqh, 96px); max-width: none; padding: clamp(10px, 8cqh - 17px, 40px) 10px clamp(8px, 4cqh - 7px, 24px); gap: clamp(6px, 1.4cqh, 14px); border-radius: 0; background: none; box-shadow: none; }
+.box .dice { gap: calc(var(--die) * 0.34); }
+.box .die:nth-child(1) { rotate: -7deg; }
+.box .die:nth-child(2) { rotate: 11deg; translate: 0 6%; }
+.box .die.dim { opacity: 1; filter: brightness(0.8) saturate(0.85); }
+.box .tray-says { font-size: clamp(17px, 3.2cqh, 22px); line-height: 1.3; }
+
+/* A flap stands in the upper half, and falls over its hinge into the lower one. */
+.flap { position: relative; flex: 1 1 0; height: 100%; cursor: default; }
+.flap[data-can] { cursor: pointer; }
+.leaf { position: absolute; left: 0; bottom: 50%; width: 100%; height: calc(var(--u) * 1.7); transform-origin: 50% 100%; transform-style: preserve-3d; transition: transform 0.34s cubic-bezier(0.3, 0, 0.3, 1); }
+.leaf > .part { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: filter 0.2s; }
+.back-side { transform: rotateX(180deg); }
+.hinge { position: absolute; left: 0; top: calc(50% - var(--u) * 0.18); width: 100%; height: calc(var(--u) * 0.36); }
+.flap[data-state='chosen'] .leaf { transform: rotateX(-38deg); transition-duration: 0.16s; }
+.flap[data-state='shut'] .leaf { transform: rotateX(-180deg); transition: transform 0.4s cubic-bezier(0.5, 0, 0.9, 0.6); }
+@supports (transition-timing-function: linear(0, 1)) {
+  /* It falls faster and faster, and bounces twice. */
+  .flap[data-state='shut'] .leaf { transition: transform 0.62s linear(0, 0.06, 0.22, 0.52, 1 56%, 0.95, 0.935, 0.95, 1 82%, 0.985, 1); }
+}
+.flap[data-state='open'] .leaf { transition-delay: calc(var(--k) * 22ms); }
+.flap[data-can] .leaf { transition-delay: 0s; }
+.flap[data-dim] .face-side { filter: brightness(0.62) saturate(0.6); }
+.leaf::before { content: ''; position: absolute; inset: 0 2% 3%; z-index: 1; border-radius: 12%; box-shadow: 0 0 0 3px var(--c-mark); opacity: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flap[data-state='chosen'] .leaf::before { opacity: 1; }
+.flap:focus-visible { outline-offset: -3px; }
+.flap[data-latest] .back-side { filter: brightness(1.22); }
+/* The last flap is down: a light runs along the row. */
+.box[data-done] .back-side { animation: shut-gleam 0.5s calc(0.55s + var(--k) * 45ms); }
+@keyframes shut-gleam { 40% { filter: brightness(1.7); } }
+@media (hover: hover) { .flap[data-can][data-state='open']:hover .leaf { transform: rotateX(-14deg); } }
+
+/* A phone on its side: the buttons beside the box. */
+@container (max-height: 420px) and (min-aspect-ratio: 5 / 4) {
+  .dice-play > .shut-box { flex: none; --u: min(calc((74cqw - 2 * var(--rim)) / var(--n)), 14.5cqh); }
+  .shut-box .tray { --size: 19cqh; }
+}
+.shut-the-box-play .dice-bar { min-height: clamp(50px, 9cqh, 66px); }

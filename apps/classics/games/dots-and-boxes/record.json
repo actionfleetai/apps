@@ -1,0 +1,12 @@
+{
+  "presets": {
+    "classic": {"options":{"size":5,"start":"blank","again":true,"few":false},"seed":2026,"seats":2,"moves":"0b40437c40aa6eec46c4644294f40406c7b601e18d74ff8ae7c170bd80432f3f314b5f8efc5f1506d5a1f0a981d2274fcb5764e451c2c13751cde198","end":{"winners":[1],"reason":"19 boxes to 6","scores":[6,19]}},
+    "quick": {"options":{"size":3,"start":"blank","again":true,"few":false},"seed":2026,"seats":2,"moves":"4e85963391b076bfcca954bfb2f26c6981032834d00348f5","end":{"winners":[1],"reason":"8 boxes to 1","scores":[1,8]}},
+    "big": {"options":{"size":7,"start":"blank","again":true,"few":false},"seed":2026,"seats":2,"moves":"097cb5589949a782c0853ffc847318b7a10214dd653dda1592812238fa23718827a596e81aceaee3c3d8e4ae31620e4d057d679198f8a35b7a140615cdb48456e33a273c0300076f9dc588563d840265d75957d63d9fe71eaf239b7fe4a42fe3a083d3c442ec48e67017c1c97f1c272c","end":{"winners":[1],"reason":"29 boxes to 20","scores":[20,29]}},
+    "swedish": {"options":{"size":5,"start":"all","again":true,"few":false},"seed":2026,"seats":2,"moves":"07cbdab9cd790a6a0d2cc6be29c9e99fd24b3cd3aeb81bdefbbad86060f8b952de1dfadcf4648e2e","end":{"winners":[0],"reason":"16 boxes to 9","scores":[16,9]}},
+    "icelandic": {"options":{"size":5,"start":"two","again":true,"few":false},"seed":2026,"seats":2,"moves":"66b9bff97604ca90e104ba6c752309c2090856895133fcc00af4b9d64ca9e810ae775242888923e07d0e8086d6047cfc1e7a","end":{"winners":[0],"reason":"17 boxes to 8","scores":[17,8]}},
+    "fewest": {"options":{"size":4,"start":"blank","again":true,"few":true},"seed":2026,"seats":2,"moves":"abe4becc8309f10f060b6e7438e5d9cd95776cc93443b8aa2621601c63c4b621f7c6f81642ef89d4","end":{"winners":[1],"reason":"5 boxes to 11, and the fewest win","scores":[11,5]}},
+    "turns": {"options":{"size":4,"start":"blank","again":false,"few":false},"seed":2026,"seats":2,"moves":"cdbbd13d1f36dea37309cc810b7ccd09c638ab273553ec7cd161319b59f40fd14f5413462c8b3041","end":{"winners":[],"reason":"8 boxes each","scores":[8,8]}},
+    "four": {"options":{"size":6,"start":"blank","again":true,"few":false},"seed":2026,"seats":4,"moves":"6691008a9d2ef74cda658f72b3446f93d6b3edac9ffa1f97072e1bc253f13c3440391bac9c1a9553eccfe2596ceefdde74db1772e5ac8a943cc39e6a486419719187ec7311e7cd70d2b1f2414f6a8f0afe35c1e2","end":{"winners":[0],"reason":"Most boxes: 21","scores":[21,7,3,5]}}
+  }
+}

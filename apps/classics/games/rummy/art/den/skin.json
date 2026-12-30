@@ -1,0 +1,17 @@
+{
+  "name": "Den",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["spades-queen", "hearts-7"],
+  "from": ["cards/classic", "tops/felt-green"],
+  "colors": {
+    "table": "#256045",
+    "ink": "#f8f2e4",
+    "mark": "#ffd76a",
+    "on-mark": "#2a2310",
+    "last": "#e9b44c",
+    "good": "#b5e59a",
+    "bad": "#ffa08f",
+    "pick": "#2467a8"
+  }
+}

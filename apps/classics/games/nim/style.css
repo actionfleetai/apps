@@ -1,0 +1,43 @@
+.nim-play .goal { flex: none; font-size: 14.5px; line-height: 1.3; text-align: center; text-wrap: balance; }
+.nim-play .goal b { font-weight: 650; }
+@media (max-aspect-ratio: 1) { .nim-play .goal b { display: block; } }
+.nim-play .reach { flex: 1 1 0; min-height: 0; width: 100%; display: flex; }
+.nim-play .take { flex: none; display: flex; justify-content: center; gap: 10px; height: 50px; }
+.nim-play .take[data-over] { visibility: hidden; }
+.nim-play .take .btn { height: 50px; font-size: 16.5px; }
+.nim-play .take .btn.main { min-width: 170px; background: var(--c-ink); color: var(--c-table); }
+.nim-play .take .btn:not(.main) { background: color-mix(in srgb, var(--c-table) 80%, var(--c-ink)); color: var(--c-ink); }
+
+/* On a wide screen a stone need not be larger than it is in the hand. */
+.nim-play .board { width: min(100cqw, 100cqh * var(--across) / var(--down), var(--across) * 158px); }
+.nim-play .thing { position: absolute; pointer-events: none; }
+.nim-play .thing > .part { width: 100%; height: 100%; transition: translate 0.16s; }
+
+.nim-play .filters { position: absolute; }
+.nim-play .edge { flood-color: var(--c-mark); }
+
+/* What is chosen comes away from the rest, and has an edge of its own. */
+.nim-play .chosen .part { filter: url(#nim-edge); }
+.nim-play .chosen .part { translate: 0 calc(var(--lift) * var(--u) * -1); }
+/* Round at the top, as a pin is: round the bend, its corners would cover the foot of the one behind. */
+.nim-play .pins .spot { border-radius: 50% 50% 0 0 / 60% 60% 0 0; }
+/* What is falling is still drawn, and must not be in the way of the pins behind it. */
+.nim-play .spot:not([data-can]) { pointer-events: none; }
+.nim-play .spot:focus-visible { outline-offset: -2px; }
+@media (hover: hover) {
+  .nim-play .spot[data-can]:not([data-state='picked']):hover::before { display: none; }
+  .nim-play .spot[data-can]:not(.chosen):hover .part { filter: brightness(1.12); }
+}
+
+.nim-play .hole { stroke: none; fill: var(--c-hole); }
+.nim-play .hole.last { fill: none; stroke: var(--c-last); stroke-width: 0.035; stroke-dasharray: 0.09 0.08; }
+.nim-play .row { stroke: color-mix(in srgb, var(--c-hole) 45%, transparent); stroke-width: 0.5; }
+.nim-play .count-of { fill: var(--c-ink); stroke: none; font: 650 0.4px var(--font-sans); text-anchor: middle; }
+.nim-play .count-of text { dominant-baseline: central; }
+.nim-play .count-of .less { fill: var(--c-less); font-weight: 600; font-size: 0.29px; text-anchor: start; }
+
+/* A pin falls over, and is cleared away. Its shadow was that of one standing. */
+.nim-play .fallen .part { filter: url(#nim-bare); }
+.nim-play .fallen { opacity: 0; transform-origin: 50% 83%; animation: topple 0.95s cubic-bezier(0.5, 0, 0.8, 0.5); --way: 1; }
+.nim-play .fallen.left { --way: -1; }
+@keyframes topple { 0% { opacity: 1; } 45% { opacity: 1; transform: rotate(calc(var(--way) * 86deg)); animation-timing-function: ease-out; } 55% { transform: rotate(calc(var(--way) * 80deg)); } 65%, 80% { opacity: 1; transform: rotate(calc(var(--way) * 86deg)); } 100% { opacity: 0; transform: rotate(calc(var(--way) * 86deg)); } }

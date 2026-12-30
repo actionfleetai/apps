@@ -1,0 +1,26 @@
+{
+  "id": "four-in-a-row",
+  "title": "Four in a Row",
+  "about": "Drop discs into the rack. The first with four in a line wins.",
+  "kind": "board",
+  "tags": ["quick", "two players", "family"],
+  "skins": ["workshop", "seaside"],
+  "how": [
+    { "title": "Goal", "text": "Get four of your discs in a line: across, up or corner to corner. In Five in a Row it takes five." },
+    { "title": "Your turn", "text": "Tap a column. Your disc falls to the lowest free hole. Slide your finger along first to see where it will land." },
+    { "title": "The end", "text": "A line of four or more wins at once. If the rack fills up without one, it is a draw." },
+    { "title": "Pop Out", "text": "Drop a disc, or tap an arrow under the rack to take out one of your own. Everything above it falls by one. A line this gives the other side is theirs; if both of you get one, yours counts. It is a draw if you have no move left, if the same position comes three times, or after 200 moves." },
+    { "title": "Avoid", "text": "The other way round: whoever gets a line of their own discs loses. A full rack without one is a draw." },
+    { "title": "Bumpy", "text": "Blocks lie at the foot of some columns. They belong to nobody and stay where they are." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Four in a row, on 7 columns of 6." },
+    { "id": "pop-out", "name": "Pop Out", "about": "Drop a disc, or take one of yours out at the bottom.", "options": { "pop": true } },
+    { "id": "five", "name": "Five in a Row", "about": "A wide rack, and a line of five.", "options": { "size": "9x7", "line": 5 } },
+    { "id": "big", "name": "Big", "about": "Four in a row, on 8 columns of 7.", "options": { "size": "8x7" } },
+    { "id": "avoid", "name": "Avoid", "about": "Whoever makes four in a row loses.", "options": { "lose": true } },
+    { "id": "bumpy", "name": "Bumpy", "about": "Five blocks at the foot, laid anew each game.", "options": { "blocks": 5 } },
+    { "id": "small", "name": "Small", "about": "Quick and tight: 6 columns of 5.", "options": { "size": "6x5" } },
+    { "id": "blitz", "name": "Blitz", "about": "One minute each, and two seconds a move.", "clock": { "base": 60000, "plus": 2000 } }
+  ]
+}

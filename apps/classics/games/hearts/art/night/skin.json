@@ -1,0 +1,23 @@
+{
+  "name": "Moonlight",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["heart", "spades-queen"],
+  "from": ["cards/night"],
+  "parts": {
+    "heart": {"file": "heart.webp", "about": "A whole heart: nobody may lead one yet. It lies in the middle of the table, 40 to 60 px, and beside the names, 18 px", "size": [128, 128]},
+    "heart-broken": {"file": "heart-broken.webp", "about": "The same heart in two: hearts are broken", "size": [128, 128]},
+    "queen": {"file": "queen.webp", "about": "A counter beside whoever took the queen of spades: a spade on a disc", "size": [72, 72]},
+    "jack": {"file": "jack.webp", "about": "A counter beside whoever took the jack of diamonds: a diamond on a disc", "size": [72, 72]},
+    "table": {"file": "table.webp", "about": "The table from above, behind everything. A phone shows its middle from top to bottom, a wide screen from side to side: keep it calm where the cards are", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#42506f",
+    "ink": "#f4f5fc",
+    "mark": "#ffd27a",
+    "on-mark": "#2b1c0c",
+    "last": "#d9a64a",
+    "good": "#b4ecbf",
+    "bad": "#ffb0a4"
+  }
+}

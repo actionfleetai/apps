@@ -1,0 +1,27 @@
+{
+  "id": "word-guess",
+  "title": "Word Guess",
+  "about": "Find the hidden word. Every guess tells you which letters are right.",
+  "kind": "words",
+  "tags": ["words", "letters", "daily", "alone", "race"],
+  "skins": ["enamel", "press", "biscuit"],
+  "how": [
+    { "title": "Goal", "text": "Find the hidden word before your guesses run out. The usual game has five letters and six guesses." },
+    { "title": "Guess", "text": "Type any word of the right length and press Enter. A word that is not in the list, or that you have tried, costs nothing." },
+    { "title": "Marks", "text": "A square letter is in its place. A round letter is in the word, but somewhere else. A flat, faint letter is not in the word." },
+    { "title": "The same letter twice", "text": "Each letter of the hidden word is marked once. If you guess two Es and only one is marked, the word has one E." },
+    { "title": "Strict", "text": "Every guess must use what you know: letters in their place stay there, and letters found are used again." },
+    { "title": "Several words", "text": "Each guess goes on every board. Find all the words. Each word more gives you one more guess, and the keys show what is known on each board." },
+    { "title": "Race", "text": "Everyone has the same hidden word, on a board of their own. The fewest guesses win, and if two are level, whoever was first. Not finding it counts as one guess more than you had. You see how far the others are, but not what they guess." },
+    { "title": "Together", "text": "Everyone guesses on one board, in any order. You win or lose as one." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Five letters, six guesses." },
+    { "id": "short", "name": "Short", "about": "Four letters. Short words have many neighbours.", "options": { "letters": 4 } },
+    { "id": "long", "name": "Long", "about": "Seven letters, six guesses.", "options": { "letters": 7 } },
+    { "id": "strict", "name": "Strict", "about": "Every guess must use what you know.", "options": { "strict": true } },
+    { "id": "two", "name": "Two at Once", "about": "Two words, seven guesses that go on both.", "options": { "boards": 2 } },
+    { "id": "four", "name": "Four at Once", "about": "Four words, nine guesses that go on all.", "options": { "boards": 4 } },
+    { "id": "quick", "name": "Quick", "about": "Four letters and only five guesses.", "options": { "letters": 4, "guesses": 5 } }
+  ]
+}

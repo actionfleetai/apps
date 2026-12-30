@@ -1,0 +1,25 @@
+{
+  "name": "Fairway",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["pin-now", "hearts-queen", "back"],
+  "from": ["cards/classic"],
+  "parts": {
+    "pin-now": {"file": "pin-now.webp", "about": "The hole being played: a flag with a notch, at the top of its pin, 1 × 1. Its foot is at the lower edge. It is seen at 24 to 34 px", "size": [112, 112]},
+    "pin-under": {"file": "pin-under.webp", "about": "A hole in less than par: a pennant at the top of its pin, 1 × 1", "size": [112, 112]},
+    "pin-par": {"file": "pin-par.webp", "about": "A hole in par: a pennant half way up its pin, 1 × 1", "size": [112, 112]},
+    "pin-over": {"file": "pin-over.webp", "about": "A hole in more than par: a pennant at the foot of its pin, 1 × 1", "size": [112, 112]},
+    "cup": {"file": "cup.webp", "about": "A hole still to come: a cup in the ground, 1 × 1", "size": [112, 112]},
+    "table": {"file": "table.webp", "about": "The ground under everything, from above. A tall screen shows its middle, a wide one all but its upper and lower edge", "size": [900, 900]}
+  },
+  "colors": {
+    "table": "#2f5f27",
+    "ink": "#f6f5e6",
+    "sign": "#f7f1e0",
+    "on-sign": "#23301f",
+    "mark": "#ffd76a",
+    "last": "#e9b44c",
+    "good": "#d3f0a4",
+    "bad": "#ffc2ae"
+  }
+}

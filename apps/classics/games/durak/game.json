@@ -1,0 +1,27 @@
+{
+  "id": "durak",
+  "title": "Durak",
+  "about": "Attack your neighbour, beat what comes at you, and do not be the last with cards.",
+  "kind": "cards",
+  "tags": ["shedding", "trumps", "2 to 6 players"],
+  "engine": "shedding",
+  "skins": ["samovar", "frost", "dacha"],
+  "how": [
+    { "title": "Goal", "text": "Get rid of your cards. Nobody wins alone: everyone who runs out is safe, and the last player with cards loses. If all who are left run out in the same attack, it is a draw." },
+    { "title": "The deal", "text": "Everyone gets six cards. The last card of the pack names the trump suit. It lies face up under the stock and is drawn last. Trumps in your hand have a gold edge. Whoever has the lowest trump shows it and attacks first. Ace is high." },
+    { "title": "Attack", "text": "Put down a card for the player after you, or several of one rank." },
+    { "title": "Defend", "text": "Beat each card with a higher one of its suit, or with a trump. A trump is beaten only by a higher trump. If you beat them all, those cards leave the game, and you attack next." },
+    { "title": "Throw in", "text": "Whenever all cards are beaten, the others may add cards of any rank that lies on the table, or say done. An attack has at most six cards, and never more than the defender had in hand." },
+    { "title": "Take", "text": "If you cannot beat a card, or do not want to, take everything on the table. First the others may add more cards of the ranks that lie there, also those who had said done. You miss your attack: the player after you begins the next." },
+    { "title": "Fill up", "text": "After each attack hands are filled to six, while there is a stock: the attacker first, the defender last." },
+    { "title": "In some variants", "text": "Passing on: before you beat anything, add a card of the same rank, and the player after you has to defend against them all, if they hold enough cards. Neighbours: only the two players beside the defender may throw in. Gentle start: the first attack has five cards at most. A game that goes on for very long is stopped, and whoever has the most cards loses." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "36 cards, and everyone may throw in.", "seats": 3 },
+    { "id": "passing", "name": "Passing On", "about": "Add a card of the same rank, and the attack is the next player's trouble.", "seats": 4, "options": { "passing": true } },
+    { "id": "two", "name": "Two Players", "about": "One against one. The first attack has five cards at most.", "seats": 2, "options": { "five": true } },
+    { "id": "short", "name": "Short Pack", "about": "24 cards, from the nines up. Soon over.", "seats": 3, "options": { "pack": 24 } },
+    { "id": "big", "name": "Big Pack", "about": "All 52 cards, for a full table.", "seats": 5, "options": { "pack": 52 } },
+    { "id": "neighbours", "name": "Neighbours", "about": "Only the two beside the defender throw in.", "seats": 5, "options": { "throwers": "near", "five": true } }
+  ]
+}

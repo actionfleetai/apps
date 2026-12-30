@@ -1,0 +1,33 @@
+{
+  "name": "Brass and copper",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["island-1", "full-1"],
+  "parts": {
+    "table": {"file": "table.webp", "about": "What lies behind everything, from above. It is cut to the shape of the screen, so keep it even", "size": [1000, 1000]},
+    "island-1": {"file": "island-1.webp", "about": "An island from above, 1.4 cells wide. Shape 1 of 3", "size": [224, 224]},
+    "full-1": {"file": "full-1.webp", "about": "The same island once it has all its bridges. Shape 1 of 3", "size": [224, 224]},
+    "island-2": {"file": "island-1.webp", "about": "An island from above, 1.4 cells wide. Shape 2 of 3", "size": [224, 224]},
+    "full-2": {"file": "full-1.webp", "about": "The same island once it has all its bridges. Shape 2 of 3", "size": [224, 224]},
+    "island-3": {"file": "island-1.webp", "about": "An island from above, 1.4 cells wide. Shape 3 of 3", "size": [224, 224]},
+    "full-3": {"file": "full-1.webp", "about": "The same island once it has all its bridges. Shape 3 of 3", "size": [224, 224]},
+    "plate": {"file": "plate.webp", "about": "What the number stands on, 0.8 of a cell", "size": [160, 160]},
+    "plate-full": {"file": "plate-full.webp", "about": "The same for an island with all its bridges", "size": [160, 160]},
+    "plate-over": {"file": "plate-over.webp", "about": "The same for an island with too many: another shape, not only another colour", "size": [160, 160]},
+    "bridge-across": {"file": "bridge-across.webp", "about": "One cell of a bridge that runs from left to right. It repeats, so its ends must fit each other", "size": [160, 64]},
+    "bridge-down": {"file": "bridge-down.webp", "about": "One cell of a bridge that runs from the top down. It repeats, so its ends must fit each other", "size": [64, 160]}
+  },
+  "colors": {
+    "table": "#343d45",
+    "ink": "#f3ead8",
+    "mark": "#ffc94d",
+    "last": "#e6b36a",
+    "good": "#7df0b0",
+    "bad": "#ff6a55",
+    "number": "#2a1d10",
+    "number-full": "#c9ffe0",
+    "number-over": "#ffffff",
+    "dot": "#ffffff26",
+    "way": "#ffe2a0"
+  }
+}

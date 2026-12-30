@@ -1,0 +1,30 @@
+{
+  "id": "all-dark",
+  "title": "All Dark",
+  "about": "Tap a light, and its neighbours switch too. Put out every last one.",
+  "kind": "puzzle",
+  "tags": ["logic", "solo", "daily"],
+  "skins": ["brass", "house"],
+  "how": [
+    { "title": "Goal", "text": "Put out every light. In All Lit, turn them all on instead." },
+    { "title": "Tap", "text": "A tap switches the light you touch and its neighbours: what was on goes off, and what was off comes on. The small picture by the board shows which ones." },
+    { "title": "Look first", "text": "Hold a finger on a light, or point at it, to see what it will switch. Slide away to leave it alone." },
+    { "title": "Clear by rows", "text": "The order of taps makes no difference, and with two states a second tap on a light undoes the first. When a tap switches a plus, clear the top row by tapping the row below it, and go on down. If the last row stays lit, tap other lights in the top row and go down again: some choice there always works." },
+    { "title": "Count", "text": "It can always be done. “Least” by the board is the fewest taps that will do: try to match it. You can start over at any time, but not in the puzzle of the day. A game ends after 500 taps, those before you started over too." },
+    { "title": "Round the edges", "text": "In Wrap Round there is no edge: what reaches past one side comes in at the other." },
+    { "title": "Three colours", "text": "A light goes from dark to amber, from amber to blue, and from blue to dark. Three taps on one light change nothing." },
+    { "title": "With others", "text": "Race on the same puzzle, each on your own board: first to finish wins. Or share one board." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "5 × 5. A tap switches a plus of lights, and seven taps will do." },
+    { "id": "small", "name": "Small", "about": "3 × 3, three taps. The place to start, at any age.", "options": { "size": 3, "length": "short" } },
+    { "id": "rows", "name": "Side by Side", "about": "Only left and right switch along, so each row is a puzzle of its own.", "options": { "pattern": "row" } },
+    { "id": "large", "name": "Large", "about": "7 × 7 lights, and nine taps to find.", "options": { "size": 7 } },
+    { "id": "wrap", "name": "Wrap Round", "about": "No edges: a tap on one side reaches round to the other.", "options": { "wrap": true } },
+    { "id": "three", "name": "Three Colours", "about": "4 × 4. Dark, amber, blue, and dark again.", "options": { "size": 4, "states": 3 } },
+    { "id": "knights", "name": "Knights", "about": "A tap switches the lights a knight’s jump away.", "options": { "pattern": "knight" } },
+    { "id": "lit", "name": "All Lit", "about": "The other way about: turn every light on.", "options": { "goal": "lit" } },
+    { "id": "exact", "name": "Just Enough", "about": "4 × 4, and only as many taps as it needs. One wrong at the end, and it is over.", "options": { "size": 4, "spare": "none" } },
+    { "id": "long", "name": "Long Night", "about": "5 × 5, lit any way at all. Seven taps at least, up to fifteen.", "options": { "length": "full" } }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Faience and Ebony",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["piece-1", "piece-2", "stick-1"],
+  "parts": {
+    "piece-1": {"file": "piece-1.webp", "about": "A piece of the first side: a cone, seen a little from above", "size": [192, 192]},
+    "piece-2": {"file": "piece-2.webp", "about": "A piece of the second side: a spool, seen a little from above", "size": [192, 192]},
+    "stick-0": {"file": "stick-0.webp", "about": "A throwing stick, its round back up: it does not count", "size": [67, 324]},
+    "stick-1": {"file": "stick-1.webp", "about": "A throwing stick, its flat side up: it counts 1", "size": [67, 324]},
+    "table": {"file": "table.webp", "about": "Behind everything: a wooden table", "size": [900, 900]},
+    "board": {"file": "board.webp", "about": "The board lying, 10 × 3 squares, with a frame 0.3 of a square wide, and below it a box for the pieces of each side", "size": [1200, 733]},
+    "board-tall": {"file": "board-tall.webp", "about": "The board standing, 3 × 10 squares, the first row at the left, and a box for the pieces of each side: for a phone", "size": [789, 1200]}
+  },
+  "colors": {
+    "table": "#46302a",
+    "ink": "#f5ead8",
+    "mark": "#ffc94d",
+    "last": "#e9b44c",
+    "good": "#9bd18a",
+    "bad": "#f09a88",
+    "number": "#0d3638"
+  }
+}

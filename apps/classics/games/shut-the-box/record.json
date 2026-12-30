@@ -1,0 +1,12 @@
+{
+  "presets": {
+    "classic": {"options":{"flaps":9,"one":"high","match":"sum","score":"sum","rounds":1,"shut":"wins"},"seed":2032,"seats":2,"moves":"e17d77ca57d0db09c4ed012e3a53099e8f0947041315e73b","end":{"winners":[1],"reason":"The least left open","scores":[10,6]}},
+    "twelve": {"options":{"flaps":12,"one":"high","match":"sum","score":"sum","rounds":1,"shut":"wins"},"seed":2032,"seats":2,"moves":"fa9a29bc2abf18f8d5526f5e42e977dadfcda5b4d98817cba4d331da","end":{"winners":[1],"reason":"The least left open","scores":[43,23]}},
+    "digits": {"options":{"flaps":9,"one":"high","match":"sum","score":"digits","rounds":1,"shut":"wins"},"seed":2032,"seats":2,"moves":"c6186847a215107a693d9f61235589e97567fe7f74a72fd7","end":{"winners":[1],"reason":"The least left open","scores":[19,6]}},
+    "five": {"options":{"flaps":9,"one":"high","match":"sum","score":"sum","rounds":5,"shut":"zero"},"seed":2032,"seats":2,"moves":"9c00a77c2efaa7bca1c0f2744b17ae1680f9ace340ab41a0f5cf990e862839e6c51039309bf3003904752b0ac590b27db4038499208d9aa82acac307dbfc6eff7d12cf094bf4d67f16038d278a6cfb6fe47e1ee937123ab4f71181901029e52b33c0b67634e20e4f","end":{"winners":[0],"reason":"Lowest total after 5 rounds","scores":[71,78]}},
+    "ten": {"options":{"flaps":10,"one":"high","match":"sum","score":"sum","rounds":3,"shut":"wins"},"seed":2026,"seats":2,"moves":"ee5fb40f80faff03dc9968af5c8dd27415339a0bbbc7d28be37e580fabccc66e220a4709a10134dce6637533d236e8afca8265e5fd5988d9eb6685fe5e79d29d7ecc","end":{"winners":[1],"reason":"Lowest total after 3 rounds","scores":[88,48]}},
+    "exact": {"options":{"flaps":9,"one":"high","match":"dice","score":"sum","rounds":1,"shut":"wins"},"seed":2032,"seats":2,"moves":"4014631b58ff73d2afcc9ef6ae5d9ee643d6695fb27adba6","end":{"winners":[0],"reason":"The least left open","scores":[7,20]}},
+    "two": {"options":{"flaps":9,"one":"never","match":"sum","score":"sum","rounds":1,"shut":"wins"},"seed":2032,"seats":2,"moves":"b057fd6743e8f8814cbc16174f414a3bf43ed20ddd8159e8","end":{"winners":[1],"reason":"The box is shut"}}
+  },
+  "day": {"edition":1,"puzzle":"39206c0773b5358f"}
+}

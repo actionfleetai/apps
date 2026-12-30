@@ -1,0 +1,24 @@
+{
+  "name": "Sandstone",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["piece-1", "piece-2", "stick-1"],
+  "from": ["tops/linen"],
+  "parts": {
+    "piece-1": {"file": "piece-1.webp", "about": "A piece of the first side: a cone, seen a little from above", "size": [192, 192]},
+    "piece-2": {"file": "piece-2.webp", "about": "A piece of the second side: a spool, seen a little from above", "size": [192, 192]},
+    "stick-0": {"file": "stick-0.webp", "about": "A throwing stick, its round back up: it does not count", "size": [67, 324]},
+    "stick-1": {"file": "stick-1.webp", "about": "A throwing stick, its flat side up: it counts 1", "size": [67, 324]},
+    "board": {"file": "board.webp", "about": "The board lying, 10 × 3 squares, with a frame 0.3 of a square wide, and below it a box for the pieces of each side", "size": [1200, 733]},
+    "board-tall": {"file": "board-tall.webp", "about": "The board standing, 3 × 10 squares, the first row at the left, and a box for the pieces of each side: for a phone", "size": [789, 1200]}
+  },
+  "colors": {
+    "table": "#e2d6bf",
+    "ink": "#38271a",
+    "mark": "#0f6f7d",
+    "last": "#94561c",
+    "good": "#2f6b2a",
+    "bad": "#a32c17",
+    "number": "#6b4526"
+  }
+}

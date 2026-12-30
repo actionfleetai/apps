@@ -1,0 +1,23 @@
+{
+  "name": "Cabin",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["back", "spades-ace", "hearts-king"],
+  "from": ["cards/classic"],
+  "parts": {
+    "table": {"file": "table.webp", "about": "The table under everything: plain, so that the cards stay clear", "size": [1200, 1200]},
+    "back": {"file": "back.webp", "about": "The back of every card", "size": [240, 336]},
+    "home-clubs": {"file": "home-clubs.webp", "about": "The empty foundation of clubs, burnt into the table", "size": [128, 128]},
+    "home-diamonds": {"file": "home-diamonds.webp", "about": "The empty foundation of diamonds, burnt into the table", "size": [128, 128]},
+    "home-hearts": {"file": "home-hearts.webp", "about": "The empty foundation of hearts, burnt into the table", "size": [128, 128]},
+    "home-spades": {"file": "home-spades.webp", "about": "The empty foundation of spades, burnt into the table", "size": [128, 128]}
+  },
+  "colors": {
+    "table": "#5d3b25",
+    "ink": "#fff6e6",
+    "mark": "#ffcf4d",
+    "last": "#e9b44c",
+    "good": "#b5e08c",
+    "bad": "#ffab97"
+  }
+}

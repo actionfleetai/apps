@@ -1,0 +1,150 @@
+/* The grain of the table stays behind the words. */
+.liars-dice-play .table-top { opacity: 0.6; }
+
+/* ---------- the cups, and the bid that stands ---------- */
+.round { flex: none; width: 100%; display: grid; justify-items: center; gap: clamp(4px, 1.6cqh, 18px); }
+/* On one device your own chip would always be the first player's, whoever holds it. The cups have every name. */
+.liars-dice-play:has(.round[data-same]) .mine .seat { display: none; }
+/* The cups have the names and the dice, so the chips may be small, and all fit side by side. */
+@media (max-width: 559px) {
+  .liars-dice-play .others .seat { min-height: 40px; }
+  .liars-dice-play .others:is([data-count='4'], [data-count='5']) { gap: 4px; }
+  .liars-dice-play .others:is([data-count='4'], [data-count='5']) .seat { flex: 1 1 0; justify-content: center; padding: 5px 3px; text-align: center; }
+  .liars-dice-play .others:is([data-count='4'], [data-count='5']) .face { display: none; }
+}
+@media (max-height: 680px) and (max-width: 559px) {
+  .liars-dice-play .seat { min-height: 36px; padding-block: 3px; }
+  .liars-dice-play .others .seat { min-height: 34px; }
+}
+/* The smallest phones have room for the game alone, and it says all that the chips do. */
+@media (max-height: 600px) and (max-width: 559px) {
+  .liars-dice-play .seat { display: none; }
+}
+@media (max-height: 520px) and (min-width: 560px) {
+  .liars-dice-play .others:not([data-count='1']) { display: grid; grid-template-columns: 1fr 1fr; align-content: end; }
+  .liars-dice-play .others .seat { min-height: 38px; }
+}
+
+/* The dice of one player stand on a patch of their own, in rows of three, or of two where there is little room beside each other. */
+.cups { --cell: min(calc((100cqw - 8px) / var(--n)), 184px); --cup: min(calc(var(--cell) * 0.86), 19cqh); --cols: 3; --rows: var(--threes); --most: min(8cqh, 46px); --small: min(calc((var(--cell) - 14px - var(--cols) * 5px) / var(--cols)), var(--most)); display: flex; justify-content: center; width: 100%; }
+.cup-place { flex: none; width: var(--cell); display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; line-height: 1.2; font-size: 13px; transition: opacity 0.4s; }
+.cup-place b { max-width: 100%; padding: 0 2px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cup-place[data-on] b { color: var(--c-mark); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.cup-place[data-out] { opacity: 0.45; }
+.cup-place small { color: inherit; line-height: 10px; }
+.cup-says { height: 26px; display: grid; place-items: center; }
+.cup-says .call { padding: 3px 11px 4px; border-radius: 12px; background: var(--c-bad); color: var(--c-on-bad); white-space: nowrap; animation: say 0.26s; }
+.cup-stand { position: relative; display: grid; justify-items: center; align-items: end; width: 100%; height: max(calc(var(--cup) * 1.25), calc((var(--small) + 5px) * var(--rows) + 7px)); }
+.cup-stand > * { grid-area: 1 / 1; }
+.cup { width: var(--cup); height: auto; aspect-ratio: 4 / 5; object-fit: contain; transform-origin: 50% 90%; transition: transform 0.55s cubic-bezier(0.3, 0, 0.2, 1), opacity 0.3s 0.25s; animation: shake 0.62s; }
+.cup-place[data-up] .cup { transform: translateY(-46%) rotate(-16deg) scale(0.62); opacity: 0; animation: none; }
+.cup-dice { align-self: end; display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; width: calc((var(--small) + 5px) * var(--cols) + 7px); padding: 6px; }
+.cup-dice:not(:empty) { margin-bottom: 4px; border-radius: 12px; background: color-mix(in srgb, var(--c-felt) 60%, transparent); }
+.cup-dice .part { width: var(--small); height: var(--small); border-radius: 22%; animation: spread 0.4s 0.1s backwards; transition: opacity 0.3s; }
+.cup-dice .off { opacity: 0.4; }
+.cup-dice .lit { box-shadow: 0 0 0 2.5px var(--c-mark); }
+@keyframes shake { 0%, 100% { transform: none; } 15%, 55% { transform: translate(-4%, -7%) rotate(-6deg); } 35%, 75% { transform: translate(4%, -5%) rotate(6deg); } }
+@keyframes spread { from { transform: translateY(-20%) scale(0.5); opacity: 0; } }
+
+/* Dice left: one small square each. */
+.left { display: inline-flex; gap: 2.5px; height: 10px; align-items: center; }
+.left i { width: 8px; height: 8px; border-radius: 2.5px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-ink) 45%, transparent); }
+.left .has { background: var(--c-ink); }
+.left .won { background: var(--c-good); animation: come 0.3s var(--wait) backwards; }
+.left .lost { box-shadow: inset 0 0 0 2px var(--c-bad); animation: go 0.3s var(--wait) backwards; }
+@keyframes come { from { background: transparent; } }
+@keyframes go { from { background: var(--c-ink); box-shadow: none; } }
+
+.bid { display: inline-flex; align-items: center; gap: 3px; font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
+.bid i { font-style: normal; font-weight: 500; opacity: 0.75; }
+.bid .part { width: 1.25em; height: 1.25em; }
+.cup-says .bid { padding: 2px 5px 2px 7px; border-radius: 10px; opacity: 0.7; }
+.cup-says .now { opacity: 1; background: color-mix(in srgb, var(--c-last) 34%, transparent); }
+.bid.now { animation: say 0.26s; }
+@keyframes say { from { transform: scale(0.6); opacity: 0; } }
+
+.stage { width: 100%; max-width: 640px; min-height: 98px; display: grid; align-content: center; justify-items: center; gap: 2px; font-size: 14px; text-align: center; }
+.stage[data-whole] { min-height: 158px; }
+.stage-bid { display: flex; align-items: center; gap: 16px; }
+.stage-bid .bid { font-size: 38px; line-height: 1.15; gap: 7px; }
+.stage-open { min-height: 44px; display: grid; place-items: center; font-size: 17px; font-weight: 600; line-height: 1.25; }
+.tally { padding: 2px 12px; border-radius: 12px; font-size: 17px; background: color-mix(in srgb, var(--c-ink) 14%, transparent); }
+.tally b { font-size: 26px; font-variant-numeric: tabular-nums; }
+.tally[data-done] { background: var(--c-mark); color: var(--c-on-mark); }
+.stage-call { font-size: 17px; font-weight: 700; }
+.verdict { display: grid; align-content: center; justify-items: center; gap: 2px; min-height: 48px; text-align: center; font-size: 16px; line-height: 1.25; opacity: 0; }
+.verdict b { font-size: 23px; }
+.verdict[data-on] { opacity: 1; transition: opacity 0.25s; }
+
+/* ---------- your dice, and your next bid ---------- */
+/* As large as five of them, however few are left: nothing moves when a die is lost. */
+.liars-dice-play .tray { --size: min(15.4cqw, 17cqh, 92px); height: auto; padding: 9px 10px; }
+/* The kit has a tray of its own, for pieces taken, and its rules reach these dice too. */
+.liars-dice-play .tray .die .part { height: 100%; margin: 0; }
+.own { position: relative; width: 100%; max-width: 640px; display: grid; justify-items: center; }
+.own-cup { display: none; }
+.own[data-lit] .die:not(.dim)::after { content: ''; position: absolute; inset: 0; border-radius: 20%; box-shadow: 0 0 0 3px var(--c-mark); }
+.liars-dice-play .die { transition: opacity 0.2s; }
+.liars-dice-play .die.dim { opacity: 0.5; }
+.pad { position: relative; flex: none; width: 100%; max-width: 640px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 22px; }
+.pad > .verdict { position: absolute; inset: 0; }
+.pad[data-shown] > :not(.verdict) { visibility: hidden; }
+.pad-count { display: flex; align-items: center; gap: 6px; }
+.pad-count .btn { width: 62px; height: 46px; min-height: 0; padding: 0; border-radius: 14px; font-size: 26px; font-weight: 600; background: color-mix(in srgb, var(--c-ink) 16%, transparent); color: var(--c-ink); }
+.pad-count .btn:hover:not(:disabled) { background: color-mix(in srgb, var(--c-ink) 26%, transparent); }
+.pad-count output { width: 58px; text-align: center; font-size: 34px; font-weight: 700; line-height: 46px; font-variant-numeric: tabular-nums; }
+.pad-faces { display: flex; gap: 3px; }
+.pad-faces button { width: min(50px, 14.6cqw); height: 50px; display: grid; place-items: center; border-radius: 13px; }
+.pad-faces .part { width: 38px; height: 38px; transition: scale 0.12s; }
+.pad-faces button:disabled { opacity: 0.25; }
+.pad-faces [aria-checked='true'] { background: color-mix(in srgb, var(--c-mark) 26%, transparent); box-shadow: inset 0 0 0 2.5px var(--c-mark); }
+.liars-dice-play .big { padding: 0 8px; white-space: nowrap; }
+/* Calling liar is the one button that is not a bid: another colour, and always on the left. */
+.liars-dice-play .big:not(.first):first-child:not(:only-child, :disabled) { background: var(--c-bad); color: var(--c-on-bad); }
+
+@container (max-width: 699px) {
+  .cups[data-many] { --cols: 2; --rows: var(--twos); --most: min(6.4cqh, 34px); }
+}
+@container (max-height: 500px) and (max-aspect-ratio: 5 / 4) {
+  .liars-dice-play .dice-play { gap: 3px; }
+  .liars-dice-play .dice-hand { gap: 6px; }
+  .cups { --cup: min(calc(var(--cell) * 0.86), 14cqh); --most: 6.2cqh; }
+  .cups[data-many] { --most: 4.3cqh; }
+  .cup-says { height: 21px; }
+  .stage { min-height: 68px; gap: 0; font-size: 13px; }
+  .stage-bid .bid { font-size: 28px; }
+  .stage-open { font-size: 15px; min-height: 34px; }
+  .stage-call { font-size: 15px; }
+  .tally b { font-size: 20px; }
+  .liars-dice-play .tray { --size: min(12cqw, 13cqh); padding: 4px 6px; }
+  .pad { gap: 5px 0; }
+  .pad-count .btn, .pad-count output { height: 38px; line-height: 38px; }
+  .pad-count output { font-size: 28px; }
+  .pad-faces button { height: 40px; }
+  .pad-faces .part { width: 32px; height: 32px; }
+  .liars-dice-play .big { min-height: 46px; font-size: 17px; }
+  .big small { margin-top: 0; font-size: 12px; }
+}
+@container (max-height: 420px) and (min-aspect-ratio: 5 / 4) {
+  .round { flex: 1.35 1 0; min-width: 0; }
+  .cups { --cell: min(calc((56cqw - 8px) / var(--n)), 150px); --cup: min(calc(var(--cell) * 0.86), 25cqh); }
+  .liars-dice-play .dice-hand { grid-template-columns: minmax(0, 1fr); }
+  .liars-dice-play .tray { --size: min(6.6cqw, 17cqh); }
+  .pad-faces { gap: 2px; }
+  .pad-faces button { width: 6.6cqw; }
+  .pad-faces .part { width: 5.4cqw; height: 5.4cqw; }
+  .liars-dice-play .dice-bar { gap: 6px; }
+  .liars-dice-play .big { font-size: 15px; padding: 0 4px; }
+}
+@container (min-width: 700px) and (min-height: 560px) {
+  .cups { --cell: min(calc((100cqw - 8px) / var(--n)), 210px); --cup: min(calc(var(--cell) * 0.82), 23cqh); --most: 54px; }
+  .stage { min-height: 116px; font-size: 16px; }
+  .stage-bid .bid { font-size: 48px; }
+  .stage-call { font-size: 20px; }
+  .verdict { font-size: 18px; }
+  .verdict b { font-size: 27px; }
+  .cup-place { font-size: 15px; }
+  .pad { min-height: 78px; }
+  /* Your own cup, put aside: there is room for it only here. */
+  .own-cup { display: block; position: absolute; right: calc(100% - 34px); bottom: -6px; width: 118px; rotate: -7deg; }
+}

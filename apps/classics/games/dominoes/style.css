@@ -1,0 +1,123 @@
+/* --u is half a tile: one in the line, one in the hand, one in the tally. */
+.dominoes { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; gap: min(10px, 1.4cqh); }
+
+/* ---------- a tile ---------- */
+.bone { position: absolute; inset: 0; display: grid; grid: 1fr 1fr / 1fr; padding: calc(var(--u) * 0.04) 0; pointer-events: none; }
+.bone[data-wide] { grid: 1fr / 1fr 1fr; padding: 0 calc(var(--u) * 0.04); }
+/* The picture has a margin of 0.15 of a half all round, for its shadow. */
+.bone > .blank { position: absolute; left: calc(var(--u) * -0.15); top: calc(var(--u) * -0.15); width: calc(100% + var(--u) * 0.3); height: calc(100% + var(--u) * 0.3); }
+.half { position: relative; }
+.half > .part { position: absolute; --d: calc(var(--u) * 0.205); width: var(--d); height: var(--d); left: calc(50% - var(--d) / 2 + var(--x) * var(--u) * 0.262); top: calc(50% - var(--d) / 2 + var(--y) * var(--u) * 0.262); }
+
+/* ---------- the line ---------- */
+.line { position: relative; flex: 1; min-height: 0; margin: 0 3px; }
+@media (min-width: 900px) { .line { margin: 0 16px; } }
+.laid { position: absolute; }
+.laid.last::before, .slot::before { content: ''; position: absolute; inset: calc(var(--u) * -0.03); border-radius: calc(var(--u) * 0.2); }
+.laid.last::before { box-shadow: 0 0 0 max(2.5px, var(--u) * 0.06) var(--c-last); }
+.slot { position: absolute; z-index: 20; }
+/* A finger needs more than a small tile. */
+.slot::after { content: ''; position: absolute; inset: min(0px, (var(--u) - 48px) / 2); }
+.slot .bone { opacity: 0.62; }
+.slot::before { background: color-mix(in srgb, var(--c-mark) 45%, transparent); box-shadow: 0 0 0 3px var(--c-mark); animation: glow 0.9s infinite alternate; }
+.slot:focus-visible { outline: 3px solid var(--c-ink); outline-offset: 5px; border-radius: calc(var(--u) * 0.2); }
+.slot:hover .bone { opacity: 0.9; }
+.slot.hinted::before { animation: none; }
+.coin { position: absolute; z-index: 2; left: 50%; top: 50%; translate: -50% -50%; min-width: 34px; padding: 0 7px; border-radius: 15px; font-size: 15px; line-height: 28px; text-align: center; background: var(--c-mark); color: var(--c-on-mark); box-shadow: 0 2px 6px rgb(0 0 0 / 0.4); }
+.laid > .coin { animation: earn 1.9s 0.35s both; }
+@keyframes earn { 0% { opacity: 0; scale: 0.4; } 14% { opacity: 1; scale: 1.25; } 24%, 75% { opacity: 1; scale: 1; translate: -50% -50%; } 100% { opacity: 0; translate: -50% -160%; } }
+[data-motion='still'] .laid > .coin { opacity: 0; }
+
+/* ---------- between the line and the hand ---------- */
+.strip { flex: none; align-self: center; width: min(100%, 620px); height: 48px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+.stock { grid-column: 1; justify-self: start; display: flex; align-items: center; gap: 9px; height: 48px; padding: 0 12px 0 8px; border-radius: 14px; font-size: 13.5px; text-align: left; }
+.stock-text { display: grid; line-height: 1.2; white-space: nowrap; }
+.stock-text b { font-size: 15.5px; font-weight: 600; }
+.stock.must { background: color-mix(in srgb, var(--c-table) 60%, transparent); box-shadow: 0 0 0 3px var(--c-mark); animation: call 0.9s infinite alternate; }
+@keyframes call { to { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-mark) 45%, transparent); } }
+.heap { position: relative; width: 28px; height: 38px; }
+.heap:empty { border-radius: 4px; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 35%, transparent); width: 18px; height: 35px; }
+.back { position: absolute; left: 0; top: 0; width: 19px; height: 38px; }
+.back:nth-child(2) { left: 4px; }
+.back:nth-child(3) { left: 8px; }
+.back .part { position: absolute; inset: -7.5% -15%; width: 130%; height: 115%; }
+.news { grid-column: 2; font-size: 14px; text-align: center; animation: arrive 0.25s; }
+@keyframes arrive { from { opacity: 0; translate: 0 5px; } }
+.strip > .btn { grid-column: 2; }
+.ends { grid-column: 3; justify-self: end; font-size: 13.5px; white-space: nowrap; }
+.ends b { display: inline-grid; place-items: center; min-width: 27px; height: 27px; margin-left: 3px; padding: 0 6px; border-radius: 8px; font-size: 15.5px; font-weight: 600; font-variant-numeric: tabular-nums; background: color-mix(in srgb, var(--c-ink) 14%, transparent); }
+
+/* ---------- your tiles ---------- */
+.tiles { flex: none; align-self: center; display: flex; flex-wrap: wrap; place-content: center; gap: calc(var(--u) * 0.13); width: calc(var(--row) * var(--u) * 1.135); max-width: 100%; padding-top: calc(var(--u) * 0.1); }
+.mine-tile { position: relative; width: var(--u); height: calc(var(--u) * 2); touch-action: none; transition: translate 0.14s; }
+.mine-tile[data-can] { cursor: grab; }
+.mine-tile.dim .bone { opacity: 0.55; }
+.mine-tile.picked { translate: 0 calc(var(--u) * -0.18); }
+.mine-tile[data-held] { z-index: 60; transition: none; cursor: grabbing; filter: drop-shadow(0 10px 9px rgb(0 0 0 / 0.4)); }
+.mine-tile.picked::before, .mine-tile.hinted::before { content: ''; position: absolute; inset: calc(var(--u) * -0.02); border-radius: calc(var(--u) * 0.16); box-shadow: 0 0 0 3px var(--c-mark); }
+.mine-tile:focus-visible { outline: 3px solid var(--c-mark); outline-offset: 3px; border-radius: calc(var(--u) * 0.14); }
+@media (hover: hover) { .mine-tile[data-can]:not([data-held]):hover { translate: 0 calc(var(--u) * -0.12); } }
+
+/* ---------- the end of a hand ---------- */
+.tally { flex: none; width: 100%; display: flex; flex-direction: column; align-items: center; gap: min(12px, 2cqh); }
+.tally table { width: min(100%, 580px); border-collapse: collapse; border-radius: 14px; background: color-mix(in srgb, var(--c-table) 62%, transparent); }
+.tally th { text-align: left; font-weight: 600; font-size: 14.5px; }
+.tally thead th { font-weight: 400; font-size: 12.5px; padding-top: 6px; }
+.tally th, .tally td { padding: min(5px, 0.6cqh) 5px; }
+.tally :is(th, td):first-child { padding-left: 12px; white-space: nowrap; }
+.tally :is(th, td):last-child { padding-right: 12px; }
+.tally :is(th, td):nth-child(n + 3) { text-align: right; white-space: nowrap; }
+.tally td:nth-child(2) { width: 100%; }
+.tally [data-won] { color: var(--c-good); }
+.tally .num { font-variant-numeric: tabular-nums; }
+.tally small { color: inherit; }
+.left-over { --u: 15px; display: flex; flex-wrap: wrap; align-items: center; gap: 3px; min-height: 30px; font-size: 13.5px; }
+.small-tile { position: relative; width: var(--u); height: calc(var(--u) * 2); }
+
+/* Three or four players on a small screen: beside each other, so that the line keeps its size. */
+@container (max-height: 470px) {
+  .tally[data-many] {
+    gap: 7px;
+    thead { display: none; }
+    table { display: block; }
+    tbody { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 16px; padding: 5px 10px 7px; }
+    tr { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-content: start; align-items: baseline; column-gap: 7px; }
+    :is(th, td):nth-child(n) { padding: 0; }
+    th { overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
+    td:nth-child(2) { order: 1; grid-column: 1 / -1; }
+    .num { font-size: 13px; }
+    .num:nth-child(3)::after { content: ' ' attr(data-unit); }
+    .left-over { --u: 13px; gap: 2px; min-height: 26px; }
+  }
+}
+
+/* ---------- beside a name ---------- */
+.dominoes-play .extra .left { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.dominoes-play .extra .left .part { height: 23px; }
+.dominoes-play .extra .one { padding: 0 7px 0 4px; margin: 0 2px 0 -4px; border-radius: 8px; background: var(--c-mark); color: var(--c-on-mark); }
+.points { white-space: nowrap; }
+.partner { padding: 0 6px; border-radius: 7px; font-size: 11.5px; line-height: 16px; box-shadow: inset 0 0 0 1px currentColor; }
+/* What they did last lies on their face, so that nothing in the chip moves for it. */
+.dominoes-play .did { position: absolute; left: 3px; bottom: 3px; min-width: 24px; padding: 0 5px; border-radius: 8px; font-size: 11.5px; font-weight: 600; line-height: 16px; text-align: center; background: var(--c-ink); color: var(--c-table); animation: arrive 0.25s; }
+/* Two or three others beside each other, on a phone: their names give way. */
+@media (max-width: 899px) {
+  .dominoes-play .others:not([data-count='1']) {
+    gap: 3px;
+    .seat-name { display: block; font-size: 13px; }
+    .seat-name > b { display: block; }
+    > * { flex: 1 1 30%; min-width: 0; }
+    .seat { padding: 5px 4px; gap: 6px; }
+    .seat .face { width: 24px; height: 24px; }
+    .extra { font-size: 12.5px; column-gap: 5px; }
+    .left .part { height: 20px; }
+    /* The face is small here, and the tiles left stand right beside it. */
+    .did { left: 0; bottom: 1px; min-width: 0; width: 29px; padding: 0; font-size: 10.5px; line-height: 14px; border-radius: 6px; }
+    .partner { padding: 0 4px; font-size: 10.5px; line-height: 15px; }
+  }
+}
+/* On its side there is a column for them. */
+@media (max-height: 520px) and (min-width: 560px) {
+  .dominoes-play .others:not([data-count='1']) { gap: 3px; > * { flex: none; } .seat { min-height: 38px; padding: 2px 6px; } }
+}
+/* Between two hands everyone may deal, so nobody's turn is marked. */
+.dominoes-play:has(.ended) .seat[data-on] { box-shadow: none; }

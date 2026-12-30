@@ -1,0 +1,28 @@
+{
+  "id": "nonogram",
+  "title": "Nonogram",
+  "about": "Fill cells by the numbers beside the board, and a picture appears.",
+  "kind": "puzzle",
+  "engine": "grids",
+  "tags": ["logic", "pictures", "solo", "daily"],
+  "skins": ["mosaic", "stitch", "paper"],
+  "how": [
+    { "title": "Goal", "text": "Find the hidden picture. The numbers say which cells to fill." },
+    { "title": "Numbers", "text": "3 1 beside a row means: three filled cells in a run, then a gap of one or more, then one filled cell. The numbers over a column are read from the top." },
+    { "title": "Where to begin", "text": "Begin with big numbers. An 8 in a line of ten covers the middle six cells wherever it goes, so fill those. You never need to guess." },
+    { "title": "Fill and cross", "text": "Tap a cell, or draw along a line to mark many. Switch to Cross for cells that stay empty. Draw over a mark again to clear it." },
+    { "title": "Finished numbers", "text": "A number fades once it has its place. A line whose numbers are all in gets its crosses by itself; clear a filled cell there to open it again. Numbers turn red when they no longer fit." },
+    { "title": "A big board", "text": "Where 20 × 20 is too big for the screen, slide the numbers, or the little map in the corner, to see the rest." },
+    { "title": "Three hearts", "text": "In this variant you hear of a mistake at once, and it costs a heart. The third one ends the game." },
+    { "title": "With others", "text": "Race on the same puzzle, each on your own board: first to finish wins, or the last with hearts left. Or fill one board together." },
+    { "title": "Keys", "text": "Arrows move, Space marks, X switches between Fill and Cross, Z takes back. The right mouse button always crosses." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "A picture on 10 × 10." },
+    { "id": "small", "name": "Small", "about": "A picture on 5 × 5, in a minute or so.", "options": { "size": 5 } },
+    { "id": "large", "name": "Large", "about": "A picture on 15 × 15, with more to see.", "options": { "size": 15 } },
+    { "id": "hearts", "name": "Three Hearts", "about": "10 × 10. You hear of each mistake, and three end the game.", "options": { "mistakes": "hearts" } },
+    { "id": "random", "name": "Islands", "about": "15 × 15, made at random: a new map every time.", "options": { "size": 15, "kind": "random" } },
+    { "id": "huge", "name": "Huge", "about": "Islands on 20 × 20, for a long evening.", "options": { "size": 20, "kind": "random" } }
+  ]
+}

@@ -1,0 +1,57 @@
+/* What the games of getting rid of cards share. --card is one in the hand, --pile one on the table. */
+.shed { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; --card: min(19cqw, 15cqh, 122px); --pile: min(24cqw, 17cqh, 140px); }
+.shed .count { z-index: 2; }
+
+/* The pile: each play fanned, those before it a little higher and darker. */
+.shed-pile { position: relative; flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.heap { position: relative; flex: none; width: var(--pile); height: calc(var(--pile) * 1.4); margin-top: calc(var(--pile) * 0.36); --card: var(--pile); }
+.heap-empty { position: absolute; inset: 0; display: grid; place-items: center; border-radius: calc(var(--pile) * 0.075); font-size: 14px; text-align: center; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 26%, transparent); }
+.laid { position: absolute; inset: 0; display: flex; justify-content: center; translate: calc(var(--k) * var(--pile) * 0.12) calc(var(--k) * var(--pile) * 0.17); rotate: var(--lean); transition: translate 0.2s; }
+.laid > .card + .card { margin-left: calc(var(--pile) * -0.6); }
+.laid:not(:last-of-type) .part { filter: brightness(0.72) drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.35)); }
+.shed-pile[data-closed] .laid { opacity: 0.55; transition: opacity 0.4s 0.4s; }
+.away { position: absolute; right: 0; top: 50%; width: 30px; height: 42px; }
+.shed-note { min-height: 21px; font-size: 14.5px; line-height: 21px; text-align: center; animation: fade 0.25s; }
+
+/* The hand, and over it what can be done with the cards picked. The line keeps its height, so that nothing jumps. */
+.shed-hand { flex: none; width: 100%; }
+.shed-do { min-height: 44px; display: flex; justify-content: center; align-items: center; gap: 8px; }
+.shed-do .btn { padding: 0 14px; }
+/* On the table, whatever the page's own colours are. */
+.shed-do .btn.plain { color: inherit; background: color-mix(in srgb, var(--c-ink) 18%, transparent); }
+.shed-do .hinted { box-shadow: 0 0 0 3px var(--c-mark); }
+.how-many { display: flex; gap: 3px; padding: 3px; border-radius: 12px; background: color-mix(in srgb, var(--c-ink) 14%, transparent); }
+.how-many button { width: 38px; height: 38px; border-radius: 9px; font-size: 16px; font-weight: 600; }
+.how-many [aria-checked='true'] { background: var(--c-mark); color: var(--c-on-mark, #221c0c); }
+
+/* Beside a name. What someone did last lies on their face, so that nothing in the chip moves for it. */
+.shed-left { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+.extra .shed-left .part { height: 18px; border-radius: 2px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-ink) 55%, transparent); }
+.shed-left.few { padding: 1px 6px 1px 4px; margin: 0 -1px 0 -4px; border-radius: 8px; background: var(--c-mark); color: var(--c-on-mark, #221c0c); }
+.shed-did { position: absolute; left: 3px; bottom: 3px; min-width: 24px; padding: 0 5px; border-radius: 8px; font-size: 11.5px; font-weight: 600; line-height: 16px; text-align: center; background: var(--c-ink); color: var(--c-table); animation: fade 0.25s backwards; }
+.shed-rank { font-size: 12.5px; white-space: nowrap; }
+
+/* The end of a hand. */
+.shed-count { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; animation: fade 0.25s; }
+.shed-count table { width: min(100%, 560px); border-collapse: collapse; border-radius: 14px; font-size: 15px; font-variant-numeric: tabular-nums; background: color-mix(in srgb, var(--c-ink) 9%, transparent); }
+.shed-count :is(th, td) { padding: min(9px, 1.2cqh) 6px; text-align: right; }
+.shed-count :is(th, td):nth-child(-n + 2) { text-align: left; }
+.shed-count :is(th, td):first-child { padding-left: 14px; font-weight: 600; }
+.shed-count :is(th, td):last-child { padding-right: 14px; }
+.shed-count thead th { font-size: 12.5px; font-weight: 400; }
+.shed-count tbody tr { border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
+.shed-count [data-mine] th { color: var(--c-mark); }
+
+/* On a phone, more players than one row holds go into two, so that nobody is out of sight. */
+@media (max-width: 899px) and (min-height: 521px) {
+  .others:not([data-count='1'], [data-count='2'], [data-count='3']) { flex-wrap: wrap; }
+  .others:not([data-count='1'], [data-count='2'], [data-count='3']) > * { flex: 1 0 30%; }
+  .others[data-count='4'] > * { flex-basis: 40%; }
+}
+/* On its side there is a column for them, and that holds two abreast. */
+@media (max-height: 520px) and (min-width: 560px) {
+  .others:not([data-count='1'], [data-count='2']) { display: grid; grid-template-columns: 1fr 1fr; align-content: end; }
+  .others:not([data-count='1'], [data-count='2']) .seat { min-height: 38px; padding-block: 2px; }
+  .shed { --card: min(13cqw, 24cqh, 84px); --pile: min(13cqw, 25cqh, 84px); }
+  .shed-do { min-height: 40px; }
+}

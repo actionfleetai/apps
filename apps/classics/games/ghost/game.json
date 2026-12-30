@@ -1,0 +1,26 @@
+{
+  "id": "ghost",
+  "title": "Ghost",
+  "about": "Add a letter, but never finish a word. Whoever does turns slowly into a ghost.",
+  "kind": "words",
+  "tags": ["words", "letters", "family", "bluff", "two players", "party"],
+  "skins": ["velvet", "porch"],
+  "how": [
+    { "title": "Goal", "text": "Each round you lose gives you a letter: G, H, O, S, T. With all five you are a ghost, and out. The last player left wins. In shorter games it is B, O, O, or a single round." },
+    { "title": "Add a letter", "text": "In turn, each player adds one letter to the end. The letters must be on their way to a word, but do not finish it: whoever finishes a word of four letters or more loses the round." },
+    { "title": "Which words", "text": "Every word in the dictionary counts, the rare ones too, up to 15 letters, but no names. Three letters are harmless: from CAT you can go on to CATTLE." },
+    { "title": "Challenge", "text": "Do you think no word begins with these letters? Challenge instead of adding one. If there is one, long enough to count, you see it and lose the round. If there is none, whoever added the last letter loses it." },
+    { "title": "Bluff", "text": "Nobody checks the letter you add. If every good one would finish a word, add another as if you had a word in mind, and hope that nobody challenges." },
+    { "title": "The next round", "text": "Read the word, then go on. Whoever lost the round begins the next." },
+    { "title": "In front too", "text": "In Superghost a letter may go before the others or after them. Tap the end you want. A challenge then asks for a word with the letters anywhere in it: from HOS you can go on to GHOST." },
+    { "title": "Easy words", "text": "Only common words of up to ten letters end a round, so a rare one like PLAT does no harm. But a challenge is answered by any longer word, however rare: PLATE, or PLATYPUS." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Words of four letters or more, and five rounds to lose.", "seats": 3 },
+    { "id": "short", "name": "Short Match", "about": "Out after three lost rounds: B, O, O.", "options": { "lives": 3 }, "seats": 3 },
+    { "id": "super", "name": "Superghost", "about": "Letters go in front as well as behind.", "options": { "front": true, "lives": 3 }, "seats": 3 },
+    { "id": "quick", "name": "Two Players Quick", "about": "One round, and it is decided.", "options": { "lives": 1 }, "seats": 2 },
+    { "id": "easy", "name": "Easy Words", "about": "Only common words end a round.", "options": { "words": "common", "lives": 3 }, "seats": 3 },
+    { "id": "long", "name": "Long Words", "about": "Words of four letters are harmless too.", "options": { "shortest": 5, "lives": 3 }, "seats": 3 }
+  ]
+}

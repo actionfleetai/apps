@@ -1,0 +1,14 @@
+{
+  "name": "Classic",
+  "by": "Adrian Kennard (courts and suits) and Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["spades-ace", "hearts-queen", "clubs-king", "back"],
+  "card": { "edge": "#cdbfa2", "slot": ["#fffaf0", "#1f1c22"], "round": 14 },
+  "colors": { "paper": "#fbf6e9", "red": "#bf2f2c", "black": "#1f1c22", "gold": "#dda436", "blue": "#2a5390", "line": "#1f2f5c", "suit": "currentColor", "white": "#fffdf6" },
+  "joker-black": { "red": "#6d6a70", "gold": "#d8d2c4", "blue": "#34313a", "line": "#1f1c22" },
+  "suits": { "clubs": "#1f1c22", "diamonds": "#bf2f2c", "hearts": "#bf2f2c", "spades": "#1f1c22", "red": "#bf2f2c", "black": "#1f1c22" },
+  "index": { "x": 37, "top": 15, "rank": 64, "gap": 6, "suit": 50 },
+  "pips": { "across": 30, "top": 46, "size": 43, "ace": 130 },
+  "court": { "x": 27, "y": 23, "notch": [71, 138], "line": "#1f2f5c", "width": 1.5, "fill": "#fffdf6",
+    "by": "Adrian Kennard, after the cards of Goodall & Son (CC0 1.0, https://www.me.uk/cards/)" }
+}

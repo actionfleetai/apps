@@ -1,0 +1,57 @@
+.snakes-and-ladders-play { --side: 4px; }
+/* The board, and under it a foot for the dice, the words and the choices. On a wide screen the foot stands beside it. */
+.snakes { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.snakes .foot { order: 1; position: relative; flex: none; width: min(100%, 440px); height: clamp(66px, 15cqh, 104px); display: flex; align-items: center; justify-content: center; gap: 12px; padding: 0 8px; }
+.snakes .race-dice .dice { --die: clamp(48px, 11cqh, 72px); }
+.snakes .race-dice[data-dice='2'] .dice { --die: clamp(46px, 9.5cqh, 60px); }
+.story { flex: 0 1 230px; min-width: 0; display: grid; gap: 1px; font-size: 14.5px; line-height: 1.3; }
+.story > * { animation: story 0.2s both; }
+.story b { font-weight: 600; }
+@keyframes story { from { opacity: 0; } }
+
+/* Once the dice lie still, what can be chosen takes the place of what was. */
+.foot[data-choosing] > :not(.ways) { opacity: 0; visibility: hidden; animation: fade-out 0.15s 0.7s backwards; }
+@keyframes fade-out { from { opacity: 1; visibility: visible; } }
+.ways { position: absolute; inset: 0 6px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; animation: appear 0.2s 0.85s both; }
+/* Not to be tapped before it is seen, but the keyboard is there already. */
+@keyframes appear { from { opacity: 0; pointer-events: none; } }
+.way { display: grid; grid-template: auto auto / auto auto; align-content: center; justify-content: center; align-items: center; column-gap: 7px; min-width: 0; padding: 4px; border-radius: 16px; background: color-mix(in srgb, var(--c-ink) 13%, transparent); box-shadow: inset 0 0 0 2px var(--c-mark); color: inherit; text-align: center; }
+.way[data-hint] { box-shadow: inset 0 0 0 4px var(--c-mark); animation: point 0.9s infinite alternate; }
+/* Its words stay as they are: a faint button looks like one that cannot be used. */
+@keyframes point { to { background: color-mix(in srgb, var(--c-mark) 42%, transparent); } }
+.way-with { display: flex; align-items: center; justify-content: center; gap: 3px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.way-with .part { height: 32px; width: auto; }
+.way-to { font-size: 20px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.way-to i { font-style: normal; font-weight: 500; margin-right: 3px; }
+.way[data-to='up'] .way-to i { color: var(--c-good); }
+.way[data-to='down'] .way-to i { color: var(--c-bad); }
+.way small { color: inherit; grid-column: 1 / -1; font-size: 12.5px; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.way small:has(.part) { display: flex; align-items: center; justify-content: center; gap: 3px; overflow: visible; }
+.way small .part { height: 20px; width: auto; }
+.ways[data-count='4'] .way, .ways[data-count='3'] .way { grid-template: auto auto auto / auto; }
+.ways[data-count='4'] .way-with .part { height: 23px; }
+.ways[data-count='4'] .way-to { font-size: 19px; }
+.ways[data-count='4'] small .part { height: 17px; }
+
+@container (min-aspect-ratio: 1 / 1) {
+  .snakes { flex-direction: row; gap: 18px; }
+  .snakes .race { flex: none; width: min(100cqw - 190px, 100cqh * 10.8 / 11.9); height: 100%; }
+  .snakes[data-short] .race { width: min(100cqw - 190px, 100cqh * 5.8 / 11.9); }
+  .snakes .foot { flex-direction: column; width: 170px; height: min(100%, 330px); }
+  .snakes .race-dice .dice { --die: min(84px, 20cqh); }
+  .snakes .race-dice[data-dice='2'] .dice { --die: min(66px, 20cqh); }
+  .story { flex: none; width: 100%; height: 92px; text-align: center; align-content: start; }
+  .ways { inset: 0; grid-auto-flow: row; grid-auto-rows: minmax(0, 76px); align-content: center; }
+}
+
+/* On the board. */
+.numbers text { fill: var(--c-number); stroke: var(--c-ground); stroke-width: 0.075; stroke-linejoin: round; paint-order: stroke; font-size: 0.29px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.snakes .start { fill: var(--c-start); font-size: 0.42px; font-weight: 600; text-anchor: end; stroke: none; }
+.things .shade { stroke: #000; stroke-opacity: 0.24; stroke-width: 0.3; translate: 0.07px 0.09px; }
+.things [transform] > .shade { stroke-width: 0.09; }
+.stops rect { fill: color-mix(in srgb, var(--c-stop) 16%, transparent); stroke: var(--c-stop); stroke-width: 0.09; animation: appear 0.2s 0.85s both; }
+.stops rect[data-hint] { stroke-width: 0.15; fill: color-mix(in srgb, var(--c-stop) 38%, transparent); }
+.snakes .spot[data-state='to']::after, .snakes .spot.aim::before { background: var(--c-stop); box-shadow: 0 0 0 2px #fffaf0, 0 1px 4px rgb(0 0 0 / 0.5); opacity: 1; }
+
+/* Four ways to play is one more than the kit's row has room for on a phone. */
+.setup .segments button { padding-inline: 4px; font-size: 13.5px; }

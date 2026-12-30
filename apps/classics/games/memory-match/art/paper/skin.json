@@ -1,0 +1,43 @@
+{
+  "name": "Paper Zoo",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["picture-1", "picture-18"],
+  "parts": {
+    "picture-1": {"file": "picture-1.webp", "about": "A fox", "size": [222, 222]},
+    "picture-2": {"file": "picture-2.webp", "about": "An owl", "size": [222, 222]},
+    "picture-3": {"file": "picture-3.webp", "about": "A whale", "size": [222, 222]},
+    "picture-4": {"file": "picture-4.webp", "about": "A frog", "size": [222, 222]},
+    "picture-5": {"file": "picture-5.webp", "about": "A hedgehog", "size": [222, 222]},
+    "picture-6": {"file": "picture-6.webp", "about": "A snail", "size": [222, 222]},
+    "picture-7": {"file": "picture-7.webp", "about": "A yellow fish", "size": [222, 222]},
+    "picture-8": {"file": "picture-8.webp", "about": "A ladybird", "size": [222, 222]},
+    "picture-9": {"file": "picture-9.webp", "about": "A butterfly", "size": [222, 222]},
+    "picture-10": {"file": "picture-10.webp", "about": "A bee", "size": [222, 222]},
+    "picture-11": {"file": "picture-11.webp", "about": "An octopus", "size": [222, 222]},
+    "picture-12": {"file": "picture-12.webp", "about": "A turtle", "size": [222, 222]},
+    "picture-13": {"file": "picture-13.webp", "about": "A penguin", "size": [222, 222]},
+    "picture-14": {"file": "picture-14.webp", "about": "A rabbit", "size": [222, 222]},
+    "picture-15": {"file": "picture-15.webp", "about": "A bear", "size": [222, 222]},
+    "picture-16": {"file": "picture-16.webp", "about": "A black cat", "size": [222, 222]},
+    "picture-17": {"file": "picture-17.webp", "about": "An elephant", "size": [222, 222]},
+    "picture-18": {"file": "picture-18.webp", "about": "A lion", "size": [222, 222]},
+    "picture-19": {"file": "picture-19.webp", "about": "A crab", "size": [222, 222]},
+    "picture-20": {"file": "picture-20.webp", "about": "A yellow duck", "size": [222, 222]},
+    "picture-21": {"file": "picture-21.webp", "about": "A mouse", "size": [222, 222]},
+    "picture-22": {"file": "picture-22.webp", "about": "A flamingo", "size": [222, 222]},
+    "picture-23": {"file": "picture-23.webp", "about": "A jellyfish", "size": [222, 222]},
+    "picture-24": {"file": "picture-24.webp", "about": "A toucan", "size": [222, 222]},
+    "front": {"file": "front.webp", "about": "The side with the picture, without it: the pictures are laid on it", "size": [260, 296]},
+    "back": {"file": "back.webp", "about": "The back of every card: coral paper with a paper flower", "size": [260, 296]},
+    "table": {"file": "table.webp", "about": "Behind everything, cut to the shape of the screen", "size": [800, 800]}
+  },
+  "colors": {
+    "table": "#c9dcdc",
+    "ink": "#2c3440",
+    "mark": "#b0341f",
+    "last": "#d9905c",
+    "good": "#1f7a45",
+    "bad": "#b3261e"
+  }
+}

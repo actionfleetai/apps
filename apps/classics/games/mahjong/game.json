@@ -1,0 +1,30 @@
+{
+  "id": "mahjong",
+  "title": "Mahjong",
+  "about": "Draw, throw away, and be the first with four groups and a pair.",
+  "kind": "cards",
+  "tags": ["tiles", "3 or 4 players", "rounds"],
+  "skins": ["bamboo", "bright"],
+  "licenses": [
+    { "file": "art/bamboo", "license": "OFL-1.1", "from": "Signs drawn with LXGW WenKai TC, The LXGW WenKai Project Authors, https://github.com/lxgw/LxgwWenkaiTC" },
+    { "file": "art/bright", "license": "OFL-1.1", "from": "Numbers and letters drawn with Geist, The Geist Project Authors, https://github.com/vercel/geist-font" }
+  ],
+  "how": [
+    { "title": "Goal", "text": "Be the first with a whole hand: four groups of three and a pair. A group is a pung, three tiles alike, or a chow, three in a row of one suit. Seven pairs win too, if the table plays with them, and so do the thirteen orphans: every 1 and 9, each wind and each dragon, and one of them twice." },
+    { "title": "Your turn", "text": "You draw a tile by yourself. Tap a tile to lift it, and tap it again to throw it away. Hold any tile to read its name. Dots, bamboo and characters run from 1 to 9; winds and dragons make pungs, never chows." },
+    { "title": "Claiming", "text": "When someone throws away a tile you can use, claim it before the time runs out. Anyone may take it for a pung or to win, but only the next player for a chow. What you claim lies open on the table. To win goes first, then a pung, then a chow." },
+    { "title": "Kongs", "text": "Four alike are a kong. It counts as one group, and you draw another tile for it. When someone adds the fourth tile to a pung, you may take that tile to win." },
+    { "title": "Fan", "text": "1 each: drawn by yourself, concealed, all chows, a pung of dragons, of your own wind or of the round’s wind, the last tile, a tile after a kong or taken from one. 3: all pungs, or one suit with winds and dragons. 4: seven pairs, with nothing more for being concealed. 5: pungs of two dragons and a pair of the third. 6: pungs of three winds and a pair of the fourth. 7: one suit alone. 8: pungs of all three dragons. 10, the most: pungs of all four winds, winds and dragons alone, or the thirteen orphans." },
+    { "title": "Points", "text": "From no fan to four, a hand is worth 1, 2, 4, 8 or 16 points, then 24, 32, 48, 64, 96 and 128. Everyone pays the winner, and whoever threw the tile pays double. When the winner drew it, everyone pays double. A table can choose that whoever threw the tile pays for all, and that a hand needs 1 or 3 fan to win." },
+    { "title": "Rounds and winds", "text": "Whoever deals is East, and the next players are South, West and North. After each hand the deal moves on, unless East won or nobody did, but nobody deals more than three times running. The most points at the end win. Three play without a North and without the characters from 2 to 8." },
+    { "title": "Flowers", "text": "When flowers are in play, you lay each one down and draw again. Your own number is worth 1 fan each time: 1 for East, 2 for South, 3 for West, 4 for North. All four of a kind are 2 more, and no flowers at all is 1." }
+  ],
+  "presets": [
+    { "id": "east", "name": "East Round", "about": "The classic, short: everyone deals once, and any whole hand wins.", "seats": 4 },
+    { "id": "quick", "name": "Quick Hand", "about": "One deal. The first whole hand wins.", "seats": 4, "options": { "length": "hand" } },
+    { "id": "hong-kong", "name": "Hong Kong", "about": "The full game: four rounds, flowers, and 3 fan to win.", "seats": 4, "options": { "length": "full", "flowers": true, "least": 3, "pairs": false, "help": false } },
+    { "id": "flowers", "name": "With Flowers", "about": "Eight flowers and seasons more, and 1 fan to win.", "seats": 4, "options": { "flowers": true, "least": 1 } },
+    { "id": "careful", "name": "Careful Now", "about": "Whoever throws the winning tile pays for everyone. 1 fan to win.", "seats": 4, "options": { "least": 1, "pays": "one" } },
+    { "id": "three", "name": "Three Players", "about": "Without the characters from 2 to 8, for one round.", "seats": 3 }
+  ]
+}

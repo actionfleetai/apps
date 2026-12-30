@@ -1,0 +1,31 @@
+{
+  "id": "mahjong-solitaire",
+  "title": "Mahjong Solitaire",
+  "about": "Take matching tiles off the stack, two by two, until the table is bare.",
+  "kind": "solitaire",
+  "tags": ["tiles", "solo", "daily"],
+  "skins": ["bamboo", "porcelain"],
+  "licenses": [
+    { "file": "art/bamboo", "license": "OFL-1.1", "from": "Signs drawn with LXGW WenKai TC, The LXGW WenKai Project Authors, https://github.com/lxgw/LxgwWenkaiTC" },
+    { "file": "art/porcelain", "license": "OFL-1.1", "from": "Numbers and letters drawn with Geist, The Geist Project Authors, https://github.com/vercel/geist-font" }
+  ],
+  "how": [
+    { "title": "Goal", "text": "Take away all the tiles, two by two." },
+    { "title": "A pair", "text": "Tap a tile, then another with the same face. Both must be open." },
+    { "title": "Open", "text": "A tile is open when nothing lies on it, not even on a corner, and its left or its right side is clear. The others are in the shade, unless you turn that off." },
+    { "title": "Flowers and seasons", "text": "They need not be the same: any flower goes with any flower, and any season with any season." },
+    { "title": "Think ahead", "text": "There are four of each kind, or eight when you play with fewer kinds. When more than two of them are open, choose the two that free the most. High stacks and long rows come first." },
+    { "title": "No pairs left", "text": "Every deal can be cleared, but not in every order. When nothing matches, shuffle the tiles that are left or, on your own, take moves back." },
+    { "title": "With others", "text": "Race on the same deal, each at your own table: whoever clears it first wins. If nobody clears it, nobody wins. Or clear one table together." },
+    { "title": "Keys", "text": "Arrows move from tile to tile, Enter takes one, Escape puts it back, S shuffles." }
+  ],
+  "presets": [
+    { "id": "tall", "name": "Tall", "about": "All 144 under three roofs. Fits any screen, a phone held upright too.", "options": { "layout": "tall" } },
+    { "id": "turtle", "name": "Turtle", "about": "The classic: 144 tiles, five layers, one shuffle. Best on a wide screen, or a phone on its side." },
+    { "id": "small", "name": "Small", "about": "72 large tiles, for a short break.", "options": { "layout": "small" } },
+    { "id": "first", "name": "First Game", "about": "72 tiles, only nine kinds, three shuffles. The place to start, at any age.", "options": { "layout": "small", "tiles": "few", "shuffles": 3 } },
+    { "id": "pyramid", "name": "Pyramid", "about": "Broad steps: the middle opens last.", "options": { "layout": "pyramid" } },
+    { "id": "fortress", "name": "Fortress", "about": "Four towers and a keep, four tiles high. Who knows what is under them?", "options": { "layout": "fortress", "shuffles": 3 } },
+    { "id": "expert", "name": "Expert", "about": "The Turtle with no shuffles, and nothing shows which tiles are open. Best on a wide screen, or a phone on its side.", "options": { "shuffles": 0, "show": false } }
+  ]
+}

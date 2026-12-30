@@ -1,0 +1,26 @@
+{
+  "name": "classics",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "build": "node tools/build.mjs",
+    "types": "tsc -p .",
+    "test": "node --test ${SHARD:+--test-shard=$SHARD} \"kit/**/*.test.ts\" \"games/*/test.ts\"",
+    "test:finished": "node tools/test-finished.mjs"
+  },
+  "dependencies": {
+    "@actionfleet/rules": "file:../../shared/rules",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "preact": "^10.27.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  }
+}

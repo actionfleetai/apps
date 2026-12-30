@@ -1,0 +1,22 @@
+{
+  "name": "Porch",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["spade-open", "spades-king"],
+  "from": ["cards/four-colour"],
+  "parts": {
+    "bag": {"file": "bag.webp", "about": "A bag, for each trick more than was bid: 1 × 1. It is seen at 21 px", "size": [96, 96]},
+    "spade-closed": {"file": "spade-closed.webp", "about": "A dull spade, 1 × 1: no spade was played yet, so none may be led. It is seen at 34 px", "size": [128, 128]},
+    "spade-open": {"file": "spade-open.webp", "about": "The same spade, bright: spades may be led", "size": [128, 128]},
+    "table": {"file": "table.webp", "about": "The table under everything. A tall screen shows its middle, a wide one all but its upper and lower edge", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#d5dfd2",
+    "ink": "#1d2f2c",
+    "mark": "#a8330f",
+    "on-mark": "#ffffff",
+    "last": "#d99a2b",
+    "good": "#12603a",
+    "bad": "#a8231c"
+  }
+}

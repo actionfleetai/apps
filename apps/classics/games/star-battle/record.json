@@ -1,0 +1,13 @@
+{
+  "presets": {
+    "classic": {"options":{"size":8,"stars":1,"level":"medium","crosses":"auto","mistakes":"rules","way":"race"},"seed":2037,"seats":2,"moves":"1ac655fdd092a4701f179f97f5f1b4e87ee420c22d141c5c0753312e004940dbd118f750992f92470325f1798609101d15a1570b9e","end":{"winners":[0],"reason":"Solved"}},
+    "first": {"options":{"size":5,"stars":1,"level":"easy","crosses":"auto","mistakes":"rules","way":"race"},"seed":2032,"seats":2,"moves":"f4c23ba7ecad9e59ce9ae1848d9cc23817edb3603e1c","end":{"winners":[0],"reason":"Solved"}},
+    "small": {"options":{"size":6,"stars":1,"level":"easy","crosses":"auto","mistakes":"rules","way":"race"},"seed":2028,"seats":2,"moves":"1dae3dfed7eafba73398c4703f53ca7413380c621d6a3cf33f","end":{"winners":[0],"reason":"Solved"}},
+    "two": {"options":{"size":10,"stars":2,"level":"medium","crosses":"auto","mistakes":"rules","way":"race"},"seed":2031,"seats":2,"moves":"5087e4974f1f161632d294f1ff4115f3fa68dded27aec21e83ace42f3aa6073d0621a6db03b24dff9e0196c8f6ccb38a843408ca6482fd99fb48ca23d71d4ef6c5270d23a94ec889f91fdba868f34bdfb211e741a7cca9a6b189f70ab99b7be2def12d331f7ed2df50a908778bce2db5fa2548","end":{"winners":[0],"reason":"Solved"}},
+    "hard": {"options":{"size":9,"stars":1,"level":"hard","crosses":"auto","mistakes":"rules","way":"race"},"seed":2031,"seats":2,"moves":"88f7d6d9278df176196743169e4b34874f3464bdf3264abe7009be5276ceb457c70c5c8375dcab2b2b372e0ed1af60f5d65edc501bf5db4dd64ebbbd9baa380ebf4cd6606177294b31930d9b8b10b6e9508af129","end":{"winners":[0],"reason":"Solved"}},
+    "large": {"options":{"size":10,"stars":1,"level":"medium","crosses":"auto","mistakes":"rules","way":"race"},"seed":2026,"seats":2,"moves":"99fc760db7b2c7b0cec004f4fa09e55f6467be06ccf3ebc0e2ca55847837155dbd5bad3808ebf7bb0a7ee04ef2a29f8c25518bdb4f7baabdc4a26c","end":{"winners":[0],"reason":"Solved"}},
+    "three": {"options":{"size":8,"stars":1,"level":"medium","crosses":"auto","mistakes":"three","way":"race"},"seed":2037,"seats":2,"moves":"30a74a38c769a25a5e7ed45b10ef06b35968017cc03e2768c272eb7cc8c95a0d99b7664c30d09cfb3001cf75af45c08625863188c7","end":{"winners":[0],"reason":"Solved"}},
+    "hand": {"options":{"size":8,"stars":1,"level":"medium","crosses":"hand","mistakes":"rules","way":"race"},"seed":2031,"seats":2,"moves":"3d64719a1760e87b015cd1109a59f5c709eb46bbc9edeb4fd072a7f279104cb91a9c25f8c209db1808ca0253b6ca49090ab1e3fd094c7c29d88686b50afbb2ca049f6f668b607f50e29ff72de25225a44ea56cb8bde253","end":{"winners":[1],"reason":"Solved"}}
+  },
+  "day": {"edition":1,"puzzle":"39bb843c931e970f"}
+}

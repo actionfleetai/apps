@@ -1,0 +1,25 @@
+{
+  "id": "old-maid",
+  "title": "Old Maid",
+  "about": "Pair up your cards, draw one unseen from the next player, and do not be left with the odd card.",
+  "kind": "cards",
+  "tags": ["family", "easy", "2 to 8 players"],
+  "engine": "shedding",
+  "skins": ["parlour", "night", "toybox"],
+  "how": [
+    { "title": "Goal", "text": "Get rid of all your cards. One card in the pack has no partner: that is the odd card. Whoever is left with it at the end loses, and everyone else has won." },
+    { "title": "Lay down pairs", "text": "All cards are dealt. First everyone lays down each pair they hold: two sevens, two kings. Tap a card to lay it down with its partner, or lay down all your pairs at once. Of three alike, one stays in your hand." },
+    { "title": "Draw a card", "text": "On your turn, tap one of the next player's cards. You see only their backs, so any of them may be the odd one. If the card makes a pair, both are laid down." },
+    { "title": "Hide a card", "text": "If it makes no pair, choose where it goes in your hand. Tap a plus sign, or let chance decide with Anywhere. Nobody sees where. A good place for a card you want to lose is where your neighbour likes to draw. The higher the level, the better the computer hides its own." },
+    { "title": "Safe", "text": "Whoever has no cards left is safe and takes no more turns. The game goes on until only the odd card is left." },
+    { "title": "Which card is odd", "text": "Classic: the queen of clubs is taken out, so one queen stays alone. Joker: the joker has no partner. Mystery Card: one card is taken out and nobody knows which, so you find out at the end." },
+    { "title": "In some variants", "text": "By rank and colour, a red seven goes only with the other red seven. After you, it is usually the turn of whoever draws from you, so what you have just drawn may go straight on. If a game goes on for very long, it is stopped, and the most cards lose." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "One queen is taken out. Do not be left with the last one.", "seats": 4 },
+    { "id": "joker", "name": "Joker", "about": "Every card has a partner, but for the joker.", "seats": 4, "options": { "odd": "joker" } },
+    { "id": "mystery", "name": "Mystery Card", "about": "A card is taken out unseen. Nobody knows which one is odd.", "seats": 4, "options": { "odd": "mystery" } },
+    { "id": "colour", "name": "Same Colour", "about": "Red goes with red, black with black. The queen of spades is alone.", "seats": 3, "options": { "pairs": "colour" } },
+    { "id": "big", "name": "Big Table", "about": "Eight players with few cards each.", "seats": 8 }
+  ]
+}

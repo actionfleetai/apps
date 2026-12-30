@@ -1,0 +1,36 @@
+{
+  "id": "chess",
+  "title": "Chess",
+  "about": "The royal game, and six ways to bend it.",
+  "kind": "board",
+  "tags": ["strategy", "two players", "clock"],
+  "skins": ["walnut", "marble", "toybox"],
+  "how": [
+    { "title": "Goal", "text": "Attack the enemy king so that no move can save it. That is checkmate, and it wins the game." },
+    { "title": "Moving", "text": "White goes first. Tap a piece to see where it may go, then tap a square, or drag the piece there. Land on an enemy piece to take it." },
+    { "title": "The pieces", "text": "Rooks go straight, bishops slantwise, the queen both ways, as far as the way is clear. The king goes one square, any way. The knight jumps: two squares straight and one to the side." },
+    { "title": "Pawns", "text": "Pawns go forward one square, or two from where they start, and take slantwise, one square ahead. On the last row a pawn becomes a queen, rook, bishop or knight." },
+    { "title": "Taking in passing", "text": "If a pawn goes two squares and lands beside an enemy pawn, that pawn may take it as if it had gone only one. This must be the very next move." },
+    { "title": "Castling", "text": "If neither the king nor that rook has moved and nothing stands between them, move the king two squares towards the rook, and the rook jumps over it. You may not castle out of check, nor may the king cross or reach an attacked square. After a random start, tap the king and then the rook: they end where they do in the usual game." },
+    { "title": "Check", "text": "When your king is attacked you must save it at once: move it, take the attacker, or put a piece in between. No move may leave your own king attacked." },
+    { "title": "Draws", "text": "Nobody wins if the player to move is not in check and has no move, if the same position comes three times, after 50 moves each without a capture or a pawn move, if too few pieces are left to win, or if both agree." },
+    { "title": "Clock", "text": "Whoever runs out of time loses. If the other side has too few pieces left to win, it is a draw." },
+    { "title": "King of the Hill", "text": "Checkmate wins, and so does moving your king to one of the four middle squares." },
+    { "title": "Three Checks", "text": "Checkmate wins, and so does your third check. A move that checks with two pieces at once counts as one." },
+    { "title": "Giveaway", "text": "Lose all your pieces, or have no move left, and you win. Whoever can take must, but may choose what. The king is a piece like any other: it can be taken, a pawn can become one, and nobody castles." },
+    { "title": "Racing Kings", "text": "The first king on the far row wins, and nobody may give check. White goes first, so once the white king is there black has one more move, and if its king gets there too, it is a draw." },
+    { "title": "Small boards", "text": "On 5 × 5 and 6 × 6 pawns only ever go one square, and nobody castles. There are no bishops on 6 × 6. A hill on 5 × 5 is the one middle square." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "By the laws of FIDE. No clock." },
+    { "id": "rapid", "name": "Rapid 10+5", "about": "Ten minutes each, five seconds more a move.", "clock": { "base": 600000, "plus": 5000 } },
+    { "id": "blitz", "name": "Blitz 3+2", "about": "Three minutes each, two seconds more a move.", "clock": { "base": 180000, "plus": 2000 } },
+    { "id": "bullet", "name": "Bullet 1+0", "about": "One minute each for the whole game.", "clock": { "base": 60000, "plus": 0 } },
+    { "id": "random", "name": "Fischer Random", "about": "The back row is drawn by lot: 960 ways.", "options": { "start": "random" } },
+    { "id": "hill", "name": "King of the Hill", "about": "A king on the four middle squares wins too.", "options": { "goal": "hill" } },
+    { "id": "checks", "name": "Three Checks", "about": "Your third check wins, like a checkmate.", "options": { "goal": "checks" } },
+    { "id": "giveaway", "name": "Giveaway", "about": "Lose every piece to win. Who can take, must.", "options": { "goal": "give" } },
+    { "id": "racing", "name": "Racing Kings", "about": "The first king on the far row wins. No checks.", "options": { "goal": "race" } },
+    { "id": "mini", "name": "Mini", "about": "Five by five squares, for a short break.", "options": { "size": 5 } }
+  ]
+}

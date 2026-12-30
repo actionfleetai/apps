@@ -1,0 +1,27 @@
+{
+  "id": "hangman",
+  "title": "Hangman",
+  "about": "Guess the word letter by letter, before the last petal falls.",
+  "kind": "words",
+  "tags": ["words", "letters", "family", "daily", "alone", "two players"],
+  "skins": ["daisy", "snowman", "sandcastle"],
+  "how": [
+    { "title": "Goal", "text": "A word is hidden: one space for each letter. Find it before your misses run out." },
+    { "title": "Pick a letter", "text": "If it is in the word, it goes in every place where it belongs, and costs nothing. If it is not, that is a miss, and the picture loses a little more." },
+    { "title": "Know the word?", "text": "Pick the letters that are left. A letter that is right never costs you anything." },
+    { "title": "Where to begin", "text": "Read the category first. Then try the common letters: E, A, R, S and T." },
+    { "title": "Race", "text": "Everyone has the same word, on a board of their own. When all have finished, the fewest misses win. Players who are level share the win. A word that is not found never wins." },
+    { "title": "Together", "text": "All of you guess on one board, in any order. You win or lose as one." },
+    { "title": "Your words", "text": "Two players. Each gives the other a word from the word list, and then both guess. The fewest misses win, and if you are level you share it. On one device, pass it on after your word and after your guesses." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "A word of any kind, and eight misses." },
+    { "id": "animals", "name": "Animals", "about": "From aardvark to zebra.", "options": { "category": "animals" } },
+    { "id": "kitchen", "name": "Kitchen", "about": "What you find in the cupboards and drawers.", "options": { "category": "kitchen" } },
+    { "id": "little", "name": "Little Ones", "about": "Short words, and ten misses.", "options": { "length": "short", "misses": 10 } },
+    { "id": "long", "name": "Long Words", "about": "Eight letters or more, and only six misses.", "options": { "length": "long", "misses": 6 } },
+    { "id": "no-clue", "name": "No Clue", "about": "Nobody tells you what the word is about.", "options": { "clue": false } },
+    { "id": "your-words", "name": "Your Words", "about": "Two players, and each gives the other a word.", "options": { "play": "words" }, "seats": 2 },
+    { "id": "together", "name": "Together", "about": "One word for all of you, and ten misses between you.", "options": { "play": "together", "misses": 10 }, "seats": 2 }
+  ]
+}

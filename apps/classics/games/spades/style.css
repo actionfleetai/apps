@@ -1,0 +1,83 @@
+/* At the top: trump, and whether it may be led. It stands for the engine's sign. */
+.trump-is { display: none; }
+.broken { display: flex; align-items: center; gap: 6px; text-align: left; line-height: 1.15; white-space: nowrap; }
+.broken .part { width: 36px; height: 36px; flex: none; }
+.broken b { display: block; font-size: 13.5px; font-weight: 600; }
+.broken small { font-size: 12px; color: inherit; }
+.broken[data-open] .part { animation: struck 0.45s backwards; }
+@keyframes struck { from { scale: 2.1; rotate: -24deg; opacity: 0; } }
+
+/* Between the cards of the trick: each side's bid and its bags. */
+.contract { display: grid; gap: min(5px, 0.8cqh); justify-items: center; font-size: 13.5px; line-height: 1.25; font-variant-numeric: tabular-nums; pointer-events: none; }
+.contract p { display: grid; align-items: center; gap: 6px; grid-template-columns: 34px 44px auto; white-space: nowrap; }
+.contract span:first-child { overflow: hidden; text-overflow: ellipsis; }
+.contract b { font-size: 15.5px; font-weight: 700; }
+.contract b i { font-size: 12.5px; font-style: normal; font-weight: 400; }
+.contract [data-made] b { color: var(--c-good); }
+.bags { display: inline-flex; align-items: center; gap: 2px; font-weight: 600; }
+.bags .part { width: 21px; height: 21px; }
+
+/* A wide table is seen from further away. */
+@container (min-height: 600px) and (min-width: 640px) {
+  .contract { font-size: 17px; }
+  .contract p { grid-template-columns: 44px 58px auto; }
+  .contract b { font-size: 20px; }
+  .contract b i { font-size: 16px; }
+  .bags .part { width: 27px; height: 27px; }
+}
+
+/* With the keyboard: the next card covers most of this one, so the ring lies inside it. */
+:is(.hand .card, .bid-key, .pick-key):focus-visible { outline: 3px solid var(--c-mark); outline-offset: -3px; }
+
+/* Three sit so that two cards lie high beside the contract: they make room for it. */
+.lying .round[data-seats='3'] { max-width: calc(var(--pile) * 5); }
+
+.so-far { font-size: 13.5px; }
+.score-note p + p { margin-top: 3px; }
+.score-note { font-size: 15px; }
+.took.nil { color: var(--c-bad); }
+.extra { flex-wrap: wrap; }
+.extra .took + .total::before { content: '· '; }
+
+/* Alone, points have a line of their own on a phone, and so there is room to say what they are. */
+@media (max-width: 899px) and (min-height: 521px) {
+  .others:not([data-count='1']) .extra { gap: 0 5px; }
+  .others:not([data-count='1']) .took:has(+ .total) { flex-basis: 100%; }
+  .others:not([data-count='1']) .took + .total::before { content: none; }
+  .others:not([data-count='1']) .total i { display: inline; }
+}
+
+/* Two players make their hands. */
+.pick { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: min(14px, 2cqh); font-size: 13.5px; text-align: center; --card: min(27cqw, 19cqh, 132px); --pile: var(--card); }
+.pick-keys { display: flex; justify-content: center; gap: 14px; }
+.pick-key { display: grid; justify-items: center; align-content: start; gap: 3px; width: max(var(--card) + 36px, 146px); padding: 12px 6px 10px; border-radius: 16px; }
+button.pick-key { background: color-mix(in srgb, var(--c-ink) 13%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 20%, transparent); }
+button.pick-key:hover { background: color-mix(in srgb, var(--c-ink) 24%, transparent); }
+.pick-key.hinted { box-shadow: 0 0 0 3px var(--c-mark); }
+.pick-key b { margin-top: 7px; font-size: 15px; font-weight: 600; }
+.pick-key small { font-size: 12px; color: inherit; }
+
+/* All bids in even rows: nil is as wide as two. */
+.bid-keys:has(> :nth-child(13)) { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: min(100%, 370px); }
+.bid-keys:has(> :nth-child(13)) > .wide { grid-column: span 2; }
+
+/* Little height: the sides move apart, and the contract lies between them. */
+@container (max-height: 430px) {
+  .lying .round:not([data-seats='2']) { max-width: calc(var(--pile) * 5.6); }
+  .tricks { --pile: min(21cqw, 14cqh, 120px); }
+  .contract { gap: 1px; font-size: 13px; }
+}
+@container (max-height: 430px) and (min-width: 480px) {
+  .bid-keys:has(> :nth-child(13)) { grid-template-columns: repeat(8, minmax(0, 1fr)); width: min(100%, 440px); }
+}
+
+.score-sheet td { white-space: nowrap; }
+.score-sheet .btn.main { background: var(--c-mark); color: var(--c-on-mark); }
+/* The narrowest phones: three names beside each other. */
+@media (max-width: 380px) {
+  .others { gap: 4px; padding-inline: 6px; }
+  .felt-bar { gap: 5px; }
+  .felt-key { padding: 0 8px; }
+  .others .partner { padding: 0 4px; font-size: 11.5px; }
+  .others .extra { gap: 4px; }
+}

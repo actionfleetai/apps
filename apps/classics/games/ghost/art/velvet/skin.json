@@ -1,0 +1,27 @@
+{
+  "name": "Velvet",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["ghost", "tile"],
+  "parts": {
+    "tile": {"file": "tile.webp", "about": "A blank letter tile: the page writes the letter on it. 0.92 of the picture, with its shadow", "size": [193, 193]},
+    "slot": {"file": "slot.webp", "about": "Where the next letter goes, as large as a tile", "size": [193, 193]},
+    "ghost": {"file": "ghost.webp", "about": "The ghost, calm: it looks on while letters are added, and stands beside players who are out", "size": [307, 358]},
+    "ghost-boo": {"file": "ghost-boo.webp", "about": "The same ghost with its mouth open: a round is over", "size": [307, 358]},
+    "table": {"file": "table.webp", "about": "What everything lies on, from above. It is cut to the shape of the screen, so keep it even", "size": [1400, 1400]}
+  },
+  "colors": {
+    "table": "#33203f",
+    "ink": "#f6eefa",
+    "mark": "#f4c66a",
+    "mark-ink": "#2c1b36",
+    "last": "#d8a24a",
+    "good": "#9ad6ae",
+    "bad": "#f2948f",
+    "tile-ink": "#33203f",
+    "key": "#52395f",
+    "key-ink": "#fbf5ff",
+    "stamp": "#f2e6cb",
+    "stamp-ink": "#33203f"
+  }
+}

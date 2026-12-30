@@ -1,0 +1,10 @@
+{
+  "presets": {
+    "classic": {"options":{"hand":5,"piles":2,"doubles":false,"jokers":false,"pace":"even","best":1,"lit":false},"seed":2036,"seats":2,"moves":"6de4e0bde2e3344ee09fda68e4ef0ea8f6f0f6077cb47696eb58d6958ff6cf6faf195b650ada46f76978b24d3318e7b099","end":{"winners":[1],"reason":"All cards played"}},
+    "three-piles": {"options":{"hand":5,"piles":3,"doubles":false,"jokers":false,"pace":"even","best":1,"lit":false},"seed":2029,"seats":2,"moves":"6f852a066a8e9a0185a588b46df28a023de0bc379acfb92ab18344feec2d6cf96911ff52e494b7c25d69979cdc0b","end":{"winners":[1],"reason":"All cards played"}},
+    "doubles": {"options":{"hand":5,"piles":2,"doubles":true,"jokers":false,"pace":"even","best":1,"lit":false},"seed":2033,"seats":2,"moves":"39c854d51c3a33eb086a11041737334bf4be586d4981a3ba642b02c7f2c1a0e8320f1bf1301ff4eb56df741380a71ce42e90cc","end":{"winners":[0],"reason":"All cards played"}},
+    "best-of-three": {"options":{"hand":5,"piles":2,"doubles":false,"jokers":false,"pace":"even","best":3,"lit":false},"seed":2026,"seats":2,"moves":"d2736a4f7422d67a6bf642d94c3f7d44cab7363c9359ea3407e18715f352386529807165c28b3d88fad446e1c0e207413d37cc499cbc3cc9ebc89a1cf5466088a7674f2b7a4b7c72e81d1b90b587e2236478a4bf07a7c0bba198338b9dae35e1efb02260ae745242e75b56a2bc80f35cbbc14849aaf4b9caf8b6cf1d7d3084d2af361eefb863ed572e4b","end":{"winners":[1],"reason":"First to win 2 games","scores":[1,2]}},
+    "calm": {"options":{"hand":5,"piles":2,"doubles":false,"jokers":false,"pace":"slow","best":1,"lit":true},"seed":2036,"seats":2,"moves":"952bd164adc5a439513a1e3a1571194410855f5ff49cc066071e35696ebefb483840fa429f687bd473c4d82b8ce65f94bb","end":{"winners":[1],"reason":"All cards played"}},
+    "wild": {"options":{"hand":5,"piles":4,"doubles":true,"jokers":true,"pace":"even","best":1,"lit":false},"seed":2033,"seats":2,"moves":"a3ca311372f71244640380d74c84d939ad7d8239cdc25b18d273a9d316762da9d685465810cda5093125985d","end":{"winners":[1],"reason":"All cards played"}}
+  }
+}

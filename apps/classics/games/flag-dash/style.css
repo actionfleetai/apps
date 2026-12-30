@@ -1,0 +1,42 @@
+.flag-dash-play { --side: 4px; }
+.flag-dash-play .view { gap: 6px; }
+/* A flag held high on the far row reaches over the edge of the field. */
+.flag-dash-play .board-fit { margin-top: 2.5cqh; }
+
+.flag-dash-play .lines .names text { fill: var(--c-names); stroke: none; font: 600 0.17px var(--font-sans); text-anchor: middle; dominant-baseline: central; }
+/* The back rows, where a flag is home: a band of the side's colour, for a flat tint turns grass to mud. */
+.flag-dash-play .lines .homes rect { stroke-width: 0.055; stroke-opacity: 0.85; fill-opacity: 0.07; stroke-linejoin: round; }
+.homes .red { fill: var(--c-red); stroke: var(--c-red); }
+.homes .blue { fill: var(--c-blue); stroke: var(--c-blue); }
+.flag-dash-play .lines .barred { stroke: var(--c-bad); stroke-width: 0.09; }
+
+.flag-dash-play .lines .arrow path { fill: var(--c-mark); stroke: rgb(0 0 0 / 0.55); stroke-width: 0.035; stroke-linejoin: round; }
+
+.mark.tagged { background: color-mix(in srgb, var(--c-bad) 55%, transparent); }
+/* Under whoever has a flag, so that it is seen at a glance. */
+.mark.carries::after { content: ''; position: absolute; inset: 8%; border-radius: 50%; box-shadow: 0 0 0 calc(var(--u) * 0.05) var(--c-mark), 0 0 calc(var(--u) * 0.2) calc(var(--u) * 0.06) var(--c-mark); animation: glow 0.9s infinite alternate; }
+
+/* They are picked up by the foot. */
+.flag-dash-play .piece > .part { transform-origin: 50% 80%; }
+/* The dots of where to go show on grass and on snow, a little up so that no head hides them. */
+.flag-dash-play .spot[data-state='to']::after { width: 34%; translate: 0 -30%; box-shadow: 0 0 0 2px rgb(0 0 0 / 0.28), 0 1px 4px rgb(0 0 0 / 0.4); }
+/* A ring round what stands there would be hidden by it. */
+.flag-dash-play .spot[data-state='take']::after { inset: 1%; border-radius: 18%; z-index: 1; }
+
+.under-board { flex: none; width: 100%; display: grid; justify-items: center; font-size: 14px; }
+/* Six moves with their squares, side by side on a small phone. */
+.under-board .lately { height: 24px; gap: 7px; font-size: 12.5px; }
+.turns { font-variant-numeric: tabular-nums; white-space: nowrap; opacity: 0.85; }
+.turns.few { font-weight: 700; opacity: 1; }
+
+.flag { width: 17px; height: 19px; flex: none; }
+.flag path { fill: currentColor; stroke: rgb(255 255 255 / 0.85); stroke-width: 1; stroke-linejoin: round; }
+.flag .pole { stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.flag.red { color: var(--c-red); }
+.flag.blue { color: var(--c-blue); }
+.colour { display: flex; align-items: center; gap: 5px; }
+.home-flags { display: flex; gap: 2px; }
+.home-flags i:not([data-on]) { opacity: 0.3; filter: grayscale(1); }
+
+.scored { position: absolute; inset: 50% auto auto 50%; translate: -50% -50%; z-index: 650; display: flex; align-items: center; gap: 10px; max-width: 92%; padding: 14px 20px; border-radius: 16px; background: var(--pop); color: var(--ink); box-shadow: var(--float); font-size: 16px; font-weight: 600; white-space: nowrap; animation: rise 0.2s; }
+.scored .flag { width: 26px; height: 29px; }

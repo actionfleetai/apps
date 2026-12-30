@@ -1,0 +1,26 @@
+{
+  "id": "naval-battle",
+  "title": "Naval Battle",
+  "about": "Hide your ships, call your shots, and sink the other fleet first.",
+  "kind": "board",
+  "tags": ["two players", "guessing", "quick"],
+  "skins": ["fleet", "paper"],
+  "how": [
+    { "title": "Goal", "text": "Sink every ship of the other fleet before yours is sunk." },
+    { "title": "Lay out your fleet", "text": "Drag your ships where you want them, or tap a ship and then a square. Tap a ship that is chosen to turn it. Ships never overlap, and in some variants they may not touch, even at a corner." },
+    { "title": "Fire", "text": "The large sea is theirs. Take turns to fire: tap a square there. A white mark is a miss, a red one is a hit." },
+    { "title": "Follow a hit", "text": "Ships lie straight, across or down. After a hit, try the squares beside it." },
+    { "title": "Sunk", "text": "A ship sinks when all its squares are hit. Then you see it, and it is crossed off the list. In Silent Sea you hear only of the hits." },
+    { "title": "Salvo", "text": "You have one shot for each of your ships afloat. Choose all the squares, then fire them together." },
+    { "title": "Again after a hit", "text": "A hit gives you another shot. Your turn ends with a miss." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Five ships each on 10 × 10. One shot a turn." },
+    { "id": "salvo", "name": "Salvo", "about": "A shot for each ship you have left, all at once.", "options": { "shots": "salvo" } },
+    { "id": "russian", "name": "Russian", "about": "Ten ships that may not touch. A hit gives another shot.", "options": { "fleet": "russian", "touch": false, "shots": "again" } },
+    { "id": "quick", "name": "Quick 8 × 8", "about": "Four ships on a small sea.", "options": { "size": 8, "fleet": "small" } },
+    { "id": "again", "name": "Again After a Hit", "about": "Keep firing for as long as you hit.", "options": { "shots": "again" } },
+    { "id": "big", "name": "Big Sea", "about": "Eight ships each on 12 × 12, and salvos.", "options": { "size": 12, "fleet": "large", "shots": "salvo" } },
+    { "id": "silent", "name": "Silent Sea", "about": "Nobody says when a ship goes down.", "options": { "sunk": false } }
+  ]
+}

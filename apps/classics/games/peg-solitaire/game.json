@@ -1,0 +1,29 @@
+{
+  "id": "peg-solitaire",
+  "title": "Peg Solitaire",
+  "about": "Jump the pegs off the board, one by one, until a single one is left.",
+  "kind": "puzzle",
+  "tags": ["logic", "solo", "daily", "race"],
+  "skins": ["marbles", "slate"],
+  "how": [
+    { "title": "Goal", "text": "Clear the board until one peg is left. On the wooden board the pegs are marbles." },
+    { "title": "Jump", "text": "Tap a peg, then an empty hole two steps away, or drag it there. It jumps over the peg between them, and that peg leaves the board." },
+    { "title": "Every move is a jump", "text": "Pegs never just step. They jump along the rows and columns, never on a slant. The triangles and the star have no columns: there a peg jumps along any straight line of holes, six ways in all. Never over two pegs at once." },
+    { "title": "The marked hole", "text": "In some puzzles the last peg has to stand in the hole with four dots round it." },
+    { "title": "Stuck", "text": "When no peg can jump and you play alone or against the computer, take back as many jumps as you like and try another way. Or finish, and count the pegs left. The puzzle of the day is one try: its jumps stand." },
+    { "title": "How good is it?", "text": "Four pegs left is a fair start, two is very good, and one is what it is all about. Every board here can be solved." },
+    { "title": "Race", "text": "Everyone gets the same board, and against other people jumps stand. The first to solve it wins at once. Whoever is stuck is done. If nobody solves it, the fewest pegs left win, and of equals whoever was done first." },
+    { "title": "A tip", "text": "Pegs at the edges are the hardest to get rid of. Bring them in early, and clear one corner after another." }
+  ],
+  "presets": [
+    { "id": "english", "name": "English", "about": "The classic: 33 holes, and the middle one is empty." },
+    { "id": "middle", "name": "Finish in the Middle", "about": "The English board, and the last peg must end where the hole was.", "options": { "finish": "middle" } },
+    { "id": "set", "name": "Set Puzzle", "about": "Ten pegs, set out anew each time. The last one ends in the middle.", "options": { "pegs": 10, "finish": "middle" } },
+    { "id": "triangle", "name": "Triangle", "about": "15 holes and six ways to jump. Small, quick and sly.", "options": { "board": "triangle" } },
+    { "id": "star", "name": "Star", "about": "13 holes, for a few minutes. A good first board.", "options": { "board": "star" } },
+    { "id": "french", "name": "French", "about": "37 holes. The older, rounder board.", "options": { "board": "french" } },
+    { "id": "plus", "name": "Plus", "about": "45 holes with long arms. It takes patience.", "options": { "board": "plus" } },
+    { "id": "diamond", "name": "Diamond", "about": "41 holes, and corners that will not come along. The hardest.", "options": { "board": "diamond" } },
+    { "id": "round", "name": "Round Trip", "about": "Take out any peg you like. The last one has to end in its hole.", "options": { "hole": "choose", "finish": "start" } }
+  ]
+}

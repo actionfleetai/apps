@@ -1,0 +1,29 @@
+{
+  "name": "Club",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["light", "dark"],
+  "from": ["dice/ivory"],
+  "parts": {
+    "board": {"file": "board.webp", "about": "The open board, 15 × 12.5 cells: points a cell wide, the bar, the trays at the right", "size": [1200, 1000]},
+    "board-tall": {"file": "board-tall.webp", "about": "The same board turned for a phone, 9.5 × 14.4 cells, the trays at the bottom", "size": [726, 1100]},
+    "light": {"file": "light.webp", "about": "A light checker, from above", "size": [160, 160]},
+    "light-edge": {"file": "light-edge.webp", "about": "A light checker on its edge in the tray", "size": [160, 64]},
+    "dark": {"file": "dark.webp", "about": "A dark checker, from above", "size": [160, 160]},
+    "dark-edge": {"file": "dark-edge.webp", "about": "A dark checker on its edge in the tray", "size": [160, 64]},
+    "cube": {"file": "cube.webp", "about": "The doubling cube without its number, which the page writes on it", "size": [144, 144]}
+  },
+  "colors": {
+    "table": "#1e2925",
+    "ink": "#f3e8d6",
+    "mark": "#ffd15c",
+    "last": "#8fd8cc",
+    "good": "#9ad08a",
+    "bad": "#f08a70",
+    "light": "#f1e4c8",
+    "dark": "#2a1d16",
+    "cube": "#efe2c6",
+    "cube-ink": "#4a1f16",
+    "number": "#ecdcc0"
+  }
+}

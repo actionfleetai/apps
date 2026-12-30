@@ -1,0 +1,27 @@
+{
+  "id": "powers-of-two",
+  "title": "Powers of Two",
+  "about": "Slide all the tiles at once. Two alike join, and clay turns to gold.",
+  "kind": "puzzle",
+  "tags": ["numbers", "solo", "quick", "daily"],
+  "skins": ["workshop", "pottery"],
+  "how": [
+    { "title": "Goal", "text": "Join tiles until you have made the goal tile. The row of small tiles by the board is the ladder: what you have made is lit, and the goal is marked." },
+    { "title": "Slide", "text": "Swipe anywhere on the board, tap an arrow, or use the arrow keys. Every tile slides that way as far as it can." },
+    { "title": "Join", "text": "Two alike that meet become one of twice the worth. A tile joins once in a slide, and the pair nearest the wall goes first." },
+    { "title": "New tiles", "text": "After each slide a new tile lands on an empty place: a 2, or one time in ten a 4. When nothing can slide any more, it is over." },
+    { "title": "Score", "text": "Each join scores what the new tile is worth. After the goal you may finish, or go on for a higher score. Without a goal you may finish from 512 on." },
+    { "title": "Take back", "text": "Three times in a game you may go back a move, unless the options say otherwise. On a keyboard, press Z. The same slide then brings the same new tile." },
+    { "title": "Other ladders", "text": "By threes: three alike in a line join, 1, 3, 9, 27. Fibonacci: neighbours in 1, 2, 3, 5, 8, 13 add up, and two 1s make 2. New tiles are the first on the ladder, or one time in ten the second." },
+    { "title": "A race", "text": "Everyone gets the same new tiles, each on their own board. First to the goal wins. Without a goal, or if nobody gets there, the highest score wins; without a goal it lasts 500 moves at most. You see the other boards once you are done, for they show what comes." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "4 × 4, twos and fours. Make 2048, and go on if you can." },
+    { "id": "small", "name": "Small", "about": "3 × 3. No room to spare: make 128.", "options": { "size": 3, "goal": 128 } },
+    { "id": "big", "name": "Big", "about": "5 × 5, and you may take back freely. A calm way up to 4096.", "options": { "size": 5, "goal": 4096, "undo": -1 } },
+    { "id": "fibonacci", "name": "Fibonacci", "about": "2 and 3 make 5, 3 and 5 make 8. Neighbours join, up to 610.", "options": { "join": "fibonacci", "goal": 512 } },
+    { "id": "threes", "name": "By Threes", "about": "Three alike in a line join, and triple. 5 × 5, up to 243.", "options": { "join": "threes", "size": 5, "goal": 128 } },
+    { "id": "endless", "name": "Endless", "about": "4 × 4 without a goal. Only the score counts.", "options": { "goal": 0 } },
+    { "id": "sprint", "name": "Sprint", "about": "200 moves, and the score stands. Good for a race.", "options": { "goal": 0, "moves": 200 } }
+  ]
+}

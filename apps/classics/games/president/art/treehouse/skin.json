@@ -1,0 +1,24 @@
+{
+  "name": "Tree House",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["president", "hearts-2"],
+  "from": ["cards/four-colour"],
+  "parts": {
+    "president": {"file": "president.webp", "about": "The badge of the president, first out: a crown. It is seen at 18 to 40 px", "size": [112, 112]},
+    "vice": {"file": "vice.webp", "about": "The badge of the vice, second out: a star. It is seen at 18 to 40 px", "size": [112, 112]},
+    "citizen": {"file": "citizen.webp", "about": "The badge of everyone between the first two and the last two: a leaf. It is seen at 18 to 40 px", "size": [112, 112]},
+    "second-last": {"file": "second-last.webp", "about": "The badge of the second last: a button with four holes. It is seen at 18 to 40 px", "size": [112, 112]},
+    "last": {"file": "last.webp", "about": "The badge of the last: the wooden spoon. It is seen at 18 to 40 px", "size": [112, 112]},
+    "table": {"file": "table.webp", "about": "The table under everything, from above. A tall screen shows its middle, a wide one all but its upper and lower edge", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#ead09c",
+    "ink": "#2f2115",
+    "mark": "#1d5fb8",
+    "on-mark": "#ffffff",
+    "last": "#b86a1b",
+    "good": "#17693c",
+    "bad": "#a8231b"
+  }
+}

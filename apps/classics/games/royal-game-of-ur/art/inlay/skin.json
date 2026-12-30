@@ -1,0 +1,23 @@
+{
+  "name": "Shell and Lapis",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["piece-1", "piece-2"],
+  "parts": {
+    "piece-1": {"file": "piece-1.webp", "about": "The first side: a light disc with a ring", "size": [192, 192]},
+    "piece-2": {"file": "piece-2.webp", "about": "The second side: a dark disc with five dots", "size": [192, 192]},
+    "tetra-0": {"file": "tetra-0.webp", "about": "A die with four corners, from above: the corner that is up is plain, and counts nothing", "size": [192, 192]},
+    "tetra-1": {"file": "tetra-1.webp", "about": "A die with four corners, from above: the corner that is up is marked, and counts 1", "size": [192, 192]},
+    "board": {"file": "board.webp", "about": "The board, upright, with a clear strip of 1.5 squares at each side for the pieces that are off it, and 0.1 all round", "size": [794, 1050]},
+    "table": {"file": "table.webp", "about": "What the board lies on: it fills the screen, cut at the sides to fit", "size": [1200, 1200]}
+  },
+  "colors": {
+    "table": "#4a3426",
+    "ink": "#f6ecd9",
+    "mark": "#ffc24a",
+    "last": "#ffd98a",
+    "way": "#e9dcc0",
+    "good": "#a9d48c",
+    "bad": "#f0907c"
+  }
+}

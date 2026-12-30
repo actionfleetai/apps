@@ -1,0 +1,29 @@
+.nine-mens-morris-play { --side: 4px; }
+.room { width: 100%; height: 100%; display: flex; }
+
+.lines .shade { fill: var(--c-shade); stroke: none; filter: blur(0.12px); translate: 0.05px 0.09px; }
+/* The road of a mill is lit from end to end, and so is the edge of each of its men. */
+.lines .mill { stroke: var(--c-mill); stroke-width: 0.12; opacity: 0.9; filter: drop-shadow(0 0 0.1px var(--c-mill)); animation: mill 0.45s 0.25s ease-out backwards; }
+.lines .mill circle { fill: var(--c-mill); stroke-width: 0.05; }
+@keyframes mill { from { opacity: 0; } }
+
+.lines .last { stroke: var(--c-last); stroke-width: 0.06; }
+.lines .left { stroke-width: 0.045; stroke-dasharray: 0.1 0.105; }
+
+.spot[data-state='picked']::before { border-radius: 50%; background: none; }
+.spot[data-state='to']::after { width: 34%; }
+/* With the whole board to choose from, each point asks more quietly. */
+.placing .spot[data-state='to']::after { width: 26%; opacity: 0.75; }
+.taking .spot[data-state='take']::after { inset: 1%; border-width: calc(var(--u) * 0.09); border-color: var(--c-bad); box-shadow: 0 0 0 1.5px var(--c-mill); animation: ask 0.7s infinite alternate ease-in-out; }
+/* The one the hint means stands out from the others that could be taken. */
+.taking .board:has([data-hint]) .spot[data-state='take']:not([data-hint])::after { opacity: 0.3; animation: none; }
+.taking .spot[data-hint][data-state='take']::after { border-color: var(--c-mark); box-shadow: 0 0 0 3px var(--c-bad); }
+.taking .spot[data-hint]::before { content: none; }
+@keyframes ask { to { scale: 1.1; } }
+.spot:focus-visible, .spot[data-hint]::before { border-radius: 50%; }
+@media (hover: hover) { .spot[data-can]:not([data-state='picked']):hover::before { border-radius: 50%; inset: 6%; } }
+
+/* A dark man on a dark table needs a light place to lie. */
+.nine-mens-morris-play .extra .part { height: 26px; margin: -5px 0; border-radius: 50%; background: var(--c-tray); }
+/* On a phone on its side a name stands right above. */
+@media (max-height: 520px) and (min-width: 560px) { .nine-mens-morris-play .extra .part { height: 20px; margin: 0; } }

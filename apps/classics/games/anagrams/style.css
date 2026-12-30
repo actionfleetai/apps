@@ -1,0 +1,117 @@
+.anagrams {
+  /* Letters with feet, as a machine types and a stamp prints them: each device has one of these. */
+  --face: 'American Typewriter', Rockwell, 'Roboto Slab', Georgia, 'Noto Serif', serif;
+  --gap: 5px; --t: min((100cqw - (var(--letters) - 1) * var(--gap)) / var(--letters), 13cqh, 74px);
+  width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; gap: clamp(8px, 2cqh, 18px);
+}
+.anagrams[data-paused] { visibility: hidden; }
+
+/* ---------- the paper ---------- */
+.paper {
+  flex: 1 1 0; min-height: 0; width: min(100%, 820px); display: flex; flex-direction: column; gap: 8px; color: var(--c-paper-ink);
+  /* What is printed along the edge lies over the paper: so the paper has no seam. */
+  border: 0 solid; border-image: var(--edge) 42 / 24px round; background: var(--sheet) center / cover; padding: 27px 26px 18px;
+  border-radius: 2px; box-shadow: 1px 1px 2px rgb(0 0 0 / 0.3), 5px 8px 18px rgb(0 0 0 / 0.24);
+}
+.top { display: flex; align-items: center; gap: 12px; min-height: 26px; font-variant-numeric: tabular-nums; }
+.time { font-size: 21px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; min-width: 2.6em; }
+.time[data-low] { color: var(--c-paper-bad); }
+.bar-so-far { position: relative; flex: 1; height: 7px; border-radius: 4px; background: color-mix(in srgb, var(--c-paper-line) 55%, transparent); }
+.bar-so-far b { display: block; height: 100%; border-radius: 4px; background: var(--c-paper-good); transition: width 0.4s; }
+.bar-so-far svg { position: absolute; bottom: 0; width: 13px; height: 20px; margin-left: -2px; fill: var(--c-paper-soft); stroke: var(--c-paper-soft); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.bar-so-far svg[data-reached] { transform-origin: 2px 100%; animation: raised 0.6s; fill: var(--c-paper-good); stroke: var(--c-paper-good); }
+@keyframes raised { 40% { scale: 1.8; } }
+.points { position: relative; font-size: 14px; white-space: nowrap; }
+.points b { font-size: 21px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; }
+.points em { position: absolute; right: 0; top: calc(100% - 3px); font-style: normal; font-weight: 700; font-size: 16px; line-height: 1.1; color: var(--c-paper-good); opacity: 0; animation: gained 0.9s; pointer-events: none; }
+@keyframes gained { 0% { opacity: 0; translate: 0 8px; } 20%, 60% { opacity: 1; translate: none; } 100% { opacity: 0; } }
+
+.words { flex: 1 1 0; min-height: 0; contain: size; display: grid; grid-auto-flow: column; place-content: center; align-items: start; gap: calc(var(--s) * var(--between)); }
+.words > div { display: grid; gap: calc(var(--s) * (var(--line) - 1.02)); }
+.word { display: flex; justify-self: start; position: relative; height: calc(var(--s) * 1.02); border-radius: calc(var(--s) * 0.22); }
+.word i {
+  display: grid; place-items: center; width: var(--s); font-family: var(--face); font-style: normal; font-size: calc(var(--s) * 0.9); font-weight: 600; line-height: 1; text-transform: uppercase;
+  background: linear-gradient(var(--c-paper-line) 0 0) bottom / 84% 1.5px no-repeat;
+}
+.word .given { color: var(--c-paper-soft); font-weight: 500; animation: typed 0.5s; }
+@keyframes typed { 0% { scale: 1.9; opacity: 0; } 60% { scale: 0.92; } }
+.word.got { background: color-mix(in srgb, var(--c-paper-good) 15%, transparent); }
+.word.got i { background: none; color: var(--c-paper-ink); font-weight: 700; }
+.word.missed i { color: var(--c-paper-soft); font-weight: 500; font-style: italic; }
+.word.now { outline: 2px solid var(--c-paper-good); outline-offset: calc(var(--s) * 0.09); }
+.word.now::before { content: ''; position: absolute; right: calc(100% + var(--s) * 0.09 + 5px); top: 50%; translate: 0 -50%; border: calc(var(--s) * 0.26) solid transparent; border-left-color: var(--c-paper-good); border-right: 0; }
+.word.passed { outline: 1.5px dashed var(--c-paper-line); outline-offset: calc(var(--s) * 0.09); }
+.word.again { animation: hop-again 0.45s 2; }
+@keyframes hop-again { 40% { scale: 1.12; background: color-mix(in srgb, var(--c-paper-good) 45%, transparent); } }
+
+.foot-line { flex: none; height: 32px; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 13.5px; line-height: 16px; color: var(--c-paper-soft); }
+.foot-line b { color: var(--c-paper-ink); font-weight: 650; }
+.enough { flex: none; min-width: 76px; min-height: 32px; margin-block: -3px; padding: 0 6px; border-radius: 9px; font-size: 13px; font-weight: 600; white-space: nowrap; color: var(--c-paper-ink); box-shadow: inset 0 0 0 1.5px var(--c-paper-line); }
+.enough[data-sure] { background: var(--c-paper-bad); color: #fff; box-shadow: none; }
+
+/* ---------- the letters ---------- */
+.letters { flex: none; display: grid; justify-items: center; gap: clamp(6px, 1.5cqh, 14px); }
+.made, .rack { display: flex; gap: var(--gap); }
+.place { position: relative; width: var(--t); height: var(--t); }
+.place > .part { position: absolute; inset: -8%; width: 116%; height: 116%; max-width: none; }
+.rack .place > .part { opacity: 0.35; }
+.place .tile { --tile: var(--t); position: absolute; isolation: isolate; inset: 0; background: none; color: var(--c-tile-ink); border-radius: 22%; font-family: var(--face); font-weight: 700; font-size: calc(var(--t) * 0.53); transition: scale 0.1s; }
+.place .tile .part { position: absolute; inset: -8%; width: 116%; height: 116%; max-width: none; z-index: -1; }
+.place .tile.given { color: var(--c-given-ink); }
+.tile[data-can]:active { scale: 0.93; }
+@media (hover: hover) { .place .tile[data-can]:hover { scale: 1.05; } }
+.made.wrong { animation: shake-made 0.36s; }
+@keyframes shake-made { 20%, 60% { translate: -7px; } 40%, 80% { translate: 7px; } }
+
+.does { display: flex; justify-content: center; gap: 8px; width: 100%; margin-top: 2px; }
+.does .btn, .does .btn:hover:not(:disabled) { min-height: 46px; padding: 0 14px; background: var(--c-key); color: var(--c-key-ink); font-weight: 600; gap: 6px; }
+@media (hover: hover) { .does .btn[data-can]:hover { filter: brightness(1.08); } }
+.does .btn .icon { width: 18px; height: 18px; }
+.does .btn.only.only { padding: 0 13px; }
+.does .enter[data-can], .does .enter[data-can]:hover:not(:disabled) { background: var(--c-mark); color: var(--c-mark-ink); }
+.does .enter { min-width: 84px; }
+
+/* A low screen, or many players above: what is round the words gives way to them. */
+@container (max-height: 480px) {
+  .anagrams { --t: min((100cqw - (var(--letters) - 1) * var(--gap)) / var(--letters), 12cqh); gap: 7px; }
+  .paper { gap: 5px; border-image-width: 14px; padding: 13px 14px 9px; }
+  .top { gap: 10px; }
+  .foot-line { height: 15px; -webkit-line-clamp: 1; font-size: 12.5px; line-height: 15px; }
+  .letters { gap: 6px; }
+  .after { min-height: calc(var(--t) * 2 + 58px); }
+  .does .btn, .does .btn:hover:not(:disabled) { min-height: 44px; }
+}
+@container (max-width: 345px) {
+  .does { gap: 6px; }
+  .does .btn.btn:not(.only) { padding: 0 10px; }
+}
+
+/* ---------- after ---------- */
+/* As high as the letters were, so that the paper stays as it is. */
+.after { min-height: calc(var(--t) * 2 + 48px + 2 * clamp(6px, 1.5cqh, 14px)); display: grid; align-content: center; justify-items: center; gap: 10px; font-size: 14px; }
+.after p { font-weight: 600; }
+.long { display: flex; gap: var(--gap); }
+.after ul { display: grid; gap: 3px; }
+.after li { display: flex; gap: 8px; }
+.after li b { font-weight: 650; min-width: 3.4em; }
+
+.anagrams-play .extra { gap: 0 7px; flex-wrap: wrap; white-space: nowrap; }
+.anagrams-play .extra.solo:empty { display: none; }
+
+@media (min-width: 900px) { .anagrams-play .status { text-align: left; } }
+
+/* A phone on its side: the letters beside the paper. */
+@container (max-height: 400px) and (min-width: 460px) {
+  .anagrams { flex-direction: row; gap: 14px; --t: min((52cqw - (var(--letters) - 1) * var(--gap)) / var(--letters), 60px); }
+  .paper { height: 100%; min-width: 0; }
+  .letters { width: 52cqw; }
+  /* The paper is narrow and high: the bar has a line of its own. */
+  .top { flex-wrap: wrap; justify-content: space-between; row-gap: 14px; }
+  .bar-so-far { order: 1; flex: 0 0 100%; }
+  .does { gap: 5px; }
+  .does .btn.btn { padding: 0 11px; font-size: 13.5px; }
+  .does .btn:not(.only) .icon { display: none; }
+  .does .enter { min-width: 68px; }
+}
+/* Six players have to fit beside it. */
+@media (max-height: 520px) and (min-width: 560px) { .anagrams-play .seat { min-height: 38px; padding-block: 2px; line-height: 1.1; } }

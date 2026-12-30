@@ -1,0 +1,101 @@
+{
+  "id": "futoshiki",
+  "title": "Futoshiki",
+  "about": "Each digit once in every row and column, and every sign holds.",
+  "kind": "puzzle",
+  "engine": "grids",
+  "tags": [
+    "logic",
+    "solo",
+    "daily"
+  ],
+  "skins": [
+    "porcelain",
+    "slate"
+  ],
+  "how": [
+    {
+      "title": "Goal",
+      "text": "Fill the square so that every row and every column holds each digit once, from 1 to the width of the board."
+    },
+    {
+      "title": "Signs",
+      "text": "A sign between two cells points at the smaller digit."
+    },
+    {
+      "title": "Skyscrapers",
+      "text": "Here digits are the heights of towers. A number at the edge says how many you see from there: a tower hides every lower one behind it. 1 means the tallest stands first; as many as the board is wide means they rise step by step."
+    },
+    {
+      "title": "Look",
+      "text": "A cell that is less than another is never the highest digit, and one that is more is never 1. Start where signs form a chain. You never need to guess."
+    },
+    {
+      "title": "Write",
+      "text": "Tap an empty cell, then a digit. Or tap a digit first, then every cell where it goes. Tap the digit again to let go of it."
+    },
+    {
+      "title": "Notes",
+      "text": "With Notes on, digits go in small: write down what a cell could still be. All notes writes them for you. Arrows move, N turns notes on and off, Backspace clears and Z takes back."
+    },
+    {
+      "title": "Mistakes",
+      "text": "A wrong digit is struck through. You can also choose to be told only when you tap Check, or that the third mistake ends the game."
+    },
+    {
+      "title": "With others",
+      "text": "Race on the same puzzle, each on your own board: first to finish wins. Or fill one board together."
+    }
+  ],
+  "presets": [
+    {
+      "id": "five",
+      "name": "Five",
+      "about": "5 × 5, medium. The usual size."
+    },
+    {
+      "id": "four",
+      "name": "Four",
+      "about": "4 × 4, easy. The place to start.",
+      "options": {
+        "size": 4,
+        "level": "easy"
+      }
+    },
+    {
+      "id": "six",
+      "name": "Six",
+      "about": "6 × 6, medium. Room for longer chains.",
+      "options": {
+        "size": 6
+      }
+    },
+    {
+      "id": "seven",
+      "name": "Seven",
+      "about": "7 × 7, hard. Weigh whole lines at a time.",
+      "options": {
+        "size": 7,
+        "level": "hard"
+      }
+    },
+    {
+      "id": "skyscrapers",
+      "name": "Skyscrapers",
+      "about": "5 × 5. The edge says how many towers you see from there.",
+      "options": {
+        "kind": "towers"
+      }
+    },
+    {
+      "id": "skyline",
+      "name": "Tall Skyline",
+      "about": "6 × 6 towers, hard. Few numbers, much to weigh.",
+      "options": {
+        "size": 6,
+        "kind": "towers",
+        "level": "hard"
+      }
+    }
+  ]
+}

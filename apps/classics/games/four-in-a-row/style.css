@@ -1,0 +1,47 @@
+/* A plain wall, with light from the top left as on the rack. */
+.four-in-a-row-play { --side: 4px; background-image: radial-gradient(130% 100% at 22% 12%, rgb(255 255 255 / 0.1), transparent 55%), radial-gradient(150% 120% at 30% 25%, transparent 55%, rgb(0 0 0 / 0.16)); }
+.rack { width: 100%; height: 100%; display: flex; touch-action: none; }
+.rack .lines { stroke: none; }
+.rack .lines.over { z-index: 560; }
+
+/* What is behind the holes: the wall, in the shade of the rack. */
+.holes circle { fill: var(--c-hole); }
+
+/* It speeds up as it falls, lands with the sound, and bounces twice. */
+.piece.falls:not([data-going]) { scale: 1 !important; opacity: 1 !important; }
+.piece.falls > .part { animation: fall calc(230ms + var(--rows) * 48ms) both; }
+.f1 { --rows: 1; } .f2 { --rows: 2; } .f3 { --rows: 3; } .f4 { --rows: 4; } .f5 { --rows: 5; } .f6 { --rows: 6; } .f7 { --rows: 7; }
+@keyframes fall {
+  0% { translate: 0 calc(var(--rows) * -100% - 32%); animation-timing-function: cubic-bezier(0.45, 0, 0.85, 0.6); }
+  50% { translate: 0 0; animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1); }
+  67% { translate: 0 calc(var(--rows) * -3% - 5%); animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5); }
+  83% { translate: 0 0; animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1); }
+  91% { translate: 0 -2.5%; animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5); }
+  100% { translate: 0 0; }
+}
+/* Taken out: it falls through the foot. */
+.popped .piece[data-going]:not(.held, .ghost) { opacity: 1 !important; scale: 1 !important; }
+.popped .piece[data-going]:not(.held, .ghost) > .part { animation: out 0.32s cubic-bezier(0.45, 0, 0.85, 0.6) both; }
+@keyframes out { 70% { opacity: 1; } to { translate: 0 175%; opacity: 0; } }
+
+/* The disc in hand becomes the one that falls, and the place it was meant for is taken. */
+.piece:is(.held, .ghost)[data-going] { visibility: hidden; }
+.piece.ghost > .part { opacity: 0.42; }
+.piece.pointed > .part { animation: glow 0.7s infinite alternate; }
+.piece > .part { transition: opacity 0.3s 0.45s; }
+.piece.dim > .part { opacity: 0.5; }
+
+.rack .open { fill: none; stroke: var(--c-mark); stroke-width: 0.07; opacity: 0.75; }
+.newest { fill: none; stroke: var(--c-last); stroke-width: 0.05; animation: come 0.2s 0.35s backwards; }
+.hinted { fill: none; stroke: var(--c-mark); stroke-width: 0.07; animation: glow 0.7s infinite alternate; }
+.lit { fill: none; stroke: var(--c-good); stroke-width: 0.1; animation: come 0.3s 0.5s backwards, glow 0.7s 0.8s 2 alternate; }
+.lit.wrong { stroke: var(--c-bad); }
+@keyframes come { from { opacity: 0; } }
+
+.rack .spot[data-can]:hover::before { display: none; }
+.rack .spot:focus-visible { border-radius: calc(var(--u) * 0.2); }
+.out svg { width: calc(var(--u) * 0.72); height: calc(var(--u) * 0.72); padding: 14%; border-radius: 50%; fill: none; stroke: var(--c-table); stroke-width: 0.3; stroke-linecap: round; stroke-linejoin: round; background: var(--c-mark); }
+.out.pointed svg { animation: glow 0.7s infinite alternate; box-shadow: 0 0 0 4px color-mix(in srgb, var(--c-mark) 45%, transparent); }
+
+/* On a phone on its side the result comes up at the right: the rack keeps clear of it. */
+@media (max-height: 500px) and (orientation: landscape) { .rack .board-fit { justify-items: start; } }

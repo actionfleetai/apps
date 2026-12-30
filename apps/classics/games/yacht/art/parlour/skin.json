@@ -1,0 +1,30 @@
+{
+  "name": "Parlour",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["die-5", "die-6"],
+  "parts": {
+    "die-1": {"file": "die-1.webp", "about": "A die that shows one, seen from above. It fills most of the picture", "size": [240, 240]},
+    "die-2": {"file": "die-2.webp", "about": "A die that shows two, seen from above. It fills most of the picture", "size": [240, 240]},
+    "die-3": {"file": "die-3.webp", "about": "A die that shows three, seen from above. It fills most of the picture", "size": [240, 240]},
+    "die-4": {"file": "die-4.webp", "about": "A die that shows four, seen from above. It fills most of the picture", "size": [240, 240]},
+    "die-5": {"file": "die-5.webp", "about": "A die that shows five, seen from above. It fills most of the picture", "size": [240, 240]},
+    "die-6": {"file": "die-6.webp", "about": "A die that shows six, seen from above. It fills most of the picture", "size": [240, 240]},
+    "tray": {"file": "tray.webp", "about": "The tray the dice are rolled in, seen from above, with its rim. It is stretched a little to fit", "size": [1000, 331]},
+    "table": {"file": "table.webp", "about": "The table under everything, edge to edge. Plain enough to read text on", "size": [1000, 1000]}
+  },
+  "colors": {
+    "table": "#2e1f16",
+    "ink": "#f8f0e0",
+    "felt": "#1f4a3a",
+    "mark": "#f2c14e",
+    "on-mark": "#2a1a0f",
+    "last": "#eeb63c",
+    "good": "#9bd48a",
+    "bad": "#c9402c",
+    "paper": "#f4ead2",
+    "paper-ink": "#33261b",
+    "pencil": "#2a5885",
+    "tray-ink": "#f8f0e0"
+  }
+}

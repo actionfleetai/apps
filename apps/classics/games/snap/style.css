@@ -1,0 +1,114 @@
+/* --card is one of the two cards in the middle, --big the button. */
+.snap { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; --card: min(41cqw, 32cqh, 250px); --big: min(60cqw, 34cqh, 270px); }
+
+.middle { position: relative; display: grid; justify-items: center; }
+.two { display: flex; gap: calc(var(--card) * 0.1); }
+.lies { position: relative; width: var(--card); aspect-ratio: 5 / 7; }
+.lies > * { position: absolute; inset: 0; }
+.lies > .slot { width: 100%; height: 100%; opacity: 0.7; }
+.older > .part { filter: brightness(0.8); }
+/* What was paid goes to the bottom, and shows at the edge. */
+.paid { translate: -11% 6%; rotate: -10deg; }
+.paid + .paid { translate: -8% -5%; rotate: 9deg; }
+.last { z-index: 2; }
+/* It is turned over on its way. */
+.last .card-face { animation: turn-up 0.26s ease-out; }
+@keyframes turn-up { from { scale: 0.08 1; } }
+.won :is(.before, .last) > .part { animation: win 0.5s ease-out; box-shadow: 0 0 0 calc(var(--card) * 0.03) var(--c-mark); border-radius: calc(var(--card) * 0.075); }
+@keyframes win { 40% { scale: 1.07; } }
+
+.heap { height: 24px; font-size: 14.5px; line-height: 24px; font-variant-numeric: tabular-nums; }
+.tell { height: 30px; margin-top: 2px; padding: 0 14px; border-radius: 15px; font-size: 15.5px; font-weight: 600; line-height: 30px; white-space: nowrap; max-width: 96cqw; overflow: hidden; text-overflow: ellipsis; }
+.tell:not(:empty) { background: color-mix(in srgb, var(--c-table) 82%, transparent); animation: say 0.2s; }
+.tell.good { background: var(--c-good); color: var(--c-on-good); }
+.tell.bad { background: var(--c-bad); color: var(--c-on-bad); }
+@keyframes say { from { scale: 0.86; opacity: 0; } }
+/* How long the card still lies there, close under the cards. */
+.lasts { z-index: 3; width: var(--card); height: 4px; margin: calc(var(--card) * 0.08 + 2px) 0 2px; }
+.until { display: block; height: 100%; border-radius: 2px; background: var(--c-ink); opacity: 0.55; animation: run-out var(--for) linear forwards; }
+.until[data-still] { animation-play-state: paused; }
+@keyframes run-out { to { scale: 0 1; } }
+
+.reach { display: flex; align-items: center; justify-content: center; gap: min(7cqw, 40px); }
+.snapper { border-radius: 50%; outline-offset: 6px; }
+.big { position: relative; width: var(--big); height: var(--big); }
+.cap { position: absolute; inset: 0; display: grid; place-items: center; transition: filter 0.15s; }
+.cap > * { grid-area: 1 / 1; }
+.cap .part { width: 100%; height: 100%; }
+.cap[data-hit] { animation: hit 0.24s ease-out; }
+@keyframes hit { 25% { scale: 0.9; filter: brightness(0.85); } }
+.word { display: grid; justify-items: center; line-height: 1; color: var(--c-on-button); }
+.big b { font-size: calc(var(--big) * 0.2); font-weight: 800; letter-spacing: -0.02em; }
+.big kbd { margin-top: 6px; font: 500 13px/1 var(--font-sans); }
+.big.off .cap { filter: saturate(0.25) brightness(0.8); }
+.big.off .word { opacity: 0.75; }
+.big.wrong { animation: no 0.35s; }
+@keyframes no { 20%, 60% { translate: -7px; } 40%, 80% { translate: 7px; } }
+
+.by-hand { --big: min(46cqw, 34cqh, 250px); }
+.own.pile { --card: min(27cqw, 21cqh, 150px); box-shadow: none; opacity: 0.72; transition: opacity 0.15s, translate 0.15s; }
+.own.mine-now { opacity: 1; translate: 0 -5%; }
+.own.pile[data-can]::after { inset: -5px -10px -11px -5px; }
+.own .count { inset: auto -14px -16px auto; }
+.own .under { display: block; }
+.own .under .part { width: 100%; height: 100%; filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.35)); }
+
+/* One device: buttons at both ends, those at the far end the other way up. Each has its player's name and cards, so the list of players gives way to them. */
+.shared { justify-content: space-between; --card: min(34cqw, 21cqh, 210px); --pad: min(26cqw, 17cqh, 128px); }
+.shared:is([data-seats='3'], [data-seats='4']) { --pad: min(38cqw, 19cqh, 150px); }
+/* Two have all the height that the cards leave them. */
+.shared[data-seats='2'] { --pad: max(17cqh, min(50cqw, 50cqh - var(--card) * 0.7 - 90px, 190px)); }
+.shared.by-hand { --card: min(34cqw, 19cqh, 210px); --pad: min(26cqw, 16cqh, 128px); }
+@media (max-width: 899px) { .snap-play:has(.shared) :is(.others, .mine > .seat) { display: none; } }
+.shared .centre { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.pads { display: flex; justify-content: space-evenly; gap: 6px; width: 100%; }
+@media (pointer: coarse) { .pads.far .pad { rotate: 180deg; } }
+.pad { position: relative; flex: 0 1 calc(var(--pad) * 1.7); min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; font-size: max(13.5px, var(--pad) * 0.1); line-height: 1.2; }
+.pad .cap { position: relative; inset: auto; width: var(--pad); height: var(--pad); }
+.pad-says { display: grid; justify-items: center; padding: 0 9px; border-radius: 9px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pad:is(.off, .wrong) .cap { filter: saturate(0.25) brightness(0.8); }
+.pad.wrong { animation: no 0.35s; }
+.pad.won .pad-says { background: var(--c-good); color: var(--c-on-good); }
+.pad.wrong .pad-says { background: var(--c-bad); color: var(--c-on-bad); }
+.pad .cap > :not(.part) { font: 800 calc(var(--pad) * 0.2)/1 var(--font-sans); letter-spacing: -0.02em; color: var(--c-on-button); }
+/* A finger needs the word, a keyboard the letter. */
+.pad .cap kbd { display: none; }
+@media (pointer: fine) { .pad .cap b { display: none; } .pad .cap kbd { display: block; font-size: calc(var(--pad) * 0.28); } }
+@media (pointer: coarse) { .big kbd { display: none; } }
+.turn-it { min-height: 44px; }
+
+/* Everyone may play at once, so the ring round every player would say nothing. */
+.snap-play .seat[data-on] { box-shadow: none; }
+.snap-play:has(.by-hand) .seat:has(.next) { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c-ink) 60%, transparent); }
+.extra .left { display: flex; align-items: center; gap: 5px; font-weight: 600; }
+.extra .left .part { height: 19px; border-radius: 2px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-ink) 40%, transparent); }
+.tag { padding: 0 6px; border-radius: 8px; font-size: 12.5px; font-weight: 700; line-height: 18px; box-shadow: inset 0 0 0 1px currentColor; }
+.tag.good { background: var(--c-good); color: var(--c-on-good); box-shadow: none; }
+.tag.bad { background: var(--c-bad); color: var(--c-on-bad); box-shadow: none; }
+.next { font-size: 12.5px; }
+
+/* On its side the button is beside the cards, under the right thumb. */
+@container (min-aspect-ratio: 5 / 4) {
+  .shared .centre { flex-direction: row; gap: 30px; }
+  .snap:not(.shared) { --card: min(24cqw, 48cqh, 250px); --big: min(33cqw, 56cqh, 270px); }
+  @container (max-height: 460px) {
+    .shared[data-seats] { --pad: 16cqh; }
+    .snap:not(.shared) { flex-direction: row; justify-content: center; gap: 5cqw; --card: min(24cqw, 50cqh); --big: min(36cqw, 60cqh); }
+    .by-hand:not(.shared) .reach { flex-direction: column; gap: 14px; --big: min(26cqw, 46cqh); }
+    .by-hand .own.pile { --card: min(14cqw, 25cqh); }
+  }
+}
+/* With more players than one row holds they go into two, so that nobody is out of sight. */
+@media (max-width: 899px) {
+  .snap-play .others:not([data-count='1'], [data-count='2']) {
+    flex-wrap: wrap;
+    > * { flex: 1 1 30%; }
+    &[data-count='4'] > * { flex-basis: 40%; }
+    .seat { padding: 5px 6px; gap: 6px; }
+    .seat .face { width: 24px; height: 24px; }
+    .extra { font-size: 13px; }
+  }
+}
+@media (max-height: 520px) and (min-width: 560px) {
+  .snap-play .others:not([data-count='1'], [data-count='2']) { flex-direction: row; align-content: end; gap: 3px; > * { flex: 1 1 40%; } .seat { min-height: 40px; padding: 2px 4px; } }
+}

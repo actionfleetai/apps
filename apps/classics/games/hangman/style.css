@@ -1,0 +1,69 @@
+.hang {
+  width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  --across: 100cqw; --most: 54px; --gap: 4px;
+}
+.scene { position: relative; flex: 1 1 0; min-height: 0; max-height: 460px; width: 100%; }
+/* The next stage comes over the one before, which is gone only when it is there. */
+.scene .part { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 0.35s 0.25s; }
+.scene .part.on { opacity: 1; transition: opacity 0.35s; z-index: 1; }
+.scene[data-shakes='odd'] { animation: sway-odd 0.5s; }
+.scene[data-shakes='even'] { animation: sway-even 0.5s; }
+@keyframes sway-odd { 25% { transform: rotate(-1.6deg); } 60% { transform: rotate(1.1deg); } }
+@keyframes sway-even { 25% { transform: rotate(1.6deg); } 60% { transform: rotate(-1.1deg); } }
+
+.about { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.pips { display: flex; gap: 7px; }
+.pips i { width: 11px; height: 11px; border-radius: 50%; background: var(--c-pip); border: 1.5px solid var(--c-pip); transition: 0.3s; }
+.pips [data-gone] { background: transparent; border-color: color-mix(in srgb, var(--c-ink) 60%, transparent); scale: 0.62; }
+.clue { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; text-align: center; }
+.clue:empty { display: none; }
+
+.word { display: flex; justify-content: center; gap: var(--gap); --w: min(var(--most), (var(--across) + var(--gap)) / var(--n) - var(--gap)); --h: max(var(--w) * 1.2, min(var(--w) * 1.5, 38px)); }
+.word .tile { width: var(--w); height: var(--h); aspect-ratio: auto; border-radius: 0; font-size: min(var(--w) * 0.78, var(--h) * 0.62); background: none center / 100% 100% no-repeat; transition: none; }
+.word .found { background-image: var(--tile-picture); color: var(--c-tile-ink); }
+.word .blank { background-image: var(--blank-picture); color: var(--c-ink); }
+.word .new { animation: lands 0.36s cubic-bezier(0.3, 1.5, 0.6, 1) backwards; }
+.word .next { animation: glow 0.7s infinite alternate; }
+@keyframes lands { from { transform: translateY(-55%) scale(1.25); opacity: 0; } }
+/* The whole word is there: a wave goes through it. */
+.word.won > span { animation: hop 0.45s calc(0.35s + var(--at) * 0.06s) ease-in-out; }
+@keyframes hop { 40% { transform: translateY(-16%); } }
+.word.small { --most: 34px; }
+
+.foot { width: 100%; display: grid; justify-items: center; align-content: center; min-height: calc(3 * clamp(42px, 9cqh, 56px) + 18px); padding-top: 4px; }
+.hang .key { box-shadow: 0 1px 2px rgb(0 0 0 / 0.18); }
+.hang .key:disabled { opacity: 0.5; }
+.hang .key.right { background: var(--c-right); color: var(--c-right-ink); opacity: 1; box-shadow: none; }
+/* Struck out, on what is left of its key. */
+.hang .key.none { background: linear-gradient(to top right, transparent calc(50% - 1px), currentColor calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) center / 70% 60% no-repeat, color-mix(in srgb, var(--c-ink) 12%, transparent); color: var(--c-ink); opacity: 0.55; box-shadow: none; }
+.hang .key.hinted { background: var(--c-mark); color: var(--c-mark-ink); animation: beckons 0.6s infinite alternate ease-in-out; }
+@keyframes beckons { to { transform: scale(1.12); } }
+.foot[data-ready] .key.long:first-child { background: var(--c-mark); color: var(--c-mark-ink); }
+.after { display: grid; gap: 12px; justify-items: center; text-align: center; font-size: 15px; font-weight: 600; animation: rise 0.3s; }
+
+/* Three others on a phone: how much of the word they have is all that fits. */
+.hangman-play .others[data-count='3'] .left { display: none; }
+@media (min-width: 700px) { .hangman-play .others[data-count='3'] .left { display: inline; } }
+
+@container (min-width: 700px) and (min-height: 560px) {
+  .hang { --across: min(100cqw, 860px); --most: 66px; --gap: 6px; gap: 12px; }
+  .clue { font-size: 21px; }
+}
+/* A small phone: the picture needs every line it can get. */
+@container (max-height: 430px) {
+  .hang { --most: 44px; gap: 6px; }
+  .about { flex-direction: row; gap: 10px; }
+  .about .pips { gap: 3px; }
+  .about .pips i { width: 9px; height: 9px; }
+  .clue { font-size: 15px; }
+}
+/* A phone on its side: the picture beside the word and the letters. */
+@container (max-height: 400px) and (min-width: 460px) {
+  .hang { display: grid; grid-template: 1fr auto auto 1fr / 36cqw minmax(0, 1fr); gap: 6px 12px; --across: calc(64cqw - 12px); --most: 40px; }
+  .scene { grid-row: 1 / -1; grid-column: 1; align-self: stretch; }
+  .about, .hang > .clue, .hang > .word { grid-column: 2; justify-self: center; align-self: end; }
+  .foot { grid-column: 2; }
+}
+
+/* Four ways to play have to fit beside their label on a phone. */
+@media (max-width: 480px) { .setup [aria-label='Play'] button { padding: 0 3px; font-size: 13px; } }

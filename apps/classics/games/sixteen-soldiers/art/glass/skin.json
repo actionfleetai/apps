@@ -1,0 +1,24 @@
+{
+  "name": "Swirled Glass",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["light", "dark"],
+  "parts": {
+    "light": {"file": "light.webp", "about": "A soldier of the light side, the lighter in colour, with rings or a coil, from above. It is 0.8 of a cell wide", "size": [192, 192]},
+    "dark": {"file": "dark.webp", "about": "A soldier of the dark side, the darker in colour, with white spots, from above. It is 0.8 of a cell wide", "size": [192, 192]},
+    "soldiers-board": {"file": "soldiers-board.webp", "about": "The board from above, edge to edge: the points are a cell apart, and the outer ones 0.66 cells from the edge", "size": [685, 1200]},
+    "alquerque-board": {"file": "alquerque-board.webp", "about": "The board from above, edge to edge: the points are a cell apart, and the outer ones 0.66 cells from the edge", "size": [900, 900]},
+    "hourglass-board": {"file": "hourglass-board.webp", "about": "The board from above, edge to edge: the points are a cell apart, and the outer ones 0.66 cells from the edge", "size": [900, 900]},
+    "table": {"file": "table.webp", "about": "Behind everything: a cloth", "size": [1100, 1100]}
+  },
+  "colors": {
+    "table": "#cfdcd6",
+    "ink": "#1f2f33",
+    "mark": "#a3206e",
+    "last": "#2a8f83",
+    "good": "#2f7a43",
+    "bad": "#b3301f",
+    "prey": "#c22a1a",
+    "stop": "#ffffff"
+  }
+}

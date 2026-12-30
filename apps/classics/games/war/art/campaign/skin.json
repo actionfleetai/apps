@@ -1,0 +1,20 @@
+{
+  "name": "Campaign",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["war", "spades-king"],
+  "from": ["cards/classic", "tops/felt-wine"],
+  "parts": {
+    "war": {"file": "war.webp", "about": "Two crossed swords: a war has broken out", "size": [256, 256]},
+    "crown": {"file": "crown.webp", "about": "A crown, seen from above: it lies on the card that won", "size": [160, 128]}
+  },
+  "colors": {
+    "table": "#6f2735",
+    "ink": "#f8eddc",
+    "mark": "#ffd27a",
+    "on-mark": "#33200a",
+    "last": "#e0a94e",
+    "good": "#c2e39c",
+    "bad": "#ffa08a"
+  }
+}

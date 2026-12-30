@@ -1,0 +1,178 @@
+/* --pile is a card in the piles, --card one in your grid. Both come from the room there is. */
+.golf {
+  --pile: min(19cqw, 15.5cqh, 122px); --gap: min(2.4cqw, 1.8cqh, 14px);
+  /* What is left for the grid once the piles, the line of news and the foot have theirs. */
+  --room: calc(100cqh - var(--pile) * 1.4 - 98px);
+  --card: min(calc((100cqw - var(--gap) * (var(--cols) - 1)) / var(--cols)), calc((var(--room) - var(--gap) * (var(--rows) - 1)) / var(--rows) / 1.4), 176px);
+  width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+}
+.golf button { user-select: none; -webkit-user-select: none; }
+.golf .piles { flex: none; gap: calc(var(--pile) * 0.36); padding-bottom: 20px; }
+
+/* Between the piles: the flag, or the card in your hand. */
+.middle { position: relative; width: calc(var(--pile) * 1.12); height: calc(var(--pile) * 1.4); display: grid; place-items: center; }
+.middle .flag { position: absolute; bottom: calc(var(--pile) * -0.08); height: calc(var(--pile) * 1.5); width: auto; max-width: none; }
+.middle p { position: absolute; top: calc(100% + 2px); white-space: nowrap; font-size: 14px; line-height: 20px; font-weight: 600; }
+.middle .late { padding: 0 9px; border-radius: 10px; background: var(--c-mark); color: var(--c-on-mark); }
+.held { translate: 0 -4%; z-index: 3; box-shadow: 0 0 0 3px var(--c-mark), 0 8px 18px rgb(0 0 0 / 0.35); }
+.news { height: 20px; font-size: 14px; line-height: 20px; white-space: nowrap; animation: fade 0.25s; }
+
+/* Your grid. */
+.grid { flex: none; display: grid; grid-template-columns: repeat(var(--cols), var(--card)); gap: var(--gap); }
+.place { position: relative; border-radius: calc(var(--card) * 0.075); }
+@media (hover: hover) { .grid .card[data-can]:hover { translate: none; } .place.able:hover::after { box-shadow: 0 0 0 5px var(--c-mark); } }
+.place.able::after { transition: box-shadow 0.12s; content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 2.5px var(--c-mark); pointer-events: none; }
+.place.last { box-shadow: 0 0 0 3px var(--c-last); }
+.place.hinted::after { box-shadow: 0 0 0 4px var(--c-mark), inset 0 0 0 100vmax color-mix(in srgb, var(--c-mark) 28%, transparent); animation: glow 0.9s infinite alternate; }
+.place .marker { position: absolute; z-index: 1; left: 31%; top: 36%; width: 38%; height: auto; pointer-events: none; animation: lay 0.3s 0.3s backwards; }
+.turned > .part { animation: show-face 0.34s; }
+@keyframes show-face { from { transform: rotateY(90deg) scale(1.05); } }
+@keyframes lay { from { scale: 1.8; opacity: 0; } }
+/* What only memory shows is not on the table: paler, and with a dashed edge. */
+.kept > .part { filter: saturate(0.4) brightness(0.8); }
+.kept::before, .small.kept::after { content: ''; position: absolute; z-index: 1; inset: 0; border-radius: inherit; border: 2px dashed var(--c-ink); }
+
+.foot { flex: none; width: 100%; min-height: 26px; display: grid; justify-items: center; }
+.golf[data-looks] { --room: calc(100cqh - var(--pile) * 1.4 - 118px); }
+.golf[data-looks] .foot { min-height: 46px; align-items: end; }
+.sums { display: grid; grid-template-columns: repeat(var(--cols), var(--card)); gap: var(--gap); }
+.sums li { height: 24px; text-align: center; font-size: 15px; line-height: 24px; font-variant-numeric: tabular-nums; }
+.golf .btn { min-height: 44px; padding: 0 22px; }
+.golf .btn:not(.main) { color: inherit; background: color-mix(in srgb, var(--c-ink) 16%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 40%, transparent); }
+.golf .btn.main, .golf .btn.main:hover:not(:disabled) { background: var(--c-mark); color: var(--c-on-mark); }
+.golf .btn.hinted { outline: 3px solid var(--c-mark); outline-offset: 3px; animation: glow 0.9s infinite alternate; }
+
+/* The scorecard, once a hole is over: a line of 26 px for each player. */
+.golf[data-phase='count'] { --room: calc(100cqh - var(--lines) * 26px - 160px); gap: 10px; }
+.scorecard { flex: none; width: 100%; display: grid; justify-items: center; gap: 8px; animation: fade 0.3s; }
+.scorecard h2 { font-size: 15.5px; text-align: center; }
+.scorecard table { width: min(100%, 520px); border-collapse: collapse; table-layout: fixed; border-radius: 10px; font-size: 13.5px; font-variant-numeric: tabular-nums; background: color-mix(in srgb, var(--c-ink) 11%, transparent); }
+.scorecard :is(th, td) { height: 26px; padding: 0; text-align: center; font-weight: 400; }
+.scorecard thead th { font-size: 12.5px; opacity: 0.85; }
+.scorecard :is(th, td):first-child { width: 24%; padding-left: 10px; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scorecard :is(th, td):last-child { width: 13%; font-size: 15px; }
+.scorecard tbody tr { border-top: 1px solid color-mix(in srgb, var(--c-ink) 16%, transparent); }
+.scorecard [data-best] :is(th, b) { font-weight: 700; color: var(--c-good); }
+.scorecard [data-now] { background: color-mix(in srgb, var(--c-ink) 10%, transparent); }
+.lowest { display: inline-block; min-width: 22px; padding: 0 3px; border-radius: 11px; line-height: 20px; box-shadow: inset 0 0 0 1.5px currentColor; }
+
+/* The others: their grids beside their names, with only what counts on each card. */
+.grid-small { display: grid; grid-template-columns: repeat(var(--cols), var(--small, 32px)); gap: 3px; }
+.small { position: relative; width: var(--small, 32px); aspect-ratio: 5 / 6.4; display: grid; place-items: center; border-radius: 4px; overflow: hidden; }
+.extra .small > .part { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.small.shown { background: var(--c-face); color: var(--c-black); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-black) 26%, transparent); }
+.small.red { color: var(--c-red); }
+.small b { font-size: calc(var(--small, 32px) * 0.62); font-weight: 700; letter-spacing: -0.06em; line-height: 1; animation: show-face 0.34s; }
+.small.last { outline: 2px solid var(--c-last); outline-offset: 0.5px; }
+/* Cancelled: struck through, so that it is not told by its colour alone. */
+.small.gone b { opacity: 0.45; }
+.small.gone::before { content: ''; position: absolute; z-index: 1; left: 8%; right: 8%; top: calc(50% - 1px); height: 2.5px; border-radius: 1px; rotate: -38deg; background: currentColor; }
+.holds { rotate: 6deg; filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.45)); }
+.tells { display: flex; gap: 10px; white-space: nowrap; font-size: 13px; }
+.tells b { font-size: 15px; font-weight: 700; }
+
+/* Three or more at a phone's table: once a hole is counted, your grid is as small as theirs, to leave room for the scorecard. */
+.grid-small.again { display: none; }
+@media (max-width: 899px) and (min-height: 521px) {
+  .crowded > :is(.grid, .foot) { display: none; }
+  .six-card-golf-play:has(.crowded) .grid-small.again { display: grid; }
+  .six-card-golf-play .mine .extra { --small: 28px; }
+  .six-card-golf-play .mine .extra:has(.grid-small:not(.again)), .six-card-golf-play:has(.crowded) .mine .extra { flex: 1; flex-direction: row-reverse; justify-content: space-between; }
+}
+.six-card-golf-play .others .extra { flex: 1; justify-content: flex-end; }
+.six-card-golf-play .others[data-count='1'] .tells { order: -1; margin-right: auto; }
+@media (max-width: 899px) and (min-height: 521px) {
+  .six-card-golf-play .others[data-count='1'] { --small: 34px; }
+  .six-card-golf-play .others:not([data-count='1']) {
+    flex-wrap: wrap; --small: min(8vw, 34px);
+    > * { flex: 1 0 30%; }
+    .seat { display: grid; grid-template: 'face name' 22px 'extra extra' auto / 22px minmax(0, 1fr); gap: 2px 6px; padding: 5px 6px; }
+    .seat .face { width: 22px; height: 22px; font-size: 12px; }
+    .seat-name { display: contents; }
+    .seat-name > b { font-size: 13.5px; align-self: center; }
+    .extra { grid-area: extra; flex-direction: column; gap: 3px; }
+    .holds { position: absolute; z-index: 2; top: -3px; right: 3px; --small: 26px; }
+    .tells { line-height: 17px; }
+  }
+  /* Two abreast: the grid stands beside the name. */
+  .six-card-golf-play .others:is([data-count='2'], [data-count='4']) {
+    --small: min(7.4vw, 30px);
+    > * { flex-basis: 40%; }
+    .seat { grid-template: 'face grid' 22px 'name grid' 18px 'tells grid' 1fr / minmax(0, 1fr) auto; gap: 1px 6px; }
+    .seat > .face { grid-area: face; }
+    .seat-name > b { grid-area: name; }
+    .extra { display: contents; }
+    .grid-small { grid-area: grid; }
+    .tells { grid-area: tells; align-self: start; flex-direction: column; gap: 0; }
+    .holds { top: 3px; right: auto; left: 34px; }
+  }
+}
+/* Nine cards for five or six: theirs are smaller still, or yours would not be the large ones. */
+@media (min-width: 900px) and (min-height: 521px) {
+  .six-card-golf-play:has(.others:is([data-count='4'], [data-count='5'])) .grid-small:has(.small:nth-child(9)) { --small: 19px; gap: 2px; }
+}
+@media (max-width: 899px) and (min-height: 521px) {
+  .six-card-golf-play:has(.others:is([data-count='4'], [data-count='5'])) .grid-small:has(.small:nth-child(9)) { --small: 20px; }
+}
+@media (max-width: 899px) and (min-height: 521px) and (max-height: 700px) {
+  .six-card-golf-play .others:not([data-count='1'], [data-count='2']) { --small: min(6.6vw, 24px); }
+  .six-card-golf-play:has(.others:is([data-count='4'], [data-count='5'])) .grid-small:has(.small:nth-child(9)) { --small: 17px; gap: 2px; }
+  .six-card-golf-play:has(.crowded):has(.others:is([data-count='4'], [data-count='5'])) .others .grid-small { display: none; }
+  .six-card-golf-play .others:not([data-count='1'], [data-count='2'], [data-count='4']) .tells { gap: 6px; font-size: 12px; b { font-size: 13.5px; } }
+}
+/* Where the players stand at the side: the grid at the right of each, the name over the points at its left. */
+@media (min-width: 900px), (max-height: 520px) and (min-width: 560px) {
+  .six-card-golf-play :is(.others, .mine:has(.grid-small:not(.again))) {
+    --small: 36px;
+    .seat .seat-name { display: grid; grid-template: 'name grid' auto 'tells grid' auto / minmax(0, 1fr) auto; align-content: center; gap: 1px 8px; }
+    .seat-name > b { grid-area: name; align-self: end; }
+    .extra { display: contents; }
+    .grid-small { grid-area: grid; }
+    .tells { grid-area: tells; align-self: start; flex-wrap: wrap; gap: 0 10px; }
+    .holds { position: absolute; z-index: 2; top: -4px; right: -3px; --small: 27px; }
+    &:is([data-count='4'], [data-count='5']) { --small: 27px; }
+  }
+}
+@media (max-height: 520px) and (min-width: 560px) {
+  .six-card-golf-play :is(.others, .mine:has(.grid-small:not(.again))) {
+    --small: 21px;
+    .seat { padding: 3px 6px; gap: 6px; }
+    .tells { font-size: 12px; line-height: 15px; flex-direction: column; }
+    &.others:not([data-count='1'], [data-count='2']) {
+      --small: 18px; display: grid; grid: auto-flow max-content / repeat(3, minmax(0, 1fr)); align-content: safe end; gap: 4px;
+      .seat { padding: 3px 1px; }
+      .seat .face, .tells { display: none; }
+      .seat .seat-name { grid-template: 'name' auto 'grid' auto / minmax(0, 1fr); justify-items: center; font-size: 12px; }
+    }
+  }
+  /* The large grid passes round on one device, and the smallest cards keep all six names on the screen. */
+  .six-card-golf-play:has(.others:is([data-count='4'], [data-count='5'])) :is(.others, .mine .extra) { --small: 15px !important; }
+  .six-card-golf-play:has(.others:is([data-count='4'], [data-count='5'])) {
+    .seat { min-height: 0; }
+    .small b { font-size: 10px; }
+    .small.gone::before { height: 1.5px; }
+    .grid-small:has(.small:nth-child(9)) { --small: 13px; gap: 2px; }
+    .others:has(.small:nth-child(9)) .seat { padding: 1px; }
+    .mine .seat { padding-block: 2px; }
+  }
+  .six-card-golf-play:has(.crowded):has(.others:is([data-count='4'], [data-count='5'])) .seat .grid-small { display: none; }
+  .six-card-golf-play:has(.crowded):has(.others:is([data-count='4'], [data-count='5'])) .others .seat .tells { display: flex; grid-area: grid; flex-direction: column; }
+}
+/* Wide and low, as on a phone on its side or with many players on a small one: the piles stand beside your grid. */
+@container (max-height: 430px) and (min-aspect-ratio: 5 / 4) {
+  .golf:not([data-phase='count']) {
+    --pile: min(13cqw, 26cqh); --room: calc(100cqh - 32px); --card: min(calc((54cqw - var(--gap) * 2) / var(--cols)), calc((var(--room) - var(--gap) * (var(--rows) - 1)) / var(--rows) / 1.4));
+    display: grid; grid: 'piles grid' minmax(0, 1fr) 'news foot' auto / minmax(0, 44cqw) minmax(0, 1fr); place-items: center;
+    &[data-looks] { --room: calc(100cqh - 52px); }
+    .piles { grid-area: piles; gap: calc(var(--pile) * 0.12); }
+    .news { grid-area: news; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+    .grid { grid-area: grid; align-self: end; }
+    .foot { grid-area: foot; }
+  }
+}
+@container (max-height: 430px) and (min-width: 520px) {
+  .golf[data-phase='count'] { --room: calc(100cqh - 40px); --card: min(12cqw, calc((var(--room) - var(--gap) * (var(--rows) - 1)) / var(--rows) / 1.4)); display: grid; grid: 'card grid' minmax(0, 1fr) 'card foot' auto / minmax(0, 1fr) auto; column-gap: 16px; place-items: center; }
+  .scorecard { grid-area: card; }
+  .golf[data-phase='count'] .grid { grid-area: grid; }
+  .golf[data-phase='count'] .foot { grid-area: foot; }
+}

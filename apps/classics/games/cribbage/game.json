@@ -1,0 +1,26 @@
+{
+  "id": "cribbage",
+  "title": "Cribbage",
+  "about": "Play to 31, count fifteens, pairs and runs, and race your pegs round the board.",
+  "kind": "cards",
+  "engine": "melds",
+  "tags": ["two players", "counting", "classic"],
+  "skins": ["walnut", "lake"],
+  "how": [
+    { "title": "Goal", "text": "Be the first to bring a peg to the last hole of the board: 121 points, or 61 in the short game. The game ends the moment somebody gets there." },
+    { "title": "The crib", "text": "You get six cards and put two of them in the crib, face down. So does the other player. The crib counts for the dealer, and players take turns at dealing. Then a card is turned up, the starter. If it is a jack, the dealer scores 2." },
+    { "title": "Play to 31", "text": "In turn, each plays a card, and the cards are added up: face cards count 10, aces 1. You score 2 for making 15, 2 for a pair, 6 for three of a kind, 12 for four, and a point for each card of a run. A run may lie in any order: 5 3 4." },
+    { "title": "Go", "text": "The count may not pass 31. If none of your cards fits it is a go, and the others play on while they can. The last card before 31 scores 1, exactly 31 scores 2. Then it starts again from nothing, until all cards are played." },
+    { "title": "Count the hands", "text": "Then each hand is counted together with the starter, first that of the player on the dealer’s left, then the dealer’s own, then the crib. All combinations count, and a card may be in several." },
+    { "title": "What counts", "text": "2 for every way to make 15. 2 for a pair, 6 for three of a kind, 12 for four. A point a card for a run of three or more. 4 for four cards of one suit in the hand, 5 with the starter; in the crib only five count. 1 for the jack of the starter’s suit." },
+    { "title": "Skunk", "text": "Two lines cross the board. A player who is not past the last of them when the other wins is skunked, and before the first it is a double skunk." },
+    { "title": "Variants", "text": "With three players each gets five cards and lays one away. With five cards for two, the hand is three cards, the play ends at the first 31 or go, and whoever does not deal first starts with 3 points. In Muggins you say what your hand is worth, and any mistake goes to the next player." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Six cards each, two to the crib, first to 121." },
+    { "id": "short", "name": "Short 61", "about": "Half the way: first to 61.", "options": { "to": 61 } },
+    { "id": "five", "name": "Five Cards", "about": "The oldest game: small hands, a short play, first to 61.", "options": { "to": 61, "cards": 5 } },
+    { "id": "three", "name": "Three Players", "about": "Five cards each, one to the crib, and every seat for itself.", "seats": 3 },
+    { "id": "muggins", "name": "Muggins", "about": "Say what your hand is worth. What you miss goes to the other.", "options": { "count": "muggins" } }
+  ]
+}

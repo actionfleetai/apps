@@ -1,0 +1,26 @@
+{
+  "id": "cryptogram",
+  "title": "Cryptogram",
+  "about": "A saying in a secret code. Work out which letter stands for which.",
+  "kind": "words",
+  "tags": ["words", "letters", "code", "daily", "alone", "race"],
+  "skins": ["letter", "brass"],
+  "how": [
+    { "title": "Goal", "text": "Read the saying. Every letter in it was changed for another one, always the same: if K stands for E once, every K is an E." },
+    { "title": "Write a letter", "text": "The code is under each place. Tap a place, and all places with the same code light up. Then type the letter you think it is: it goes in all of them." },
+    { "title": "Two rules", "text": "Two codes never stand for the same letter, and no letter stands for itself: with numbers, A is never 1 and B is never 2. A letter you use again moves to its new place, unless it is known to be right." },
+    { "title": "Where to begin", "text": "A word of one letter is nearly always A or I. The most common word of three is THE. After an apostrophe there is mostly an S or a T." },
+    { "title": "Count", "text": "Shows how often each code comes. The most common ones are often E, T, A or O. On a small screen it covers the keys: tap a place and they are back." },
+    { "title": "Wrong letters", "text": "A wrong letter is crossed out at once. In Hard, and in the puzzle of the day, nothing is said until every letter is in." },
+    { "title": "The end", "text": "When every letter is right, the sheet gets its seal and you see whose words they are." },
+    { "title": "With others", "text": "Race: everyone has the same saying, and whoever reads it first wins. Together: everyone writes on one sheet." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Two letters to begin with. Wrong ones are crossed out." },
+    { "id": "easy", "name": "Easy", "about": "Four letters to begin with.", "options": { "given": 4 } },
+    { "id": "hard", "name": "Hard", "about": "No letter given, and nobody tells you what is wrong.", "options": { "given": 0, "shown": false } },
+    { "id": "numbers", "name": "Numbers", "about": "Each letter is a number from 1 to 26.", "options": { "code": "numbers" } },
+    { "id": "short", "name": "Short", "about": "A few words only: quick to write, and less to go by.", "options": { "length": "short" } },
+    { "id": "long", "name": "Long", "about": "A longer saying, without a letter given.", "options": { "length": "long", "given": 0 } }
+  ]
+}

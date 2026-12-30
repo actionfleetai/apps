@@ -1,0 +1,27 @@
+{
+  "id": "shogi",
+  "title": "Shogi",
+  "about": "Japanese chess, where every piece you take fights on for you.",
+  "kind": "board",
+  "tags": ["strategy", "two players", "clock"],
+  "skins": ["kaya", "pictures"],
+  "licenses": [{ "file": "brush.woff2", "license": "OFL-1.1", "from": "The Yuji Project Authors, Yuji Boku, https://github.com/Kinutafontfactory/Yuji" }],
+  "how": [
+    { "title": "Goal", "text": "Attack the enemy king so that no move can save it. That is checkmate, and it wins. An attack on the king is check: whoever is in check must get out of it, and you may never leave your own king open to be taken." },
+    { "title": "Moving", "text": "Tap a piece to see its name and where it may go, then tap a square, or drag it there. Each piece points at the enemy. Land on an enemy piece to take it." },
+    { "title": "Dropping", "text": "What you take goes into your tray. Instead of moving, put a piece from your tray on an empty square, as your own. It starts with its plain side up, even in the far rows, and must have a square to move to." },
+    { "title": "The pieces", "text": "The king goes one square any way. Gold goes one square, but not diagonally back. Silver goes one square ahead or diagonally. The rook goes straight and the bishop diagonally, as far as it is free. The lance goes only ahead, the pawn one square ahead. The knight jumps two ahead and one to the side." },
+    { "title": "Promoting", "text": "A piece that moves into, within or out of the three far rows (on 5 × 5 the last row) may turn over. Rook and bishop then also go one square any way. Pawn, lance, knight and silver then move like gold. A piece that is taken turns back. A piece that could never move again has to turn over." },
+    { "title": "Pawns from your tray", "text": "Not in a column where you have a pawn that is not promoted, and not to give checkmate at once." },
+    { "title": "Other ends", "text": "The same position four times is a draw, but whoever gave check all the way round loses. A player with no move left loses. After 500 moves it is a draw, once the checks stop. On 9 × 9, a king that is in the three far rows with ten other pieces, and not in check, can win by points. Pieces there and in the tray count five for a rook or bishop and one for any other. Who moved first needs 28, the other 27. A button appears when you have them." },
+    { "title": "Skins", "text": "If the Japanese signs are new to you, choose Pictures under Look and sound: its dots show how each piece moves." }
+  ],
+  "presets": [
+    { "id": "standard", "name": "Standard", "about": "The whole game, 9 × 9 with twenty pieces each. No clock." },
+    { "id": "mini", "name": "Mini 5 × 5", "about": "Six pieces each and all the same rules. The best way to learn.", "options": { "size": 5 } },
+    { "id": "handicap", "name": "Handicap", "about": "White plays without rook and bishop, and moves first.", "options": { "handicap": "two" } },
+    { "id": "rook", "name": "Rook Handicap", "about": "White plays without the rook, and moves first.", "options": { "handicap": "rook" } },
+    { "id": "blitz", "name": "Blitz 5+3", "about": "Five minutes each, and three seconds more for every move.", "clock": { "base": 300000, "plus": 3000 } },
+    { "id": "mini-blitz", "name": "Mini Blitz 2+2", "about": "5 × 5, two minutes each, and two seconds more for every move.", "options": { "size": 5 }, "clock": { "base": 120000, "plus": 2000 } }
+  ]
+}

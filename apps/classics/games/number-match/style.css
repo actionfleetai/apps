@@ -1,0 +1,102 @@
+.number-match-play { --side: 8px; }
+.take { --edge: 9px; --cell: min(calc((100cqw - 2 * var(--edge)) / var(--cols)), 62px); width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+
+/* ---------- the sheet ---------- */
+/* The frame is one picture in nine pieces: the corners stay as they are and the sides are drawn out. */
+.take .pad { position: relative; flex: 1 1 0; min-height: 0; border: var(--edge) solid transparent; border-image-slice: 34; border-image-width: 1; filter: drop-shadow(0 4px 7px rgb(0 0 0 / 0.34)); }
+.take .scroll { position: relative; width: calc(var(--cell) * var(--cols)); height: 100%; display: flex; flex-direction: column; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; background: var(--c-sheet); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.take .scroll::-webkit-scrollbar { display: none; }
+.take .row, .take .blank { background-size: calc(var(--cell) * 9) calc(var(--cell) * 9); }
+.take .row { position: relative; flex: none; display: flex; height: var(--cell); transition: height 0.34s 0.42s cubic-bezier(0.4, 0, 0.2, 1); }
+/* Some room to write is always in sight. */
+.take .blank { flex: 1 0 var(--cell); }
+/* A fold: a thin strip of the sheet, with the last of the strike to be seen. */
+.take .row::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.2s 0.62s; background: linear-gradient(transparent 40%, color-mix(in srgb, var(--c-strike) 62%, transparent) 40% 62%, transparent 62%) center / 96% 100% no-repeat, linear-gradient(var(--c-fold-light), transparent 40%, var(--c-fold)); }
+.take .row[data-folded] { height: 7px; overflow: hidden; }
+.take .row[data-folded]::after { opacity: 1; }
+.take .row[data-folded] .digit { opacity: 0; transition: opacity 0.2s 0.5s; }
+
+.take .digit { position: relative; flex: none; width: var(--cell); height: var(--cell); display: grid; place-items: center; border-radius: 16%; }
+.take .digit[data-can] { cursor: pointer; }
+.take .digit > .part { grid-area: 1 / 1; width: 100%; height: 100%; rotate: var(--tilt); pointer-events: none; }
+.take .digit > .ring { position: absolute; inset: -7%; width: 114%; height: 114%; rotate: none; animation: ringed 0.16s ease-out; }
+@keyframes beckon { from { opacity: 0.62; } to { scale: 1.06; } }
+@keyframes ringed { from { scale: 1.25; opacity: 0; } }
+.take .digit[aria-pressed='true'], .take .digit[data-hint] { z-index: 2; }
+.take .digit[aria-pressed='true'] > .part:first-child { scale: 1.08; transition: scale 0.12s; }
+.take .digit[data-hint] > .ring { animation: beckon 0.7s infinite alternate ease-in-out; }
+.take .digit:focus-visible { outline: 3px solid var(--c-chosen); outline-offset: -3px; z-index: 3; }
+@media (hover: hover) { .take .digit[data-can]:not([aria-pressed='true']):hover { background: color-mix(in srgb, var(--c-chosen) 20%, transparent); } }
+.take .digit.no > .part:first-child { animation: shake-a 0.34s; }
+.take .digit.no.n1 > .part:first-child { animation-name: shake-b; }
+@keyframes shake-a { 20%, 60% { translate: -7% 0; } 40%, 80% { translate: 7% 0; } }
+@keyframes shake-b { 20%, 60% { translate: -7% 0; } 40%, 80% { translate: 7% 0; } }
+.take .digit.new > .part { animation: written 0.26s var(--late) backwards ease-out; }
+/* A block is set down whole. */
+.take[data-skin='blocks'] .digit.new > .part { animation-name: laid; }
+@keyframes laid { from { opacity: 0; scale: 1.3; translate: 0 -14%; } }
+@keyframes written { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.take .digit.now > .was { opacity: 0; animation: gone 0.4s 0.16s backwards ease-in; }
+@keyframes gone { from { opacity: 1; } }
+.take .digit.now > .line { animation: strike 0.3s 0.16s backwards ease-out; }
+@keyframes strike { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* From one digit to the other, past whatever is struck between them. */
+.take .trace { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; stroke: var(--c-chosen); stroke-width: calc(var(--cell) * 0.11); stroke-linecap: round; z-index: 1; opacity: 0; }
+.take .trace path { stroke-dasharray: 1; }
+.take .trace.struck { animation: fades 0.62s; }
+.take .trace.struck path { animation: drawn 0.24s ease-out; }
+.take .trace.hint { opacity: 0.5; }
+@keyframes drawn { from { stroke-dashoffset: 1; } }
+@keyframes fades { 0%, 60% { opacity: 0.7; } }
+
+/* More of the sheet above or below. */
+.take .pad::before, .take .pad::after { content: ''; position: absolute; z-index: 5; left: 0; right: 0; height: 26px; pointer-events: none; opacity: 0; transition: opacity 0.2s; }
+.take .pad::before { top: 0; background: linear-gradient(var(--c-fold), transparent); }
+.take .pad::after { bottom: 0; background: linear-gradient(transparent, var(--c-fold)); }
+.take .pad[data-up]::before, .take .pad[data-down]::after { opacity: 1; }
+.take .said { position: absolute; z-index: 6; left: 50%; bottom: 10px; width: max-content; max-width: 94%; padding: 9px 15px; border-radius: 13px; background: var(--c-act); color: var(--c-act-ink); font-size: 14.5px; font-weight: 500; line-height: 1.25; text-align: center; box-shadow: 0 3px 12px rgb(0 0 0 / 0.3); translate: -50% 12px; opacity: 0; pointer-events: none; transition: 0.16s; }
+.take .said[data-on] { translate: -50% 0; opacity: 1; }
+
+/* ---------- below it ---------- */
+.take .desk { flex: none; width: min(100%, 460px); display: grid; gap: 8px; }
+.take .families { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+.take .families li { display: flex; align-items: center; justify-content: space-between; gap: 4px; height: 30px; padding: 0 clamp(5px, 2cqw, 9px); border-radius: 9px; background: color-mix(in srgb, var(--c-ink) 12%, transparent); font-size: 13.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.take .families b { font-weight: 700; font-size: 15px; }
+.take .families [data-done] b { color: var(--c-good); }
+.take .acts { display: flex; gap: 8px; }
+.take .act { flex: 1; min-height: 48px; display: grid; place-content: center; gap: 1px; padding: 4px 10px; border-radius: 13px; line-height: 1.2; background: color-mix(in srgb, var(--c-ink) 16%, transparent); color: var(--c-ink); transition: background 0.15s, scale 0.1s, opacity 0.15s; }
+.take .act b { font-size: 15.5px; font-weight: 600; }
+.take .act small { color: inherit; font-size: 12.5px; text-wrap: balance; }
+.take .act:active { scale: 0.97; }
+.take .act:disabled { opacity: 0.5; }
+.take .act.main, .take .act[data-sure] { background: var(--c-act); color: var(--c-act-ink); }
+
+.extra .wrote { display: inline-flex; align-items: center; gap: 3px; }
+.extra .wrote .icon { width: 1.05em; height: 1.05em; }
+.extra.solo { gap: 16px; }
+
+/* Three rivals beside each other on a phone, all in sight: the face goes in front of the name. */
+@media (max-width: 480px) {
+  .number-match-play .others[data-count='3'] > .seat { flex: 1 1 0; padding: 6px 4px 6px 9px; }
+  .number-match-play .others[data-count='3'] .face { position: absolute; left: 8px; top: 5px; width: 18px; height: 18px; }
+  .number-match-play .others[data-count='3'] .seat-name > b { display: block; padding-left: 23px; }
+  .number-match-play .others[data-count='3'] .extra { font-size: 13px; white-space: nowrap; }
+}
+/* And below each other on its side. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .number-match-play .others[data-count='3'] > .seat { min-height: 38px; }
+  .number-match-play .others[data-count='3'] .seat-name { display: flex; }
+}
+
+/* A wide screen, or a phone on its side: the sheet, and the rest beside it. */
+@container (min-aspect-ratio: 1.1) {
+  .take { --edge: clamp(9px, 1.6cqw, 16px); --desk: clamp(150px, 24cqw, 210px); --cell: min(calc((100cqw - var(--desk) - 2 * var(--edge) - 14px) / var(--cols)), 62px); flex-direction: row; justify-content: center; gap: min(28px, 2.4cqw); }
+  .take .pad { flex: none; height: 100%; }
+  .take .desk { width: var(--desk); gap: 14px; }
+  .take .families { grid-template-columns: 1fr; }
+  .take .families li { height: clamp(28px, 6cqh, 40px); padding: 0 14px; font-size: 15px; }
+  .take .families b { font-size: 17px; }
+  .take .acts { flex-direction: column; }
+  .take .act { flex: none; min-height: clamp(48px, 9cqh, 62px); }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Brass",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["amber", "dark"],
+  "parts": {
+    "dark": {"file": "dark.webp", "about": "A glass lamp in a brass socket, without light. All three are drawn from the same place", "size": [256, 256]},
+    "amber": {"file": "amber.webp", "about": "A glass lamp in a brass socket, with a warm light. All three are drawn from the same place", "size": [256, 256]},
+    "blue": {"file": "blue.webp", "about": "A glass lamp in a brass socket, with the other light, told by its shape as well as its colour. All three are drawn from the same place", "size": [256, 256]},
+    "board": {"file": "board.webp", "about": "Under the lamps, whatever their number; the rim is 1/20 of its width", "size": [1000, 1000]}
+  },
+  "colors": {
+    "table": "#17100c",
+    "ink": "#f3e6cf",
+    "mark": "#ffe2a0",
+    "last": "#d9a24a",
+    "good": "#9fd694",
+    "bad": "#f08c78",
+    "amber": "#ff9d2e",
+    "blue": "#3f9cff"
+  }
+}

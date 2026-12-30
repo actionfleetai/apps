@@ -1,0 +1,41 @@
+{
+  "name": "String and Nails",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["sign-1", "sign-2"],
+  "parts": {
+    "across-1": {"file": "across-1.webp", "about": "A line across, drawn by the first player. It goes from the middle of one dot to the middle of the next, 0.12 of a cell from each end", "size": [260, 63]},
+    "down-1": {"file": "down-1.webp", "about": "A line down, drawn by the first player. It goes from the middle of one dot to the middle of the next, 0.12 of a cell from each end", "size": [63, 260]},
+    "box-1": {"file": "box-1.webp", "about": "A box closed by the first player: a star", "size": [210, 210]},
+    "sign-1": {"file": "box-1.webp", "about": "The same sign beside the name of the first player", "size": [210, 210]},
+    "across-2": {"file": "across-2.webp", "about": "A line across, drawn by the second player. It goes from the middle of one dot to the middle of the next, 0.12 of a cell from each end", "size": [260, 63]},
+    "down-2": {"file": "down-2.webp", "about": "A line down, drawn by the second player. It goes from the middle of one dot to the middle of the next, 0.12 of a cell from each end", "size": [63, 260]},
+    "box-2": {"file": "box-2.webp", "about": "A box closed by the second player: a moon", "size": [210, 210]},
+    "sign-2": {"file": "box-2.webp", "about": "The same sign beside the name of the second player", "size": [210, 210]},
+    "across-3": {"file": "across-3.webp", "about": "A line across, drawn by the third player. It goes from the middle of one dot to the middle of the next, 0.12 of a cell from each end", "size": [260, 63]},
+    "down-3": {"file": "down-3.webp", "about": "A line down, drawn by the third player. It goes from the middle of one dot to the middle of the next, 0.12 of a cell from each end", "size": [63, 260]},
+    "box-3": {"file": "box-3.webp", "about": "A box closed by the third player: a heart", "size": [210, 210]},
+    "sign-3": {"file": "box-3.webp", "about": "The same sign beside the name of the third player", "size": [210, 210]},
+    "across-4": {"file": "across-4.webp", "about": "A line across, drawn by the fourth player. It goes from the middle of one dot to the middle of the next, 0.12 of a cell from each end", "size": [260, 63]},
+    "down-4": {"file": "down-4.webp", "about": "A line down, drawn by the fourth player. It goes from the middle of one dot to the middle of the next, 0.12 of a cell from each end", "size": [63, 260]},
+    "box-4": {"file": "box-4.webp", "about": "A box closed by the fourth player: a leaf", "size": [210, 210]},
+    "sign-4": {"file": "box-4.webp", "about": "The same sign beside the name of the fourth player", "size": [210, 210]},
+    "across-given": {"file": "across-given.webp", "about": "A line across, drawn by nobody: it is there from the start. It goes from the middle of one dot to the middle of the next, 0.12 of a cell from each end", "size": [260, 63]},
+    "down-given": {"file": "down-given.webp", "about": "A line down, drawn by nobody: it is there from the start. It goes from the middle of one dot to the middle of the next, 0.12 of a cell from each end", "size": [63, 260]},
+    "dot": {"file": "dot.webp", "about": "A dot: the head of a nail", "size": [63, 63]},
+    "board": {"file": "board.webp", "about": "What the dots are on, whatever their number, edge to edge", "size": [1050, 1050]},
+    "table": {"file": "table.webp", "about": "Behind everything", "size": [900, 900]}
+  },
+  "colors": {
+    "table": "#d8bd92",
+    "ink": "#2c2119",
+    "mark": "#8a4b12",
+    "last": "#ffe9b0",
+    "good": "#2f6b2a",
+    "bad": "#a32c17",
+    "seat1": "#d24a36",
+    "seat2": "#4a9fd4",
+    "seat3": "#e3a01f",
+    "seat4": "#57a052"
+  }
+}

@@ -1,0 +1,108 @@
+/* What the trick games share. --card is a card in the hand, --pile one on the table. */
+.tricks { width: 100%; height: 100%; display: flex; flex-direction: column; gap: 4px; --card: min(22cqw, 15.5cqh, 122px); --pile: min(21cqw, 15cqh, 120px); }
+.tricks > .hand { flex: none; }
+/* The last card is played: the table does not jump. */
+.hand.none { height: calc(var(--card) * 1.6); }
+.felt { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; }
+.felt .card { width: var(--pile); }
+
+/* The line at the top: points, trump, the last trick. */
+.felt-bar { flex: none; width: 100%; max-width: 720px; min-height: 36px; display: flex; align-items: center; gap: 8px; }
+.felt-key, .trump-is { min-height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 12px; font-size: 13.5px; font-weight: 500; white-space: nowrap; background: color-mix(in srgb, var(--c-table) 55%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 22%, transparent); }
+.felt-key b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.felt-key .icon { width: 17px; height: 17px; }
+.felt-key:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+.felt-key.end { margin-left: auto; }
+.trump-is { padding: 0 11px 0 5px; box-shadow: none; }
+.suit-sign { width: 24px; height: 24px; flex: none; }
+.suit-sign rect { fill: var(--c-paper, #fbf7ec); }
+.suit-sign path { fill: var(--c-black, #23262e); }
+.suit-sign:is(.diamonds, .hearts) path { fill: var(--c-red, #c8322b); }
+
+/* A place for each seat, round the middle. */
+.lying { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; }
+.round { position: relative; flex: 1; min-height: 0; width: 100%; max-width: calc(var(--pile) * 4.1); max-height: calc(var(--pile) * 4.6 + 30px); margin: auto; }
+.round:is([data-seats='5'], [data-seats='6'], [data-seats='7']) { --pile: min(16cqw, 13.5cqh, 104px); max-width: calc(var(--pile) * 6); }
+.place { position: absolute; left: calc(50% + var(--x) * (50% - var(--pile) / 2)); top: calc(50% + var(--y) * (50% - var(--pile) * 0.7 - 9px)); translate: -50% -50%; display: grid; justify-items: center; }
+.lies { position: relative; width: var(--pile); aspect-ratio: 5 / 7; display: grid; place-items: center; border-radius: calc(var(--pile) * 0.075); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 16%, transparent); }
+.lies > .card { grid-area: 1 / 1; }
+/* What is left of the pack, smaller than the cards that are played. */
+.middle { position: absolute; inset: 0; margin: auto; width: max-content; height: max-content; display: flex; gap: 6px; --card: calc(var(--pile) * 0.72); }
+.middle .card { width: var(--card); }
+.who { max-width: calc(var(--pile) * 1.5); height: 17px; font-size: 12px; line-height: 17px; margin-bottom: 2px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.place[data-on] .lies { box-shadow: inset 0 0 0 2px var(--c-mark); }
+.place[data-on] .who { color: var(--c-mark); }
+.place[data-won] .card::after { content: ''; position: absolute; inset: -3px; border-radius: calc(var(--pile) * 0.1); box-shadow: 0 0 0 3px var(--c-good); }
+.place[data-won] { z-index: 2; }
+.place[data-out] { opacity: 0.35; }
+.said { font-size: calc(var(--pile) * 0.42); font-weight: 700; line-height: 1; text-align: center; font-variant-numeric: tabular-nums; }
+.said:not(:empty) { animation: fade 0.3s; }
+
+/* A card that is trump though it does not look it. */
+.card[data-trump]::before { content: ''; position: absolute; z-index: 1; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 3px var(--c-mark); }
+
+/* Bids. */
+.bid-pad { flex: 1; min-height: 0; width: min(100%, 520px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: min(12px, 2cqh); }
+.bid-pad > p { font-size: 16px; font-weight: 600; text-align: center; }
+.bid-keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
+.bid-key { min-width: 46px; min-height: 46px; padding: 0 6px; display: grid; place-content: center; justify-items: center; border-radius: 12px; line-height: 1.2; background: color-mix(in srgb, var(--c-ink) 13%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 20%, transparent); }
+.bid-key:hover { background: color-mix(in srgb, var(--c-ink) 24%, transparent); }
+.bid-key b { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bid-key.wide { padding: 4px 14px; }
+.bid-key.wide b { font-size: 16px; }
+.bid-key small { font-size: 12px; color: inherit; }
+@container (max-height: 430px) {
+  .bid-pad { gap: 7px; }
+  .bid-keys { gap: 5px; }
+  .bid-key { min-width: 42px; min-height: 39px; }
+  .bid-key.wide { padding: 1px 10px; line-height: 1.1; }
+}
+.hinted { box-shadow: 0 0 0 3px var(--c-mark); }
+.choosing { flex: none; min-height: 48px; display: grid; place-items: center; }
+
+/* The score at the end of a hand. */
+.tricks[data-phase='count'] .felt-bar { display: none; }
+.score-sheet { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; animation: fade 0.25s; }
+.score-note { font-size: 16px; font-weight: 600; text-align: center; }
+.score-sheet table, .pad table { border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+.score-sheet table { width: min(100%, 560px); border-radius: 14px; background: color-mix(in srgb, var(--c-ink) 9%, transparent); }
+.score-sheet :is(th, td) { padding: 9px 6px; text-align: right; }
+.score-sheet :is(th, td):first-child { padding-left: 14px; text-align: left; font-weight: 600; }
+.score-sheet :is(th, td):last-child { padding-right: 14px; }
+.score-sheet thead th { font-size: 12.5px; font-weight: 400; }
+.score-sheet tbody tr { border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
+@container (max-height: 430px) {
+  .score-sheet { gap: 9px; }
+  .score-sheet :is(th, td) { padding-block: 6px; }
+}
+.score-sheet [data-mine] th { color: var(--c-mark); }
+
+/* Over the felt for a moment. */
+.over { position: absolute; inset: 0; z-index: 70; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; border-radius: 18px; outline: 0; background: color-mix(in srgb, var(--c-table) 95%, transparent); animation: fade 0.14s; }
+.last-trick { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px min(10px, 2cqw); --pile: min(17cqw, 14cqh, 100px); }
+.last-trick li { display: grid; justify-items: center; gap: 5px; font-size: 13px; }
+.last-trick [data-won] .card { border-radius: calc(var(--pile) * 0.075); box-shadow: 0 0 0 3px var(--c-good); }
+.pad { max-height: 70%; max-width: 100%; overflow: auto; }
+.pad :is(th, td) { padding: 4px 9px; text-align: right; font-weight: 400; white-space: nowrap; }
+.pad :is(thead, tfoot) :is(th, td) { font-weight: 600; }
+.pad tfoot { border-top: 1.5px solid currentColor; }
+
+/* Beside the names. */
+.took { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; white-space: nowrap; }
+.took i, .total i { font-style: normal; font-weight: 400; }
+.took .suit-sign { width: 17px; height: 17px; }
+.total, .partner { font-size: 12.5px; white-space: nowrap; }
+.partner { padding: 0 6px; border-radius: 7px; box-shadow: inset 0 0 0 1px currentColor; }
+@media (max-width: 899px) and (min-height: 521px) {
+  .others:not([data-count='1']) .total i { display: none; }
+  .others[data-count='2'] .seat-name { display: block; }
+  /* More players than one row of a phone holds go into two, so that nobody is out of sight. */
+  .others:is([data-count='4'], [data-count='5'], [data-count='6']) { flex-wrap: wrap; }
+  .others:is([data-count='4'], [data-count='5'], [data-count='6']) > * { flex: 1 0 30%; }
+}
+/* A phone on its side has little height for them. */
+@media (max-height: 520px) and (min-width: 560px) {
+  .others .seat { min-height: 38px; padding-block: 2px; }
+  .others:is([data-count='4'], [data-count='5'], [data-count='6']) { display: grid; grid-template-columns: 1fr 1fr; align-content: end; }
+  .others:is([data-count='4'], [data-count='5'], [data-count='6']) .total i { display: none; }
+}

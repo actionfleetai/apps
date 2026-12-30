@@ -1,0 +1,28 @@
+{
+  "id": "star-battle",
+  "title": "Star Battle",
+  "about": "One star for every row, column and region, and no two may touch.",
+  "kind": "puzzle",
+  "tags": ["logic", "solo", "daily"],
+  "skins": ["enamel", "fields"],
+  "how": [
+    { "title": "Goal", "text": "Put stars on the board so that every row, every column and every region has exactly one. With two stars, each has exactly two." },
+    { "title": "Apart", "text": "No two stars may touch, not even at the corners." },
+    { "title": "Regions", "text": "Thick walls go round each region, and each has a colour and a pattern of its own." },
+    { "title": "Tap", "text": "Tap a cell to cross it out. Tap it again for a star, and once more to clear it. Hold a cell down to put a star straight away. What a star rules out is crossed out by itself, unless you chose to do it by hand." },
+    { "title": "Sweep", "text": "Draw a finger over several cells to cross them all out. Begin on a cross to wipe crosses away." },
+    { "title": "Look", "text": "There is one answer, and you never need to guess. Look for a small region, or one that lies in a single row. Then ask where a star would leave a region with no room." },
+    { "title": "With others", "text": "Race on the same board, each on your own: first to finish wins. Or solve one board together." },
+    { "title": "Keys", "text": "Arrows move, Space taps, S puts a star, X a cross, Backspace clears a cell and Z takes back." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "8 × 8 with one star each. Some thinking, no guessing." },
+    { "id": "first", "name": "First Stars", "about": "5 × 5. The place to start, at any age.", "options": { "size": 5, "level": "easy" } },
+    { "id": "small", "name": "Small", "about": "6 × 6 and easy, for a short break.", "options": { "size": 6, "level": "easy" } },
+    { "id": "two", "name": "Two Stars", "about": "10 × 10 with two stars in every row, column and region.", "options": { "size": 10, "stars": 2 } },
+    { "id": "hard", "name": "Hard", "about": "9 × 9. Think a few stars ahead to see what cannot be.", "options": { "size": 9, "level": "hard" } },
+    { "id": "large", "name": "Large", "about": "10 × 10 with one star each. More room, and more to rule out.", "options": { "size": 10 } },
+    { "id": "three", "name": "Three and Out", "about": "8 × 8. The third wrong star ends it. Good for a race.", "options": { "mistakes": "three" } },
+    { "id": "hand", "name": "By Hand", "about": "8 × 8 as on paper: you draw every cross yourself.", "options": { "crosses": "hand" } }
+  ]
+}

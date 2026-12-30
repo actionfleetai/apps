@@ -1,0 +1,20 @@
+{
+  "name": "Frost",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["war", "diamonds-king"],
+  "from": ["cards/night", "tops/slate"],
+  "parts": {
+    "war": {"file": "war.webp", "about": "Two crossed swords: a war has broken out", "size": [256, 256]},
+    "crown": {"file": "crown.webp", "about": "A crown, seen from above: it lies on the card that won", "size": [160, 128]}
+  },
+  "colors": {
+    "table": "#434950",
+    "ink": "#f1f7f8",
+    "mark": "#a9e4f5",
+    "on-mark": "#10262e",
+    "last": "#9cc3d0",
+    "good": "#b9ecc0",
+    "bad": "#ffb3a1"
+  }
+}

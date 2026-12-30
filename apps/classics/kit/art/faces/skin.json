@@ -1,0 +1,16 @@
+{
+  "name": "Faces",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["face-pip", "face-mabel", "face-otis", "face-dot"],
+  "parts": {
+    "face-pip": {"file": "face-pip.webp", "about": "Pip: a child with freckles, in a yellow pointed cap with a bobble", "size": [192, 192]},
+    "face-mabel": {"file": "face-mabel.webp", "about": "Mabel: a silver bun, round gold spectacles and a rose dress", "size": [192, 192]},
+    "face-otis": {"file": "face-otis.webp", "about": "Otis: a white beard, a white captain’s cap and a navy coat", "size": [192, 192]},
+    "face-fern": {"file": "face-fern.webp", "about": "Fern: a straw hat with a green ribbon, and two red plaits", "size": [192, 192]},
+    "face-hugo": {"file": "face-hugo.webp", "about": "Hugo: a black bowler hat, a great curled moustache and a wine red bow tie", "size": [192, 192]},
+    "face-ivy": {"file": "face-ivy.webp", "about": "Ivy: a black bob with a green ivy leaf in it, and a violet jersey", "size": [192, 192]},
+    "face-rufus": {"file": "face-rufus.webp", "about": "Rufus: ginger hair, a big ginger beard and a red jersey with a thick cream collar", "size": [192, 192]},
+    "face-dot": {"file": "face-dot.webp", "about": "Dot: two round puffs of dark hair, and a teal dress with white dots", "size": [192, 192]}
+  }
+}

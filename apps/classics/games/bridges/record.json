@@ -1,0 +1,12 @@
+{
+  "presets": {
+    "classic": {"options":{"size":"9x9","level":"medium","check":true,"way":"race"},"seed":2034,"seats":2,"moves":"4bb395f9d3b0aed24e90122c688f8a94cbc471da7ca70257e9277f3f5117d3b478206a31aec5878284a9f0cbcae1c2640fd77b0f84b2146295c35da67768e2244e32627a5b4513d8884b6d715dff","end":{"winners":[1],"reason":"Solved"}},
+    "small": {"options":{"size":"7x7","level":"easy","check":true,"way":"race"},"seed":2030,"seats":2,"moves":"f60dbb8f0bc26a2ad45a199107d72e75be0c788e22346693cfca36e40caa2a4ab0387471350fa6","end":{"winners":[1],"reason":"Solved"}},
+    "tall": {"options":{"size":"7x10","level":"medium","check":true,"way":"race"},"seed":2026,"seats":2,"moves":"41d8916d910c0908e45044e1c7338f1840aefe05982d2106f6a80105a6834b0f3c73f74f11a1b6722fe959dafd0158823087812513c30cef1c536aacf7611c7190459b","end":{"winners":[0],"reason":"Solved"}},
+    "gentle": {"options":{"size":"9x9","level":"easy","check":true,"way":"race"},"seed":2034,"seats":2,"moves":"b63d689df61931ead43d53d3227eef17359e51cf041652fd19ca140f1fc21bc778c7861c4e24371b50d88f9cbafdd19e17067464e68944357cf025ec76c87cd20de48f2d3f0a7cdf94c3590e9043","end":{"winners":[1],"reason":"Solved"}},
+    "hard": {"options":{"size":"9x9","level":"hard","check":true,"way":"race"},"seed":2031,"seats":2,"moves":"0eb58a9bd9a2d00ab608b36b1d9f0c3d8291e8ca6b45640a0076164d62d61a81f8a62970dfad8a709eb889e0bba7556ec3f5c29fc74544bfb38dfb45bae98146422915ae7ff41bf95068eedc65c7064477a4","end":{"winners":[1],"reason":"Solved"}},
+    "large": {"options":{"size":"13x13","level":"medium","check":true,"way":"race"},"seed":2033,"seats":2,"moves":"71e7fca8bb78dc2d011cf56bf18cb927524a318f19435c843fb29aa403ed07d2a60eabe605c959e201cfd1701f8008f91a60bddccc264dd84657e6d4c8809b744f1ec5f7206541d890d1036def91aef1e2a89040e10713abcfceb3c83748fdbf4736e0c72f47237a57c1532aafbe833ef5fa70f021caefc92c1a0fc929239bd9ca7d578ffd65b731b3aac695d9969bebb69f84ef6a8551722f","end":{"winners":[1],"reason":"Solved"}},
+    "voyage": {"options":{"size":"13x13","level":"hard","check":false,"way":"race"},"seed":2033,"seats":2,"moves":"6973deb3007f04a1df4886ca35daf0195a8108a92de47e8f20b0d140824f75c23852b6216a59351b2a5753b7b09d3f0c46d6f508fe8059796ca93c38936be30f26594313afebe7fadd6c9be05408f289813a240eb67076e707fcefdaaa57b94bf9aa764766988868ae7273561143c5428582882c6e65c90e322090f5c523bb9ad22b7c5712b06b581b9ea9f5edc99c31bfbd87d6e1fd2144b5cc35c3346f07a2","end":{"winners":[1],"reason":"Solved"}}
+  },
+  "day": {"edition":1,"puzzle":"67cee1d77d328355"}
+}

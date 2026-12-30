@@ -1,0 +1,11 @@
+{
+  "presets": {
+    "mini": {"options":{"size":5,"clues":"medium","check":"ask","start":false,"help":true,"way":"race"},"seed":2031,"seats":2,"moves":"f05c21fcacd434a71944abcea17424b54b668a0e7eec556e1c582f67eb035826c222ad5686b61021ab0368f5e835426f0d6c","end":{"winners":[1],"reason":"Solved"}},
+    "midi": {"options":{"size":7,"clues":"medium","check":"ask","start":false,"help":true,"way":"race"},"seed":2033,"seats":2,"moves":"d7c4b2868a30bb7ff122fa72c6b8a2a1da916fffb3d8eb363e3708d7f910cf39f3314ddae27aafcef2226547d9f13dfb9ebd12e1a6a723239ecc38c903884353e9e9afda5550fa049a68c22a5abb7378b7d2d6c824acfdef35d490aa96fa66cefc","end":{"winners":[1],"reason":"Solved"}},
+    "quick": {"options":{"size":5,"clues":"easy","check":"show","start":true,"help":true,"way":"race"},"seed":2036,"seats":2,"moves":"8c6c7b29b5c33ff2a7032ff0a517f08954b74314f683bd89bd91fd7f579fdb60143b9ac47064","end":{"winners":[0],"reason":"Solved"}},
+    "no-checks": {"options":{"size":5,"clues":"medium","check":"none","start":false,"help":false,"way":"race"},"seed":2031,"seats":2,"moves":"c3e14a53780caf2e597addde3088dcdc48192bd5445fbb6f96e749f9be9d3399dc8ee1d07483046d4c5c56e60f351496d8e9136072","end":{"winners":[0],"reason":"Solved"}},
+    "twisted": {"options":{"size":5,"clues":"hard","check":"ask","start":false,"help":true,"way":"race"},"seed":2031,"seats":2,"moves":"ead3fc88852d15f1d2475d971801c6a4ac07e8b4a315544fe01f417edb15e56803e9fb23116ae888aefb817f494de47e4292","end":{"winners":[1],"reason":"Solved"}},
+    "six": {"options":{"size":6,"clues":"medium","check":"show","start":false,"help":true,"way":"race"},"seed":2031,"seats":2,"moves":"490d50bafce0242080573638f713fd1cca59566527011941d08c88145a39baac2acfc1083f63c7b272a4bbe29707df5ef41c8ab4b120de768e0407","end":{"winners":[0],"reason":"Solved"}}
+  },
+  "day": {"edition":1,"puzzle":"a6d8fd399375ba90"}
+}

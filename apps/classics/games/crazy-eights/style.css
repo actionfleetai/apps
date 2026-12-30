@@ -1,0 +1,122 @@
+/* On what lies on the table, a little of the text's own colour: it shows on any cloth. */
+.wanted, .tally table { background: color-mix(in srgb, var(--c-ink) 9%, color-mix(in srgb, var(--c-table) 72%, transparent)); }
+
+/* --pile is a card in the middle, --card one in the hand. */
+.eights { width: 100%; height: 100%; display: flex; flex-direction: column; gap: 4px; --card: min(22cqw, 15.5cqh, 156px); --pile: min(33cqw, 20cqh, 200px); }
+.eights:has(.ring) { --pile: min(29cqw, 19cqh, 200px); }
+.felt { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: min(20px, 3cqh); }
+.felt .card, .felt .pile { --card: var(--pile); }
+
+.eights .hand { flex: none; }
+.eights .hand .card:active { translate: 0 -8%; }
+/* The first hand is dealt: later ones fly from the pile by themselves. */
+.begins .hand .card { animation: dealt 0.36s cubic-bezier(0.2, 0.7, 0.3, 1) backwards; }
+@keyframes dealt { from { translate: 0 -34cqh; scale: 0.8; opacity: 0; } }
+.begins .hand .card:nth-child(2) { animation-delay: 0.05s; }
+.begins .hand .card:nth-child(3) { animation-delay: 0.1s; }
+.begins .hand .card:nth-child(4) { animation-delay: 0.15s; }
+.begins .hand .card:nth-child(5) { animation-delay: 0.2s; }
+.begins .hand .card:nth-child(6) { animation-delay: 0.25s; }
+.begins .hand .card:nth-child(7) { animation-delay: 0.3s; }
+.begins .hand .card:nth-child(8) { animation-delay: 0.35s; }
+
+.piles { position: relative; display: flex; justify-content: center; gap: calc(var(--pile) * 0.3); }
+.felt:has(.ring) .piles { margin: calc(var(--pile) * 0.17) 0; }
+.ring { position: absolute; inset: calc(var(--pile) * -0.3) calc(var(--pile) * -0.62); width: calc(100% + var(--pile) * 1.24); height: calc(100% + var(--pile) * 0.6); fill: none; stroke: var(--c-ink); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; transition: scale 0.5s; }
+.stock[data-can]::after { opacity: 0; }
+.stock.must[data-can]::after, .stock.hinted::after { opacity: 1; animation: glow 0.9s infinite alternate; }
+.stock .card:not(.top) > .part { filter: none; }
+.stock .count { z-index: 1; }
+.due { position: absolute; inset: 0; z-index: 1; margin: auto; width: 62%; height: max-content; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; font-size: calc(var(--pile) * 0.3); background: var(--c-bad); color: var(--c-on-bad); box-shadow: 0 3px 8px rgb(0 0 0 / 0.4); }
+.discard { box-shadow: none; }
+/* The suit a wild card stands for lies on it, clear of its corners. */
+.card > .named { position: absolute; left: 19%; top: 28%; width: 62%; height: auto; animation: lay 0.3s 0.3s backwards; }
+@keyframes lay { from { scale: 1.7; opacity: 0; } }
+
+.news { height: 22px; font-size: 15px; font-weight: 500; line-height: 22px; white-space: nowrap; animation: fade 0.25s; }
+.ring ~ .pile { z-index: 1; }
+.say { min-height: 44px; display: grid; place-items: center; }
+.wanted { display: flex; align-items: center; gap: 8px; padding: 5px 15px 5px 7px; border-radius: 20px; font-size: 16px; font-weight: 600; }
+.wanted:not(:has(.part)) { padding-left: 15px; }
+.wanted .part { width: 28px; height: 28px; }
+
+.choose { position: absolute; inset: 0; z-index: 70; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: min(14px, 2cqh); animation: fade 0.2s; }
+.felt:has(.choose) > :not(.choose) { opacity: 0; transition: opacity 0.2s; }
+.choose > p { font-size: 18px; font-weight: 600; }
+.choose > div { display: flex; gap: min(1.6cqw, 18px); }
+.choose > div > button { width: min(23cqw, 112px); display: grid; justify-items: center; gap: 2px; padding: 8px 0 7px; border-radius: 14px; font-size: 14px; background: color-mix(in srgb, var(--c-ink) 9%, transparent); }
+.choose > div > button:hover { background: color-mix(in srgb, var(--c-ink) 18%, transparent); }
+.choose b { font-weight: 600; }
+.choose small { color: inherit; }
+.choose .part { width: min(17cqw, 14cqh, 84px); height: auto; }
+.choose > .btn { color: inherit; background: color-mix(in srgb, var(--c-ink) 12%, transparent); }
+.choose .hinted { box-shadow: 0 0 0 3px var(--c-mark); }
+.hinting .hand .picked { border-radius: calc(var(--card) * 0.075); box-shadow: 0 0 0 3px var(--c-mark); }
+
+/* The end of a hand. The fewer played, the larger what they had left. */
+.ended { --pile: min(18cqw, 11.5cqh, 110px); justify-content: center; gap: min(30px, 3cqh); }
+.ended .felt { flex: none; }
+.tally { width: 100%; display: flex; flex-direction: column; align-items: center; gap: min(16px, 2cqh); --card: min(15cqw, (58cqh / var(--n) - 5px) / 1.4, 84px); }
+.tally table { width: min(100%, 640px); border-collapse: collapse; border-radius: 14px; }
+.tally th { text-align: left; font-weight: 600; font-size: 15px; }
+.tally thead th { font-weight: 400; font-size: 12.5px; padding-top: 5px; }
+.tally th, .tally td { padding: min(4px, 0.4cqh) 5px; }
+.tally :is(th, td):first-child { padding-left: 12px; white-space: nowrap; }
+.tally :is(th, td):last-child { padding-right: 12px; }
+.tally :is(th, td):nth-child(n + 3) { text-align: right; white-space: nowrap; }
+.tally td:nth-child(2) { width: 100%; }
+.tally [data-won] { color: var(--c-good); }
+.tally .num { font-variant-numeric: tabular-nums; }
+.tally small { color: inherit; }
+/* Each card gives way to the next, but for the last. */
+.held { width: 0; min-width: 100%; display: flex; align-items: center; min-height: calc(var(--card) * 1.4); font-size: 13.5px; }
+.held:not(:has(span)) { min-height: 30px; }
+.held span { flex: 0 1 calc(var(--card) * 0.62); min-width: 0; }
+.held span:last-child { flex: none; }
+
+.extra .left { display: flex; align-items: center; gap: 5px; font-weight: 600; }
+.extra .left .part { height: 19px; border-radius: 2px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-ink) 55%, transparent); }
+.extra .one { padding: 1px 6px 1px 4px; margin: 0 -1px 0 -4px; border-radius: 8px; background: var(--c-mark); color: var(--c-on-mark); }
+.points { white-space: nowrap; }
+/* What happened to them last hangs from their face, so that nothing in the chip moves for it. */
+.extra .did { --at: 24px; position: absolute; left: var(--at); bottom: 1px; min-width: 24px; padding: 0 4px; border-radius: 8px; font-size: 10.5px; font-weight: 700; line-height: 15px; text-align: center; background: var(--c-ink); color: var(--c-table); translate: -50% 0; animation: lay 0.25s backwards; }
+.next { padding: 0 6px; border-radius: 7px; font-size: 11.5px; line-height: 15px; box-shadow: inset 0 0 0 1px currentColor; }
+.crazy-eights-play .others:not([data-count='1'], [data-count='2']) .did { --at: 19px; }
+/* On a phone, two share a row, and more take two: smaller, so that all is said. */
+@media (max-width: 899px) {
+  .crazy-eights-play .others[data-count='2'] {
+    > * { flex: 1 1 0; min-width: 0; }
+    .next { position: absolute; top: 6px; right: 6px; }
+    .seat-name > b { flex-basis: 100%; }
+  }
+  .crazy-eights-play .others:not([data-count='1'], [data-count='2']) {
+    .seat { padding: 5px 4px; gap: 6px; }
+    .seat .face { width: 24px; height: 24px; }
+    .seat:has(.next) .seat-name > b { display: block; padding-right: 30px; }
+    .extra { font-size: 13px; column-gap: 4px; }
+    .left .part { height: 17px; }
+    .points { font-size: 11.5px; }
+    .did { --at: 16px; }
+    .next { position: absolute; top: 6px; right: 5px; padding: 0 4px; font-size: 10.5px; }
+  }
+}
+/* On its side there is a column for them, and that holds two abreast. */
+@media (max-height: 520px) and (min-width: 560px) {
+  .crazy-eights-play .others:not([data-count='1'], [data-count='2']) {
+    flex-direction: row; align-content: end; gap: 3px;
+    > * { flex: 1 1 40%; }
+    .seat { min-height: 40px; padding: 2px 3px; gap: 5px; }
+    .extra { column-gap: 3px; }
+    .left { gap: 3px; }
+    .points { font-size: 11px; }
+    .next { top: 4px; right: 3px; padding: 0 3px; font-size: 10px; }
+    .seat:has(.next) .seat-name > b { padding-right: 24px; }
+  }
+  .ended { flex-direction: row; align-items: center; gap: 24px; --pile: 66px; }
+  .ended .piles { flex-direction: column; gap: 14px; }
+  /* Who won is told on the right, over the table: what was left stays clear of it. */
+  .table[data-phase='over'] .ended { justify-content: start; }
+  .table[data-phase='over'] .tally { width: calc(100vw - 540px); }
+}
+/* Between two hands everyone may deal, so nobody's turn is marked. */
+.crazy-eights-play:has(.ended) .seat[data-on] { box-shadow: none; }

@@ -1,0 +1,32 @@
+{
+  "name": "Boxwood",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["red-general", "black-horse"],
+  "parts": {
+    "red-general": {"file": "red-general.webp", "about": "Red's general: the sign 帥. A disc from above, nearly as wide as a cell", "size": [168, 168]},
+    "red-adviser": {"file": "red-adviser.webp", "about": "Red's adviser: the sign 仕. A disc from above, nearly as wide as a cell", "size": [168, 168]},
+    "red-elephant": {"file": "red-elephant.webp", "about": "Red's elephant: the sign 相. A disc from above, nearly as wide as a cell", "size": [168, 168]},
+    "red-horse": {"file": "red-horse.webp", "about": "Red's horse: the sign 傌. A disc from above, nearly as wide as a cell", "size": [168, 168]},
+    "red-rook": {"file": "red-rook.webp", "about": "Red's rook: the sign 俥. A disc from above, nearly as wide as a cell", "size": [168, 168]},
+    "red-cannon": {"file": "red-cannon.webp", "about": "Red's cannon: the sign 炮. A disc from above, nearly as wide as a cell", "size": [168, 168]},
+    "red-soldier": {"file": "red-soldier.webp", "about": "Red's soldier: the sign 兵. A disc from above, nearly as wide as a cell", "size": [168, 168]},
+    "black-general": {"file": "black-general.webp", "about": "Black's general: the sign 將. A disc from above, nearly as wide as a cell", "size": [168, 168]},
+    "black-adviser": {"file": "black-adviser.webp", "about": "Black's adviser: the sign 士. A disc from above, nearly as wide as a cell", "size": [168, 168]},
+    "black-elephant": {"file": "black-elephant.webp", "about": "Black's elephant: the sign 象. A disc from above, nearly as wide as a cell", "size": [168, 168]},
+    "black-horse": {"file": "black-horse.webp", "about": "Black's horse: the sign 馬. A disc from above, nearly as wide as a cell", "size": [168, 168]},
+    "black-rook": {"file": "black-rook.webp", "about": "Black's rook: the sign 車. A disc from above, nearly as wide as a cell", "size": [168, 168]},
+    "black-cannon": {"file": "black-cannon.webp", "about": "Black's cannon: the sign 砲. A disc from above, nearly as wide as a cell", "size": [168, 168]},
+    "black-soldier": {"file": "black-soldier.webp", "about": "Black's soldier: the sign 卒. A disc from above, nearly as wide as a cell", "size": [168, 168]},
+    "board": {"file": "board.webp", "about": "The board from above: 9 × 10 points in the middles of cells, with a frame 0.1 cells wide at the sides and 0.34 at top and bottom", "size": [1034, 1200]}
+  },
+  "colors": {
+    "table": "#223230",
+    "ink": "#f5eddc",
+    "mark": "#ffe08a",
+    "last": "#bfe8d8",
+    "good": "#9bd48a",
+    "bad": "#ff6a4d",
+    "names": "#33190f"
+  }
+}

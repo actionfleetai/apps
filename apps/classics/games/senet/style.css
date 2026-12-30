@@ -1,0 +1,30 @@
+.senet-play { --side: 4px; }
+.senet-fit { container-type: size; flex: 1 1 0; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.senet .number { fill: var(--c-number); stroke: none; font-size: 0.21px; font-weight: 600; transition: opacity 0.25s; }
+.senet.tall .number { font-size: 0.24px; }
+.senet .number[data-under] { opacity: 0; }
+
+/* Where the last piece came from and went to: the edge of the square, for a piece hides its middle. */
+.senet .mark.last { background: none; border-radius: 8%; scale: 0.93; box-shadow: inset 0 0 0 calc(var(--u) * 0.06) var(--c-last); }
+/* The squares are as large as a finger, and none may reach over its neighbour. */
+.senet .spot[data-can] { width: var(--u); height: var(--u); margin: 0; }
+/* What can move: a ring with a dark edge, that shows on tiles and on pieces. */
+.senet .spot[data-state='take']::after { inset: 3%; border-width: calc(var(--u) * 0.065); box-shadow: 0 0 0 1.5px rgb(0 0 0 / 0.5), inset 0 0 0 1.5px rgb(0 0 0 / 0.35); }
+.senet .spot[data-hint]::before { inset: -4%; }
+/* Where it would land: a dot, or a dashed ring round whoever would be swapped. */
+.senet .spot.aim::before { inset: 33%; width: auto; height: auto; }
+.senet .spot.aim.hit { z-index: 40; }
+.senet .spot.aim.hit::before { inset: 4%; background: none; border: calc(var(--u) * 0.075) dashed var(--c-mark); box-shadow: none; }
+
+/* The sticks lie side by side, each as long as its picture. */
+.senet ~ .race-over .dice { --die: calc(var(--u) * 0.6); gap: calc(var(--u) * 0.1); }
+.senet ~ .race-over .die { height: calc(var(--u) * 2.9); }
+.senet ~ .race-over .race-dice { padding: calc(var(--u) * 0.12); }
+.senet:not(.tall) ~ .race-over .dice { --die: calc(var(--u) * 0.5); }
+.senet:not(.tall) ~ .race-over .die { height: calc(var(--u) * 2.4); }
+.pips { margin: 0; display: grid; justify-items: center; line-height: 1.05; animation: fade 0.2s 0.62s backwards; }
+.pips b { font-size: calc(var(--u) * 0.8); }
+.pips span { font-size: max(13px, calc(var(--u) * 0.26)); white-space: nowrap; }
+/* A whole turn of something this long would go over the edge of a phone: they rattle and hop. */
+.senet ~ .race-over .die.loose { animation-name: rattle; }
+@keyframes rattle { 25% { translate: 0 -7%; rotate: 9deg; } 60% { translate: 0 3%; rotate: -8deg; } }

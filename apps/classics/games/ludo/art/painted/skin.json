@@ -1,0 +1,31 @@
+{
+  "name": "Painted Wood",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["pawn-1", "pawn-3"],
+  "from": ["dice/ivory"],
+  "parts": {
+    "pawn-1": {"file": "pawn-1.webp", "about": "A piece of red, told by its head: a ball. Its foot is on the lower part of the picture", "size": [171, 256]},
+    "pawn-2": {"file": "pawn-2.webp", "about": "A piece of green, told by its head: a cube. Its foot is on the lower part of the picture", "size": [171, 256]},
+    "pawn-3": {"file": "pawn-3.webp", "about": "A piece of yellow, told by its head: a pointed cone. Its foot is on the lower part of the picture", "size": [171, 256]},
+    "pawn-4": {"file": "pawn-4.webp", "about": "A piece of blue, told by its head: a diamond. Its foot is on the lower part of the picture", "size": [171, 256]},
+    "board": {"file": "board.webp", "about": "The 15 × 15 board from above with a rim 0.25 cells wide: red at the bottom left, then clockwise. Stars and the signs on the start squares are drawn by the page", "size": [1100, 1100]},
+    "cowrie-0": {"file": "cowrie-0.webp", "about": "A cowrie shell showing its back: it counts nothing", "size": [144, 144]},
+    "cowrie-1": {"file": "cowrie-1.webp", "about": "A cowrie shell showing its opening: it counts", "size": [144, 144]}
+  },
+  "colors": {
+    "table": "#33413a",
+    "ink": "#f6efe0",
+    "mark": "#ffd873",
+    "last": "#f0b53c",
+    "good": "#9bd48a",
+    "bad": "#f0644c",
+    "ring": "#ffec9c",
+    "star": "#7a5230",
+    "light": "#fbf1dc",
+    "seat1": "#c13a2b",
+    "seat2": "#2f7d57",
+    "seat3": "#e0a32a",
+    "seat4": "#2f5f9e"
+  }
+}

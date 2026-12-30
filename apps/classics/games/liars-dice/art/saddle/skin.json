@@ -1,0 +1,32 @@
+{
+  "name": "Saddle Leather",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["cup-1", "die-5"],
+  "parts": {
+    "cup-1": {"file": "cup-1.webp", "about": "The cup of player 1, upside down: a light tan", "size": [180, 225]},
+    "cup-2": {"file": "cup-2.webp", "about": "The cup of player 2, upside down: red", "size": [180, 225]},
+    "cup-3": {"file": "cup-3.webp", "about": "The cup of player 3, upside down: blue", "size": [180, 225]},
+    "cup-4": {"file": "cup-4.webp", "about": "The cup of player 4, upside down: green", "size": [180, 225]},
+    "cup-5": {"file": "cup-5.webp", "about": "The cup of player 5, upside down: yellow", "size": [180, 225]},
+    "cup-6": {"file": "cup-6.webp", "about": "The cup of player 6, upside down: grey", "size": [180, 225]},
+    "die-1": {"file": "die-1.webp", "about": "A die that shows 1", "size": [112, 112]},
+    "die-2": {"file": "die-2.webp", "about": "A die that shows 2", "size": [112, 112]},
+    "die-3": {"file": "die-3.webp", "about": "A die that shows 3", "size": [112, 112]},
+    "die-4": {"file": "die-4.webp", "about": "A die that shows 4", "size": [112, 112]},
+    "die-5": {"file": "die-5.webp", "about": "A die that shows 5", "size": [112, 112]},
+    "die-6": {"file": "die-6.webp", "about": "A die that shows 6", "size": [112, 112]},
+    "table": {"file": "table.webp", "about": "The table top, behind everything. It fills the screen, whatever its shape", "size": [1000, 1000]}
+  },
+  "colors": {
+    "table": "#2c1f18",
+    "ink": "#f7ecd9",
+    "felt": "#140c08",
+    "mark": "#f3c766",
+    "on-mark": "#2a1a0c",
+    "last": "#e0a04c",
+    "good": "#a9d98c",
+    "bad": "#f08d74",
+    "on-bad": "#2c0f0a"
+  }
+}

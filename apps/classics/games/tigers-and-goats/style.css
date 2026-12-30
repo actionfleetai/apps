@@ -1,0 +1,55 @@
+.tigers-and-goats-play { --side: 4px; }
+.ground { flex: 1 1 0; min-height: 0; width: 100%; display: flex; }
+
+/* The picture is of the board alone; the strip beside it is the table. */
+.ground .board-art { inset: auto; top: calc(var(--head) * var(--u)); left: calc(var(--left) * var(--u)); width: calc(var(--wide) * var(--u)); height: calc(var(--high) * var(--u)); border-radius: 1.6%; filter: drop-shadow(0 3px 5px rgb(0 0 0 / 0.45)); }
+.ground .names text { fill: var(--c-names); stroke: none; font: 600 0.16px var(--font-sans); text-anchor: middle; dominant-baseline: central; }
+.ground .names[data-board='hill'] text { font-size: 0.19px; }
+.ground .pen { fill: color-mix(in srgb, var(--c-ink) 10%, transparent); stroke: color-mix(in srgb, var(--c-ink) 55%, transparent); stroke-width: 0.022; }
+
+/* Goats are as large on the board as beside it once they have walked there. */
+.ground .piece { transition: width 0.3s, height 0.3s; }
+.ground .piece > .part { transform-origin: 50% 70%; }
+
+/* Marks lie flat on the board, round a point, as the beasts are seen from the front. */
+.ground .mark { display: grid; place-items: center; }
+.ground .mark.last { background: none; }
+.ground .mark.last::before { content: ''; width: 92%; height: 72%; border-radius: 50%; background: color-mix(in srgb, var(--c-last) 45%, transparent); box-shadow: inset 0 0 0 calc(var(--u) * 0.03) var(--c-last); }
+.ground .mark.left::before { width: 46%; height: 36%; }
+.ground .mark.took::before { content: ''; width: 46%; height: 36%; border-radius: 50%; border: calc(var(--u) * 0.045) dotted var(--c-bad); }
+.ground .mark.prey::before { content: ''; width: 96%; height: 76%; border-radius: 50%; border: calc(var(--u) * 0.06) solid var(--c-bad); }
+.ground .mark.chain::before { content: ''; width: 98%; height: 78%; border-radius: 50%; border: calc(var(--u) * 0.07) dashed var(--c-chain); background: color-mix(in srgb, var(--c-chain) 30%, transparent); }
+.ground .mark.barred::before { content: '×'; font: 700 calc(var(--u) * 0.5)/1 var(--font-sans); color: var(--c-bad); }
+
+.ground .spot { border-radius: 50%; }
+/* The herd is picked up by itself while goats are put down: only what is dragged shows it. */
+.ground .spot.herd::before, .ground .spot.herd::after { display: none; }
+.ground .aside:not([data-held]) > .part { translate: none; scale: none; filter: none; }
+.ground .spot[data-state='picked']::before { inset: 10% 0; border-radius: 50%; background: color-mix(in srgb, var(--c-mark) 45%, transparent); box-shadow: inset 0 0 0 calc(var(--u) * 0.045) var(--c-mark); }
+.ground .spot[data-hint]::before { inset: 6%; border-radius: 50%; }
+.ground .spot[data-can]:not([data-state='picked']):hover::before { border-radius: 50%; }
+.ground .spot[data-state='to']::after { width: 21%; box-shadow: 0 0 0 calc(var(--u) * 0.03) var(--c-rim); }
+
+.tigers-and-goats-play .extra .part { height: 26px; }
+.tigers-and-goats-play .extra span { opacity: 0.85; }
+.tigers-and-goats-play .extra :is(b, small) { white-space: nowrap; }
+.tigers-and-goats-play .extra small { font-size: 1em; color: inherit; }
+.tigers-and-goats-play .extra small::before { content: '· '; }
+/* Beside a clock there is room for the picture, and not for the word too. */
+.tigers-and-goats-play .extra { flex-wrap: wrap; min-width: 0; }
+.tigers-and-goats-play .seat:has(.clock) .extra { gap: 1px 5px; font-size: 13px; }
+.tigers-and-goats-play .seat:has(.clock) .extra span { display: none; }
+/* A phone on its side has room for the picture, and not for the word too. */
+@media (max-height: 520px) and (min-width: 560px) {
+  .tigers-and-goats-play .extra span, .tigers-and-goats-play .extra small::before { display: none; }
+  /* With a clock too, there the word is the smaller of the two. */
+  .tigers-and-goats-play .seat:has(.clock) .extra { font-size: 12px; }
+  .tigers-and-goats-play .seat:has(.clock) .extra span { display: inline; flex-basis: 100%; }
+  .tigers-and-goats-play .seat:has(.clock) .extra .part { display: none; }
+  .tigers-and-goats-play .seat .clock { padding: 4px 7px; font-size: 15px; }
+}
+/* Those that can move, once the goats may. */
+.ground .spot[data-state='from']::before { content: ''; position: absolute; inset: 14% 5%; border-radius: 50%; box-shadow: 0 0 0 calc(var(--u) * 0.028) var(--c-mark), 0 0 0 calc(var(--u) * 0.045) color-mix(in srgb, var(--c-rim) 60%, transparent); }
+
+/* Six moves from point to point are as wide as a small phone. */
+.tigers-and-goats-play .lately { gap: 7px; font-size: clamp(11.5px, 3.4cqw, 14.5px); }

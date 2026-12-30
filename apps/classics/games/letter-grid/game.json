@@ -1,0 +1,28 @@
+{
+  "id": "letter-grid",
+  "title": "Letter Grid",
+  "about": "Join neighbouring letters into words, against the clock and each other.",
+  "kind": "words",
+  "tags": ["words", "letters", "quick", "daily", "alone", "party"],
+  "skins": ["beech", "enamel", "slate"],
+  "how": [
+    { "title": "Goal", "text": "Find words in the grid. Everyone has the same letters and the same time. The most points win; alone, you play to reach a goal." },
+    { "title": "Join letters", "text": "Go from a letter to any that touches it: across, down or corner to corner. Each tile is used once in a word. Qu is one tile and counts as two letters." },
+    { "title": "What counts", "text": "Any word in the word list, plurals too, but no names. It needs 3 letters or more, in Big and Huge 4. Each word counts once, however often it lies in the grid." },
+    { "title": "Enter a word", "text": "Sweep over the letters and let go. Or tap them one by one, and the last one again. Or type the word and press Enter. A wrong word costs nothing." },
+    { "title": "Your time", "text": "The letters are face down until you press Start, and your time runs from then. On one device you take turns with the same grid, and the others look away." },
+    { "title": "Points", "text": "3 or 4 letters: 1. 5 letters: 2. 6 letters: 3. 7 letters: 5. 8 or more: 11." },
+    { "title": "Shared words", "text": "A word that two or more players found counts for none of them. In Kind, every word counts." },
+    { "title": "Gold letters", "text": "In Golden, some letters have a star. A word through one of them counts double, through two of them three times." },
+    { "title": "At the end", "text": "You see what everyone found, and the best words that nobody saw. Tap one to see where it lies." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "4 × 4 letters, three minutes. Shared words count for nobody." },
+    { "id": "big", "name": "Big", "about": "5 × 5 letters. Words of four letters or more.", "options": { "size": 5, "shortest": 4 } },
+    { "id": "sprint", "name": "Sprint", "about": "One minute. Take what you see.", "options": { "time": 60 } },
+    { "id": "no-clock", "name": "No Clock", "about": "As long as you like. Say when you have finished.", "options": { "time": 0 } },
+    { "id": "golden", "name": "Golden", "about": "Words through a gold letter count double.", "options": { "gold": true } },
+    { "id": "huge", "name": "Huge", "about": "6 × 6 letters, with long words in them. Four letters or more.", "options": { "size": 6, "shortest": 4 } },
+    { "id": "kind", "name": "Kind", "about": "Every word you find counts, whoever else has it.", "options": { "shared": true } }
+  ]
+}

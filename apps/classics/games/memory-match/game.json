@@ -1,0 +1,27 @@
+{
+  "id": "memory-match",
+  "title": "Memory Match",
+  "about": "Turn two cards and find the pairs. Remember what you saw, and where.",
+  "kind": "puzzle",
+  "tags": ["memory", "family", "quick", "solo"],
+  "skins": ["cabinet", "paper"],
+  "how": [
+    { "title": "Goal", "text": "Find more pairs than anyone else. Alone, find them all in as few turns as you can." },
+    { "title": "Your turn", "text": "Tap two cards, one after the other, to turn them up. Everyone sees them." },
+    { "title": "A pair", "text": "If both show the same picture, they are yours and you go again. In One Turn Each the turn passes on all the same." },
+    { "title": "No match", "text": "They stay up while everyone looks. They turn down when the next card is turned. Tap one of them to turn them down sooner." },
+    { "title": "The end", "text": "The game is over when the table is empty, or when nobody has found a match for a very long time. Most pairs win. If two of several players have the most, both win. If everyone has the same, it is a draw." },
+    { "title": "Threes", "text": "Every picture is there three times. Turn three cards, and take them if all three are alike." },
+    { "title": "Look first", "text": "All cards lie face up for a few seconds before the first turn." },
+    { "title": "Cards move", "text": "After each miss, two of the cards that lie face down change places. Keep your eyes on them." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Twelve pairs. Find one and go again." },
+    { "id": "small", "name": "Small", "about": "Six pairs, for a short game or a young player.", "options": { "sets": 6 } },
+    { "id": "large", "name": "Large", "about": "All twenty-four pairs at once.", "options": { "sets": 24 } },
+    { "id": "threes", "name": "Triples", "about": "Eight pictures, three of each. Turn three cards.", "options": { "sets": 8, "match": 3 } },
+    { "id": "look", "name": "Quick Look", "about": "See all ten pairs for six seconds. Then find them.", "options": { "sets": 10, "look": 6 } },
+    { "id": "shuffle", "name": "Shuffle Twist", "about": "After each miss, two cards change places.", "options": { "sets": 8, "move": true } },
+    { "id": "fair", "name": "One Turn Each", "about": "Fifteen pairs, and the turn always passes on.", "options": { "sets": 15, "again": false }, "seats": 2 }
+  ]
+}

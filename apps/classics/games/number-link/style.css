@@ -1,0 +1,49 @@
+/* The board takes the whole width of a phone. */
+.number-link-play { --side: 4px; }
+.link { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+/* No higher than the board, so that the count and the button lie right under it. */
+.link .board-fit { flex: 0 1 auto; aspect-ratio: var(--ratio); }
+.link .board-art { border-radius: 1.4%; box-shadow: 0 0.5cqw 1.6cqw rgb(0 0 0 / 0.38); }
+
+/* ---------- lines ---------- */
+/* The stroke is the colour; the pictures over it are its light and shade. */
+.thread .body { stroke-width: 0.225; }
+.thread .shine { stroke: #fff; stroke-width: 0.08; stroke-dasharray: 0.16 2; stroke-dashoffset: 0.18; opacity: 0; animation: shine 0.75s calc(var(--late) * 110ms) ease-in-out; }
+@keyframes shine { 0%, 88% { opacity: 0.75; } to { stroke-dashoffset: -1.02; opacity: 0; } }
+/* A line that nobody drew by hand here grows from its mark. */
+.thread.grow { --time: calc(180ms + var(--long) * 34ms); }
+.thread.grow .body { stroke-dasharray: 1 2; animation: lay var(--time) linear backwards; }
+@keyframes lay { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.thread.grow image { animation: come 0.12s calc((var(--n) + 0.4) / (var(--long) - 1) * var(--time)) backwards; }
+@keyframes come { from { opacity: 0; } }
+.thread.grow .shine { animation-delay: var(--time); }
+.link .tail { stroke-width: 0.225; filter: drop-shadow(0.02px 0.05px 0.03px rgb(0 0 0 / 0.5)); }
+
+/* ---------- marks and cells ---------- */
+.link .end.active > .part { scale: 1.1; }
+.link .end > .part { transition: scale 0.12s; }
+.link .end.sewn > .part { animation: sewn 0.5s 0.5s; }
+@keyframes sewn { 40% { scale: 1.13; } }
+.link .head::before { content: ''; position: absolute; inset: 1%; border-radius: 50%; border: calc(var(--u) * 0.06) solid var(--pick); animation: glow 0.8s infinite alternate; }
+.link .next::after { content: ''; width: 24%; aspect-ratio: 1; border-radius: 50%; background: var(--pick); }
+.mark.bare { scale: 0.7; border-radius: 22%; border: calc(var(--u) * 0.055) dashed var(--c-pick); animation: glow 0.8s infinite alternate; }
+
+/* ---------- under the board ---------- */
+.foot { flex: none; width: min(100%, max(340px, (100cqh - 52px) * var(--ratio))); min-height: 44px; padding: 0 2px 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.foot span { margin-left: 14px; }
+.foot .btn { font-size: 14.5px; padding: 0 12px; flex: none; }
+.foot .icon { width: 17px; height: 17px; }
+/* A phone on its side: beside the board, where it takes no height. */
+@container (min-aspect-ratio: 1.15) and (max-height: 470px) {
+  .link { flex-direction: row; gap: 16px; }
+  .link .board-fit { width: auto; height: 100%; }
+  .foot { width: auto; align-self: flex-end; flex-direction: column; align-items: flex-start; padding: 0; }
+  .foot span { display: block; margin: 4px 0 0; }
+  .foot .btn { margin-left: -12px; }
+}
+
+/* ---------- beside a name ---------- */
+.extra .along { width: 54px; height: 6px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, currentColor 24%, transparent); }
+.extra .along i { display: block; height: 100%; border-radius: 3px; background: var(--c-good); transition: width 0.3s; }
+.extra span { white-space: nowrap; }
+.others[data-count='3'] .extra .along { width: 26px; }

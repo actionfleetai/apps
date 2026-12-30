@@ -1,0 +1,26 @@
+{
+  "id": "hanoi",
+  "title": "Tower of Hanoi",
+  "about": "Move the tower, one disc at a time. Never a larger on a smaller.",
+  "kind": "puzzle",
+  "tags": ["logic", "solo", "daily"],
+  "skins": ["turned", "glazed"],
+  "how": [
+    { "title": "Goal", "text": "Bring the discs to where the small picture shows them. In most games that is one tower on the last peg." },
+    { "title": "Move", "text": "Tap a peg to lift its top disc, then tap the peg it goes to. Or drag the disc there. On a keyboard, press the numbers of the pegs." },
+    { "title": "The rule", "text": "One disc at a time, and only from the top. A disc goes on an empty peg or on a larger disc, never on a smaller one." },
+    { "title": "Fewest moves", "text": "The least number of moves is always shown, and it can be done. On three pegs, four discs take 15. Each further disc takes twice as many moves, and one more. There is a limit, far above the least: 300 moves, or more for a long puzzle." },
+    { "title": "A way to think", "text": "With three pegs, all the other discs must be on one peg before the largest can move. Get them there first, in the same way. A hint shows the best next move." },
+    { "title": "Neighbours, and four pegs", "text": "With neighbours only, a disc goes just to the peg beside it. A fourth peg saves many moves, if you find how." },
+    { "title": "Two colours", "text": "Two towers of mixed colours. Sort them: the light discs on the left, the dark ones with a band on the right. Discs of the same size may lie on each other." },
+    { "title": "With others", "text": "Race on the same puzzle: the fewest moves win, and of two with as few, the first. Once someone has finished, whoever can no longer do better is out. Or move one tower together." }
+  ],
+  "presets": [
+    { "id": "four", "name": "Four Discs", "about": "The classic, to begin with. It takes 15 moves." },
+    { "id": "seven", "name": "Seven Discs", "about": "The same idea, seven deep. It takes 127 moves.", "options": { "discs": 7 } },
+    { "id": "pegs", "name": "Four Pegs", "about": "Seven discs and a peg to spare. It can be done in 25.", "options": { "discs": 7, "pegs": 4 } },
+    { "id": "near", "name": "Neighbours Only", "about": "Three discs, and only ever to the peg beside. It takes 26.", "options": { "discs": 3, "near": true } },
+    { "id": "scrambled", "name": "Scrambled", "about": "Five discs, from anywhere to anywhere. Never the same twice.", "options": { "discs": 5, "start": "both" } },
+    { "id": "colours", "name": "Two Colours", "about": "Two mixed towers. Sort the light from the dark.", "options": { "two": true } }
+  ]
+}

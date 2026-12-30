@@ -1,0 +1,28 @@
+{
+  "name": "Coffeehouse",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["false-joker", "back"],
+  "from": ["tops/felt-wine"],
+  "parts": {
+    "tile": {"file": "tile.webp", "about": "A tile from above; the page writes its number and sign on it", "size": [183, 256]},
+    "joker": {"file": "joker.webp", "about": "A tile that is a joker in this hand: with a metal line round it", "size": [183, 256]},
+    "false-joker": {"file": "false-joker.webp", "about": "A false joker: a star with room for a number", "size": [183, 256]},
+    "back": {"file": "back.webp", "about": "A tile from behind", "size": [183, 256]},
+    "rack": {"file": "rack.webp", "about": "The rack from above: two rows of 9 places, each 1 × 1.4", "size": [1200, 430]}
+  },
+  "colors": {
+    "table": "#6b2433",
+    "ink": "#f8efe2",
+    "mark": "#ffd27a",
+    "on-mark": "#33200a",
+    "last": "#e9b44c",
+    "good": "#b4e39a",
+    "bad": "#ffa694",
+    "black": "#25211f",
+    "red": "#b3201f",
+    "green": "#1d6b3c",
+    "blue": "#1f4f9c",
+    "whole": "#a4e285"
+  }
+}

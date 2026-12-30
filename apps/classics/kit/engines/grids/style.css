@@ -1,0 +1,74 @@
+/* Number grids. Colours of a skin: board, line, digit (given) and own (the
+   player's), note, chosen, near, same, key, key-ink, besides the kit's own. */
+.number-table { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.number-board { position: relative; flex: 1 1 0; min-height: 0; width: 100%; display: flex; }
+.number-table .cell { background: var(--c-board); box-shadow: inset 0 0 0 0.75px var(--c-line); }
+/* The kit lifts what has the focus over all: here that would hide the digit in it. */
+.number-table .cell:focus-visible { z-index: auto; }
+.number-table .piece-text { font-size: calc(var(--u) * 0.62); font-variant-numeric: tabular-nums; }
+.number-table .given .piece-text { color: var(--c-digit); font-weight: 700; }
+.number-table .own .piece-text { color: var(--c-own); font-weight: 500; }
+.number-table .notes { width: 90%; height: 90%; display: grid; grid-template-columns: repeat(var(--small), 1fr); grid-auto-rows: 1fr; place-items: center; font: 600 max(9.6px, calc(var(--u) * 0.26)) / 1 var(--font-sans); font-variant-numeric: tabular-nums; color: var(--c-note); }
+.number-table .notes i { display: grid; place-items: center; width: 1.06em; height: 1.06em; border-radius: 0.3em; font-style: normal; }
+.number-table .notes .on:not(:empty) { background: var(--c-chosen); color: var(--c-board); }
+.number-table .missed { opacity: 0.4; }
+.number-table .wrong > * { animation: shake 0.32s; }
+@keyframes shake { 20%, 60% { translate: -5% 0; } 40%, 80% { translate: 5% 0; } }
+
+/* Colour lies in the cell, under its digit; only lines go over it. */
+.tint { position: absolute; inset: 0; border-radius: inherit; }
+.tint.near { background: var(--c-near); }
+.tint.same { inset: 6%; border-radius: 11%; background: var(--c-same); }
+/* The cell a hint leads to, among the dashes round what it speaks of. */
+.tint.hinted { background: var(--c-chosen); opacity: 0.6; animation: here 0.8s infinite alternate ease-in-out; }
+@keyframes here { to { opacity: 0.25; } }
+.tint.finished { background: var(--c-good); opacity: 0; animation: finish 0.7s calc(var(--late) * 45ms) ease-out; }
+@keyframes finish { 25% { opacity: 0.42; } }
+/* These are in cells. */
+.lit { --pen: 0.075px; }
+.lit .same { stroke: var(--c-chosen); stroke-width: calc(var(--pen) / 2); }
+.lit .chosen { stroke: var(--c-chosen); stroke-width: var(--pen); }
+.lit .by, .lit .theirs { stroke: var(--c-chosen); stroke-width: 0.05; stroke-dasharray: 0.12 0.1; }
+.lit .strike { stroke: var(--c-bad); stroke-width: var(--pen); }
+
+/* ---------- the pad: digits in one row, the rest in another ---------- */
+/* `--in-row` digits, each `--high`. A last row that is not full stands in the middle. */
+.pad { flex: none; width: min(100%, 620px); display: flex; flex-wrap: wrap; gap: 6px; touch-action: manipulation; }
+.pad .digits { --in-row: var(--n); --high: clamp(44px, 7cqh, 72px); --between: 4px; order: -1; width: 100%; display: flex; flex-wrap: wrap; justify-content: center; align-content: start; gap: var(--between); }
+.pad .tools { display: contents; }
+.pad button { position: relative; min-width: 0; border-radius: 12px; background: var(--c-key); color: var(--c-key-ink); box-shadow: 0 1px 2px rgb(0 0 0 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.14); transition: scale 0.08s, opacity 0.15s, box-shadow 0.12s; }
+.pad button:active { scale: 0.95; }
+.pad button:disabled { opacity: 0.4; }
+.pad .digit { width: calc((100% - (var(--in-row) - 1) * var(--between)) / var(--in-row) - 0.02px); height: var(--high); display: grid; place-items: center; }
+.digit b { font-size: 25px; line-height: 1; font-weight: 600; transition: scale 0.14s; }
+.digit .part { position: absolute; inset: 3px 0; width: 100%; height: calc(100% - 6px); object-fit: contain; transition: scale 0.14s; }
+.digit small { position: absolute; right: 5px; bottom: 5px; font-size: 11px; line-height: 1; font-weight: 500; color: inherit; opacity: 0.72; font-variant-numeric: tabular-nums; }
+.pad.small .digit :is(b, .part) { scale: 0.62; }
+.pad [aria-pressed='true'] { box-shadow: 0 0 0 3px var(--c-chosen), 0 1px 2px rgb(0 0 0 / 0.3); }
+.pad .tool { flex: 1; height: clamp(38px, 5.5cqh, 56px); display: grid; place-content: center; justify-items: center; gap: 2px; font-size: 11px; font-weight: 500; line-height: 1.1; background: color-mix(in srgb, var(--c-ink) 13%, transparent); color: var(--c-ink); }
+.pad .tool .icon { width: 18px; height: 18px; }
+.pad .tool[aria-pressed='true'] { background: var(--c-chosen); color: var(--c-board); }
+
+/* A phone with room under a square board: digits in the middle, the rest at both sides. */
+@container (max-aspect-ratio: 0.67) {
+  .number-table:not(.tall) .pad { width: min(100%, 430px); flex-wrap: nowrap; gap: 8px; }
+  .number-table:not(.tall) .digits { order: 0; flex: 3; --in-row: var(--keys); --high: clamp(44px, calc((100cqh - 100cqw - 30px) / var(--key-rows)), 66px); --between: 7px; }
+  .number-table:not(.tall) .tools { flex: 1; display: grid; grid-auto-rows: 1fr; gap: 7px; }
+  .number-table:not(.tall) .tool { height: auto; }
+}
+/* A wide screen, or a phone on its side: the pad beside the board. */
+@container (min-aspect-ratio: 1.1) {
+  .number-table { flex-direction: row; justify-content: center; gap: min(36px, 3cqw); }
+  .number-board { flex: 0 1 calc(100cqh * var(--shape)); height: 100%; }
+  .number-table .pad { width: clamp(190px, 25cqw, 280px); }
+  .pad .digits { --in-row: var(--keys); --high: min(84px, 17cqh); --between: 7px; }
+  .pad .tool { flex: 1 0 40%; height: min(56px, 15cqh); }
+  .pad:has(.tools > :nth-child(3)) .tool { flex-basis: 28%; }
+}
+
+/* ---------- beside a name ---------- */
+.extra .along { width: 54px; height: 6px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, currentColor 24%, transparent); }
+.extra .along i { display: block; height: 100%; border-radius: 3px; background: var(--c-good); transition: width 0.3s; }
+.extra .slips { display: inline-flex; gap: 3px; }
+.extra .slips i { font-style: normal; font-weight: 700; opacity: 0.28; }
+.extra .slips .made { color: var(--c-bad); opacity: 1; }

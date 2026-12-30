@@ -1,0 +1,26 @@
+{
+  "id": "four-groups",
+  "title": "Four Groups",
+  "about": "Sixteen words, four hidden groups. Find the four that belong together.",
+  "kind": "words",
+  "tags": ["words", "groups", "daily", "alone", "race"],
+  "skins": ["workshop", "linen", "pottery"],
+  "how": [
+    { "title": "Goal", "text": "The words on the board belong in groups. In the usual game sixteen words make four groups of four. Find them all." },
+    { "title": "Pick", "text": "Tap four words that have something in common, or three on the small board, then press Tie together. If you are right, they go up on their own cord with the name of the group." },
+    { "title": "Traps", "text": "Some words seem to belong in two groups. Only one way of sharing them out fits every word, so look at the whole board first." },
+    { "title": "Mistakes", "text": "A wrong guess costs one mistake. In the usual game the fourth one ends it, and the answer is shown. Where mistakes are not counted, you may give up to see it. The same guess twice costs nothing." },
+    { "title": "One away", "text": "You are told when all but one of your words belong together. Swap one and try again. Strict does not tell you." },
+    { "title": "Shuffle", "text": "Mix the words to see them afresh. Clear puts down what you picked." },
+    { "title": "Race", "text": "Everyone has the same words on a board of their own. The fewest mistakes win, and if two are level, whoever was first." },
+    { "title": "Together", "text": "Everyone plays on one board, in any order. You win or lose as one." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "Four groups of four. Four mistakes end it." },
+    { "id": "small", "name": "Small", "about": "Three groups of three, for a short break.", "options": { "size": 3 } },
+    { "id": "kind", "name": "Kind", "about": "Plain words, and no count of mistakes. Give up whenever you like.", "options": { "level": "gentle", "mistakes": 0 } },
+    { "id": "hard", "name": "Hard", "about": "Rhymes, hidden words and more traps.", "options": { "level": "tricky" } },
+    { "id": "strict", "name": "Strict", "about": "Nobody tells you when you are one away.", "options": { "away": false } },
+    { "id": "easy", "name": "First Steps", "about": "Plain words, and six mistakes to learn from.", "options": { "level": "gentle", "mistakes": 6 } }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Marbles",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["peg-1", "peg-3"],
+  "parts": {
+    "peg-1": {"file": "peg-1.webp", "about": "A marble, one of 6 that differ only for the eye", "size": [192, 192]},
+    "peg-2": {"file": "peg-2.webp", "about": "A marble, one of 6 that differ only for the eye", "size": [192, 192]},
+    "peg-3": {"file": "peg-3.webp", "about": "A marble, one of 6 that differ only for the eye", "size": [192, 192]},
+    "peg-4": {"file": "peg-4.webp", "about": "A marble, one of 6 that differ only for the eye", "size": [192, 192]},
+    "peg-5": {"file": "peg-5.webp", "about": "A marble, one of 6 that differ only for the eye", "size": [192, 192]},
+    "peg-6": {"file": "peg-6.webp", "about": "A marble, one of 6 that differ only for the eye", "size": [192, 192]},
+    "hole": {"file": "hole.webp", "about": "A hole, cut out of the board to lay on it anywhere", "size": [192, 192]},
+    "goal": {"file": "goal.webp", "about": "The hole where the last one has to stand: with four dots let in round it", "size": [192, 192]},
+    "board": {"file": "board.webp", "about": "The board without its holes, edge to edge, with the groove for what is off", "size": [1000, 1000]},
+    "table": {"file": "table.webp", "about": "Behind everything: a cloth", "size": [700, 700]}
+  },
+  "colors": {
+    "table": "#23443a",
+    "ink": "#f6efdf",
+    "can": "#f3dca6",
+    "mark": "#ffe08a",
+    "last": "#f1c27a",
+    "good": "#a6dc94",
+    "bad": "#f0907c"
+  }
+}

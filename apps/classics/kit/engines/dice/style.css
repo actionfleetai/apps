@@ -1,0 +1,103 @@
+/* Dice games: the tray, the big buttons, the sheet of boxes and the track. */
+.tray { --size: min(calc(78cqw / var(--row)), calc(17cqh / var(--rows)), calc(520px / var(--row)), 92px); position: relative; flex: none; width: 100%; max-width: 640px; display: grid; justify-items: center; align-content: center; gap: 6px; padding: 12px 10px; border-radius: 18px; background: color-mix(in srgb, var(--c-felt, #000) 60%, transparent); box-shadow: inset 0 2px 8px rgb(0 0 0 / 0.3); }
+.tray-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.tray > :not(.tray-art) { position: relative; }
+/* The kit has a small .tray of its own, beside a player's name. What it sets is undone here. */
+.tray { height: auto; }
+.tray .part { margin: 0; }
+.tray .die .part, .tray .tray-art { height: 100%; }
+.tray .dice { --die: var(--size); max-width: calc(var(--die) * var(--row) * 1.18); }
+.tray .die { transition: translate 0.14s; }
+.tray .dice:empty { display: none; }
+.tray-empty { display: grid; place-content: center; min-height: var(--size); padding: 0 16px; text-align: center; opacity: 0.85; }
+.tray-says { min-height: 22px; font-size: 15px; font-weight: 600; text-align: center; }
+
+.dice-bar { flex: none; display: flex; gap: 10px; width: 100%; max-width: 640px; }
+.big { flex: 1 1 0; min-height: clamp(50px, 9cqh, 66px); border-radius: 18px; font-size: 19px; font-weight: 650; background: color-mix(in srgb, var(--c-ink) 16%, transparent); color: var(--c-ink); }
+.big:hover:not(:disabled) { background: color-mix(in srgb, var(--c-ink) 24%, transparent); }
+.big.first { flex-grow: 1.6; }
+.big.first:not(:disabled) { background: var(--c-mark); color: var(--c-on-mark, var(--c-table)); }
+.big small { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; color: inherit; opacity: 0.85; }
+.hinted { outline: 3px solid var(--c-mark); outline-offset: 2px; }
+
+.score-sheet { --line: clamp(24px, calc(48cqh / var(--lines)), 40px); flex: none; width: 100%; max-width: 860px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; font-variant-numeric: tabular-nums; }
+.sheet-names { display: flex; gap: 4px; }
+.sheet-names button { flex: 1 1 0; min-width: 0; min-height: 34px; padding: 2px 4px; border-radius: 10px; font-size: 12.5px; line-height: 1.15; background: color-mix(in srgb, var(--c-ink) 10%, transparent); }
+.sheet-names span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sheet-names [aria-pressed='true'] { box-shadow: inset 0 0 0 2px var(--c-ink); }
+.sheet-columns { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+.sheet-column { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 2px; }
+.sheet-row { display: flex; align-items: center; gap: 4px; width: 100%; height: var(--line); padding: 0 0 0 9px; border-radius: 8px; background: var(--c-paper, color-mix(in srgb, var(--c-ink) 9%, transparent)); color: var(--c-paper-ink, inherit); text-align: left; }
+.sheet-label { flex: 1; min-width: 0; font-size: clamp(11.5px, calc(var(--line) * 0.42), 15px); line-height: 1.05; }
+.sheet-art { flex: none; width: auto; height: 72%; margin-right: 3px; }
+.sheet-cell { flex: none; width: 34px; font-size: 13.5px; font-weight: 500; text-align: center; opacity: 0.75; }
+.sheet-cell[data-own] { width: 42px; font-size: 17px; font-weight: 700; opacity: 1; }
+.sheet-cell.might { opacity: 0.62; font-weight: 500; }
+.sheet-cell.none { opacity: 0.4; }
+.sheet-cell[data-last] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.sheet-heads { display: none; height: 20px; background: none; color: var(--c-ink); }
+.sheet-heads .sheet-cell { font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sheet-row.total { background: none; color: var(--c-ink); }
+.sheet-row.total .sheet-cell { font-size: 13px; }
+.sheet-row[data-can] { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c-mark) 75%, transparent); }
+.sheet-row[data-can] .might:not(.none) { opacity: 0.85; }
+.sheet-row[data-sure] { box-shadow: inset 0 0 0 2.5px var(--c-bad); }
+.sheet-row[data-sure] .might { width: 52px; font-size: 14px; opacity: 1; }
+/* Little room: one player at a time, or two when there are only two. */
+@container (max-width: 599px) {
+  .score-sheet:not([data-seats='2']:not([data-columns='3'])) .sheet-cell:not([data-own]) { display: none; }
+  [data-seats='2']:not([data-columns='3']) .sheet-heads { display: flex; }
+  [data-columns='3'] .sheet-row { padding-left: 6px; gap: 0; }
+  [data-columns='3'] .sheet-columns { gap: 4px; }
+  [data-columns='3'] .sheet-label { font-size: 11.5px; }
+  [data-columns='3'] .sheet-cell[data-own] { width: 28px; font-size: 15px; }
+  [data-columns='3'] [data-sure] .sheet-cell[data-own] { width: 40px; font-size: 12px; }
+}
+@container (min-width: 600px) {
+  .sheet-names { display: none; }
+  .sheet-heads { display: flex; }
+  /* Three columns have no room for so many: one player at a time, as on a phone. */
+  .score-sheet[data-columns='3']:is([data-seats='4'], [data-seats='5'], [data-seats='6'], [data-seats='7'], [data-seats='8']) {
+    .sheet-names { display: flex; }
+    .sheet-heads, .sheet-cell:not([data-own]) { display: none; }
+  }
+}
+/* More players than two make the cells of a wide sheet narrower. */
+.score-sheet:is([data-seats='4'], [data-seats='5'], [data-seats='6'], [data-seats='7'], [data-seats='8']) .sheet-cell { width: 30px; }
+
+.track { flex: none; width: 100%; max-width: 640px; display: grid; gap: 6px; }
+.track li { display: flex; align-items: center; gap: 10px; min-height: 30px; font-size: 14.5px; }
+.track[data-many] { gap: 1px; }
+.track[data-many] li { min-height: 22px; font-size: 13px; }
+.track-name { flex: none; width: 62px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.track li[data-own] .track-name, .track li[data-own] .num { font-weight: 700; }
+.track-lane { position: relative; flex: 1; height: 14px; border-radius: 7px; background: color-mix(in srgb, var(--c-ink) 16%, transparent); }
+.track[data-many] .track-lane { height: 9px; }
+.track li[data-on] .track-lane { box-shadow: 0 0 0 1.5px var(--c-mark); }
+.track-lane i { position: absolute; left: 0; top: 0; height: 100%; border-radius: inherit; transition: width 0.3s; }
+.track-run { background: var(--c-ink); }
+.track-pot { background: var(--c-mark); }
+.track-piece { position: absolute; top: 50%; height: 34px; translate: -50% -70%; transition: left 0.4s; }
+.track[data-many] .track-piece { height: 24px; }
+.track-piece .part { height: 100%; width: auto; }
+.track .num { flex: none; width: 32px; text-align: right; font-weight: 500; }
+.track-note { flex: none; color: inherit; opacity: 0.8; }
+
+/* Wide and low, as a phone on its side: the dice beside the rest. */
+.dice-play { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: clamp(8px, 2cqh, 18px); }
+.dice-hand { flex: none; width: 100%; display: grid; justify-items: center; gap: 10px; }
+@container (max-height: 420px) and (min-aspect-ratio: 5 / 4) {
+  .dice-play { flex-direction: row; gap: 12px; }
+  .dice-play > * { flex: 1.35 1 0; min-width: 0; }
+  .dice-play > .dice-hand { flex: 1 1 0; }
+  .dice-play .tray { --size: min(calc(32cqw / var(--row)), calc(30cqh / var(--rows)), 92px); }
+  .dice-play .score-sheet { --line: clamp(24px, calc(80cqh / var(--lines)), 40px); }
+  .dice-play .sheet-cell:not([data-own]) { display: none; }
+}
+/* A small phone upright with many players: their lanes go two by two. */
+@container (max-height: 460px) and (max-aspect-ratio: 5 / 4) {
+  .track[data-many] { grid-template-columns: 1fr 1fr; column-gap: 14px; }
+  .track[data-many] li { gap: 6px; }
+  .track[data-many] .track-name { width: 44px; }
+  .track[data-many] .num { width: 24px; }
+}

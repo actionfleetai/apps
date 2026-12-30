@@ -1,0 +1,12 @@
+{
+  "presets": {
+    "classic": {"options":{"holes":4,"kinds":6,"repeats":true,"gaps":false,"guesses":10,"play":"race"},"seats":2,"moves":"b09f7b101b802c21f3f107e2b25303b4f53f5d957a5ad3b1256d453da35ff80fc812a5ba37ec0b7a0f44ca17","end":{"winners":[],"reason":"Nobody found the code"}},
+    "easy": {"options":{"holes":4,"kinds":6,"repeats":false,"gaps":false,"guesses":12,"play":"race"},"seats":2,"moves":"47abe4f10ca2204ded7cf46b4b83c1d085f91cea4dc617624d16ba9d3dd25623c846d0b8cedd7af46371b9ea4f","end":{"winners":[],"reason":"Nobody found the code"}},
+    "hard": {"options":{"holes":5,"kinds":8,"repeats":true,"gaps":false,"guesses":12,"play":"race"},"seats":2,"moves":"d03a68c76f39cde0374db90af58a296eb7de3ea33432caa641ed5c52fc826b33dc454906ead422481867249237043c237e4981ac3e93af0bb180df","end":{"winners":[],"reason":"Nobody found the code"}},
+    "gaps": {"options":{"holes":4,"kinds":6,"repeats":true,"gaps":true,"guesses":10,"play":"race"},"seats":2,"moves":"cee6b51ea623cc8369abe2d74f9fae97bcd0117374401efb426589f8baaccb1ed4fe5d7584963285e8ff6139","end":{"winners":[],"reason":"Nobody found the code"}},
+    "bulls": {"options":{"holes":4,"kinds":10,"repeats":false,"gaps":false,"guesses":10,"play":"race"},"seats":2,"moves":"164f98c696a0474494ed036eda0b86ff55130714131f89afecc8ea54ff9f9793b55c49cf1bbd7c2aa3389112","end":{"winners":[],"reason":"Nobody found the code"}},
+    "duel": {"options":{"holes":4,"kinds":6,"repeats":true,"gaps":false,"guesses":10,"play":"duel"},"seats":2,"moves":"0a7ece4a59675a47bf2cb172a07fe6ea3692d48c4e439c46","end":{"winners":[],"reason":"Nobody found the code"}},
+    "digits-duel": {"options":{"holes":4,"kinds":10,"repeats":false,"gaps":false,"guesses":10,"play":"duel"},"seats":2,"moves":"0a7ece4a59675a47bf2cb172a07fe6ea3692d48c4e439c46","end":{"winners":[],"reason":"Nobody found the code"}}
+  },
+  "day": {"edition":1,"puzzle":"ebaa385fa7b3824a"}
+}

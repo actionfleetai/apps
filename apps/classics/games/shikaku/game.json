@@ -1,0 +1,26 @@
+{
+  "id": "shikaku",
+  "title": "Shikaku",
+  "about": "Divide the ground into rectangles, each the size of its number.",
+  "kind": "puzzle",
+  "tags": ["logic", "numbers", "solo", "daily"],
+  "skins": ["garden", "indigo"],
+  "how": [
+    { "title": "Goal", "text": "Divide the whole board into rectangles. Each holds exactly one number, and has as many cells as that number says." },
+    { "title": "Lay", "text": "Drag from one corner to the opposite one. The size shows while you drag. Or tap one corner, then the other." },
+    { "title": "Fits or not", "text": "A rectangle that fits its number is filled in. One that does not fit stays an outline, with its size." },
+    { "title": "Change", "text": "Tap a rectangle to take it away. A new one takes the place of those it lies over." },
+    { "title": "Look", "text": "There is one answer, and you never need to guess. Begin with big numbers near an edge, and with cells that only one number can reach." },
+    { "title": "Check", "text": "A rectangle can fit its number and still be wrong. Check marks those with a cross. In Small, they are marked at once and the right ones stay." },
+    { "title": "With others", "text": "Race on the same puzzle, each on your own board: first to finish wins. Or fill one board together." },
+    { "title": "Keys", "text": "Arrows move, Enter chooses a corner or takes a rectangle away, Escape lets go of a corner." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic", "about": "7 × 7, easy. One look at the right number finds the next." },
+    { "id": "small", "name": "Small", "about": "5 × 5, and mistakes show at once. The place to start, at any age.", "options": { "size": "5x5", "mistakes": "show" } },
+    { "id": "tall", "name": "Tall", "about": "7 × 10, medium. Made for a phone: compare neighbours.", "options": { "size": "7x10", "level": "medium" } },
+    { "id": "hard", "name": "Hard", "about": "7 × 10. Try a rectangle in your head, and see what it leaves over.", "options": { "size": "7x10", "level": "hard" } },
+    { "id": "large", "name": "Large", "about": "10 × 10, medium. A long, calm one.", "options": { "size": "10x10", "level": "medium" } },
+    { "id": "expert", "name": "Large and Hard", "about": "10 × 10, for those who have done the others.", "options": { "size": "10x10", "level": "hard" } }
+  ]
+}

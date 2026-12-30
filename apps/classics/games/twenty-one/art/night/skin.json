@@ -1,0 +1,26 @@
+{
+  "name": "Night",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["counter-20", "spades-queen"],
+  "from": ["cards/night"],
+  "parts": {
+    "counter-4": {"file": "counter-4.webp", "about": "A counter worth 4 points, round, seen from above", "size": [176, 176]},
+    "counter-10": {"file": "counter-10.webp", "about": "A counter worth 10 points, square, seen from above", "size": [176, 176]},
+    "counter-20": {"file": "counter-20.webp", "about": "A counter worth 20 points, six-sided, seen from above", "size": [176, 176]},
+    "table": {"file": "table.webp", "about": "The table top that everything lies on. It fills the screen, and is cut to its shape", "size": [1100, 1100]}
+  },
+  "colors": {
+    "table": "#35263d",
+    "ink": "#fbeedb",
+    "mark": "#f5cb70",
+    "last": "#d9a64a",
+    "good": "#c4e3a4",
+    "bad": "#ffa68f",
+    "paper": "#1b2750",
+    "clubs": "#f7ecd4",
+    "diamonds": "#ff9a80",
+    "hearts": "#ff9a80",
+    "spades": "#f7ecd4"
+  }
+}

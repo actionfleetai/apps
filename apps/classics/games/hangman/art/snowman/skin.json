@@ -1,0 +1,37 @@
+{
+  "name": "Snowman",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["stage-0", "stage-6"],
+  "parts": {
+    "stage-0": {"file": "stage-0.webp", "about": "A snowman on a stone, whole. All stages lie on each other to the point", "size": [460, 460]},
+    "stage-1": {"file": "stage-1.webp", "about": "A snowman on a stone, step 1 of 10 to its end. All stages lie on each other to the point", "size": [460, 460]},
+    "stage-2": {"file": "stage-2.webp", "about": "A snowman on a stone, step 2 of 10 to its end. All stages lie on each other to the point", "size": [460, 460]},
+    "stage-3": {"file": "stage-3.webp", "about": "A snowman on a stone, step 3 of 10 to its end. All stages lie on each other to the point", "size": [460, 460]},
+    "stage-4": {"file": "stage-4.webp", "about": "A snowman on a stone, step 4 of 10 to its end. All stages lie on each other to the point", "size": [460, 460]},
+    "stage-5": {"file": "stage-5.webp", "about": "A snowman on a stone, step 5 of 10 to its end. All stages lie on each other to the point", "size": [460, 460]},
+    "stage-6": {"file": "stage-6.webp", "about": "A snowman on a stone, step 6 of 10 to its end. All stages lie on each other to the point", "size": [460, 460]},
+    "stage-7": {"file": "stage-7.webp", "about": "A snowman on a stone, step 7 of 10 to its end. All stages lie on each other to the point", "size": [460, 460]},
+    "stage-8": {"file": "stage-8.webp", "about": "A snowman on a stone, step 8 of 10 to its end. All stages lie on each other to the point", "size": [460, 460]},
+    "stage-9": {"file": "stage-9.webp", "about": "A snowman on a stone, step 9 of 10 to its end. All stages lie on each other to the point", "size": [460, 460]},
+    "stage-10": {"file": "stage-10.webp", "about": "A snowman on a stone, at its end. All stages lie on each other to the point", "size": [460, 460]},
+    "tile": {"file": "tile.webp", "about": "What a letter lies on: the page writes it. Long words make it narrower, so keep the middle plain", "size": [120, 144]},
+    "blank": {"file": "blank.webp", "about": "The place of a letter that is not found", "size": [120, 144]},
+    "table": {"file": "table.webp", "about": "What lies behind everything, from above. It is cut to the shape of the screen, so keep it even", "size": [800, 800]}
+  },
+  "colors": {
+    "table": "#243a50",
+    "ink": "#f1f6fa",
+    "mark": "#f0b549",
+    "mark-ink": "#2a1f10",
+    "last": "#5d7f9c",
+    "good": "#9ad6a8",
+    "bad": "#f39a83",
+    "tile-ink": "#20364b",
+    "key": "#40607c",
+    "key-ink": "#f4f9fd",
+    "right": "#f0b549",
+    "right-ink": "#2a1f10",
+    "pip": "#e9f3fb"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "Wooden blocks",
+  "by": "Actionfleet",
+  "license": "CC0-1.0",
+  "show": ["digit-7", "digit-3"],
+  "from": ["sounds"],
+  "parts": {
+    "table": {"file": "table.webp", "about": "What lies behind everything, from above. It is cut to the shape of the screen, so keep it even", "size": [1000, 1000]},
+    "sheet": {"file": "sheet.webp", "about": "The bare sheet, nine squares by nine. It is laid again below itself, so its upper and lower edges have to meet", "size": [972, 972]},
+    "frame": {"file": "frame.webp", "about": "The edge of the sheet, cut in nine: the corners are 34 points wide, and the sides between them are drawn out", "size": [200, 200]},
+    "ring": {"file": "ring.webp", "about": "Goes round the digit you chose, a little larger than its square", "size": [160, 160]},
+    "digit-1": {"file": "digit-1.webp", "about": "The digit 1, still to be struck out: one square of the sheet", "size": [128, 128]},
+    "struck-1": {"file": "struck-1.webp", "about": "The digit 1, struck out: still to be read, but faint", "size": [128, 128]},
+    "digit-2": {"file": "digit-2.webp", "about": "The digit 2, still to be struck out: one square of the sheet", "size": [128, 128]},
+    "struck-2": {"file": "struck-2.webp", "about": "The digit 2, struck out: still to be read, but faint", "size": [128, 128]},
+    "digit-3": {"file": "digit-3.webp", "about": "The digit 3, still to be struck out: one square of the sheet", "size": [128, 128]},
+    "struck-3": {"file": "struck-3.webp", "about": "The digit 3, struck out: still to be read, but faint", "size": [128, 128]},
+    "digit-4": {"file": "digit-4.webp", "about": "The digit 4, still to be struck out: one square of the sheet", "size": [128, 128]},
+    "struck-4": {"file": "struck-4.webp", "about": "The digit 4, struck out: still to be read, but faint", "size": [128, 128]},
+    "digit-5": {"file": "digit-5.webp", "about": "The digit 5, still to be struck out: one square of the sheet", "size": [128, 128]},
+    "struck-5": {"file": "struck-5.webp", "about": "The digit 5, struck out: still to be read, but faint", "size": [128, 128]},
+    "digit-6": {"file": "digit-6.webp", "about": "The digit 6, still to be struck out: one square of the sheet", "size": [128, 128]},
+    "struck-6": {"file": "struck-6.webp", "about": "The digit 6, struck out: still to be read, but faint", "size": [128, 128]},
+    "digit-7": {"file": "digit-7.webp", "about": "The digit 7, still to be struck out: one square of the sheet", "size": [128, 128]},
+    "struck-7": {"file": "struck-7.webp", "about": "The digit 7, struck out: still to be read, but faint", "size": [128, 128]},
+    "digit-8": {"file": "digit-8.webp", "about": "The digit 8, still to be struck out: one square of the sheet", "size": [128, 128]},
+    "struck-8": {"file": "struck-8.webp", "about": "The digit 8, struck out: still to be read, but faint", "size": [128, 128]},
+    "digit-9": {"file": "digit-9.webp", "about": "The digit 9, still to be struck out: one square of the sheet", "size": [128, 128]},
+    "struck-9": {"file": "struck-9.webp", "about": "The digit 9, struck out: still to be read, but faint", "size": [128, 128]}
+  },
+  "colors": {
+    "table": "#2f5b57",
+    "ink": "#f8f1e2",
+    "mark": "#ffa45c",
+    "last": "#ffa45c",
+    "good": "#a5dfa3",
+    "bad": "#ffa08e",
+    "sheet": "#5d3a26",
+    "strike": "#c98a55",
+    "chosen": "#3fd0dc",
+    "fold": "#1a0d0694",
+    "fold-light": "#d69a6a80",
+    "act": "#f1d6a5",
+    "act-ink": "#33241a"
+  },
+  "sounds": {
+    "deal": {"file": "blocks.mp3", "about": "Small blocks set down in a wooden tray, one after another: the digits left are laid again"}
+  }
+}

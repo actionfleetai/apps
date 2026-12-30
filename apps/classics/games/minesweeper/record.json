@@ -1,0 +1,13 @@
+{
+  "presets": {
+    "beginner": {"options":{"field":"small","shape":"square","sure":false,"lives":1,"wrap":false,"start":"tap","way":"race"},"seed":2033,"seats":2,"moves":"f7d802d2b773743fa50e577b4e69b2cdb5e3b2b8dd","end":{"winners":[],"reason":"Touched a mine"}},
+    "phone": {"options":{"field":"tall","shape":"square","sure":false,"lives":1,"wrap":false,"start":"tap","way":"race"},"seed":2035,"seats":2,"moves":"53cc731910e988b373e7df09b0d802a72d546b6d477cc719008782ee5445d394b404de","end":{"winners":[],"reason":"Touched a mine"}},
+    "intermediate": {"options":{"field":"middle","shape":"square","sure":false,"lives":1,"wrap":false,"start":"tap","way":"race"},"seed":2034,"seats":2,"moves":"d599231bb04f173207be0233c357b35ecb4e999527f539b4f3","end":{"winners":[],"reason":"Touched a mine"}},
+    "expert": {"options":{"field":"large","shape":"square","sure":false,"lives":1,"wrap":false,"start":"tap","way":"race"},"seed":2033,"seats":2,"moves":"6b391bb9f1298eb13934ae0382202f4f8ceff64c2ca11987","end":{"winners":[],"reason":"Touched a mine"}},
+    "sure": {"options":{"field":"middle","shape":"square","sure":true,"lives":1,"wrap":false,"start":"tap","way":"race"},"seed":2034,"seats":2,"moves":"bf434a51be7cfc71b74eb4da34dc940e91c842bcb559ac7cfa","end":{"winners":[],"reason":"Touched a mine"}},
+    "lives": {"options":{"field":"tall","shape":"square","sure":false,"lives":3,"wrap":false,"start":"tap","way":"race"},"seed":2028,"seats":2,"moves":"8bab1fa7208960809ccb1c30475cc8a19fc18e294d2e43ec30199af86149fa3527e318ba9a72b26d1d51b29ccaa7fe","end":{"winners":[],"reason":"Touched a mine"}},
+    "hexagons": {"options":{"field":"tall","shape":"hex","sure":false,"lives":1,"wrap":false,"start":"tap","way":"race"},"seed":2026,"seats":2,"moves":"1d1aa52966e3dcfbbf38b3b6959181aa62dc51c9904fdfbb76ad25","end":{"winners":[],"reason":"Touched a mine"}},
+    "round": {"options":{"field":"tall","shape":"square","sure":false,"lives":1,"wrap":true,"start":"tap","way":"race"},"seed":2035,"seats":2,"moves":"9660da9a6a64b62ef9566f69e1b9","end":{"winners":[],"reason":"Touched a mine"}}
+  },
+  "day": {"edition":1,"puzzle":"d3758cb0a5f6c30d"}
+}

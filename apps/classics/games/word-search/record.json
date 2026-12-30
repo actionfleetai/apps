@@ -1,0 +1,12 @@
+{
+  "presets": {
+    "classic": {"options":{"size":12,"directions":"slant","words":12,"category":"any","list":"words","saying":false,"way":"race"},"seed":2030,"seats":2,"moves":"b9cf000e6fbbdc169cb2c47304a9de8169cdacdc43538048ef84885e5c6339","end":{"winners":[0],"reason":"First to find every word"}},
+    "little": {"options":{"size":8,"directions":"straight","words":6,"category":"animals","list":"words","saying":false,"way":"race"},"seed":2030,"seats":2,"moves":"7bca9943b1df2c3ab8ed73280208fe610e9bb9","end":{"winners":[1],"reason":"First to find every word"}},
+    "large": {"options":{"size":14,"directions":"slant","words":18,"category":"any","list":"words","saying":false,"way":"race"},"seed":2030,"seats":2,"moves":"8aca29b1a989630d0cc607010331988e1a675701c7958364a8ce8d76aa581138eebe6217b925c22690b8b4","end":{"winners":[0],"reason":"First to find every word"}},
+    "all-ways": {"options":{"size":12,"directions":"all","words":12,"category":"any","list":"words","saying":false,"way":"race"},"seed":2030,"seats":2,"moves":"8e10b2605dbc2aa9fce31449bb2f8488632e721868a9ebbf04f217a0c9875a","end":{"winners":[0],"reason":"First to find every word"}},
+    "mystery": {"options":{"size":12,"directions":"slant","words":10,"category":"any","list":"first","saying":false,"way":"race"},"seed":2030,"seats":2,"moves":"e9435217afec93013ac8530e48bcc20c2dcfabbc2342c4a62b4f34","end":{"winners":[0],"reason":"First to find every word"}},
+    "saying": {"options":{"size":12,"directions":"slant","words":15,"category":"any","list":"words","saying":true,"way":"race"},"seed":2030,"seats":2,"moves":"1c07b574dff4219eb9ba8e2105a2c917a6b4e9db36009ff71d288ba215764528626b4f4e51","end":{"winners":[0],"reason":"First to find every word"}},
+    "claim": {"options":{"size":12,"directions":"slant","words":15,"category":"any","list":"words","saying":false,"way":"claim"},"seed":2028,"seats":2,"moves":"5fb863135550073d8bba7113c2e6041277b11c3e53ec75","end":{"winners":[0],"reason":"10 of 15 words","scores":[10,5]}}
+  },
+  "day": {"edition":1,"puzzle":"a4ea45902841be2a"}
+}

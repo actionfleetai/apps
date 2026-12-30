@@ -1,0 +1,28 @@
+{
+  "id": "scopa",
+  "title": "Scopa",
+  "about": "Take cards from the table by matching or adding up, and sweep it clean for a scopa.",
+  "kind": "cards",
+  "tags": ["Italian", "family", "2 to 4 players", "partners"],
+  "skins": ["osteria", "club", "riviera"],
+  "how": [
+    { "title": "The cards", "text": "Forty cards in four suits. Ace to seven count their number; the jack or page is 8, the queen or knight 9, the king 10. Coins are the diamonds, and they matter most." },
+    { "title": "Your turn", "text": "Play one card. If it has the value of a card on the table, it takes that card. If not, it takes a set that adds up to it: a seven takes a four and a three. Both go to your heap. Under each of your cards you read what it takes." },
+    { "title": "When there is a choice", "text": "A card that can take must take. If it can take in more than one way, choose one. A single card of the same value comes before a set. A card that takes nothing stays on the table." },
+    { "title": "Scopa", "text": "Take all that lies on the table, and you have swept it: a scopa, worth one point. The last card of all, when no more are to come, is never a scopa. So watch what you leave: a table that adds up to ten or less can be swept." },
+    { "title": "New cards", "text": "You hold three cards. When all are played, three more are dealt, until the pack is gone. What is left on the table then goes to whoever took last. In Scopone, all cards are dealt at once." },
+    { "title": "Counting", "text": "One point each for the most cards, the most coins, the seven of coins, and the primiera. When two share the most, nobody gets the point. Each scopa is one more." },
+    { "title": "Primiera", "text": "Your best card of each suit counts: a seven 21, a six 18, an ace 16, a five 15, a four 14, a three 13, a two 12, any other 10. The highest sum of four wins. Without a card of every suit you have none." },
+    { "title": "Winning", "text": "The forty cards are played again and again until someone has 11 points, or 16, and more than the others; or play them once. Four play as partners: those who face each other share one heap and one score." },
+    { "title": "House rules", "text": "A table may let you take a set even where a single card fits. Ace takes all: an ace takes the whole table, which is no scopa; if an ace lies there, it takes only that ace. Napola: the ace, two and three of coins in one heap are 3 points, and each next coin without a gap is 1 more." }
+  ],
+  "presets": [
+    { "id": "classic", "name": "Classic to 11", "about": "Three cards at a time, hand after hand, until someone has 11 points.", "seats": 2, "options": {} },
+    { "id": "one-hand", "name": "One Hand", "about": "The forty cards once through. Most points win.", "seats": 2, "options": { "target": 0 } },
+    { "id": "partners", "name": "Partners", "about": "Four at the table, two against two, three cards at a time.", "seats": 4, "options": {} },
+    { "id": "scopone", "name": "Scopone", "about": "Two against two, with nine cards each and four on the table.", "seats": 4, "options": { "deal": "nine" } },
+    { "id": "scientific", "name": "Scopone Scientifico", "about": "All ten cards in hand, and an empty table: a game of memory and partners.", "seats": 4, "options": { "deal": "ten" } },
+    { "id": "ace", "name": "Ace Takes All", "about": "An ace takes the whole table, unless an ace lies there.", "seats": 2, "options": { "ace": true } },
+    { "id": "napola", "name": "Napola", "about": "Ace, two and three of coins together are worth 3 points or more. To 16.", "seats": 2, "options": { "napola": true, "target": 16 } }
+  ]
+}

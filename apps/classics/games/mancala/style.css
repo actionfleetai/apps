@@ -1,0 +1,37 @@
+.mancala-play { --side: 8px; }
+.sowing { flex: 1 1 0; min-height: 0; width: 100%; display: flex; }
+
+/* The board is drawn lying. To stand, it is turned over its corner, so that its light still comes from the top left. */
+.sowing .board-art { filter: drop-shadow(0.08em 0.08em 0.12em rgb(0 0 0 / 0.45)); font-size: var(--u); }
+.sowing.upright .board-art { width: calc(var(--down) * var(--u)); height: calc(var(--across) * var(--u)); max-width: none; transform-origin: 0 0; transform: matrix(0, 1, 1, 0, 0, 0); }
+
+.sowing .piece-text { position: absolute; inset: 0; font-size: var(--u); font-weight: 400; }
+.seeds { position: absolute; inset: 0; isolation: isolate; }
+.seeds > i { position: absolute; aspect-ratio: 1; }
+.seeds .part { width: 100%; height: 100%; }
+
+.tally { position: absolute; translate: -50% -50%; font: 700 0.36em/1 var(--font-sans); font-variant-numeric: tabular-nums; color: var(--c-count); text-shadow: 0 0.04em 0.05em var(--c-count-edge); }
+.tally:not([data-mine]) { font-weight: 500; }
+.tally.store { font-size: 0.54em; font-weight: 700; }
+.tally[data-none]:not(.store) { opacity: 0.5; }
+
+/* A hollow is as round as the one in the picture. */
+.ring { position: absolute; border-radius: 0.47em; }
+.ring.from { box-shadow: 0 0 0 0.035em color-mix(in srgb, var(--c-last) 65%, transparent); }
+.ring.end { box-shadow: 0 0 0 0.06em var(--c-last); animation: appear 0.2s var(--wait) backwards; }
+.ring.ahead { inset: auto; border: 0.055em dashed var(--c-count); scale: 1.1; }
+@keyframes appear { from { opacity: 0; } }
+
+/* A pit is tapped with its number: `--in` is where the hollow is in that. */
+.sowing .spot { --in: 0; }
+.sowing .out-left { --in: 9% 2% 9% 33%; }
+.sowing .out-right { --in: 9% 33% 9% 2%; }
+.sowing .out-top { --in: 33% 9% 2% 9%; }
+.sowing .out-bottom { --in: 2% 9% 33% 9%; }
+.sowing .spot[data-state='to']::after { position: absolute; inset: var(--in); width: auto; aspect-ratio: auto; border-radius: calc(var(--u) * 0.47); background: none; box-shadow: 0 0 0 calc(var(--u) * 0.04) var(--c-mark); opacity: 1; animation: appear 0.25s var(--wait) backwards; }
+.sowing .spot[data-hint]::before { inset: var(--in); border-radius: calc(var(--u) * 0.47); background: rgb(255 255 255 / 0.2); box-shadow: 0 0 0 calc(var(--u) * 0.1) var(--c-mark), 0 0 calc(var(--u) * 0.3) calc(var(--u) * 0.12) var(--c-mark); }
+.sowing .spot:focus-visible { outline: none; }
+.sowing .spot:focus-visible::after { content: ''; position: absolute; inset: var(--in); border-radius: calc(var(--u) * 0.47); background: none; box-shadow: 0 0 0 calc(var(--u) * 0.1) var(--c-mark); opacity: 1; }
+@media (hover: hover) { .sowing .spot[data-can]:hover::before { inset: var(--in); border-radius: calc(var(--u) * 0.47); background: rgb(255 255 255 / 0.2); } }
+
+.swap { max-width: 100%; letter-spacing: -0.01em; font: 600 clamp(12px, calc(var(--u) * 0.31), 20px)/1.15 var(--font-sans); color: #fff; text-shadow: 0 1px 3px rgb(0 0 0 / 0.7); animation: appear 0.25s var(--wait) backwards; }
